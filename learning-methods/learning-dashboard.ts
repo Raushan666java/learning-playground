@@ -1,5 +1,11 @@
 // Learning Dashboard — Full System Tracker
 // Run: npx ts-node learning-methods/learning-dashboard.ts
+// Uses file-based storage (localStorage not available in Node.js)
+
+import * as fs from 'fs'
+import * as path from 'path'
+
+const DATA_FILE = path.join(__dirname, '..', 'tracker', 'dashboard-data.json')
 
 interface DailyEntry {
     date: string
@@ -196,15 +202,21 @@ class LearningDashboard {
 
     private load(): void {
         try {
-            const data = localStorage.getItem(this.storageKey)
-            if (data) this.entries = JSON.parse(data)
+            if (fs.existsSync(DATA_FILE)) {
+                const raw = fs.readFileSync(DATA_FILE, 'utf-8')
+                this.entries = JSON.parse(raw)
+            }
         } catch { /* fresh start */ }
     }
 
     private save(): void {
         try {
-            localStorage.setItem(this.storageKey, JSON.stringify(this.entries))
-        } catch { /* storage unavailable */ }
+            const dir = path.dirname(DATA_FILE)
+            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
+            fs.writeFileSync(DATA_FILE, JSON.stringify(this.entries, null, 2), 'utf-8')
+        } catch (e) {
+            console.error('Save failed:', e)
+        }
     }
 }
 

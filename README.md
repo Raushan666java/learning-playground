@@ -39,7 +39,7 @@ code practice/basics.py # Start coding
 
 # Track everything
 powershell -File tracker/stats.ps1
-cp tracker/daily-log-template.md journals/2026-07-20.md
+Copy-Item tracker/daily-log-template.md journals/2026-07-20.md
 ```
 
 ## Placement Hub (24 Modules)

@@ -25,8 +25,8 @@ $completedChapters = [regex]::Matches($trackerContent, '- \[x\]').Count
 $totalChapters = 224
 $pctComplete = if ($totalChapters -gt 0) { [math]::Round($completedChapters / $totalChapters * 100, 1) } else { 0 }
 
-# Count DSA problems solved
-$dsaSolved = [regex]::Matches($trackerContent, '\| \*\*').Count
+# Count DSA problems solved (non-empty entries in DSA progress table)
+$dsaSolved = [regex]::Matches($trackerContent, '\| .+ \| \d+ \|').Count
 
 # Streak calculation
 $streak = 0
