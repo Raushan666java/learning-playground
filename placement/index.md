@@ -1,0 +1,70 @@
+# 🎯 AI Engineering Placement Hub
+
+**24 modules → README + practice + interview files for every topic**
+
+---
+
+## How to Use
+
+```powershell
+# Start from wherever you are today
+# Beginner?    Start at 00-core-cs or 01-python
+# Intermediate? Pick any module below
+
+cd placement/<module>
+cat README.md        # What to learn, key concepts, resources
+```
+
+---
+
+## Module Progress Grid
+
+| # | Module | Status |
+|---|--------|--------|
+| 00 | **Core CS** (OS, networks, basics) | ⬜ |
+| 01 | **Python for AI** | ⬜ |
+| 02 | **SQL & Databases** | ⬜ |
+| 03 | **DSA** (LeetCode patterns) | ⬜ |
+| 04 | **Git, Linux & CLI** | ⬜ |
+| 05 | **FastAPI & Backend** | ⬜ |
+| 06 | **Docker, K8s & Cloud** | ⬜ |
+| 07 | **System Design** (LLD + HLD) | ⬜ |
+| 08 | **Machine Learning** | ⬜ |
+| 09 | **Deep Learning & PyTorch** | ⬜ |
+| 10 | **NLP & Transformers** | ⬜ |
+| 11 | **LLMs & Prompt Engineering** | ⬜ |
+| 12 | **RAG & Vector Databases** | ⬜ |
+| 13 | **AI Agents & LangGraph** | ⬜ |
+| 14 | **Fine-Tuning & PEFT** | ⬜ |
+| 15 | **AI Eval & Observability** | ⬜ |
+| 16 | **MLOps & Production** | ⬜ |
+| 17 | **AI Security & Guardrails** | ⬜ |
+| 18 | **Multimodal AI & Voice** | ⬜ |
+| 19 | **Capstone Projects** | ⬜ |
+| 20 | **Portfolio & Branding** | ⬜ |
+| 21 | **Interview Preparation** | ⬜ |
+| 22 | **Advanced AI Agents** | ⬜ |
+| 23 | **Trending AI/ML Platforms** | ⬜ |
+
+⬜ = Not started | 🟨 = In progress | ✅ = Complete
+
+---
+
+## Workflow
+
+1. **Pick a module** → read its README
+2. **Do the practice** → code the templates in `practice/`
+3. **Test yourself** → answer the Q&A in `interview/`
+4. **Update tracker** → tick it off in `../tracker/progress-tracker.md`
+5. **Daily journal** → copy `../tracker/daily-log-template.md` to `../journals/YYYY-MM-DD.md`
+
+---
+
+## Quick Links
+
+| What | Path |
+|------|------|
+| Learning methods (Pomodoro, Feynman, spaced repetition...) | `../learning-methods/` |
+| Daily/weekly tracker | `../tracker/` |
+| Theory chapters (224 lessons) | `../theory/` (add link to main repo) |
+| Stats dashboard | `powershell -File ../tracker/stats.ps1` |
