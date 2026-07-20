@@ -18,13 +18,15 @@ Everything for placement prep and AI/ML practice.
 | Placement Hub | `placement/` | All 24 modules: README + practice + interview Q&A |
 | Learning Methods | `learning-methods/` | OODA, active recall, SM-2, Pomodoro, SQ3R, Feynman & more |
 
-## How to Use
+## Installation
 
-1. Clone → `cd learning-playground`
-2. Start each day: copy `tracker/daily-log-template.md` → `journals/YYYY-MM-DD.md`
-3. Update `tracker/progress-tracker.md` as you complete chapters
-4. Run `powershell -File tracker/stats.ps1` to see progress dashboard
-5. End each week with `tracker/weekly-review.md`
+```powershell
+# One-time setup
+powershell -File scripts/setup.ps1
+# Or manually:
+npm install -D typescript @types/node ts-node
+pip install -r requirements.txt  # if doing ML work
+```
 
 ## Quick Start
 
@@ -34,13 +36,28 @@ cat placement/index.md
 
 # Study a module
 cd placement/01-python
-cat README.md          # What to learn
+cat README.md           # What to learn
 code practice/basics.py # Start coding
 
 # Track everything
-powershell -File tracker/stats.ps1
+npm run dashboard       # Learning stats dashboard
+npm run stats           # Progress stats
 Copy-Item tracker/daily-log-template.md journals/2026-07-20.md
+
+# Practice
+npm run mock-dsa        # Random DSA problem
+npm run coding-mock     # Timed coding round
+npm run spaced-rep      # Spaced repetition review
 ```
+
+## How to Use
+
+1. Run `powershell -File scripts/setup.ps1` once to init everything
+2. Start each day: copy `tracker/daily-log-template.md` → `journals/YYYY-MM-DD.md`
+3. Follow `STUDY-PLAN.md` day by day
+4. Update `tracker/progress-tracker.md` as you complete chapters
+5. Run `npm run dashboard` to view learning stats
+6. End each week with `tracker/weekly-review.md`
 
 ## Placement Hub (24 Modules)
 

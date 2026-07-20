@@ -1,6 +1,12 @@
 // SM-2 Algorithm — Spaced Repetition Scheduler
 // Based on the algorithm behind Anki
 // Run: npx ts-node learning-methods/spaced-repetition.ts
+// Uses file-based storage (localStorage not available in Node.js)
+
+import * as fs from 'fs'
+import * as path from 'path'
+
+const DATA_FILE = path.join(__dirname, '..', 'tracker', 'spaced-rep-data.json')
 
 interface Card {
     id: string
@@ -119,9 +125,9 @@ class SpacedRepetition {
 
     private load(): void {
         try {
-            const data = localStorage.getItem(this.storageKey)
-            if (data) {
-                const parsed = JSON.parse(data)
+            if (fs.existsSync(DATA_FILE)) {
+                const raw = fs.readFileSync(DATA_FILE, 'utf-8')
+                const parsed = JSON.parse(raw)
                 this.cards = new Map(Object.entries(parsed.cards || {}))
                 for (const card of this.cards.values()) {
                     card.nextReview = new Date(card.nextReview)
@@ -131,12 +137,14 @@ class SpacedRepetition {
     }
 
     private save(): void {
-        const data = {
-            cards: Object.fromEntries(this.cards)
-        }
         try {
-            localStorage.setItem(this.storageKey, JSON.stringify(data))
-        } catch { /* storage unavailable */ }
+            const dir = path.dirname(DATA_FILE)
+            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
+            const data = { cards: Object.fromEntries(this.cards) }
+            fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf-8')
+        } catch (e) {
+            console.error('Save failed:', e)
+        }
     }
 }
 

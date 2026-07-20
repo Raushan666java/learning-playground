@@ -1,0 +1,12 @@
+{
+  "name": "learning-playground",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dashboard": "npx ts-node learning-methods/learning-dashboard.ts",
+    "spaced-rep": "npx ts-node learning-methods/spaced-repetition.ts",
+    "mock-dsa": "python placement/21-interview/practice/mock-dsa.py",
+    "coding-mock": "python placement/21-interview/practice/coding-round-simulator.py",
+    "stats": "powershell -File tracker/stats.ps1"
+  }
+}
