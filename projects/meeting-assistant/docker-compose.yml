@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  meeting-assistant:
+    build: .
+    container_name: meeting-assistant-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped

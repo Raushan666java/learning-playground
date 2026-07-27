@@ -8,5 +8,8 @@
     "mock-dsa": "python placement/21-interview/practice/mock-dsa.py",
     "coding-mock": "python placement/21-interview/practice/coding-round-simulator.py",
     "stats": "powershell -File tracker/stats.ps1"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
   }
 }

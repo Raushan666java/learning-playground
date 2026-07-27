@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Sales Analytics Dashboard</h1>
+        <div class="controls">
+            <select id="periodSelect">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly</option>
+            </select>
+            <button id="refreshBtn" onclick="loadDashboard()">Refresh</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="kpi-grid" id="kpiGrid">
+            <div class="kpi-card">
+                <span class="kpi-label">Total Revenue</span>
+                <span class="kpi-value" id="totalRevenue">$--</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Total Orders</span>
+                <span class="kpi-value" id="totalOrders">--</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Avg Order Value</span>
+                <span class="kpi-value" id="avgOrderValue">$--</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Growth Rate</span>
+                <span class="kpi-value" id="growthRate">--%</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Top Product</span>
+                <span class="kpi-value" id="topProduct">--</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Top Category</span>
+                <span class="kpi-value" id="topCategory">--</span>
+            </div>
+        </section>
+
+        <section class="charts-grid">
+            <div class="chart-card wide">
+                <h2>Revenue Trend</h2>
+                <canvas id="revenueChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>Revenue by Category</h2>
+                <canvas id="categoryChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>Regional Sales</h2>
+                <canvas id="regionalChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>Top Products</h2>
+                <canvas id="topProductsChart"></canvas>
+            </div>
+        </section>
+
+        <section class="prediction-section">
+            <h2>Sales Forecast</h2>
+            <div class="forecast-controls">
+                <label for="forecastDays">Days ahead:</label>
+                <input type="number" id="forecastDays" value="30" min="7" max="365" />
+                <button onclick="loadForecast()">Forecast</button>
+            </div>
+            <canvas id="forecastChart"></canvas>
+            <div id="forecastMetrics" class="metrics"></div>
+        </section>
+
+        <section class="recommendations-section">
+            <h2>Product Recommendations</h2>
+            <table id="recommendationsTable">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Predicted Demand</th>
+                        <th>Recommended Stock</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody id="recommendationsBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
