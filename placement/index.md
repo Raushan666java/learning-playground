@@ -70,3 +70,4 @@ cat README.md        # What to learn, key concepts, resources
 | Theory chapters (224 lessons) | `../theory/` (add link to main repo) |
 | Stats dashboard | `powershell -File ../tracker/stats.ps1` |
 | **Gap closure (30-day plan)** | `gap-closure/README.md` — derivations, MLSD, mocks, RAG spec, resume, DSA grind |
+| **AI Engineering subject** | `ai-engineering/README.md` — 33 modules, 293 chapters, tick-as-you-go `chapters.md` per module |
