@@ -28,3 +28,11 @@ checkpoints/
 *.pt
 *.onnx
 *.h5
+
+# practice-demo runtime artifacts
+mlruns-lite/
+artifact-model.json
+eval-report.json
+shortener.db
+shortener.db-journal
+*.jsonl
