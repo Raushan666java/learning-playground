@@ -45,6 +45,7 @@ cat README.md        # What to learn, key concepts, resources
 | 21 | **Interview Preparation** | ⬜ |
 | 22 | **Advanced AI Agents** | ⬜ |
 | 23 | **Trending AI/ML Platforms** | ⬜ |
+| 🎯 | **GAP CLOSURE — 30-day readiness plan** (derivations, MLSD, mocks, RAG project, resume, DSA grind) | ⬜ |
 
 ⬜ = Not started | 🟨 = In progress | ✅ = Complete
 
@@ -68,3 +69,4 @@ cat README.md        # What to learn, key concepts, resources
 | Daily/weekly tracker | `../tracker/` |
 | Theory chapters (224 lessons) | `../theory/` (add link to main repo) |
 | Stats dashboard | `powershell -File ../tracker/stats.ps1` |
+| **Gap closure (30-day plan)** | `gap-closure/README.md` — derivations, MLSD, mocks, RAG spec, resume, DSA grind |
