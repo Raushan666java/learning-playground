@@ -1,4 +1,4 @@
-# Logical Reasoning — Solved Examples + Practice
+﻿# Logical Reasoning — Solved Examples + Practice
 
 ## 1. Blood Relations
 

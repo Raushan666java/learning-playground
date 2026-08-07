@@ -1,4 +1,4 @@
-# [Your Name]
+﻿# [Your Name]
 **AI Engineer / Machine Learning Engineer**
 
 [City, State] | [Phone] | [Email] | [GitHub: github.com/yourname]

@@ -1,4 +1,4 @@
-# Quantitative Aptitude — Formulas + Solved Examples + Practice
+﻿# Quantitative Aptitude — Formulas + Solved Examples + Practice
 
 ## 1. Percentages
 

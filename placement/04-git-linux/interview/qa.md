@@ -1,4 +1,4 @@
-# Git & Linux — Interview Q&A
+﻿# Git & Linux — Interview Q&A
 
 ## Q1: What's the difference between merge and rebase?
 **A**: Merge creates a new commit joining two branch histories, preserving the exact timeline. Rebase rewrites commit history by replaying one branch's commits onto another, creating a linear history. Use merge for public branches, rebase for local cleanup before pushing.

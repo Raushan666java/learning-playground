@@ -1,4 +1,4 @@
-# Advanced AI Agents Interview Questions
+﻿# Advanced AI Agents Interview Questions
 
 ## Q1: What is the Model Context Protocol (MCP)?
 **A**: Open standard by Anthropic for connecting LLMs to external tools and data sources. Agents declare capabilities (tools, resources, prompts) and the host routes requests. Provides structured context management instead of dumping everything in the system prompt.

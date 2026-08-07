@@ -1,4 +1,4 @@
-# NLP & Transformers — Interview Q&A
+﻿# NLP & Transformers — Interview Q&A
 
 ## Q1: How does tokenization work in NLP?
 **A**: Tokenization splits raw text into smaller units (tokens)—words, subwords, or characters. Subword tokenizers like BPE or WordPiece balance vocabulary size and coverage: common words stay as whole tokens, while rare words break into known subword pieces like "un##able".

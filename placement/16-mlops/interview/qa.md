@@ -1,4 +1,4 @@
-# MLOps & Production Interview Questions
+﻿# MLOps & Production Interview Questions
 
 ## Q1: What is MLOps and how is it different from DevOps?
 **A**: MLOps extends DevOps with ML-specific concerns: experiment tracking, feature stores, model versioning, data/ model drift detection, and model serving. DevOps focuses on code deployment; MLOps adds data and model pipeline management.

@@ -1,4 +1,4 @@
-# Agentic AI — End-to-End Roadmap (for Raushan)
+﻿# Agentic AI — End-to-End Roadmap (for Raushan)
 
 Built on top of what you already have: FastAPI, ChromaDB/RAG, n8n, MCP exposure, Laravel production experience. Goal: go from "I understand RAG" to "I can design, build, and ship multi-tool autonomous agents" in ~6-8 weeks of focused evening work.
 

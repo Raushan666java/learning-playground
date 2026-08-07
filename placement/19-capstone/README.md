@@ -1,4 +1,4 @@
-# 19 — Capstone Projects (5 projects)
+﻿# 19 — Capstone Projects (5 projects)
 
 ## Projects
 

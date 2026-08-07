@@ -1,4 +1,4 @@
-## Chapter 3: Linked Lists
+﻿## Chapter 3: Linked Lists
 
 ### 3.1 Theory
 The core skill is pointer manipulation without losing references — always use a **dummy head node** for problems that might modify the head, and master the **fast/slow pointer** technique (Floyd's algorithm) for cycle detection, middle-finding, and "Nth from end" problems.

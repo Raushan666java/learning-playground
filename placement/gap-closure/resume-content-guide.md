@@ -1,4 +1,4 @@
-# Resume Content Guide — Build a Shortlist-able Resume
+﻿# Resume Content Guide — Build a Shortlist-able Resume
 
 > Resume is the gate BEFORE the interview. Service companies filter on aptitude + ATS keywords.
 > Product/startup teams read the PROJECT section for 30 seconds. This guide gives you the formula,

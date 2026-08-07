@@ -1,4 +1,4 @@
-# DSA Interview Q&A — 10 Essential Topics
+﻿# DSA Interview Q&A — 10 Essential Topics
 
 > Placement-focused answers covering complexity, patterns, and strategy.
 

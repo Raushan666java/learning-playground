@@ -1,4 +1,4 @@
-## Chapter 15: Company-Specific Playbooks
+﻿## Chapter 15: Company-Specific Playbooks
 
 ### 15.1 Amazon
 - **Format:** 4-5 rounds including 1 "Bar Raiser." Every round (including pure coding ones) may include Leadership Principle behavioral questions — prepare 2-3 STAR stories per major LP (Customer Obsession, Ownership, Bias for Action, Dive Deep).

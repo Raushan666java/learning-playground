@@ -1,4 +1,4 @@
-## Chapter 9: Backtracking
+﻿## Chapter 9: Backtracking
 
 ### 9.1 Theory
 Backtracking is exhaustive search with pruning: **choose → explore → un-choose**. Every backtracking problem is this exact shape; the only variation is what "choose" means (pick a number, place a queen, try a character) and what the pruning condition is.

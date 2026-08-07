@@ -1,4 +1,4 @@
-# System Design Interview — 5-Step Framework
+﻿# System Design Interview — 5-Step Framework
 
 ## Step 1: Requirements (2 min)
 ```

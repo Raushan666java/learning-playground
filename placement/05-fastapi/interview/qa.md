@@ -1,4 +1,4 @@
-# FastAPI & Backend — Interview Q&A
+﻿# FastAPI & Backend — Interview Q&A
 
 ## Q1: How does FastAPI achieve high performance?
 **A**: FastAPI leverages Starlette (ASGI) for async request handling and Pydantic for fast data validation via Rust-backed `pydantic-core`. It runs on Uvicorn, a lightning-fast ASGI server, and supports async endpoints that don't block the event loop during I/O.

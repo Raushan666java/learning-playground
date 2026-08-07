@@ -1,4 +1,4 @@
-# Gap Closure — 30-Day AI/ML Interview Readiness Master Plan
+﻿# Gap Closure — 30-Day AI/ML Interview Readiness Master Plan
 
 > This directory is the answer to the 6 gaps found in the placement hub: derivations depth,
 > production project, ML system design, mock interviews, resume, and DSA consistency.

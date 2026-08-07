@@ -1,4 +1,4 @@
-# RAG & Vector DBs — Interview Q&A
+﻿# RAG & Vector DBs — Interview Q&A
 
 ## Q1: What is RAG and why use it?
 **A**: Retrieval-Augmented Generation (RAG) combines a retriever that fetches relevant documents from a knowledge base with an LLM that generates answers grounded in those documents. It reduces hallucination, enables access to private data, and keeps the model up-to-date without retraining.

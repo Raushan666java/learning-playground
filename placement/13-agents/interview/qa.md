@@ -1,4 +1,4 @@
-# AI Agents & LangGraph — Interview Q&A
+﻿# AI Agents & LangGraph — Interview Q&A
 
 ## Q1: What is the ReAct pattern in AI agents?
 **A**: ReAct (Reasoning + Acting) interleaves reasoning traces with tool calls. The agent thinks step-by-step (e.g., "I need to find the weather"), calls a tool (e.g., `get_weather(city="London")`), observes the result, and continues reasoning until it can answer the user.

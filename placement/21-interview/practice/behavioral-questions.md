@@ -1,4 +1,4 @@
-# Behavioral Interview Questions — STAR Format
+﻿# Behavioral Interview Questions — STAR Format
 
 > 20 questions covering 6 core competencies. Use the STAR method (Situation, Task, Action, Result) to structure every answer.
 

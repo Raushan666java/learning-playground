@@ -1,4 +1,4 @@
-## Chapter 12: Trie (Prefix Tree)
+﻿## Chapter 12: Trie (Prefix Tree)
 
 ### 12.1 Theory
 Use a trie for prefix-based lookups — autocomplete, "starts with," word dictionaries with wildcard search. Each node is a dict of children plus an end-of-word flag.

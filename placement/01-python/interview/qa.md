@@ -1,4 +1,4 @@
-# Python — Interview Q&A
+﻿# Python — Interview Q&A
 
 ## Q1: How does Python differ from Java or C++?
 **A**: Python is dynamically typed and interpreted, enabling faster development but slower execution than compiled languages like C++ or Java. It uses indentation for blocks instead of braces, has first-class functions, and relies on the GIL for thread safety instead of true parallelism.

@@ -1,4 +1,4 @@
-## Chapter 11: Greedy Algorithms
+﻿## Chapter 11: Greedy Algorithms
 
 ### 11.1 Theory
 Greedy works when the locally optimal choice at each step provably leads to a globally optimal solution — this usually requires sorting first and often needs an "exchange argument" to justify (if you can show swapping any two adjacent choices never improves the result, greedy is safe). When in doubt about whether greedy actually works for a problem, DP is the safer fallback — but greedy solutions are dramatically simpler and faster when they do apply, so always check first.

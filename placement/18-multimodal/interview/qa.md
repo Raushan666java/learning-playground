@@ -1,4 +1,4 @@
-# Multimodal AI Interview Questions
+﻿# Multimodal AI Interview Questions
 
 ## Q1: What is multimodal AI and what are its key modalities?
 **A**: Multimodal AI processes and integrates multiple data types: text, image, audio, video, and sensor data. Key challenge is aligning representations across modalities (e.g., CLIP aligns text and image embeddings in a shared space).

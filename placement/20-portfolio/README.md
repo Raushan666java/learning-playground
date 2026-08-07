@@ -1,4 +1,4 @@
-# 20 — Portfolio & Branding (6 chapters)
+﻿# 20 — Portfolio & Branding (6 chapters)
 
 ## Checklist
 

@@ -1,4 +1,4 @@
-# 17 — AI Security & Guardrails (6 chapters)
+﻿# 17 — AI Security & Guardrails (6 chapters)
 
 ## Key Threats
 

@@ -1,4 +1,4 @@
-# SQL — Interview Q&A
+﻿# SQL — Interview Q&A
 
 ## Q1: Explain the difference between INNER JOIN, LEFT JOIN, and FULL OUTER JOIN.
 **A**: INNER JOIN returns only rows with matches in both tables. LEFT JOIN returns all rows from the left table, with NULLs for unmatched right rows. FULL OUTER JOIN returns all rows from both tables, putting NULLs where no match exists.

@@ -1,4 +1,4 @@
-# Python DSA Mastery — 300 Problems to Crack Any Interview
+﻿# Python DSA Mastery — 300 Problems to Crack Any Interview
 ### Patterns, Code Templates, and a Curated Problem Bank (Arrays → Graphs → DP → System-style)
 
 This isn't a random 300-problem dump. It's organized by **pattern**, because interviews test whether you recognize *which technique* applies to a new problem — not whether you've memorized 300 answers. Learn ~15 patterns deeply, and 300 "different" problems collapse into variations of the same handful of templates.

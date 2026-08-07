@@ -1,4 +1,4 @@
-## Chapter 14: Design Problems
+﻿## Chapter 14: Design Problems
 
 ### 14.1 Theory
 Design problems test whether you can combine data structures to hit specific complexity targets. The near-universal answer is **hashmap + [supporting structure]** — doubly linked list for LRU ordering, two heaps for streaming median, array + hashmap for O(1) random access with deletion.

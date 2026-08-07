@@ -1,4 +1,4 @@
-# 📚 The Complete DSA Interview Book
+﻿# 📚 The Complete DSA Interview Book
 
 **300 problems → 16 patterns → real templates + full solutions + company playbooks**
 

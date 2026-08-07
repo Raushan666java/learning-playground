@@ -1,4 +1,4 @@
-# DSA Pattern-Wise Problem Bank — Placement Focused
+﻿# DSA Pattern-Wise Problem Bank — Placement Focused
 
 > **Goal**: Master all 18 core DSA patterns with curated LeetCode problems sorted by difficulty.
 > Solve using the [3-pass method](../../../learning-methods/3-pass-dsa.md): **Understand → Pattern Match → Code**.

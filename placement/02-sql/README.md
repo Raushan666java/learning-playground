@@ -1,4 +1,4 @@
-# 02 — SQL, MySQL & DBMS (10 chapters)
+﻿# 02 — SQL, MySQL & DBMS (10 chapters)
 
 ## Topics
 SELECT → Aggregates → JOINs → Subqueries/CTEs → Window Functions → Set Ops → Indexes → Design → Transactions → MySQL & DBMS theory

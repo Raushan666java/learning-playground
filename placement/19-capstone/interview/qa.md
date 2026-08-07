@@ -1,4 +1,4 @@
-# Capstone Projects Interview Questions
+﻿# Capstone Projects Interview Questions
 
 ## Q1: How should you structure a capstone AI project?
 **A**: Follow the ML lifecycle: problem definition → data collection/cleaning → EDA → modeling → evaluation → deployment → monitoring. Document each phase. Use project management tools (GitHub Projects, Notion) and maintain a project README with clear goals and results.

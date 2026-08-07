@@ -1,4 +1,4 @@
-# 09 — Deep Learning & PyTorch (10 chapters)
+﻿# 09 — Deep Learning & PyTorch (10 chapters)
 
 ## Core PyTorch Pattern
 

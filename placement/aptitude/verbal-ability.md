@@ -1,4 +1,4 @@
-# Verbal Ability — Grammar, Para Jumbles, Reading Comprehension
+﻿# Verbal Ability — Grammar, Para Jumbles, Reading Comprehension
 
 ## 1. What Gets Tested
 

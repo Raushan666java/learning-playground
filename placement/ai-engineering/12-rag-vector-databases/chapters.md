@@ -1,4 +1,4 @@
-# 12 — RAG & Vector Databases - All Chapters
+﻿# 12 — RAG & Vector Databases - All Chapters
 
 | | |
 |---|---|

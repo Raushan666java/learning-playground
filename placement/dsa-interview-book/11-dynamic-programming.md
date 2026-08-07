@@ -1,4 +1,4 @@
-## Chapter 10: Dynamic Programming
+﻿## Chapter 10: Dynamic Programming
 
 ### 10.1 Theory — The Actual Skill Being Tested
 DP is not "know 50 DP problems." It's: **identify overlapping subproblems + optimal substructure, write the recursive brute force first, then add memoization, then (optionally) convert to bottom-up.** The single biggest interview mistake is jumping straight to a DP table without first stating the recursive relation out loud. Always narrate: "Let dp(i) represent ___. The recurrence is dp(i) = ___ because ___."

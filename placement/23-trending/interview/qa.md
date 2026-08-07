@@ -1,4 +1,4 @@
-# Trending AI/ML Platforms Interview Questions
+﻿# Trending AI/ML Platforms Interview Questions
 
 ## Q1: What is DeepSeek and what makes it notable?
 **A**: Chinese AI lab behind DeepSeek-V3 and DeepSeek-R1. R1 uses reinforcement learning for chain-of-thought reasoning, achieving OpenAI o1-level performance at a fraction of the cost. Notable for being open-weight and highly efficient.

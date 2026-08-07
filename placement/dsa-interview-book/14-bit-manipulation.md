@@ -1,4 +1,4 @@
-## Chapter 13: Bit Manipulation
+﻿## Chapter 13: Bit Manipulation
 
 ### 13.1 Theory
 Core operators: `&` `|` `^` `~` `<<` `>>`. The single most useful trick: `n & (n-1)` removes the lowest set bit (used for counting bits, checking power-of-2). XOR's self-cancelling property (`a^a=0`, `a^0=a`) solves "find the unique/missing number" problems in O(1) space.

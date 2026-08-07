@@ -1,4 +1,4 @@
-# Interview Strategy Interview Questions
+﻿# Interview Strategy Interview Questions
 
 ## Q1: How do you prepare for behavioral interview questions?
 **A**: Use the STAR method (Situation, Task, Action, Result). Prepare 5-7 stories covering: technical challenge, conflict resolution, leadership, failure, and impact. Practice aloud. Keep stories under 2 minutes and quantify results.

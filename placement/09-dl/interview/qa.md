@@ -1,4 +1,4 @@
-# Deep Learning & PyTorch — Interview Q&A
+﻿# Deep Learning & PyTorch — Interview Q&A
 
 ## Q1: Explain backpropagation in simple terms.
 **A**: Backpropagation computes gradients of the loss with respect to each weight by applying the chain rule from output back to input. It calculates how much each weight contributed to the error, then the optimizer uses these gradients to update weights and minimize loss.

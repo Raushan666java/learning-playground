@@ -1,4 +1,4 @@
-# LLM & Prompt Engineering Interview Questions
+﻿# LLM & Prompt Engineering Interview Questions
 
 ## Q1: What is few-shot prompting and when would you use it?
 **A**: Provide 2-5 examples in the prompt to guide the model's response. Use when zero-shot fails, you can't fine-tune, or you need consistent output format.

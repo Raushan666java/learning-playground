@@ -1,4 +1,4 @@
-# Aptitude & Reasoning for Placement Tests
+﻿# Aptitude & Reasoning for Placement Tests
 
 > 60 questions across 6 sections — TCS, Infosys, Wipro, Accenture, Cognizant, HCL, Tech Mahindra, etc.
 

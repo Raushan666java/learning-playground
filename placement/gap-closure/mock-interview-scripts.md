@@ -1,4 +1,4 @@
-# Mock Interviews — 7 Scripts + Scoring Rubric
+﻿# Mock Interviews — 7 Scripts + Scoring Rubric
 
 > Reading Q&A files ≠ verbalizing answers. Each script is a timed session. Record yourself.
 > Watch the recording immediately (painful, necessary). Score with the rubric. Everything below is

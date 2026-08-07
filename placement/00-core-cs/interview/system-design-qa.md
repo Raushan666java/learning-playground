@@ -1,4 +1,4 @@
-# System Design Interview Q&A (Bonus)
+﻿# System Design Interview Q&A (Bonus)
 
 ## Q1: How would you design a URL shortener like TinyURL?
 **A**: Core: generate unique short keys (base62 encoding of auto-increment ID or hash). Store key→URL mapping in a key-value store (Redis/Cassandra) for fast reads. Handle 10K+ writes/sec with a distributed ID generator (Snowflake). Redirect with HTTP 301.

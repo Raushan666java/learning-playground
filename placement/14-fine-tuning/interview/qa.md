@@ -1,4 +1,4 @@
-# Fine-Tuning & PEFT — Interview Q&A
+﻿# Fine-Tuning & PEFT — Interview Q&A
 
 ## Q1: When should you fine-tune a model vs using RAG or prompting?
 **A**: Fine-tune when you need the model to learn a specific format, style, or domain knowledge that prompting can't achieve (e.g., custom code generation). Use prompting/RAG for factual knowledge that changes frequently, since fine-tuning is expensive and doesn't guarantee fact accuracy.

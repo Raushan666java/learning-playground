@@ -1,4 +1,4 @@
-# AI Engineering - Placement Subject
+﻿# AI Engineering - Placement Subject
 
 One subject, every module, every chapter. Tick chapters as you finish them; each `chapters.md` carries checkboxes for progress tracking.
 

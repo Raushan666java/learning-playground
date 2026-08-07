@@ -1,4 +1,4 @@
-# DBMS & MySQL — Theory Q&A (Interview)
+﻿# DBMS & MySQL — Theory Q&A (Interview)
 
 Near-universal for backend/full-stack roles. These are the exact questions asked at 0-2 YOE at TCS, Infosys, Wipro, Accenture, Cognizant, and product companies.
 

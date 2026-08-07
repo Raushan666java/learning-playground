@@ -1,4 +1,4 @@
-# 01 — Python for AI (14 chapters)
+﻿# 01 — Python for AI (14 chapters)
 
 ## Topics
 Basics → Control Flow → Strings → Collections → Functions → Modules → File I/O → OOP → Decorators → Concurrency → NumPy → Pandas → Viz

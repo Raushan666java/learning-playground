@@ -1,4 +1,4 @@
-# 🎯 AI Engineering Placement Hub
+﻿# 🎯 AI Engineering Placement Hub
 
 **24 modules → README + practice + interview files for every topic**
 
@@ -19,36 +19,38 @@ cat README.md        # What to learn, key concepts, resources
 
 ## Module Progress Grid
 
-| # | Module | Status |
-|---|--------|--------|
-| 00 | **Core CS** (OS, networks, basics) | ⬜ |
-| 01 | **Python for AI** | ⬜ |
-| 02 | **SQL, MySQL & DBMS** (theory Q&A + 30+ query solutions) | ⬜ |
-| 03 | **DSA in Python** (16 patterns, 3 books, 8 runnable solution files) | ⬜ |
-| 04 | **Git, Linux & CLI** | ⬜ |
-| 05 | **FastAPI & Backend** | ⬜ |
-| 06 | **Docker, K8s & Cloud** | ⬜ |
-| 07 | **System Design** (LLD + HLD) | ⬜ |
-| 08 | **Machine Learning** | ⬜ |
-| 09 | **Deep Learning & PyTorch** | ⬜ |
-| 10 | **NLP & Transformers** | ⬜ |
-| 11 | **LLMs & Prompt Engineering** | ⬜ |
-| 12 | **RAG & Vector Databases** | ⬜ |
-| 13 | **AI Agents & LangGraph** (2 full books + roadmap) | ⬜ |
-| 14 | **Fine-Tuning & PEFT** | ⬜ |
-| 15 | **AI Eval & Observability** | ⬜ |
-| 16 | **MLOps & Production** | ⬜ |
-| 17 | **AI Security & Guardrails** | ⬜ |
-| 18 | **Multimodal AI & Voice** | ⬜ |
-| 19 | **Capstone Projects** | ⬜ |
-| 20 | **Portfolio & Branding** | ⬜ |
-| 21 | **Interview Preparation** | ⬜ |
-| 22 | **Advanced AI Agents** | ⬜ |
-| 23 | **Trending AI/ML Platforms** | ⬜ |
-| 🅰 | **Aptitude** (Quant, Logical, Verbal — TCS NQT / Infosys / Wipro) | ⬜ |
-| 🎯 | **GAP CLOSURE — 30-day readiness plan** (derivations, MLSD, mocks, RAG project, resume, DSA grind) | ⬜ |
+| # | Level | Module | Status |
+|---|-------|--------|--------|
+| 00 | Beginner | **Core CS** (OS, networks, basics) | ⬜ |
+| 01 | Beginner | **Python for AI** | ⬜ |
+| 02 | Beginner | **SQL, MySQL & DBMS** (theory Q&A + 30+ query solutions) | ⬜ |
+| 03 | Intermediate | **DSA in Python** (16 patterns, 3 books, 8 runnable solution files) | ⬜ |
+| 04 | Beginner | **Git, Linux & CLI** | ⬜ |
+| 05 | Intermediate | **FastAPI & Backend** | ⬜ |
+| 06 | Intermediate | **Docker, K8s & Cloud** | ⬜ |
+| 07 | Advanced | **System Design** (LLD + HLD) | ⬜ |
+| 08 | Intermediate | **Machine Learning** | ⬜ |
+| 09 | Intermediate | **Deep Learning & PyTorch** | ⬜ |
+| 10 | Intermediate | **NLP & Transformers** | ⬜ |
+| 11 | Intermediate | **LLMs & Prompt Engineering** | ⬜ |
+| 12 | Intermediate | **RAG & Vector Databases** | ⬜ |
+| 13 | Advanced | **AI Agents & LangGraph** (2 full books + roadmap) | ⬜ |
+| 14 | Advanced | **Fine-Tuning & PEFT** | ⬜ |
+| 15 | Intermediate | **AI Eval & Observability** | ⬜ |
+| 16 | Advanced | **MLOps & Production** | ⬜ |
+| 17 | Advanced | **AI Security & Guardrails** | ⬜ |
+| 18 | Advanced | **Multimodal AI & Voice** | ⬜ |
+| 19 | Advanced | **Capstone Projects** | ⬜ |
+| 20 | Beginner | **Portfolio & Branding** | ⬜ |
+| 21 | Intermediate | **Interview Preparation** | ⬜ |
+| 22 | Advanced | **Advanced AI Agents** | ⬜ |
+| 23 | Intermediate | **Trending AI/ML Platforms** | ⬜ |
+| 🅰 | Beginner | **Aptitude** (Quant, Logical, Verbal — TCS NQT / Infosys / Wipro) | ⬜ |
+| 🎯 | Advanced | **GAP CLOSURE — 30-day readiness plan** (derivations, MLSD, mocks, RAG project, resume, DSA grind) | ⬜ |
 
 ⬜ = Not started | 🟨 = In progress | ✅ = Complete
+
+**Levels:** Beginner → Intermediate → Advanced (start ⬜ at Beginner, ⬜ your way up)
 
 ---
 

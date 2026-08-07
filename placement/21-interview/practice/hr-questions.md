@@ -1,4 +1,4 @@
-# HR Interview Questions — Answers & Strategy
+﻿# HR Interview Questions — Answers & Strategy
 
 > 15 common HR questions with what the interviewer wants to hear, sample answers, and common traps to avoid.
 

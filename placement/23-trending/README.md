@@ -1,4 +1,4 @@
-# 23 — Trending AI/ML Platforms (4 chapters)
+﻿# 23 — Trending AI/ML Platforms (4 chapters)
 
 ## Platforms Covered
 

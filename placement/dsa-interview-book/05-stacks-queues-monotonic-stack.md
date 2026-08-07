@@ -1,4 +1,4 @@
-## Chapter 4: Stacks & Queues (Including Monotonic Stack)
+﻿## Chapter 4: Stacks & Queues (Including Monotonic Stack)
 
 ### 4.1 Theory
 Stacks solve "matching/nesting" (parentheses), "undo last operation," and — the highest-value interview pattern — **monotonic stack** problems: "next greater/smaller element," histogram-area problems, and daily-temperature-style problems. Queues (specifically `collections.deque`) power BFS and the **monotonic deque** pattern for sliding window max/min.

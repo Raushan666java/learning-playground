@@ -1,4 +1,4 @@
-# 32 — Competitive Programming - All Chapters
+﻿# 32 — Competitive Programming - All Chapters
 
 | | |
 |---|---|

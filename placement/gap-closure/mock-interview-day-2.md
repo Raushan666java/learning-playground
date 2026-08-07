@@ -1,4 +1,4 @@
-# Mock Interview Companion — Speaking Drills & Day-30 Checklist
+﻿# Mock Interview Companion — Speaking Drills & Day-30 Checklist
 
 > This second half covers the parts that can't fit in one script: the 90-second pitch, silent
 > fire-drills, and the day-of checklist. Combine with `mock-interview-scripts.md`.

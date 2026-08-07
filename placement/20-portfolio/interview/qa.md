@@ -1,4 +1,4 @@
-# Portfolio & Branding Interview Questions
+﻿# Portfolio & Branding Interview Questions
 
 ## Q1: What should an AI engineer's GitHub profile look like?
 **A**: Clean README with bio, skills, and pinned repos showing best work. Each repo has: descriptive README, demo link/GIF, CI badges, requirements.txt, and tests. Contribution graph showing consistent activity. Follow and star relevant projects.

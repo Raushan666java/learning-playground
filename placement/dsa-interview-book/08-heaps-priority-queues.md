@@ -1,4 +1,4 @@
-## Chapter 7: Heaps / Priority Queues
+﻿## Chapter 7: Heaps / Priority Queues
 
 ### 7.1 Theory
 Reach for a heap whenever you see "top K," "kth largest/smallest," "merge sorted things," or "process by priority/schedule." Python's `heapq` is a **min-heap only** — for max-heap behavior, negate values on push/pop.

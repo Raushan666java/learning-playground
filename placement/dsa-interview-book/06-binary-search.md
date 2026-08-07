@@ -1,4 +1,4 @@
-## Chapter 5: Binary Search
+﻿## Chapter 5: Binary Search
 
 ### 5.1 Theory
 Binary search isn't just "search a sorted array" — its real power is the **"search on the answer"** pattern: whenever a problem has a monotonic yes/no condition over a range of possible answers (even if nothing is literally "sorted"), binary search the answer space itself.

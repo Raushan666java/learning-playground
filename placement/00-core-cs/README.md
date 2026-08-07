@@ -1,4 +1,4 @@
-# 00 — Core Computer Science (5 chapters)
+﻿# 00 — Core Computer Science (5 chapters)
 
 ## Topics
 - Computer Networks (OSI, TCP/IP, HTTP/2, DNS, CDN)

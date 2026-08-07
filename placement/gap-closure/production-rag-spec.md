@@ -1,4 +1,4 @@
-# Production RAG Capstone — Build Spec
+﻿# Production RAG Capstone — Build Spec
 
 > The single highest-leverage artifact for all your target tiers. One project, production-grade.
 > Daily budget from the roadmap: ~60 min. This is the spec — the WHAT and the acceptance gates.

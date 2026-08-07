@@ -1,4 +1,4 @@
-# 05 — FastAPI & Backend (10 chapters)
+﻿# 05 — FastAPI & Backend (10 chapters)
 
 ## Topics
 REST API → FastAPI Basics → Pydantic → DI → Auth → SQLAlchemy → Async → Testing → Error Handling → Deployment

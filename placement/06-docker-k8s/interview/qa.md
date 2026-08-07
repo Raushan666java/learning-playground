@@ -1,4 +1,4 @@
-# Docker, K8s & Cloud — Interview Q&A
+﻿# Docker, K8s & Cloud — Interview Q&A
 
 ## Q1: What's the difference between a Docker image and a container?
 **A**: An image is a read-only template with the app code, dependencies, and config—like a class definition. A container is a running instance of an image—like an object. You can have multiple containers from the same image.

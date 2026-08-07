@@ -1,4 +1,4 @@
-# 02 — SQL & Databases - All Chapters
+﻿# 02 — SQL & Databases - All Chapters
 
 | | |
 |---|---|

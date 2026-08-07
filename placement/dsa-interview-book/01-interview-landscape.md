@@ -1,4 +1,4 @@
-## Part 0: The Interview Landscape (Read This First)
+﻿## Part 0: The Interview Landscape (Read This First)
 
 ### 0.1 Two Very Different Interview Styles
 

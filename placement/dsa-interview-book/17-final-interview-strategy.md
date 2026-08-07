@@ -1,4 +1,4 @@
-## Chapter 16: Final Interview Strategy
+﻿## Chapter 16: Final Interview Strategy
 
 ### 16.1 The Complexity Cheat Sheet
 | Structure/Operation | Time |

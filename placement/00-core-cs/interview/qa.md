@@ -1,4 +1,4 @@
-# Core CS — Interview Q&A
+﻿# Core CS — Interview Q&A
 
 ## Q1: What's the difference between a process and a thread?
 **A**: A process is an independent program with its own memory space, while a thread is a lightweight unit of execution within a process that shares the process's memory. Threads are faster to create and switch between, but require synchronization to avoid race conditions.

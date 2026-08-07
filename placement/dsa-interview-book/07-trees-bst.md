@@ -1,4 +1,4 @@
-## Chapter 6: Trees (Binary Trees & BST)
+﻿## Chapter 6: Trees (Binary Trees & BST)
 
 ### 6.1 Theory
 The vast majority of tree problems are "do something with root, recurse left, recurse right, combine the results" — recursion IS the pattern here. The only real decision points are: what do you compute at each node, and how do you combine children's results. BST problems add one more tool: **inorder traversal visits nodes in sorted order.**

@@ -1,4 +1,4 @@
-# ML Interview Questions & Answers
+﻿# ML Interview Questions & Answers
 
 ## Q1: Explain bias-variance tradeoff
 **A**: High bias = underfitting (too simple model). High variance = overfitting (too complex). Goal: find the sweet spot. Use cross-validation to detect.

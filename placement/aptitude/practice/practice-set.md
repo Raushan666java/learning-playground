@@ -1,4 +1,4 @@
-# Aptitude Practice Set — Drill Daily (Timed)
+﻿# Aptitude Practice Set — Drill Daily (Timed)
 
 > Rule: 60-90 seconds per question. Verify with `python practice/aptitude-helpers.py` where formulas apply.
 > Answers at the bottom — no peeking.

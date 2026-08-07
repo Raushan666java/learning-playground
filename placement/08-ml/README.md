@@ -1,4 +1,4 @@
-# 08 — Machine Learning (10 chapters)
+﻿# 08 — Machine Learning (10 chapters)
 
 ## Algorithms to Implement From Scratch
 

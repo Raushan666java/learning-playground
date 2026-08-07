@@ -1,4 +1,4 @@
-# AI Evaluation & Observability Interview Questions
+﻿# AI Evaluation & Observability Interview Questions
 
 ## Q1: What metrics do you use to evaluate LLM outputs?
 **A**: Core metrics: accuracy, precision, recall, F1 for classification; BLEU, ROUGE, METEOR for generation; faithfulness, relevance, helpfulness for RAG. Use LLM-as-judge for open-ended quality assessment.

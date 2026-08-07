@@ -1,4 +1,4 @@
-## Chapter 8: Graphs
+﻿## Chapter 8: Graphs
 
 ### 8.1 Theory
 The single highest-leverage graph skill is knowing WHICH traversal to reach for:

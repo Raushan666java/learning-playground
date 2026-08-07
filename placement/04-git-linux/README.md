@@ -1,4 +1,4 @@
-# 04 — Git, Linux & CLI (6 chapters)
+﻿# 04 — Git, Linux & CLI (6 chapters)
 
 ## Key Commands
 

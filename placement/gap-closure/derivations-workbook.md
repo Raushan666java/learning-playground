@@ -1,4 +1,4 @@
-# Derivations Workbook — Write From Memory
+﻿# Derivations Workbook — Write From Memory
 
 > Rule: cover the answer, derive on paper, THEN compare. If you can't produce it in one take,
 > mark it and repeat in 3 days. "Recognizing" an answer in a Q&A file is not knowing it.

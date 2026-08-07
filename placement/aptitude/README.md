@@ -1,4 +1,4 @@
-# Aptitude — Quant, Logical Reasoning & Verbal (TCS NQT / Infosys / Wipro / Accenture)
+﻿# Aptitude — Quant, Logical Reasoning & Verbal (TCS NQT / Infosys / Wipro / Accenture)
 
 The aptitude round is the **first filter** at service companies (TCS NQT, Infosys InfyTQ, Wipro Elite/NLTH, Accenture Cognitive, Cognizant GenC, Capgemini). Time pressure is severe — roughly 1 question/minute — so the goal is **instant pattern recognition**, not re-deriving math every time.
 

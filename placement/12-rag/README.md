@@ -1,4 +1,4 @@
-# 12 — RAG & Vector Databases (10 chapters)
+﻿# 12 — RAG & Vector Databases (10 chapters)
 
 ## Architecture
 

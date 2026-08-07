@@ -1,4 +1,4 @@
-## Chapter 1: Arrays, Strings, Two Pointers, Sliding Window, Prefix Sum
+﻿## Chapter 1: Arrays, Strings, Two Pointers, Sliding Window, Prefix Sum
 
 ### 1.1 Theory
 

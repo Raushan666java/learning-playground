@@ -1,4 +1,4 @@
-# DSA 14-Day Grind Schedule
+﻿# DSA 14-Day Grind Schedule
 
 > Built on the existing 246-problem bank in `../03-dsa/practice/problem-bank.md` (18 patterns).
 > The inventory exists — this schedule turns it into REPETITION with timed, tracked solves.

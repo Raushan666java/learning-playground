@@ -1,4 +1,4 @@
-## Chapter 2: Hashing
+﻿## Chapter 2: Hashing
 
 ### 2.1 Theory
 Hashing trades space for O(1) average lookup/insert time. It's the single highest-leverage technique for converting an O(n²) brute force into O(n) — recognize "have I seen this before," "count frequency," or "group by derived key" and reach for a hashmap/set immediately.
