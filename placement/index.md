@@ -71,3 +71,4 @@ cat README.md        # What to learn, key concepts, resources
 | Stats dashboard | `powershell -File ../tracker/stats.ps1` |
 | **Gap closure (30-day plan)** | `gap-closure/README.md` — derivations, MLSD, mocks, RAG spec, resume, DSA grind |
 | **AI Engineering subject** | `ai-engineering/README.md` — 33 modules, 293 chapters, tick-as-you-go `chapters.md` per module |
+| **DSA Interview Book** | `dsa-interview-book/README.md` — 300 problems, 16 patterns, templates + full solutions + company playbooks |
