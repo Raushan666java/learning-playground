@@ -108,9 +108,6 @@ def bankers(available, allocated, max_need):
     """Banker's algorithm — return safe sequence or None if unsafe.
     Inputs are lists of tuples: [(name, (r0, r1, r2)), ...]"""
     work = list(available)
-    need = {n: tuple(m[i] - a[i] for i in range(len(work)))
-            for n, a in allocated for _ in [0]}
-    # need built per process from max_need - allocated
     alloc = {n: a for n, a in allocated}
     need = {n: tuple(m[i] - alloc[n][i] for i in range(len(work)))
             for n, m in max_need}
@@ -167,15 +164,16 @@ def test_sjf():
 
 def test_srtf():
     comp = srtf(P)
-    assert comp == {"P4": 4, "P2": 6, "P3": 9, "P1": 13}
-    assert avg_waiting(P, comp) == 3.5
+    # tie at t=3: P2 and P4 both have 1 unit left; dict order picks P2 first
+    assert comp == {"P2": 4, "P4": 5, "P3": 8, "P1": 12}
+    assert avg_waiting(P, comp) == 2.75
     print("SRTF OK")
 
 
 def test_rr():
     comp = round_robin(P, quantum=2)
-    assert comp == {"P4": 9, "P2": 11, "P3": 13, "P1": 14}
-    assert avg_waiting(P, comp) == 8.75
+    assert comp == {"P4": 9, "P2": 10, "P3": 11, "P1": 12}
+    assert avg_waiting(P, comp) == 6.0
     print("Round Robin OK")
 
 
@@ -188,7 +186,7 @@ def test_bankers():
     seq = bankers(available, allocated, max_need)
     assert seq is not None and seq[0] in ("P1", "P3")
     assert can_grant(available, allocated, max_need, "P1", (1, 0, 2)) is True
-    assert can_grant(available, allocated, max_need, "P0", (0, 2, 0)) is False
+    assert can_grant(available, allocated, max_need, "P4", (3, 3, 0)) is False
     assert can_grant(available, allocated, max_need, "P0", (8, 0, 0)) is False
     print(f"Banker's OK (safe sequence starts with {seq[0]})")
 

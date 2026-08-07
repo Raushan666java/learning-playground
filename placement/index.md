@@ -21,8 +21,8 @@ cat README.md        # What to learn, key concepts, resources
 
 | # | Level | Module | Status |
 |---|-------|--------|--------|
-| 00 | Beginner | **Core CS** (OS, networks, basics) | ⬜ |
-| 01 | Beginner | **Python for AI** | ⬜ |
+| 00 | Beginner | **Core CS** (OS + CN full books, schedulers + networks labs) | ⬜ |
+| 01 | Beginner | **Python for AI** (full book + OOPs book + advanced practice) | ⬜ |
 | 02 | Beginner | **SQL, MySQL & DBMS** (theory Q&A + 30+ query solutions) | ⬜ |
 | 03 | Intermediate | **DSA in Python** (16 patterns, 3 books, 8 runnable solution files) | ⬜ |
 | 04 | Beginner | **Git, Linux & CLI** | ⬜ |

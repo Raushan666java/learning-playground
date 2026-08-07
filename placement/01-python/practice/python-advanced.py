@@ -38,9 +38,14 @@ def retry(times=3):
     return deco
 
 
+attempts = 0
+
+
 @retry(times=3)
-def flaky(ok=False):
-    if not ok:
+def flaky():
+    global attempts
+    attempts += 1
+    if attempts < 2:
         raise ValueError("fail")
     return "success"
 
@@ -192,7 +197,8 @@ def test_decorators():
     hello(); hello(); hello()
     assert hello.calls == 3
     assert hello.__name__ == "hello"            # functools.wraps preserved
-    assert flaky() == "success"                  # retried 3x then worked
+    assert flaky() == "success"                  # retried, succeeded on 2nd try
+    assert attempts == 2
     assert double(5) == 10
     assert double.calls == 1
     print("decorators OK")
