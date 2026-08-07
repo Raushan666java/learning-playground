@@ -1,4 +1,4 @@
-﻿# 🎯 AI Engineering Placement Hub
+﻿﻿# 🎯 AI Engineering Placement Hub
 
 **24 modules → README + practice + interview files for every topic**
 
@@ -21,34 +21,36 @@ cat README.md        # What to learn, key concepts, resources
 
 | # | Level | Module | Status |
 |---|-------|--------|--------|
-| 00 | Beginner | **Core CS** (OS + CN full books, schedulers + networks labs) | ⬜ |
-| 01 | Beginner | **Python for AI** (full book + OOPs book + advanced practice) | ⬜ |
-| 02 | Beginner | **SQL, MySQL & DBMS** (theory Q&A + 30+ query solutions) | ⬜ |
-| 03 | Intermediate | **DSA in Python** (16 patterns, 3 books, 8 runnable solution files) | ⬜ |
-| 04 | Beginner | **Git, Linux & CLI** | ⬜ |
-| 05 | Intermediate | **FastAPI & Backend** | ⬜ |
-| 06 | Intermediate | **Docker, K8s & Cloud** | ⬜ |
-| 07 | Advanced | **System Design** (LLD + HLD) | ⬜ |
-| 08 | Intermediate | **Machine Learning** | ⬜ |
-| 09 | Intermediate | **Deep Learning & PyTorch** | ⬜ |
-| 10 | Intermediate | **NLP & Transformers** | ⬜ |
-| 11 | Intermediate | **LLMs & Prompt Engineering** | ⬜ |
-| 12 | Intermediate | **RAG & Vector Databases** | ⬜ |
-| 13 | Advanced | **AI Agents & LangGraph** (2 full books + roadmap) | ⬜ |
-| 14 | Advanced | **Fine-Tuning & PEFT** | ⬜ |
-| 15 | Intermediate | **AI Eval & Observability** | ⬜ |
-| 16 | Advanced | **MLOps & Production** | ⬜ |
-| 17 | Advanced | **AI Security & Guardrails** | ⬜ |
-| 18 | Advanced | **Multimodal AI & Voice** | ⬜ |
-| 19 | Advanced | **Capstone Projects** | ⬜ |
-| 20 | Beginner | **Portfolio & Branding** | ⬜ |
-| 21 | Intermediate | **Interview Preparation** | ⬜ |
-| 22 | Advanced | **Advanced AI Agents** | ⬜ |
-| 23 | Intermediate | **Trending AI/ML Platforms** | ⬜ |
+| 00 | Beginner | Beginner | **Core CS** (OS + CN full books, schedulers + networks labs) | ⬜ |
+| 01 | Beginner | Beginner | **Python for AI** (full book + OOPs book + advanced practice) | ⬜ |
+| 02 | Beginner | Beginner | **SQL, MySQL & DBMS** (theory Q&A + 30+ query solutions) | ⬜ |
+| 03 | Intermediate | Intermediate | **DSA in Python** (16 patterns, 3 books, 8 runnable solution files) | ⬜ |
+| 04 | Beginner | Beginner | **Git, Linux & CLI** | ⬜ |
+| 05 | Intermediate | Intermediate | **FastAPI & Backend** | ⬜ |
+| 06 | Intermediate | Intermediate | **Docker, K8s & Cloud** | ⬜ |
+| 07 | Advanced | Advanced | **System Design** (LLD + HLD) | ⬜ |
+| 08 | Intermediate | Intermediate | **Machine Learning** | ⬜ |
+| 09 | Intermediate | Intermediate | **Deep Learning & PyTorch** | ⬜ |
+| 10 | Intermediate | Intermediate | **NLP & Transformers** | ⬜ |
+| 11 | Intermediate | Intermediate | **LLMs & Prompt Engineering** | ⬜ |
+| 12 | Intermediate | Intermediate | **RAG & Vector Databases** | ⬜ |
+| 13 | Advanced | Advanced | **AI Agents & LangGraph** (2 full books + roadmap) | ⬜ |
+| 14 | Advanced | Advanced | **Fine-Tuning & PEFT** | ⬜ |
+| 15 | Intermediate | Intermediate | **AI Eval & Observability** | ⬜ |
+| 16 | Advanced | Advanced | **MLOps & Production** | ⬜ |
+| 17 | Advanced | Advanced | **AI Security & Guardrails** | ⬜ |
+| 18 | Advanced | Advanced | **Multimodal AI & Voice** | ⬜ |
+| 19 | Advanced | Advanced | **Capstone Projects** | ⬜ |
+| 20 | Beginner | Beginner | **Portfolio & Branding** | ⬜ |
+| 21 | Intermediate | Intermediate | **Interview Preparation** | ⬜ |
+| 22 | Advanced | Advanced | **Advanced AI Agents** | ⬜ |
+| 23 | Intermediate | Intermediate | **Trending AI/ML Platforms** | ⬜ |
 | 🅰 | Beginner | **Aptitude** (Quant, Logical, Verbal — TCS NQT / Infosys / Wipro) | ⬜ |
 | 🎯 | Advanced | **GAP CLOSURE — 30-day readiness plan** (derivations, MLSD, mocks, RAG project, resume, DSA grind) | ⬜ |
 
 ⬜ = Not started | 🟨 = In progress | ✅ = Complete
+
+**Levels:** Beginner → Intermediate → Advanced (start ⬜ at Beginner, ⬜ your way up)
 
 **Levels:** Beginner → Intermediate → Advanced (start ⬜ at Beginner, ⬜ your way up)
 

@@ -1,4 +1,4 @@
-# Computer Networks — Complete Interview Book
+﻿# Computer Networks — Complete Interview Book
 
 Networking is asked in every placement round. Service companies: chapters 1-5 short answers. Product companies: chapters 6-8 + scenarios (DNS, HTTP, TLS, load balancing).
 
