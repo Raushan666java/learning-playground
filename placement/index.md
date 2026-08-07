@@ -23,8 +23,8 @@ cat README.md        # What to learn, key concepts, resources
 |---|--------|--------|
 | 00 | **Core CS** (OS, networks, basics) | ⬜ |
 | 01 | **Python for AI** | ⬜ |
-| 02 | **SQL & Databases** | ⬜ |
-| 03 | **DSA** (LeetCode patterns) | ⬜ |
+| 02 | **SQL, MySQL & DBMS** (theory Q&A + 30+ query solutions) | ⬜ |
+| 03 | **DSA in Python** (16 patterns, 3 books, 8 runnable solution files) | ⬜ |
 | 04 | **Git, Linux & CLI** | ⬜ |
 | 05 | **FastAPI & Backend** | ⬜ |
 | 06 | **Docker, K8s & Cloud** | ⬜ |
@@ -34,7 +34,7 @@ cat README.md        # What to learn, key concepts, resources
 | 10 | **NLP & Transformers** | ⬜ |
 | 11 | **LLMs & Prompt Engineering** | ⬜ |
 | 12 | **RAG & Vector Databases** | ⬜ |
-| 13 | **AI Agents & LangGraph** | ⬜ |
+| 13 | **AI Agents & LangGraph** (2 full books + roadmap) | ⬜ |
 | 14 | **Fine-Tuning & PEFT** | ⬜ |
 | 15 | **AI Eval & Observability** | ⬜ |
 | 16 | **MLOps & Production** | ⬜ |
@@ -45,6 +45,7 @@ cat README.md        # What to learn, key concepts, resources
 | 21 | **Interview Preparation** | ⬜ |
 | 22 | **Advanced AI Agents** | ⬜ |
 | 23 | **Trending AI/ML Platforms** | ⬜ |
+| 🅰 | **Aptitude** (Quant, Logical, Verbal — TCS NQT / Infosys / Wipro) | ⬜ |
 | 🎯 | **GAP CLOSURE — 30-day readiness plan** (derivations, MLSD, mocks, RAG project, resume, DSA grind) | ⬜ |
 
 ⬜ = Not started | 🟨 = In progress | ✅ = Complete
