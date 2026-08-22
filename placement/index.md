@@ -1,6 +1,6 @@
-﻿﻿# 🎯 AI Engineering Placement Hub
+﻿# 🎯 AI Engineering Placement Hub
 
-**24 modules → README + practice + interview files for every topic**
+**25 modules → README + practice + interview files for every topic**
 
 ---
 
@@ -45,6 +45,7 @@ cat README.md        # What to learn, key concepts, resources
 | 21 | Intermediate | Intermediate | **Interview Preparation** | ⬜ |
 | 22 | Advanced | Advanced | **Advanced AI Agents** | ⬜ |
 | 23 | Intermediate | Intermediate | **Trending AI/ML Platforms** | ⬜ |
+| 24 | Intermediate | Intermediate | **Statistics & Mathematics** (A/B testing, probability, hypothesis testing) | ⬜ |
 | 🅰 | Beginner | **Aptitude** (Quant, Logical, Verbal — TCS NQT / Infosys / Wipro) | ⬜ |
 | 🎯 | Advanced | **GAP CLOSURE — 30-day readiness plan** (derivations, MLSD, mocks, RAG project, resume, DSA grind) | ⬜ |
 

@@ -15,7 +15,7 @@ Everything for placement prep and AI/ML practice.
 | Notes | `notes/` | Cheatsheets, interview Q&A, formulas |
 | Tracker | `tracker/` | Daily logs, progress tracker, stats, weekly reviews |
 | Journals | `journals/` | Daily journal entries (YYYY-MM-DD.md) |
-| Placement Hub | `placement/` | All 24 modules: README + practice + interview Q&A |
+| Placement Hub | `placement/` | All 25 modules: README + practice + interview Q&A |
 | Learning Methods | `learning-methods/` | OODA, active recall, SM-2, Pomodoro, SQ3R, Feynman & more |
 
 ## Installation
@@ -59,7 +59,7 @@ npm run spaced-rep      # Spaced repetition review
 5. Run `npm run dashboard` to view learning stats
 6. End each week with `tracker/weekly-review.md`
 
-## Placement Hub (24 Modules)
+## Placement Hub (25 Modules)
 
 ```
 placement/
@@ -86,7 +86,12 @@ placement/
 ├── 20-portfolio/     Portfolio & Branding
 ├── 21-interview/     Interview Preparation
 ├── 22-adv-agents/    Advanced AI Agents
-└── 23-trending/      Trending AI/ML Platforms & Tools
+├── 23-trending/      Trending AI/ML Platforms & Tools
+├── 24-statistics/    Statistics & Mathematics
+├── ai-engineering/   AI Engineering Subject Notes
+├── aptitude/         Quant, Logical, Verbal
+├── dsa-interview-book/ DSA 300 Problem Book
+└── gap-closure/      30-Day Readiness Plan
 ```
 
 Each module has: `README.md` (overview + key concepts), `practice/` (code templates), `interview/` (Q&A prep).
