@@ -6,17 +6,12 @@ Everything for placement prep and AI/ML practice.
 
 | Area | Path | What's Inside |
 |------|------|---------------|
-| DSA | `dsa/` | Pattern-wise problems, LeetCode solutions |
-| AI/ML | `ai-ml/` | Algorithms from scratch, notebooks, DL |
-| System Design | `system-design/` | LLD, HLD, case studies |
-| Projects | `projects/` | End-to-end ML and full-stack apps |
-| Languages | `languages/` | Python, TypeScript, SQL fundamentals |
-| DevOps/MLOps | `devops-mlops/` | Docker, CI/CD, MLflow, cloud |
-| Notes | `notes/` | Cheatsheets, interview Q&A, formulas |
+| Placement Hub | `placement/` | **Main hub**: 25 modules, 225 files, 30K lines |
+| DSA Problems | `dsa/` | 207 pattern-wise LeetCode solutions |
+| Projects | `projects/` | 8 runnable end-to-end apps (FastAPI, RAG, Agents) |
+| Learning Methods | `learning-methods/` | 13 study tools (OODA, SM-2, Pomodoro, Feynman) |
 | Tracker | `tracker/` | Daily logs, progress tracker, stats, weekly reviews |
-| Journals | `journals/` | Daily journal entries (YYYY-MM-DD.md) |
-| Placement Hub | `placement/` | All 25 modules: README + practice + interview Q&A |
-| Learning Methods | `learning-methods/` | OODA, active recall, SM-2, Pomodoro, SQ3R, Feynman & more |
+| Journals | `journals/` | Daily journal entries |
 
 ## Installation
 

@@ -25,28 +25,28 @@ Your tools:
 
 ### Phase 1: Foundations (Weeks 1-4)
 
-| Week | Topic | Placement Module | Playground Folder |
-|------|-------|-----------------|-------------------|
-| 1 | Python basics + OOP | `01-python-programming/01-basics.md` → `07-oop.md` | `languages/python/basic.py` |
-| 2 | NumPy, Pandas, Matplotlib | `01-python-programming/13-numpy.md` → `14-pandas.md` | `languages/python/` |
-| 3 | SQL + Git/Linux | `02-sql-and-databases/` → `04-git-linux-cli/` | `languages/sql/` |
-| 4 | DSA: Arrays, Strings, Hash Maps | `03-data-structures-algorithms/01-arrays.md` → `03-hashmaps.md` | `dsa/arrays/`, `dsa/strings/` |
+| Week | Topic | Placement Module | Practice File |
+|------|-------|-----------------|---------------|
+| 1 | Python basics + OOP | `01-python/` | `01-python/practice/basics.py` |
+| 2 | Advanced Python | `01-python/` | `01-python/practice/python-advanced.py` |
+| 3 | SQL + Git/Linux | `02-sql/`, `04-git-linux/` | `02-sql/practice/sql-50-queries.md` |
+| 4 | DSA: Arrays, Strings, Hash Maps | `03-dsa/` | `03-dsa/practice/patterns.py` |
 
 ### Phase 2: Core ML (Weeks 5-8)
 
-| Week | Topic | Placement Module | Playground Folder |
-|------|-------|-----------------|-------------------|
-| 5 | Linear Regression + Gradient Descent | `08-machine-learning/01-linear-regression.md` | `ai-ml/supervised/linear-regression/` |
-| 6 | Logistic Regression + Decision Trees | `08-machine-learning/02-logistic-regression.md` → `03-decision-trees.md` | `ai-ml/supervised/logistic-regression/`, `decision-trees/` |
-| 7 | SVM + Ensembles (Random Forest, XGBoost) | `08-machine-learning/04-svm.md` → `05-ensemble.md` | `ai-ml/supervised/svm/`, `ensemble/` |
-| 8 | Unsupervised (K-Means, PCA, DBSCAN) | `08-machine-learning/06-unsupervised.md` → `07-pca.md` | `ai-ml/unsupervised/kmeans/`, `pca/`, `dbscan/` |
+| Week | Topic | Placement Module | Practice File |
+|------|-------|-----------------|---------------|
+| 5 | Linear/Logistic Regression | `08-ml/` | `08-ml/practice/linear-regression.py` |
+| 6 | Decision Trees, SVM | `08-ml/` | `08-ml/practice/decision-tree.py` |
+| 7 | Unsupervised (K-Means, PCA) | `08-ml/` | `08-ml/practice/kmeans.py` |
+| 8 | Model Evaluation + Tuning | `08-ml/` | `08-ml/practice/svm.py` |
 
 ### Phase 3: Deep Learning (Weeks 9-10)
 
-| Week | Topic | Placement Module | Playground Folder |
-|------|-------|-----------------|-------------------|
-| 9 | Neural Nets + PyTorch basics | `09-deep-learning-pytorch/01-neural-networks.md` → `02-pytorch-tensors.md` | `ai-ml/deep-learning/ann/` |
-| 10 | CNNs + RNNs + Transfer Learning | `09-deep-learning-pytorch/04-cnn.md` → `06-transfer-learning.md` | `ai-ml/deep-learning/cnn/`, `rnn/` |
+| Week | Topic | Placement Module | Practice File |
+|------|-------|-----------------|---------------|
+| 9 | Neural Nets + PyTorch | `09-dl/` | `09-dl/practice/mlp.py` |
+| 10 | NLP + Transformers | `10-nlp/` | `10-nlp/practice/tokenization.py` |
 
 ### Phase 4: GenAI (Weeks 11-14)
 
