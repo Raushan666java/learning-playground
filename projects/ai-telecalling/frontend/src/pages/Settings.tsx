@@ -16,7 +16,7 @@ export default function SettingsPage() {
   const [healthLoading, setHealthLoading] = useState(true)
   const [config, setConfig] = useState({
     bland_api_key: '', openai_api_key: '', company_name: 'AI Academy',
-    company_phone: '+919876543210', daily_budget: '20', monthly_budget: '500',
+    company_phone: '+919876543210', daily_budget: '1680', monthly_budget: '42000',
     max_call_duration: '300', default_language: 'en',
   })
   const [saved, setSaved] = useState(false)
@@ -150,8 +150,8 @@ export default function SettingsPage() {
           <Card>
             <CardHeader><CardTitle>Spending Limits</CardTitle><CardDescription>Protect yourself against runaway calling costs</CardDescription></CardHeader>
             <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {field('Daily Budget ($)', config.daily_budget, v => setConfig(p => ({ ...p, daily_budget: v })), '20', 'number')}
-              {field('Monthly Budget ($)', config.monthly_budget, v => setConfig(p => ({ ...p, monthly_budget: v })), '500', 'number')}
+              {field('Daily Budget (₹)', config.daily_budget, v => setConfig(p => ({ ...p, daily_budget: v })), '1680', 'number')}
+              {field('Monthly Budget (₹)', config.monthly_budget, v => setConfig(p => ({ ...p, monthly_budget: v })), '42000', 'number')}
               {field('Max Call Duration (sec)', config.max_call_duration, v => setConfig(p => ({ ...p, max_call_duration: v })), '300', 'number')}
             </CardContent>
           </Card>

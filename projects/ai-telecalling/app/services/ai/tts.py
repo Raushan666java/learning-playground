@@ -75,17 +75,25 @@ def synthesize_to_wav(text: str, sample_rate: int = 22050) -> bytes:
 
 
 def synthesize_to_pcm(text: str, sample_rate: int = 22050) -> tuple[bytes, int]:
-    """Return (pcm_bytes, actual_sample_rate) chained from multiple sentences.
+    """Return (raw PCM16 bytes, actual_sample_rate) for a spoken utterance.
 
-    Note: ``PiperVoice.synthesize`` yields samples; we collect and repack so a
-    single utterance can be streamed reliably over WebSocket/LiveKit.
+    ``PiperVoice.synthesize`` yields :class:`AudioChunk` objects at the voice's
+    native sample rate; we concatenate them and resample (if needed) so callers
+    always get a single raw mono 16-bit PCM buffer at ``sample_rate``.
     """
     synth = _get_synth()
     pcm = bytearray()
+    native_rate = 22050
     for sentence in _split_sentences(text):
-        for chunk in synth.synthesize_stream_raw(sentence, sample_rate=sample_rate):
-            pcm.extend(chunk)
-    return bytes(pcm), sample_rate
+        for chunk in synth.synthesize(sentence):
+            native_rate = chunk.sample_rate
+            pcm.extend(chunk.audio_int16_bytes)
+    pcm = bytes(pcm)
+
+    if native_rate != sample_rate and pcm:
+        import audioop
+        pcm = audioop.ratecv(pcm, 2, 1, native_rate, sample_rate, None)[0]
+    return pcm, sample_rate
 
 
 def save_wav(text: str, out_path: str, sample_rate: int = 22050) -> Path:

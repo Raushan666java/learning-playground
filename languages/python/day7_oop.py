@@ -4,6 +4,22 @@ Scientific Method: Observe -> Hypothesize -> Experiment -> Analyze -> Conclude
 """
 
 print("=" * 60)
+print("SPACED RECALL WARM-UP (answer before pressing Enter!)")
+print("=" * 60)
+
+from spaced_recall import recall_group
+
+recall_group(
+    "File I/O & Exceptions",
+    [
+        ("What does 'w' mode do to an existing file?", "Truncates it - deletes ALL existing content"),
+        ("What does 'a' mode do?", "Appends to the end without deleting"),
+        ("Which keyword opens a file safely?", "with (auto-closes the file)"),
+        ("Order of try/except/else/finally?", "try risky code, except on error, else on success, finally always"),
+    ],
+)
+
+print("=" * 60)
 print("EXPERIMENT 1: Basic class")
 print("=" * 60)
 

@@ -114,14 +114,15 @@ class VoiceAgent:
         step["transcript"] = transcript
         return step
 
-    async def synthesize_reply(self, text: str) -> dict:
-        """Synthesise spoken audio for a reply (returns WAV bytes)."""
+    async def synthesize_reply(self, text: str, sample_rate: int = 16000) -> dict:
+        """Synthesise spoken audio for a reply (returns raw 16-bit PCM bytes)."""
+        pcm = b""
         try:
-            wav = tts.synthesize_to_wav(text)
+            pcm, _ = tts.synthesize_to_pcm(text, sample_rate=sample_rate)
         except Exception as exc:
             logger.warning("TTS failed, replying text-only: %s", exc)
-            wav = b""
-        return {"text": text, "wav": wav, "audio": bool(wav)}
+            pcm = b""
+        return {"text": text, "wav": pcm, "audio": bool(pcm)}
 
     async def full_voice_step(self, pcm_bytes: bytes, sample_rate: int = 16000) -> dict:
         """Convenience: transcribe -> think -> speak in one call."""

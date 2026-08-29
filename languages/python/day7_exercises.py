@@ -1,99 +1,54 @@
 """
-Day 7 Exercises: OOP in Python
-Scientific Method: Predict -> Run -> Analyze
+Day 7 Exercises: OOP in Python (FILL-IN-THE-BLANK)
+Replace every `____` with the missing code. Do NOT delete anything else.
+Run:  python day7_exercises.py      (see your outputs)
+Grade: python check_answers.py day7 (auto-score, instant feedback)
+Peek at day7_answers.py ONLY after you attempt each one.
 """
 
-print("=" * 60)
-print("EXERCISE 1: Bank account class")
-print("=" * 60)
 
-# TODO: Create a BankAccount class with:
-# - __init__(owner, balance)
-# - deposit(amount)
-# - withdraw(amount) - reject if insufficient funds (print message)
-# - get_balance()
-
+# EXERCISE 1: Bank account with deposit / withdraw / get_balance
+# TODO: fill the 4 blanks
 class BankAccount:
-    # Your code here:
-    pass
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.balance = balance  # BLANK 1: store balance on self
 
-# Test:
-try:
-    acc = BankAccount("Raushan", 1000)
-    acc.deposit(500)
-    acc.withdraw(200)
-    print(f"Final balance: {acc.get_balance()}")  # Expected: 1300
-    acc.withdraw(99999)  # Should print an error message
-except (AttributeError, TypeError):
-    print("  (awaiting your BankAccount implementation)")
-print()
+    def deposit(self, amount):
+        self.balance += ____  # BLANK 2: add amount to balance
+        return self.balance
 
-print("=" * 60)
-print("EXERCISE 2: Rectangle area with property")
-print("=" * 60)
+    def withdraw(self, amount):
+        if amount > self.____:  # BLANK 3: cannot withdraw more than balance
+            return "Insufficient funds"
+        self.balance -= amount
+        return self.balance
 
-# TODO: Rectangle class with width and height.
-# - @property area (computed, not stored)
-# - @property perimeter
-# - __str__ returns "Rectangle(width=5, height=3)"
+    def get_balance(self):
+        return self.____  # BLANK 4: return the balance
 
+
+# EXERCISE 2: Rectangle with computed properties + __str__
+# TODO: fill the 3 blanks
 class Rectangle:
-    # Your code here:
-    pass
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
 
-try:
-    r = Rectangle(5, 3)
-    print(f"Area: {r.area}")        # 15
-    print(f"Perimeter: {r.perimeter}")  # 16
-    print(f"String: {r}")           # Rectangle(width=5, height=3)
-except (AttributeError, TypeError):
-    print("  (awaiting your Rectangle implementation)")
-print()
-
-print("=" * 60)
-print("EXERCISE 3: Inheritance - shape hierarchy")
-print("=" * 60)
-
-# TODO: Create Shape (base, abstract area() method) -> Circle, Square
-# Circle: __init__(radius), area = pi * r^2
-# Square: __init__(side), area = side^2
-
-import math
-from abc import ABC, abstractmethod
-
-class Shape(ABC):
-    @abstractmethod
+    @property
     def area(self):
-        pass
+        return self.width * self.____  # BLANK 1: area formula
 
-class Circle(Shape):
-    # Your code here:
-    pass
+    @property
+    def perimeter(self):
+        return 2 * (self.width + self.____)  # BLANK 2: perimeter formula
 
-class Square(Shape):
-    # Your code here:
-    pass
+    def __str__(self):
+        return f"Rectangle(width={self.width}, height={self.____})"  # BLANK 3
 
-try:
-    shapes = [Circle(2), Square(3)]
-    for shape in shapes:
-        print(f"{shape.__class__.__name__}: area = {shape.area()}")
 
-    print("(Expected: Circle: 12.57, Square: 9)")
-except (AttributeError, TypeError):
-    print("  (awaiting your Circle/Square implementation)")
-print()
-
-print("=" * 60)
-print("EXERCISE 4: super() - job hierarchy")
-print("=" * 60)
-
-# TODO: Person -> Employee(F) -> Manager
-# Person: name, age
-# Employee: + salary (calls super().__init__)
-# Manager: + team_size (calls super().__init__)
-# Each with a describe() method that includes the parent info.
-
+# EXERCISE 3: super() inheritance Person -> Employee -> Manager
+# TODO: fill the 4 blanks
 class Person:
     def __init__(self, name, age):
         self.name = name
@@ -102,186 +57,103 @@ class Person:
     def describe(self):
         return f"{self.name}, age {self.age}"
 
+
 class Employee(Person):
-    # Your code here:
-    # def __init__(self, name, age, salary):
-    #     super().__init__(name, age)
-    #     ...
-    pass
+    def __init__(self, name, age, salary):
+        ____.____(name, age)  # BLANK 1 + 2: call the parent constructor
+        self.salary = salary
+
+    def describe(self):
+        return super().describe() + f", salary {self.salary}"
+
 
 class Manager(Employee):
-    # Your code here:
-    pass
+    def __init__(self, name, age, salary, team_size):
+        ____(name, age, salary)  # BLANK 3: call Employee constructor
+        self.team_size = team_size
 
-try:
-    m = Manager("Raushan", 25, 45000, 4)
-    print(m.describe())
-    print("(Expected: Raushan, age 25, salary 45000, manages 4)")
-except (AttributeError, TypeError):
-    print("  (awaiting your Person/Employee/Manager implementation)")
-print()
+    def describe(self):
+        return super().describe() + f", manages {self.____}"  # BLANK 4
 
-print("=" * 60)
-print("EXERCISE 5: Dunder methods - Temperature class")
-print("=" * 60)
 
-# TODO: Temperature class storing Celsius.
-# - __init__(celsius)
-# - __str__: "25.0C"
-# - __eq__: compare to another Temperature OR a number (same as celsius)
-# - __lt__: less-than comparison
-# - convert to Fahrenheit as method
-
+# EXERCISE 4: Dunder methods - Temperature
+# TODO: fill the 4 blanks
 class Temperature:
-    # Your code here:
-    pass
+    def __init__(self, celsius):
+        self.celsius = ____  # BLANK 1: store the value
 
-try:
-    t1 = Temperature(25)
-    t2 = Temperature(30)
-    print(f"t1: {t1}")                    # 25.0C
-    print(f"t1 == Temperature(25): {t1 == Temperature(25)}")  # True
-    print(f"t1 < t2: {t1 < t2}")          # True
-except (AttributeError, TypeError):
-    print("  (awaiting your Temperature implementation)")
-print()
+    def __str__(self):
+        return ____  # BLANK 2: f-string -> f"{value}C", e.g. "25C"
 
-print("=" * 60)
-print("EXERCISE 6: Classmethod alternative constructor")
-print("=" * 60)
+    def __eq__(self, other):
+        return isinstance(other, Temperature) and self.celsius == other.____  # BLANK 3
 
-# TODO: User class with username + email.
-# Add a classmethod from_email that creates a User where
-# username comes from the part before @ in email.
-# Example: from_email("raushan@example.com") -> username="raushan"
+    def __lt__(self, other):
+        return self.celsius < other.____  # BLANK 4
 
+    def to_fahrenheit(self):
+        return self.celsius * 9 / 5 + 32
+
+
+# EXERCISE 5: classmethod alternative constructor
+# TODO: fill the 2 blanks
 class User:
-    # Your code here:
-    pass
+    def __init__(self, username, email):
+        self.username = username
+        self.email = email
 
-try:
-    u = User.from_email("raushan@example.com")
-    print(f"Username: {u.username}")   # raushan
-    print(f"Email: {u.email}")         # raushan@example.com
-except (AttributeError, TypeError):
-    print("  (awaiting your User classmethod implementation)")
-print()
+    @____  # BLANK 1: decorator that receives cls instead of self
+    def from_email(cls, email):
+        username = email.split("@")[____]  # BLANK 2: index of the part before @
+        return cls(username, email)
 
-print("=" * 60)
-print("EXERCISE 7: Dataclass - Book")
-print("=" * 60)
 
-# TODO: @dataclass Book with title, author, pages.
-# - methods: reading_time() = pages / 40 minutes (hour estimate)
-# - print repr
-
-from dataclasses import dataclass
-
-# Your code here:
-@dataclass
-class Book:
-    # ...
-    pass
-
-try:
-    book = Book("AI Engineering", "Rohit", 400)
-    print(f"Book: {book}")
-    print(f"Reading time (hours): {book.reading_time()}")  # 10.0
-except (AttributeError, TypeError):
-    print("  (awaiting your Book dataclass implementation)")
-print()
-
-print("=" * 60)
-print("EXERCISE 8: Polymorphism - animal sounds")
-print("=" * 60)
-
-# TODO: Duck-style polymorphism. Write a function animal_sound(animal)
-# that works for any object with a sound() method.
-# Create Dog, Cat, Cow classes each with sound().
-
-class Dog:
-    def sound(self):
-        return "Woof"
-
-class Cat:
-    def sound(self):
-        return "Meow"
-
-class Cow:
-    def sound(self):
-        return "Moo"
-
-# Your code here:
-def animal_sound(animal):
-    # Return animal.sound()
-    pass
-
-print(animal_sound(Dog()))
-print(animal_sound(Cat()))
-print(animal_sound(Cow()))  # Note: animal_sound with pass returns None for now
-print()
-
-print("=" * 60)
-print("EXERCISE 9: __len__ and __getitem__ (interview classic)")
-print("=" * 60)
-
-# TODO: SimpleStack class that behaves like a collection.
-# - push(item), pop()
-# - __len__: number of items
-# - __getitem__(index): access by index like stack[0]
-# - __iter__: allow for item in stack
-
+# EXERCISE 6: SimpleStack collection (__len__ and __getitem__ interview classic)
+# TODO: fill the 4 blanks
 class SimpleStack:
-    # Your code here:
-    pass
+    def __init__(self):
+        self.items = ____  # BLANK 1: an empty list
 
-try:
-    stack = SimpleStack()
-    stack.push("a")
-    stack.push("b")
-    stack.push("c")
-    print(f"len(stack): {len(stack)}")        # 3
-    print(f"stack[0]: {stack[0]}")            # a
-    print(f"pop: {stack.pop()}")              # c
-    print(f"Multiple: {[x for x in stack]}")  # ['a', 'b']
-except (AttributeError, TypeError):
-    print("  (awaiting your SimpleStack implementation)")
-print()
+    def push(self, item):
+        self.items.____(item)  # BLANK 2: add to the end of the list
 
-print("=" * 60)
-print("EXERCISE 10: Mini RAG Document class (AI project)")
-print("=" * 60)
+    def pop(self):
+        return self.items.____()  # BLANK 3: remove and return last item
 
-# TODO: Build a Document class and Corpus class - a mini RAG foundation.
-# Document: id, text, metadata dict
-#   - word_count()
-#   - snippet(limit=50) -> first N chars + "..." if longer
-# Corpus: holds list of Documents
-#   - add(doc)
-#   - search(keyword) -> list of docs whose text contains keyword (case-insensitive)
+    def __len__(self):
+        return ____  # BLANK 4: length of self.items
 
-class Document:
-    # Your code here:
-    pass
+    def __getitem__(self, index):
+        return self.items[index]
 
-class Corpus:
-    # Your code here:
-    pass
+    def __iter__(self):
+        return iter(self.items)
 
-# Test:
-try:
-    corpus = Corpus()
-    corpus.add(Document(1, "Python is a great language for machine learning.", {"source": "book"}))
-    corpus.add(Document(2, "FastAPI helps build AI backends quickly.", {"source": "blog"}))
-    corpus.add(Document(3, "Machine learning models need clean data.", {"source": "docs"}))
 
-    print("Docs with 'machine':")
-    for doc in corpus.search("machine"):
-        print(f"  #{doc.id}: {doc.snippet(30)}")
-except (AttributeError, TypeError):
-    print("  (awaiting your Document/Corpus implementation)")
+# ---------------------------------------------------------------------------
+# DEMO (runs only when you execute the file directly - ignored by the grader)
+# ---------------------------------------------------------------------------
+if __name__ == "__main__":
+    print("=" * 50)
+    print("AUTO-DEMO - run your exercises here to see output")
+    print("=" * 50)
 
-print()
-print("=" * 60)
-print("COMPLETE! Run your code and check outputs.")
-print("=" * 60)
+    acc = BankAccount("Raushan", 1000)
+    print("EX1:", acc.deposit(500), acc.withdraw(200), acc.withdraw(99999))
+
+    r = Rectangle(5, 3)
+    print("EX2:", r.area, r.perimeter, str(r))
+
+    m = Manager("Raushan", 25, 45000, 4)
+    print("EX3:", m.describe())
+
+    t1, t2 = Temperature(25), Temperature(30)
+    print("EX4:", t1, "| equiv:", t1 == Temperature(25), "| less:", t1 < t2)
+
+    u = User.from_email("raushan@example.com")
+    print("EX5:", u.username, u.email)
+
+    s = SimpleStack()
+    for c in "abc":
+        s.push(c)
+    print("EX6:", len(s), s[0], s.pop(), [x for x in s])

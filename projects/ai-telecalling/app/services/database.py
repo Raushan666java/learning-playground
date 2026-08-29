@@ -19,6 +19,7 @@ import aiomysql
 import json
 import logging
 from app.config import settings
+from app.services.currency import usd_to_inr
 
 logger = logging.getLogger(__name__)
 
@@ -571,7 +572,11 @@ async def get_calls(limit=50, offset=0):
                 "ORDER BY c.created_at DESC LIMIT %s OFFSET %s",
                 (limit, offset),
             )
-            return [dict(r) for r in await cur.fetchall()]
+            rows = [dict(r) for r in await cur.fetchall()]
+            for row in rows:
+                if "bland_cost" in row and row["bland_cost"]:
+                    row["bland_cost"] = usd_to_inr(row["bland_cost"])
+            return rows
 
 
 # ── Call Results ──────────────────────────────────────────────
@@ -767,20 +772,30 @@ async def get_cost_analytics():
             stats = {}
 
             await cur.execute("SELECT COALESCE(SUM(bland_cost), 0) as t FROM calls")
-            stats["bland_total"] = round(float((await cur.fetchone())["t"]), 4)
+            bland_total = float((await cur.fetchone())["t"])
 
             await cur.execute("SELECT COALESCE(SUM(total_cost), 0) as t FROM openai_usage")
-            stats["openai_total"] = round(float((await cur.fetchone())["t"]), 4)
+            openai_total = float((await cur.fetchone())["t"])
 
-            stats["combined_total"] = round(stats["bland_total"] + stats["openai_total"], 4)
+            stats["bland_total"] = round(bland_total, 4)
+            stats["openai_total"] = round(openai_total, 4)
+            stats["combined_total"] = round(bland_total + openai_total, 4)
             stats["today_cost"] = await get_today_cost()
             stats["monthly_cost"] = await get_monthly_cost()
+
+            # Also expose INR versions for display
+            stats["bland_total_inr"] = usd_to_inr(bland_total)
+            stats["openai_total_inr"] = usd_to_inr(openai_total)
+            stats["combined_total_inr"] = usd_to_inr(bland_total + openai_total)
+            stats["today_cost_inr"] = usd_to_inr(stats["today_cost"])
+            stats["monthly_cost_inr"] = usd_to_inr(stats["monthly_cost"])
 
             await cur.execute("SELECT COUNT(*) as t FROM leads WHERE status = 'converted'")
             converted = int((await cur.fetchone())["t"])
             stats["cost_per_converted"] = (
-                round(stats["combined_total"] / converted, 4) if converted > 0 else 0
+                round((bland_total + openai_total) / converted, 4) if converted > 0 else 0
             )
+            stats["cost_per_converted_inr"] = usd_to_inr(stats["cost_per_converted"])
 
             return stats
 
@@ -801,7 +816,10 @@ async def get_agent_performance():
                 GROUP BY ac.id, ac.name, ac.language
                 ORDER BY total_calls DESC
             """)
-            return [dict(r) for r in await cur.fetchall()]
+            rows = [dict(r) for r in await cur.fetchall()]
+            for row in rows:
+                row["total_cost"] = usd_to_inr(row.get("total_cost") or 0)
+            return rows
 
 
 async def get_daily_costs(days=7):
@@ -818,7 +836,12 @@ async def get_daily_costs(days=7):
                 WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL %s DAY)
                 GROUP BY DATE(created_at) ORDER BY day ASC
             """, (days,))
-            return [dict(r) for r in await cur.fetchall()]
+            rows = [dict(r) for r in await cur.fetchall()]
+            for row in rows:
+                row["bland_cost"] = usd_to_inr(row.get("bland_cost") or 0)
+                row["openai_cost"] = usd_to_inr(row.get("openai_cost") or 0)
+                row["total_cost"] = usd_to_inr(row.get("total_cost") or 0)
+            return rows
 
 
 async def get_dashboard_stats():
@@ -846,5 +869,7 @@ async def get_dashboard_stats():
 
             stats["today_cost"] = await get_today_cost()
             stats["monthly_cost"] = await get_monthly_cost()
+            stats["today_cost_inr"] = usd_to_inr(stats["today_cost"])
+            stats["monthly_cost_inr"] = usd_to_inr(stats["monthly_cost"])
 
             return stats

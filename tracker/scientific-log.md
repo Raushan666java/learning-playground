@@ -2,11 +2,14 @@
 
 ## MASTERY GATE (LOCKED - must pass before Day 8)
 - [ ] Day 5 Ex 4-10 (date arithmetic, word frequency, JSON, os counter, statistics, quiz, calc package)
-- [ ] Day 6 Ex 1-10 (all file I/O + exceptions)
-- [ ] Day 7 Ex 1-10 (all OOP)
+- [ ] Day 6 fill-in-blank exercises 1-6 -> `python check_answers.py day6` shows 6/6 PASS
+- [ ] Day 7 fill-in-blank exercises 1-6 -> `python check_answers.py day7` shows 6/6 PASS
 - [ ] Day 1-7 Review Checkpoint quiz (score >= 80%)
 
 **RULE: No topic advances until the current one is verified learned.**
+**Self-grader: `python check_answers.py day6` / `python check_answers.py day7`**
+**Answers (peek AFTER attempting): `day6_answers.py`, `day7_answers.py`**
+**Cheat sheet (revise weekly): `tracker/cheat-sheets/python-day1-7.md`**
 
 ---
 

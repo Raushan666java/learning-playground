@@ -5,9 +5,10 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { StatCard, KPI } from '@/components/stat-card'
 import { PageHeader, LoadingBlock, EmptyState } from '@/components/shared'
+import { rupee } from '@/lib/utils'
 import {
-  Phone, CheckCircle, Clock, DollarSign, TrendingUp,
-  Users, Star, XCircle, RefreshCw
+  Phone, CheckCircle, Clock, TrendingUp,
+  Users, Star, XCircle, RefreshCw, IndianRupee
 } from 'lucide-react'
 import {
   ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend, AreaChart, Area
@@ -47,8 +48,8 @@ export default function Dashboard() {
   if (loading) return <LoadingBlock rows={3} cols={4} />
 
   const s = stats || {}
-  const todayCost = (s.today_cost as number) || 0
-  const dailyBudget = 20
+  const todayCost = (s.today_cost_inr as number) || (s.today_cost as number) || 0
+  const dailyBudget = 20 * 84
   const budgetPct = Math.min((todayCost / dailyBudget) * 100, 100)
 
   const trendData = daily.map((d: Record<string, unknown>) => ({
@@ -92,7 +93,7 @@ export default function Dashboard() {
             <div>
               <p className="text-sm font-medium">Daily Budget Utilization</p>
               <p className="text-xs text-muted-foreground">
-                ${todayCost.toFixed(2)} of ${dailyBudget.toFixed(2)} used
+                {rupee(todayCost)} of {rupee(dailyBudget)} used
               </p>
             </div>
             <div className={`text-right text-sm font-semibold ${
@@ -117,8 +118,8 @@ export default function Dashboard() {
         <StatCard label="Total Calls" value={String((s.total_calls as number) || 0)} icon={<Phone className="h-5 w-5" />} color="blue" />
         <StatCard label="Completed" value={String((s.completed_calls as number) || 0)} icon={<CheckCircle className="h-5 w-5" />} color="green" />
         <StatCard label="Avg Duration" value={`${(s.avg_duration as number) || 0}s`} icon={<Clock className="h-5 w-5" />} color="yellow" />
-        <StatCard label="Today Spend" value={`$${todayCost.toFixed(2)}`} icon={<DollarSign className="h-5 w-5" />} color="red" />
-        <StatCard label="Monthly Spend" value={`$${((s.monthly_cost as number) || 0).toFixed(2)}`} icon={<TrendingUp className="h-5 w-5" />} color="purple" />
+        <StatCard label="Today Spend" value={rupee(todayCost)} icon={<IndianRupee className="h-5 w-5" />} color="red" />
+        <StatCard label="Monthly Spend" value={rupee((s.monthly_cost_inr as number) || (s.monthly_cost as number) || 0)} icon={<IndianRupee className="h-5 w-5" />} color="purple" />
         <StatCard label="Total Leads" value={String((s.total_leads as number) || 0)} icon={<Users className="h-5 w-5" />} color="blue" />
         <StatCard label="Interested" value={String((s.interested_leads as number) || 0)} icon={<Star className="h-5 w-5" />} color="green" />
         <StatCard label="Demos" value={String((s.demo_booked as number) || 0)} icon={<TrendingUp className="h-5 w-5" />} color="green" />

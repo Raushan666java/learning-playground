@@ -1,221 +1,102 @@
 """
-Day 6 Exercises: File I/O and Exceptions
-Practice these to solidify your understanding.
-Scientific Method: Predict -> Run -> Analyze
+Day 6 Exercises: File I/O and Exceptions (FILL-IN-THE-BLANK)
+Replace every `____` with the missing code. Do NOT delete anything else.
+Run:  python day6_exercises.py      (see your outputs)
+Grade: python check_answers.py day6 (auto-score, instant feedback)
+Peek at day6_answers.py ONLY after you attempt each one.
 """
 
-print("=" * 60)
-print("EXERCISE 1: Write and read a file")
-print("=" * 60)
 
-# TODO: Write your name, age, and city to a file called my_info.txt
-# Then read it back and print each line
-# Use 'with' and a loop
+# EXERCISE 1: Write lines to a file, then read them back
+# TODO: fill the 2 blanks
+def write_and_read(lines):
+    with open("grader_tmp.txt", "w", encoding="utf-8") as f:
+        for line in lines:
+            f.write(line + ____)  # BLANK 1: what goes at end of each line?
 
-# Your code here (uncomment and complete):
-# lines = ["Name: Raushan", "Age: 25", "City: Dubai"]
-# with open("my_info.txt", "w", ...) as f:
-#     for line in lines:
-#         f.write(line + "\n")
-#
-# with open("my_info.txt", "r", ...) as f:
-#     print(f.read())
+    with open("grader_tmp.txt", "r", encoding="utf-8") as f:
+        return ____  # BLANK 2: read whole file as one string
 
-print()
 
-print("=" * 60)
-print("EXERCISE 2: Word count from file")
-print("=" * 60)
+# EXERCISE 2: Count words and characters in a file
+# TODO: fill the 2 blanks
+def count_words(filename):
+    with open(filename, "r", encoding="utf-8") as f:
+        text = f.read()  # whole file in one gulp
+    words = ____  # BLANK 1: split text on spaces -> list of words
+    return len(words), ____  # BLANK 2: length of the full text (characters)
 
-# TODO: Create a file with a few sentences.
-# Read it and count total words and total characters.
 
-# Your code here:
-# 1. Write multiline text to count_words.txt
-# 2. Read it back
-# 3. Count words (split by space)
-# 4. Count characters (len of whole string)
-
-print()
-
-print("=" * 60)
-print("EXERCISE 3: Safe divide with try/except")
-print("=" * 60)
-
-# TODO: Write a function that safely divides a by b.
-# Return None if b is zero, otherwise the result.
-# Print a friendly message when b == 0.
-
+# EXERCISE 3: Safe divide (never crash on division by zero)
+# TODO: fill the blank
 def safe_divide(a, b):
-    # Your code here:
-    pass
+    try:
+        return a / b
+    except ____:  # BLANK 1: which error does dividing by zero raise?
+        return None
 
-print(f"safe_divide(10, 2) = {safe_divide(10, 2)}")
-print(f"safe_divide(10, 0) = {safe_divide(10, 0)}")
-print()
 
-print("=" * 60)
-print("EXERCISE 4: Catch multiple errors")
-print("=" * 60)
-
-# TODO: Convert a string to an integer AND divide it by n.
-# Catch ValueError (bad string) and ZeroDivisionError separately.
-# Print specific messages for each.
-
+# EXERCISE 4: Convert text to int, then divide by n. Handle 2 errors.
+# TODO: fill the 2 blanks
 def parse_and_divide(text, n):
-    # Your code here:
+    try:
+        number = int(text)
+        return number / n
+    except ____:  # BLANK 1: error when int("abc") fails
+        print("Invalid number")
+        return None
+    except ____:  # BLANK 2: error when number / 0 fails
+        print("Division by zero")
+        return None
+
+
+# EXERCISE 5: Custom exception for negative numbers
+# TODO: fill the 2 blanks
+class NegativeNumberError(____):  # BLANK 1: every custom exception extends this
     pass
 
-print(parse_and_divide("42", 2))   # Should print 21.0
-print(parse_and_divide("abc", 2))  # Should print ValueError message
-print(parse_and_divide("42", 0))   # Should print ZeroDivision message
-print()
 
-print("=" * 60)
-print("EXERCISE 5: Custom exception")
-print("=" * 60)
+def check_positive(n):
+    if n < 0:
+        raise ____("Number must be positive")  # BLANK 2: raise your custom error
+    return n
 
-# TODO: Create a custom exception called NegativeNumberError.
-# Write a function that only accepts positive numbers.
-# Raise NegativeNumberError for negative input.
 
-# Your code here:
-# class NegativeNumberError(Exception):
-#     pass
-#
-# def check_positive(n):
-#     ...
-
-print()
-
-print("=" * 60)
-print("EXERCISE 6: JSON config file")
-print("=" * 60)
-
-# TODO: Create a config.json file with database settings.
-# Read it back and print each setting.
-# Add one new setting and save again.
-
-import json
-
-# Your code here:
-# config = {"host": "localhost", "port": 5432, "database": "ai_course"}
-# 1. json.dump(config, f)
-# 2. json.load(f)
-# 3. config["user"] = "admin"
-# 4. json.dump again
-
-print()
-
-print("=" * 60)
-print("EXERCISE 7: Log file with timestamps")
-print("=" * 60)
-
-# TODO: Append timestamped log entries to app.log
-# Log format: "2026-08-27 13:30:00 - <message>"
-# Then read and display the log.
-
-import datetime
-
-def log_message(message):
-    # Your code here:
-    # 1. timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    # 2. Open app.log in append mode
-    # 3. Write timestamp + " - " + message + "\n"
-    pass
-
-log_message("Server started")
-log_message("User logged in")
-log_message("Model prediction completed")
-
-print("Log contents:")
-from pathlib import Path
-log_path = Path("app.log")
-if log_path.exists():
-    print(log_path.read_text())
-else:
-    print("(app.log not created yet - complete log_message() to see entries)")
-print()
-
-print("=" * 60)
-print("EXERCISE 8: File exists check (pathlib)")
-print("=" * 60)
-
-# TODO: Use pathlib to safely read a file if it exists.
-# If it doesn't exist, print a friendly error instead of crashing.
-
-from pathlib import Path
-
-def safe_read(filename):
-    # Your code here:
-    # path = Path(filename)
-    # if path.exists(): return path.read_text()
-    # else: return f"File '{filename}' not found"
-    pass
-
-print(safe_read("sample_data.txt"))  # Exists from lesson
-print(safe_read("missing_xyz.txt"))  # Does not exist
-print()
-
-print("=" * 60)
-print("EXERCISE 9: Copy file line by line")
-print("=" * 60)
-
-# TODO: Copy sample_data.txt to copy_data.txt
-# Read source line by line, write to destination uppercase.
-
-def copy_uppercase(source, destination):
-    # Your code here:
-    # with open(source, "r") as fin, open(destination, "w") as fout:
-    #     for line in fin:
-    #         fout.write(line.upper())
-    pass
-
-copy_uppercase("sample_data.txt", "copy_data.txt")
-from pathlib import Path as _P
-if _P("copy_data.txt").exists():
-    with open("copy_data.txt", "r", encoding="utf-8") as f:
-        print(f.read())
-else:
-    print("(copy_data.txt not created yet - complete copy_uppercase() first)")
-print()
-
-print("=" * 60)
-print("EXERCISE 10: Student grade report (Interview-style)")
-print("=" * 60)
-
-# TODO: Read a CSV-like file, compute average per student.
-# Input: students.csv with lines like:
-#   Raushan,85,92,78
-#   Alice,90,88,95
-# Output: each student + average
-
-import os, json
-
-def create_students_file():
-    with open("students.csv", "w", encoding="utf-8") as f:
-        f.write("Raushan,85,92,78\n")
-        f.write("Alice,90,88,95\n")
-        f.write("Bob,70,75,80\n")
-
+# EXERCISE 6: Read a CSV file, compute each student's average
+# Input file "students.csv" lines like:  Raushan,85,92,78
+# Return list of (name, average)
+# TODO: fill the 4 blanks
 def grade_report(filename):
-    # Your code here:
-    # 1. Read each line
-    # 2. Split by comma
-    # 3. First item = name, rest = grades (convert to int)
-    # 4. Compute average
-    # 5. Return list of (name, average)
-    pass
+    report = []
+    with open(filename, "r", encoding="utf-8") as f:
+        for line in f:
+            parts = line.strip().____(",")  # BLANK 1: split on comma
+            name = parts[0]
+            grades = [int(____) for g in parts[1:]]  # BLANK 2: convert each grade
+            average = sum(grades) / ____  # BLANK 3: divide by number of grades
+            report.append((name, average))  # BLANK 4: add the tuple
+    return report
 
-create_students_file()
-report = grade_report("students.csv")
-if report is None:
-    print("  (report not generated yet - complete grade_report() first)")
-else:
-    for name, avg in report:
-        print(f"  {name}: {avg}")
 
-print()
-print("=" * 60)
-print("COMPLETE! Run your code and check outputs.")
-print("=" * 60)
+# ---------------------------------------------------------------------------
+# DEMO (runs only when you execute the file directly - ignored by the grader)
+# ---------------------------------------------------------------------------
+if __name__ == "__main__":
+    print("=" * 50)
+    print("AUTO-DEMO - run your exercises here to see output")
+    print("=" * 50)
+
+    dm = lines = ["Name: Raushan", "Age: 25", "City: Dubai"]
+    print("EX1 output:", repr(write_and_read(dm)))
+
+    with open("count_demo.txt", "w", encoding="utf-8") as f:
+        f.write("hello world python")
+    print("EX2 output:", count_words("count_demo.txt"))
+
+    print("EX3 output:", safe_divide(10, 2), safe_divide(10, 0))
+    print("EX4 output:", parse_and_divide("42", 2))
+    print("EX5 output:", check_positive(5), "| negative is skipped (raises)")
+
+    with open("students.csv", "w", encoding="utf-8") as f:
+        f.write("Raushan,85,92,78\nAlice,90,88,95\nBob,70,75,80\n")
+    print("EX6 output:", grade_report("students.csv"))

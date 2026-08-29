@@ -158,10 +158,12 @@ async def stream_endpoint(ws: WebSocket):
 async def _handle_utterance(ws: WebSocket, agent: VoiceAgent, pcm: bytes, codec: str) -> None:
     try:
         step = await agent.process_audio(pcm, sample_rate=16000)
-        if step.get("audio") and step["wav"]:
-            await _send_audio(ws, step["wav"], codec)
+        reply_text = step["text"]
+        if step.get("audio") and step.get("wav"):
+            reply_pcm = step["wav"]
         else:
-            reply_pcm, _ = await agent.synthesize_reply(step["text"])
+            reply_pcm = (await agent.synthesize_reply(reply_text, sample_rate=16000))["wav"]
+        if reply_pcm:
             await _send_audio(ws, reply_pcm, codec)
     except Exception as exc:
         logger.exception("Error processing utterance: %s", exc)

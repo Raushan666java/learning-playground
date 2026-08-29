@@ -8,7 +8,7 @@ import {
   Table, TableHeader, TableBody, TableHead, TableRow, TableCell
 } from '@/components/ui/table'
 import { Play, Download, ChevronLeft, ChevronRight, PhoneCall, MessageSquare, CheckCircle2, XCircle } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn, rupee } from '@/lib/utils'
 
 const statusVariant = (status: string) =>
   status === 'completed' ? 'success' : status === 'failed' ? 'danger' : status === 'voicemail' ? 'warning' : 'neutral'
@@ -112,7 +112,7 @@ export default function Calls() {
                         </TableCell>
                         <TableCell><Badge variant={statusVariant(c.status as string)}>{c.status as string}</Badge></TableCell>
                         <TableCell className="font-mono">{(c.duration_seconds as number) || 0}s</TableCell>
-                        <TableCell className="font-mono text-xs">${((c.bland_cost as number) || 0).toFixed(4)}</TableCell>
+                        <TableCell className="font-mono text-xs">{rupee((c.bland_cost as number) || 0, 2)}</TableCell>
                         <TableCell>
                           <div className="flex justify-end gap-1">
                             {Boolean(c.recording_local_path || c.recording_url) && (
@@ -154,7 +154,7 @@ export default function Calls() {
                     {[
                       ['Duration', `${(selected.duration_seconds as number) || 0}s`],
                       ['Direction', (selected.direction as string) || 'outbound'],
-                      ['Cost', `$${((selected.bland_cost as number) || 0).toFixed(4)}`],
+                      ['Cost', rupee((selected.bland_cost as number) || 0, 2)],
                       ['Agent', (selected.agent_name as string) || '—'],
                     ].map(([k, v]) => (
                       <div className="rounded-lg bg-accent/50 p-3">

@@ -66,6 +66,9 @@ class Settings(BaseSettings):
     # Cost Optimization
     USE_CHEAP_MODEL_FOR_SIMPLE_AGENTS: bool = True
 
+    # Currency display — costs are stored in USD (provider pricing); we show INR.
+    USD_TO_INR: float = 84.0
+
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 
 

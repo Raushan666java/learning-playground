@@ -4,6 +4,22 @@ Scientific Method: Observe -> Hypothesize -> Experiment -> Analyze -> Conclude
 """
 
 print("=" * 60)
+print("SPACED RECALL WARM-UP (answer before pressing Enter!)")
+print("=" * 60)
+
+from spaced_recall import recall_group
+
+recall_group(
+    "Functions & Modules",
+    [
+        ("What does return do in a function?", "Sends a value back to the caller and stops the function"),
+        ("Which keyword imports a module?", "import (e.g. import json)"),
+        ("What is a list comprehension? Give the pattern.", "[expr for item in iterable] - e.g. [x*2 for x in range(5)]"),
+        ("What error does int('abc') raise?", "ValueError"),
+    ],
+)
+
+print("=" * 60)
 print("EXPERIMENT 1: Write a file")
 print("=" * 60)
 
