@@ -15,17 +15,17 @@ class BankAccount:
         self.balance = balance  # BLANK 1: store balance on self
 
     def deposit(self, amount):
-        self.balance += ____  # BLANK 2: add amount to balance
+        self.balance += amount  # BLANK 2: add amount to balance
         return self.balance
 
     def withdraw(self, amount):
-        if amount > self.____:  # BLANK 3: cannot withdraw more than balance
+        if amount > self.balance:  # BLANK 3: cannot withdraw more than balance
             return "Insufficient funds"
         self.balance -= amount
         return self.balance
 
     def get_balance(self):
-        return self.____  # BLANK 4: return the balance
+        return self.balance  # BLANK 4: return the balance
 
 
 # EXERCISE 2: Rectangle with computed properties + __str__
@@ -37,14 +37,14 @@ class Rectangle:
 
     @property
     def area(self):
-        return self.width * self.____  # BLANK 1: area formula
+        return self.width * self.height  # BLANK 1: area formula
 
     @property
     def perimeter(self):
-        return 2 * (self.width + self.____)  # BLANK 2: perimeter formula
+        return 2 * (self.width + self.height)  # BLANK 2: perimeter formula
 
     def __str__(self):
-        return f"Rectangle(width={self.width}, height={self.____})"  # BLANK 3
+        return f"Rectangle(width={self.width}, height={self.height})"  # BLANK 3
 
 
 # EXERCISE 3: super() inheritance Person -> Employee -> Manager
@@ -60,7 +60,7 @@ class Person:
 
 class Employee(Person):
     def __init__(self, name, age, salary):
-        ____.____(name, age)  # BLANK 1 + 2: call the parent constructor
+        super().__init__(name, age)  # BLANK 1 + 2: call the parent constructor
         self.salary = salary
 
     def describe(self):
@@ -69,27 +69,27 @@ class Employee(Person):
 
 class Manager(Employee):
     def __init__(self, name, age, salary, team_size):
-        ____(name, age, salary)  # BLANK 3: call Employee constructor
+        super().__init__(name, age, salary)  # BLANK 3: call Employee constructor
         self.team_size = team_size
 
     def describe(self):
-        return super().describe() + f", manages {self.____}"  # BLANK 4
+        return super().describe() + f", manages {self.team_size}"  # BLANK 4
 
 
 # EXERCISE 4: Dunder methods - Temperature
 # TODO: fill the 4 blanks
 class Temperature:
     def __init__(self, celsius):
-        self.celsius = ____  # BLANK 1: store the value
+        self.celsius = celsius  # BLANK 1: store the value
 
     def __str__(self):
-        return ____  # BLANK 2: f-string -> f"{value}C", e.g. "25C"
+        return f"{self.celsius}C"  # BLANK 2: f-string -> f"{value}C", e.g. "25C"
 
     def __eq__(self, other):
-        return isinstance(other, Temperature) and self.celsius == other.____  # BLANK 3
+        return isinstance(other, Temperature) and self.celsius == other.celsius  # BLANK 3
 
     def __lt__(self, other):
-        return self.celsius < other.____  # BLANK 4
+        return self.celsius < other.celsius  # BLANK 4
 
     def to_fahrenheit(self):
         return self.celsius * 9 / 5 + 32
@@ -102,9 +102,9 @@ class User:
         self.username = username
         self.email = email
 
-    @____  # BLANK 1: decorator that receives cls instead of self
+    @classmethod  # BLANK 1: decorator that receives cls instead of self
     def from_email(cls, email):
-        username = email.split("@")[____]  # BLANK 2: index of the part before @
+        username = email.split("@")[0]  # BLANK 2: index of the part before @
         return cls(username, email)
 
 
@@ -112,16 +112,16 @@ class User:
 # TODO: fill the 4 blanks
 class SimpleStack:
     def __init__(self):
-        self.items = ____  # BLANK 1: an empty list
+        self.items = []  # BLANK 1: an empty list
 
     def push(self, item):
-        self.items.____(item)  # BLANK 2: add to the end of the list
+        self.items.append(item)  # BLANK 2: add to the end of the list
 
     def pop(self):
-        return self.items.____()  # BLANK 3: remove and return last item
+        return self.items.pop()  # BLANK 3: remove and return last item
 
     def __len__(self):
-        return ____  # BLANK 4: length of self.items
+        return len(self.items)  # BLANK 4: length of self.items
 
     def __getitem__(self, index):
         return self.items[index]

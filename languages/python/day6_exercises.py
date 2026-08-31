@@ -12,10 +12,10 @@ Peek at day6_answers.py ONLY after you attempt each one.
 def write_and_read(lines):
     with open("grader_tmp.txt", "w", encoding="utf-8") as f:
         for line in lines:
-            f.write(line + ____)  # BLANK 1: what goes at end of each line?
+            f.write(line + "\n")  # BLANK 1: what goes at end of each line?
 
     with open("grader_tmp.txt", "r", encoding="utf-8") as f:
-        return ____  # BLANK 2: read whole file as one string
+        return f.read()  # BLANK 2: read whole file as one string
 
 
 # EXERCISE 2: Count words and characters in a file
@@ -23,8 +23,8 @@ def write_and_read(lines):
 def count_words(filename):
     with open(filename, "r", encoding="utf-8") as f:
         text = f.read()  # whole file in one gulp
-    words = ____  # BLANK 1: split text on spaces -> list of words
-    return len(words), ____  # BLANK 2: length of the full text (characters)
+    words = text.split()  # BLANK 1: split text on spaces -> list of words
+    return len(words), len(text)  # BLANK 2: length of the full text (characters)
 
 
 # EXERCISE 3: Safe divide (never crash on division by zero)
@@ -32,7 +32,7 @@ def count_words(filename):
 def safe_divide(a, b):
     try:
         return a / b
-    except ____:  # BLANK 1: which error does dividing by zero raise?
+    except ZeroDivisionError:  # BLANK 1: which error does dividing by zero raise?
         return None
 
 
@@ -42,23 +42,23 @@ def parse_and_divide(text, n):
     try:
         number = int(text)
         return number / n
-    except ____:  # BLANK 1: error when int("abc") fails
+    except ValueError:  # BLANK 1: error when int("abc") fails
         print("Invalid number")
         return None
-    except ____:  # BLANK 2: error when number / 0 fails
+    except ZeroDivisionError:  # BLANK 2: error when number / 0 fails
         print("Division by zero")
         return None
 
 
 # EXERCISE 5: Custom exception for negative numbers
 # TODO: fill the 2 blanks
-class NegativeNumberError(____):  # BLANK 1: every custom exception extends this
+class NegativeNumberError(Exception):  # BLANK 1: every custom exception extends this
     pass
 
 
 def check_positive(n):
     if n < 0:
-        raise ____("Number must be positive")  # BLANK 2: raise your custom error
+        raise NegativeNumberError("Number must be positive")  # BLANK 2: raise your custom error
     return n
 
 
@@ -70,10 +70,10 @@ def grade_report(filename):
     report = []
     with open(filename, "r", encoding="utf-8") as f:
         for line in f:
-            parts = line.strip().____(",")  # BLANK 1: split on comma
+            parts = line.strip().split(",")  # BLANK 1: split on comma
             name = parts[0]
-            grades = [int(____) for g in parts[1:]]  # BLANK 2: convert each grade
-            average = sum(grades) / ____  # BLANK 3: divide by number of grades
+            grades = [int(g) for g in parts[1:]]  # BLANK 2: convert each grade
+            average = sum(grades) / len(grades)  # BLANK 3: divide by number of grades
             report.append((name, average))  # BLANK 4: add the tuple
     return report
 

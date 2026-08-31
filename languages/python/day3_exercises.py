@@ -53,7 +53,7 @@ print("=" * 60)
 
 def is_palindrome(s):
     # Your code here:
-    s1=s.replace(" ","")
+    s1=s.replace(" ","").lower()
     return s1==s1[::-1]
 
 print(f"is_palindrome('racecar') = {is_palindrome('racecar')}")

@@ -70,10 +70,17 @@ from datetime import date
 def days_until_birthday(month, day):
     # Your code here:
     # 1. Get today's date
+    today = date.today()
+    
     # 2. Create birthday this year
+    birthday = date(today.year, month, day)
+    
     # 3. If past, use next year
+    if birthday < today:
+        birthday = date(today.year + 1, month, day)
+    
     # 4. Return difference in days
-    pass
+    return (birthday - today).days
 
 print(f"Days until birthday (7/25): {days_until_birthday(7, 25)}")
 print()
