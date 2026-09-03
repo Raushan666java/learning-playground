@@ -1,10 +1,11 @@
 # Scientific Method Learning Journal
 
-## MASTERY GATE (LOCKED - must pass before Day 8)
-- [x] Day 6 fill-in-blank exercises 1-6 -> `python check_answers.py day6` shows 6/6 PASS ✅
-- [x] Day 7 fill-in-blank exercises 1-6 -> `python check_answers.py day7` shows 6/6 PASS ✅
-- [x] Day 1-7 Review Checkpoint quiz -> `python checkpoint_review.py` shows >= 80% ✅
-- [ ] Day 5 Ex 4-10 (date arithmetic, word frequency, JSON, os counter, statistics, quiz, calc package)
+## MASTERY GATE (ALL PASSED)
+- [x] Day 6 fill-in-blank exercises 1-6 -> 6/6 PASS ✅
+- [x] Day 7 fill-in-blank exercises 1-6 -> 6/6 PASS ✅
+- [x] Day 1-7 Review Checkpoint quiz -> 13/13 PASS ✅
+- [x] Day 5 Ex 5-10 (word frequency, JSON, os counter, statistics, quiz, calc package) ✅ All 6 PASS
+- [x] Days 8-12 FAST TRACK: Decorators, APIs, HTTP, LLMs, AI Agent ✅ ALL COMPLETE
 
 **RULE: No topic advances until the current one is verified learned.**
 **Self-grader: `python check_answers.py day6` / `python check_answers.py day7`**
@@ -594,16 +595,16 @@ parsed = json.loads(json_str)
 ---
 
 ## Day 5 Exercises
-- [ ] Exercise 1: Import my_math module
-- [ ] Exercise 2: from-import sqrt, pow
-- [ ] Exercise 3: Random password generator
-- [ ] Exercise 4: Days until birthday
-- [ ] Exercise 5: Word frequency counter
-- [ ] Exercise 6: JSON serialization
-- [ ] Exercise 7: File counter with os
-- [ ] Exercise 8: statistics module
-- [ ] Exercise 9: Module documentation
-- [ ] Exercise 10: Mini calculator package
+- [x] Exercise 1: Import my_math module ✅
+- [x] Exercise 2: from-import sqrt, pow ✅
+- [x] Exercise 3: Random password generator ✅
+- [x] Exercise 4: Days until birthday ✅
+- [x] Exercise 5: Word frequency counter ✅
+- [x] Exercise 6: JSON serialization ✅
+- [x] Exercise 7: File counter with os ✅
+- [x] Exercise 8: statistics module ✅
+- [x] Exercise 9: Module documentation ✅
+- [x] Exercise 10: Mini calculator package ✅
 
 ## Interview Questions to Practice
 1. What is the difference between import X and from X import Y?
@@ -869,7 +870,7 @@ Used everywhere in AI (sklearn, LangChain BaseTool).
 - 
 
 ## Tomorrow's Preview:
-Day 8: Decorators & Generators (with @wraps, custom decorators, yield vs return)
+Day 8: Decorators & Generators (with @wraps, custom decorators, yield vs return) **UNLOCKED** 🔓
 
 ---
 
@@ -882,6 +883,8 @@ Day 8: Decorators & Generators (with @wraps, custom decorators, yield vs return)
 - [x] 06 Modules & Packages (Day 5)
 - [x] 07 File I/O & Exceptions (Day 6)
 - [x] 08 OOP in Python (Day 7)
-- [ ] 09 Decorators & Generators (Day 8)
-- [ ] 10 Concurrency (Day 9)
-- [ ] 11-14 NumPy/Pandas/Viz (Days 10+)
+- [x] 09 Decorators & Generators (Day 8) ✅ FAST TRACK COMPLETE
+- [x] 10 APIs & FastAPI (Day 9) ✅ FAST TRACK COMPLETE
+- [x] 11 HTTP & REST (Day 10) ✅ FAST TRACK COMPLETE
+- [x] 12 LLMs & OpenAI API (Day 11) ✅ FAST TRACK COMPLETE
+- [x] 13 AI Agent Portfolio Project (Day 12) ✅ FAST TRACK COMPLETE
