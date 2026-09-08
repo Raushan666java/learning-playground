@@ -170,44 +170,197 @@ print(can_partition([1, 5, 11, 5]))  # True
 print(can_partition([1, 2, 3, 5]))   # False
 ```
 
+### Problem 6: Coin Change II (number of combinations)
+```
+Count number of combinations to make amount.
+
+Input: amount = 5, coins = [1, 2, 5]
+Output: 4
+```
+
+**Solution O(amount × coins)**
+```python
+def change(amount, coins):
+    dp = [0] * (amount + 1)
+    dp[0] = 1
+    for coin in coins:          # outer loop = coins (counts combinations)
+        for i in range(coin, amount + 1):
+            dp[i] += dp[i - coin]
+    return dp[amount]
+
+print(change(5, [1, 2, 5]))  # 4
+```
+
+### Problem 7: Longest Increasing Subsequence (binary search, O(n log n))
+```
+Patience sorting approach.
+
+Input: nums = [10, 9, 2, 5, 3, 7, 101, 18]
+Output: 4
+```
+
+**Solution O(n log n)**
+```python
+import bisect
+def length_of_lis_n_log_n(nums):
+    tails = []
+    for x in nums:
+        i = bisect.bisect_left(tails, x)
+        if i == len(tails):
+            tails.append(x)
+        else:
+            tails[i] = x
+    return len(tails)
+```
+
+### Problem 8: Integer Break
+```
+Break n into positive integers whose product is maximized.
+
+Input: n = 10
+Output: 36 (3+3+4)
+```
+
+**Solution O(n²)**
+```python
+def integer_break(n):
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    for i in range(2, n + 1):
+        for j in range(1, i):
+            dp[i] = max(dp[i], j * max(i - j, dp[i - j]))
+    return dp[n]
+
+print(integer_break(10))  # 36
+```
+
+### Problem 9: Perfect Squares
+```
+Fewest perfect squares summing to n.
+
+Input: n = 12
+Output: 3 (4+4+4)
+```
+
+**Solution O(n√n)**
+```python
+import math
+def num_squares(n):
+    dp = [float('inf')] * (n + 1)
+    dp[0] = 0
+    for i in range(1, n + 1):
+        j = 1
+        while j * j <= i:
+            dp[i] = min(dp[i], dp[i - j*j] + 1)
+            j += 1
+    return dp[n]
+
+print(num_squares(12))  # 3
+```
+
+### Problem 10: Best Time to Buy and Sell Stock II
+```
+Max profit with unlimited transactions.
+
+Input: prices = [7, 1, 5, 3, 6, 4]
+Output: 7
+```
+
+**Solution O(n) — greedy/DP**
+```python
+def max_profit(prices):
+    profit = 0
+    for i in range(1, len(prices)):
+        if prices[i] > prices[i - 1]:
+            profit += prices[i] - prices[i - 1]
+    return profit
+
+print(max_profit([7, 1, 5, 3, 6, 4]))  # 7
+```
+
 ---
 
-## Part 3: Interview Questions (30 minutes)
+## Part 3: Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Coin Change II — loop coins OUTER
+# coins outer => combinations; coins inner => permutations (wrong count)
+
+# ❌ Mistake 2: Partition equal subset — iterate target DOWNWARD
+# Upward causes reuse of same coin (unbounded instead of 0/1)
+
+# ❌ Mistake 3: Max product — must swap min/max on negative
+# Otherwise you lose the min (which becomes max when times negative)
+
+# ❌ Mistake 4: Decode ways — leading zero handling
+# s[i]=='0' means only 2-digit codes, and s[0]=='0' => 0 ways
+
+# ❌ Mistake 5: LIS O(n²) returns max(dp) not dp[-1]
+# Longest subseq can end anywhere
+
+# ❌ Mistake 6: Word break — s[j:i] slicing in loop is O(n); fine but use word_set
+```
+
+---
+
+## Part 4: Interview Questions (30 minutes)
 
 ### Q1: How to solve LIS?
-**Answer:** DP with O(n²): dp[i] = max(dp[j] + 1) for all j < i where nums[j] < nums[i].
+**Answer:** O(n²): dp[i] = max(dp[j]+1) for j<i where nums[j]<nums[i]. O(n log n) via patience sorting with binary search on tails.
 
 ### Q2: Word Break approach?
-**Answer:** DP where dp[i] = True if s[0:i] can be segmented.
+**Answer:** dp[i] = True if s[0:i] can be segmented; for each i, check every prefix split with word_set lookup.
 
 ### Q3: Decode Ways pattern?
-**Answer:** Similar to climbing stairs, consider 1-digit and 2-digit decoding.
+**Answer:** Climbing-stairs-like: dp[i] from dp[i-1] (1 digit) + dp[i-2] (2 digits 10-26).
 
 ### Q4: Maximum product vs maximum sum?
-**Answer:** Track both max and min because negative × negative = positive.
+**Answer:** Sum only needs max; product needs both max and min because negative × negative = positive.
 
 ### Q5: Partition Equal Subset Sum?
-**Answer:** Check if any subset sums to total/2 (0/1 Knapsack variant).
+**Answer:** 0/1 Knapsack variant: subset sum to total/2. Iterate target downward to avoid reuse.
+
+### Q6: Difference between coin change (minimum) and coin change II (count)?
+**Answer:** Min → exact min coins, inf for unreachable. Count → number of combinations, dp[0]=1, +=.
+
+### Q7: How to prove a coin system is canonical (greedy works)?
+**Answer:** Not generally. Use DP unless proven (US coins happen to be canonical; [1,3,4] is not).
+
+### Q8: What's the time complexity of 0/1 knapsack subset sum?
+**Answer:** O(n × sum). Space can be optimized to O(sum).
+
+### Q9: When would you prefer O(n log n) LIS over O(n²)?
+**Answer:** When n is large (10^5). The O(n log n) doesn't reconstruct the actual sequence, just length.
+
+### Q10: How do you track the actual elements in LIS (not just length)?
+**Answer:** Parent pointers / store predecessor index in dp; reconstruct by backtracking (for O(n²) version).
 
 ---
 
-## Part 4: Daily Practice (30 minutes)
+## Part 5: 20+ Practice Problems
 
-### Today's Problems
 ```
-1. Longest Increasing Subsequence (Medium) ✅
-2. Word Break (Medium) ✅
-3. Decode Ways (Medium) ✅
-4. Maximum Product Subarray (Medium) ✅
-5. Partition Equal Subset Sum (Medium) ✅
-```
+Medium:
+1. Longest increasing subsequence (LC 300)
+2. Word break (LC 139)
+3. Decode ways (LC 91)
+4. Maximum product subarray (LC 152)
+5. Partition equal subset sum (LC 416)
+6. Coin change II (LC 518)
+7. Integer break (LC 343)
+8. Perfect squares (LC 279)
+9. Best time to buy and sell stock II (LC 122)
+10. House robber (LC 198)
 
-### Tomorrow's Preview
-```
-Day 21: 2D DP Problems
-- Longest Common Subsequence
-- Edit Distance
-- Unique Paths
+Advanced Medium/Hard:
+11. Target sum (LC 494)
+12. Ones and zeroes (LC 474)
+13. Palindromic substrings (LC 647)
+14. Max sum of k-disjoint subarrays
+15. Jump game II (LC 45)
+16. Ugly number II (LC 264)
+17. Min cost to cut a stick (LC 1547)
+18. Predict the winner (LC 486)
 ```
 
 ---
@@ -216,12 +369,16 @@ Day 21: 2D DP Problems
 
 ```
 Today's Topics:
-- Advanced 1D DP problems
-- Pattern recognition
-- 5 problems solved
+- Advanced 1D DP patterns
+- LIS (O(n²) + O(n log n))
+- Word break, decode ways
+- Subset-sum knapsack
+- 10 problems solved
 
 Key Takeaways:
 - LIS: dp[i] = max(dp[j] + 1) for j < i
 - Word Break: dp[i] = True if segmented
 - Track both max and min for product
+- Coin combo: coins outer loop
+- 0/1 knapsack: iterate target downward
 ```
