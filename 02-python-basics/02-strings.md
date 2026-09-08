@@ -924,7 +924,7 @@ print("12³".isdigit())    # True
 print("12³".isdecimal())  # False
 ```
 
-## 11. Summary
+## 13. Summary
 
 | Method | Description | Example |
 |--------|-------------|---------|
@@ -937,6 +937,65 @@ print("12³".isdecimal())  # False
 | replace() | Replace substring | "hello".replace("l","L") → "heLLo" |
 | startswith() | Check start | "hello".startswith("he") → True |
 | endswith() | Check end | "hello".endswith("lo") → True |
+
+---
+
+## 14. Quick Reference Card
+
+```python
+# String creation
+s = "Hello"
+s = 'Hello'
+s = """Multi-line"""
+
+# Indexing and slicing
+s[0]     # First character
+s[-1]    # Last character
+s[0:3]   # First 3 characters
+s[::-1]  # Reversed
+
+# Common operations
+s.upper()       # Uppercase
+s.lower()       # Lowercase
+s.strip()       # Remove whitespace
+s.split(",")    # Split by delimiter
+",".join(list)  # Join list
+s.replace(a, b) # Replace a with b
+len(s)          # Length
+s in text       # Membership
+
+# Formatting
+f"Hello {name}"       # f-string
+"Hello {}".format(n)  # format()
+"%s %d" % (s, n)      # old style
+
+# Validation
+s.isalpha()   # Only letters
+s.isdigit()   # Only digits
+s.isalnum()   # Letters and digits
+s.isupper()   # All uppercase
+s.islower()   # All lowercase
+```
+
+---
+
+## 15. Time Complexity Cheat Sheet
+
+```
+Operation                     Time Complexity
+──────────────────────────────────────────────
+String indexing               O(1)
+String slicing                O(k) - k is slice length
+len(s)                        O(1)
+s in text                     O(n)
+s.count(sub)                  O(n)
+s.find(sub)                   O(n)
+s.replace(a, b)               O(n)
+s.split(" ")                  O(n)
+" ".join(list)                O(n)
+String == comparison          O(n)
+String concatenation (+)      O(n) per operation
+```
 
 ---
 

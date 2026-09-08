@@ -239,28 +239,220 @@ print(assistant.chat("Search for Python tutorials"))
 **Answer:**
 System that can perceive, reason, and act autonomously.
 
+**Key components:**
+- LLM (reasoning engine)
+- Tools (actions agent can take)
+- Memory (context/state)
+- Planning (decide next step)
+
 ### Q2: What is the ReAct pattern?
 **Answer:**
 Reasoning + Acting pattern for agent decision making.
 
+```
+Thought: I need to find information
+Action: Search web for "Python"
+Observation: Found 100 results
+Thought: I have the answer
+Final Answer: Python is ...
+```
+
 ### Q3: What is the difference between LangChain and LangGraph?
 **Answer:**
-- LangChain: Chain-based workflows
-- LangGraph: Graph-based workflows
+- LangChain: Chain-based workflows (sequential)
+- LangGraph: Graph-based workflows (branching, cycles, human-in-the-loop)
 
 ### Q4: How do you handle agent errors?
 **Answer:**
 - Retry with different approach
 - Use fallback tools
 - Log and continue
+- Monitor and alert
 
 ### Q5: What is human-in-the-loop?
 **Answer:**
 Allowing human oversight in agent decisions.
 
+**Types:**
+- Approval: Human must approve before tool execution
+- Review: Human reviews after execution
+- Interrupt: Agent pauses when uncertain
+
+### Q6: What are the different agent architectures?
+**Answer:**
+```
+1. Zero-shot ReAct: Single shot decisions
+2. Plan-and-Execute: Plan first, then execute
+3. ReWOO: Reasoning without observation (plan in advance)
+4. Multi-agent: Multiple agents collaborating
+5. Reflection agents: Self-critique and improve
+```
+
+### Q7: What is the difference between agent and RAG?
+**Answer:**
+- RAG: Retrieval + generation (single step)
+- Agent: Decide what to do (multi-step, uses tools)
+
+### Q8: How do you implement tool calling?
+**Answer:**
+1. Define function with description
+2. LLM decides which tool to use
+3. Parse function call
+4. Execute function
+5. Return result to LLM
+
+### Q9: What are the challenges with AI agents?
+**Answer:**
+- Hallucination
+- Error propagation
+- Cost (many LLM calls)
+- Security (tool misuse)
+- Lack of long-term memory
+
+### Q10: What is prompt injection in agents?
+**Answer:** Malicious instructions in user input that hijack the agent. Mitigate with input sanitization and tool permission controls.
+
+### Q11: How to evaluate an agent?
+**Answer:**
+- Task completion rate
+- Correctness of output
+- Number of steps taken (efficiency)
+- Cost per task
+- Failure modes analysis
+
+### Q12: What is the difference between tools and functions?
+**Answer:** In agent context, "tool" is an officially registered callable with metadata (description) that the agent can use; "function" is just a Python callable. Tools are agent-facing, functions are code-facing.
+
+### Q13: How to handle multi-turn agents?
+**Answer:**
+1. Conversation memory (buffer)
+2. State management (LangGraph)
+3. Thread/checkpoint persistence
+4. Message history truncation
+
+### Q14: What is agentic RAG?
+**Answer:** RAG where the agent decides when and what to retrieve. Can do multiple retrievals, different queries, decide whether to stop.
+
+### Q15: How to detect and prevent hallucination in agents?
+**Answer:**
+- Ground answers in retrieved context
+- Add confidence thresholds
+- Fact-check outputs
+- Use reflection/self-verification
+- Fine-tune on trusted data
+
 ---
 
-## 9. Summary
+## 9. Advanced Agent Patterns
+
+### 1. Reflection Agent
+```python
+from langchain.chat_models import ChatOpenAI
+
+class ReflectionAgent:
+    def __init__(self, llm):
+        self.llm = llm
+    
+    def generate(self, task):
+        # Initial generation
+        answer = self.llm.invoke(f"Answer: {task}")
+        
+        # Critique
+        critique = self.llm.invoke(
+            f"Critique this answer: {answer.content}"
+        )
+        
+        # Improve based on critique
+        improved = self.llm.invoke(
+            f"Improve: {task}\nOriginal: {answer.content}\nCritique: {critique.content}"
+        )
+        
+        return improved.content
+
+agent = ReflectionAgent(ChatOpenAI())
+result = agent.generate("Explain RAG in simple terms")
+```
+
+### 2. Multi-Agent System
+```python
+from langchain.agents import AgentExecutor, create_openai_tools_agent
+
+class MultiAgentSystem:
+    def __init__(self):
+        self.researcher = self.create_agent("You are a researcher")
+        self.writer = self.create_agent("You are a tech writer")
+        self.critic = self.create_agent("You are a strict reviewer")
+    
+    def create_agent(self, system_prompt):
+        return AgentExecutor.from_agent_and_tools(
+            agent=create_openai_tools_agent(self.llm, self.tools),
+            tools=self.tools,
+            verbose=True
+        )
+    
+    def run(self, topic):
+        research = self.researcher.invoke({"input": f"Research: {topic}"})
+        draft = self.writer.invoke({"input": f"Write about: {research['output']}"})
+        review = self.critic.invoke({"input": f"Review: {draft['output']}"})
+        return {"research": research, "draft": draft, "review": review}
+```
+
+### 3. Plan-and-Execute Agent
+```python
+class PlanExecuteAgent:
+    def __init__(self, planner, executor):
+        self.planner = planner
+        self.executor = executor
+    
+    def run(self, task):
+        # 1. Plan
+        plan = self.planner.invoke(f"Create a plan for: {task}")
+        
+        # 2. Execute each step
+        results = []
+        for step in plan.steps:
+            result = self.executor.invoke(f"Execute step: {step}")
+            results.append(result)
+        
+        # 3. Synthesize
+        final = self.planner.invoke(
+            f"Combine these results: {results}\nTask: {task}"
+        )
+        return final
+```
+
+---
+
+## 10. Cheat Sheet
+
+```python
+# Minimal agent setup
+from langchain.agents import initialize_agent, Tool
+from langchain.llms import OpenAI
+
+# 1. Define tools
+tools = [
+    Tool(
+        name="Search",
+        func=lambda q: f"Results for {q}",
+        description="Search for information"
+    )
+]
+
+# 2. Create agent
+agent = initialize_agent(
+    tools,
+    OpenAI(temperature=0),
+    agent="zero-shot-react-description"
+)
+
+# 3. Run
+result = agent.run("Your query")
+```
+
+---
+
+## 11. Summary
 
 | Component | Description |
 |-----------|-------------|
@@ -269,6 +461,9 @@ Allowing human oversight in agent decisions.
 | Memory | Conversation history |
 | LangGraph | Graph-based agent framework |
 | Human-in-the-loop | Human oversight |
+| ReAct | Reasoning + Acting |
+| Multi-agent | Multiple agents collaborating |
+| Reflection | Self-critique and improve |
 
 ---
 
