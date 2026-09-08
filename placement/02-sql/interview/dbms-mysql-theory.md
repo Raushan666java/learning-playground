@@ -131,3 +131,233 @@ FROM employees
 GROUP BY department_id
 HAVING COUNT(*) > 5;
 ```
+
+## Q26. Row-level vs Table-level locking?
+
+InnoDB uses **row-level locking** — only the specific rows being modified are locked, so concurrent transactions on different rows proceed in parallel (better concurrency for OLTP). MyISAM uses **table-level locking** — the whole table is locked during a write, blocking all other writers. There are also **gap locks** and **next-key locks** used under `REPEATABLE READ` to prevent phantoms.
+
+## Q27. What are the different types of keys/constraints?
+
+- **PRIMARY KEY** — unique, not null, one per table.
+- **FOREIGN KEY** — references another table's PK, enforces referential integrity.
+- **UNIQUE** — all values distinct (allows NULLs).
+- **INDEX** — speeds lookups.
+- **DEFAULT** — default value if none supplied.
+- **NOT NULL** — rejects NULL.
+- **CHECK** — validates a condition (enforced from MySQL 8.0.16+).
+
+## Q28. What is a JOIN vs a subquery — when to use which?
+
+Both combine/filter across tables. **JOINs** usually perform better and are more readable for fetching columns from multiple tables. **Subqueries** are cleaner for computing an aggregate once and comparing against it (`WHERE salary > (SELECT AVG(salary) ...)`). Correlated subqueries (reference outer row) can be slow — prefer JOIN or a derived table where possible.
+
+## Q29. What is a window function? Give examples.
+
+A window function computes a value across a set of rows related to the current row **without collapsing them into one** (unlike GROUP BY). Key functions: `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()`, `LAG()`, `LEAD()`, `SUM() OVER (...)`.
+
+```sql
+-- Rank employees by salary within each department
+SELECT name, department_id, salary,
+       RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rnk
+FROM employees;
+
+-- Running total per department
+SELECT department_id, salary,
+       SUM(salary) OVER (PARTITION BY department_id ORDER BY hire_date) AS running_total
+FROM employees;
+```
+
+## Q30. How do you paginate large result sets efficiently?
+
+Old way: `LIMIT offset, size` — the DB must scan and discard `offset` rows, slow for deep pages. Better for large offsets: **keyset/seek pagination** using a stable unique column with an index.
+
+```sql
+-- Offset (slow on deep pages)
+SELECT * FROM orders ORDER BY id LIMIT 100000, 20;
+
+-- Keyset pagination (fast, uses index on id)
+SELECT * FROM orders WHERE id > last_seen_id ORDER BY id LIMIT 20;
+```
+
+## Q31. What is a connection pool and why is it important?
+
+Opening a DB connection is expensive (handshake, auth, memory). A **connection pool** reuses a fixed set of open connections across requests. Frameworks do this by default (e.g., Laravel's connection pool / server connection reuse, PostgreSQL PgBouncer, MySQL ProxySQL). Prevents connection exhaustion under concurrent load.
+
+## Q32. How do you back up a MySQL database and why does replication matter?
+
+- **Logical dump:** `mysqldump -u user -p db > db.sql` — portable, but slow for large DBs.
+- **Physical backup:** copy raw data files (fast restore).
+- **Binary log / PITR:** point-in-time recovery to any moment.
+- **Replication** (primary → replica): keeps a live copy for reads and failover; `async` by default, `semi-sync`/`group replication` for stronger guarantees.
+
+## Q33. What is sharding vs partitioning?
+
+**Partitioning** splits a table's rows across storage within the same database instance (one logical table, multiple partitions — often by date or hash). **Sharding** distributes data across multiple database *servers/instances* (each shard holds a subset of rows) for horizontal scale. Sharding adds complexity: cross-shard joins/queries are hard, and you must pick the shard key carefully to avoid hot spots.
+
+## Q34. What is a B-Tree index and why does MySQL use it?
+
+A **B-Tree** is a balanced multi-way search tree that keeps data sorted and supports O(log n) lookups, range scans, and ordered traversal. It's disk-friendly because nodes are sized to fill disk pages (fewer disk I/Os). MySQL's default InnoDB indexes are B-Trees. (Memory tables/analytics may use hash indexes, which are O(1) but can't do range scans.)
+
+## Q35. What is the difference between `INNER JOIN` and `EXISTS`?
+
+Both can filter, but they behave differently if there are duplicates. `INNER JOIN` can produce duplicate rows if the joined table has multiple matches. `EXISTS` stops at the first match and never returns duplicates from the subquery side — often faster when you only need to test existence.
+
+```sql
+-- INNER JOIN (may duplicate)
+SELECT e.* FROM employees e JOIN departments d ON e.dept_id = d.id WHERE d.active = 1;
+
+-- EXISTS (no duplicates, usually faster for membership tests)
+SELECT e.* FROM employees e
+WHERE EXISTS (SELECT 1 FROM departments d WHERE d.id = e.dept_id AND d.active = 1);
+```
+
+## Q36. How do you handle race conditions / lost updates in a transaction?
+
+Use **locking reads** or increment in a single atomic statement.
+
+```sql
+-- Lost update: read-modify-write in two transactions can overwrite each other
+-- Fix 1: atomic update
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;
+
+-- Fix 2: pessimistic lock (locking read)
+SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;
+-- then update, within the same transaction
+```
+
+## Q37. What is the difference between `CHAR`, `VARCHAR`, `TEXT`?
+
+`CHAR(n)` — fixed length, padded, fastest for fixed-size codes.
+`VARCHAR(n)` — variable length up to n, +1-2 bytes length prefix, best for most text.
+`TEXT` — variable up to 64KB, stored off-row in InnoDB (slower for in-row ops), can't have a default in some versions, no full index prefix by default.
+
+## Q38. What is `EXPLAIN` telling you?
+
+`EXPLAIN <query>` shows the execution plan without running it:
+- **type** — access method: `const` / `ref` (great, uses index) → `range` (good) → `ALL` (full scan, bad).
+- **key** — which index was used (`NULL` = none).
+- **rows** — estimated rows scanned (lower is better).
+- **Extra**: `Using index` (covering, great), `Using filesort` (needs sorting), `Using temporary` (creates temp table — often a red flag in GROUP BY).
+
+Use `EXPLAIN ANALYZE` (MySQL 8.0.18+) for actual time/cost.
+
+## Q39. What are the differences between SQL vs NoSQL, and when would you pick each?
+
+**SQL:** schema/ACID, joins, strong consistency — great for transactions, relational data (orders, users, financials).
+**NoSQL:** flexible schema, horizontal scale, eventual consistency — great for high-volume, rapidly-changing or non-relational data (feeds, session stores, telemetry, graphs).
+Examples: key-value (Redis), document (MongoDB), wide-column (Cassandra), graph (Neo4j). Polyglot persistence = using the right store per workload.
+
+## Q40. What does `GROUP BY` do internally and how can it be slow?
+
+`GROUP BY` groups rows by the key and applies aggregates. If no index supports the group key, MySQL may create a **temporary table** + **filesort** (slow). A covering/matching index on the GROUP BY column avoids this. Also beware grouping on non-sargable expressions.
+
+## Q41. CTEs vs subqueries — what's the difference?
+
+A **CTE** (`WITH name AS (SELECT ...)`) gives a subquery a name and purpose; it can be referenced again, supports recursion, and improves readability. It's logically similar to a derived table/subquery but cleaner for multi-step logic.
+
+```sql
+WITH high_salary AS (
+    SELECT department_id, AVG(salary) AS avg_sal
+    FROM employees GROUP BY department_id
+)
+SELECT * FROM high_salary WHERE avg_sal > 80000;
+```
+
+## Q42. What are transactions used for in an application (spread of consistency)?
+
+Transactions group multiple statements so they succeed or fail together — e.g., transferring money (debit + credit), creating an order (order + order_items + inventory decrement). Wrap in `BEGIN ... COMMIT/ROLLBACK`. In Django/Laravel use `transaction()` / `DB::transaction()`.
+
+```sql
+START TRANSACTION;
+UPDATE accounts SET balance = balance - 500 WHERE id = 1;
+UPDATE accounts SET balance = balance + 500 WHERE id = 2;
+COMMIT;  -- or ROLLBACK if either fails
+```
+
+---
+
+## Common Mistakes to Avoid (SQL interviews + work)
+
+```sql
+-- ❌ Mistake 1: Using GROUP BY without aggregating the other selected columns
+SELECT name, department_id, COUNT(*) FROM employees GROUP BY department_id;
+-- name is not in GROUP BY and not aggregated → error / wrong in ONLY_FULL_GROUP_BY
+
+-- ❌ Mistake 2: Applying functions to indexed columns kills the index
+WHERE YEAR(hire_date) = 2024        -- ❌ no index use
+WHERE hire_date >= '2024-01-01' AND hire_date < '2025-01-01'  -- ✅
+
+-- ❌ Mistake 3: Leading wildcard LIKE
+WHERE name LIKE '%abc'              -- ❌ can't use index
+WHERE name LIKE 'abc%'              -- ✅ prefix can use index
+
+-- ❌ Mistake 4: Using WHERE on the result of an aggregate (should be HAVING)
+-- ❌ WHERE COUNT(*) > 5   →  ✅ HAVING COUNT(*) > 5
+
+-- ❌ Mistake 5: Deep LIMIT offsets instead of keyset pagination
+-- ❌ LIMIT 1000000, 20   →  ✅ WHERE id > cursor LIMIT 20
+
+-- ❌ Mistake 6: String concatenating user input (SQL injection)
+-- ❌ f"SELECT * FROM users WHERE name = '{user_input}'"  →  use parameterized queries
+
+-- ❌ Mistake 7: N+1 — querying per row in a loop instead of JOIN / IN (…)
+```
+
+---
+
+## SQL Query Patterns Cheat-Sheet
+
+```sql
+-- Top-N per group
+SELECT * FROM (
+  SELECT e.*, ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY salary DESC) rn
+  FROM employees e
+) t WHERE rn <= 3;
+
+-- Second highest salary
+SELECT MAX(salary) FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+
+-- Rows with no match (LEFT JOIN ... IS NULL)
+SELECT c.id FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL;
+
+-- Find duplicates
+SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1;
+
+-- Eliminate duplicates in a table
+DELETE u1 FROM users u1 JOIN users u2
+  ON u1.email = u2.email AND u1.id > u2.id;
+
+-- Date-range filter that uses an index
+WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY);
+```
+
+---
+
+## Chapter Quiz (5 MCQ)
+
+1. Which operation removes all rows and resets auto-increment, but keeps the table?
+   a) DELETE  b) TRUNCATE  c) DROP  d) ALTER
+   **Answer: b**
+
+2. A table has how many PRIMARY KEYs?
+   a) 0  b) 1  c) many  d) unlimited
+   **Answer: b**
+
+3. `HAVING` filters:
+   a) rows before GROUP BY  b) groups after aggregation  c) columns  d) indexes
+   **Answer: b**
+
+4. Which index type does InnoDB store the primary data in?
+   a) hash  b) B-Tree (clustered)  c) bitmap  d) full-text
+   **Answer: b**
+
+5. `WHERE name LIKE '%abc'` fails to use an index because of:
+   a) the equals sign  b) the leading wildcard `%`  c) lowercase  d) the column name
+   **Answer: b**
+
+---
+
+## Next
+Continue to the other interview books for core CS — see `00-core-cs/books/` (Networks, OS) for the companion theory Q&A sets, and `02-sql/interview/qa.md` for the general question bank that links back to these topics.
