@@ -307,43 +307,94 @@ def ladder_length(beginWord, endWord, wordList):
 
 ---
 
-## Part 4: Interview Questions (30 minutes)
+## Part 4: Common Mistakes to Avoid
 
-### Q1: What is topological sort?
-**Answer:** Linear ordering of vertices in DAG where edges go from earlier to later.
+```python
+# ❌ Mistake 1: Dijkstra doesn't work with negative weights
+# Negative edge → use Bellman-Ford or SPFA
 
-### Q2: When to use Dijkstra?
-**Answer:** Shortest path in weighted graph with non-negative weights.
+# ❌ Mistake 2: Forgetting adjacency is weighted — graph stores (node, weight) tuples
+# Unpack: for neighbor, weight in graph[current_node]
 
-### Q3: When to use Bellman-Ford?
-**Answer:** Shortest path with negative weights, detect negative cycles.
+# ❌ Mistake 3: Topological sort must detect cycle
+# Return [] if len(result) != numCourses (cycle exists)
 
-### Q4: How to find cheapest flight with k stops?
-**Answer:** Modified Dijkstra with stops constraint.
+# ❌ Mistake 4: Bellman-Ford — relax n-1 times, then check negative cycles
+# Relaxing n times is wrong; order of 1-based vs 0-based nodes trips people
 
-### Q5: What is word ladder?
-**Answer:** Shortest path problem where words differ by one letter.
+# ❌ Mistake 5: Word ladder building all 26 letters × positions is fine
+# BUT use a set for wordList for O(1) lookups
+
+# ❌ Mistake 6: Alien dictionary — handle words where one is prefix (invalid)
+# e.g. ["ab","a"] is impossible — must detect and return ""
+```
 
 ---
 
-## Part 5: Daily Practice (30 minutes)
+## Part 5: Interview Questions (30 minutes)
 
-### Today's Problems
-```
-1. Course Schedule II (Medium) ✅
-2. Network Delay Time (Medium) ✅
-3. Cheapest Flights Within K Stops (Medium) ✅
-4. Alien Dictionary (Hard) ✅
-5. Word Ladder (Hard) ✅
-```
+### Q1: What is topological sort?
+**Answer:** Linear ordering of vertices in a DAG where all edges point from earlier to later. Only exists for DAGs.
 
-### Tomorrow's Preview
+### Q2: When to use Dijkstra?
+**Answer:** Shortest path in weighted graph with **non-negative** weights. O((V+E) log V) with heap.
+
+### Q3: When to use Bellman-Ford?
+**Answer:** Shortest path with **negative** weights and to detect negative cycles. O(V×E).
+
+### Q4: How to find cheapest flight with k stops?
+**Answer:** Modified Dijkstra (Bellman-Ford style) that tracks remaining stops; prune states exceeding k stops.
+
+### Q5: What is word ladder?
+**Answer:** Shortest transformation sequence (unweighted) — BFS where nodes are words, edges connect words differing by one letter.
+
+### Q6: Difference between Dijkstra and BFS shortest path?
+**Answer:** BFS works on unweighted graphs (all edges weight 1). Dijkstra generalizes to weighted graphs using a priority queue.
+
+### Q7: How do you detect a negative cycle with Bellman-Ford?
+**Answer:** After V-1 relaxations, if any edge can still be relaxed, a negative cycle exists.
+
+### Q8: When should you prefer Kahn's (BFS) topo sort vs DFS topo sort?
+**Answer:** Both O(V+E). Kahn's is iterative (no stack overflow, gives cycle detection via count). DFS uses recursion plus a "visiting state."
+
+### Q9: Complexities of the algorithms you've learned?
+**Answer:** Topo: O(V+E). Dijkstra: O((V+E) log V). Bellman-Ford: O(V×E). Word ladder: O(V × word_length × 26).
+
+### Q10: Explain how you'd model a real dependency graph (e.g., build system or package manager).
+**Answer:** Each package/task is a node, edges are dependencies, direction from dependency to dependent. Topological sort gives a valid build order; a cycle indicates circular dependency.
+
+---
+
+## Part 6: 20+ Practice Problems
+
 ```
-Day 17: Graph Advanced
-- Minimum spanning tree
-- Union Find
-- Bipartite graph
-- Clone graph
+Topological Sort:
+1. Course schedule (LC 207)
+2. Course schedule II (LC 210)
+3. Alien dictionary (LC 269)
+4. Minimum height trees (LC 310)
+5. Sequence reconstruction (LC 444)
+
+Shortest Path:
+6. Network delay time (LC 743)
+7. Cheapest flights within k stops (LC 787)
+8. Path with maximum probability (LC 1514)
+9. Number of ways to arrive at destination (LC 1976)
+10. Network/word ladder (LC 127)
+
+Union-Find / Spanning:
+11. Number of connected components (LC 323)
+12. Redundant connection (LC 684)
+13. Graph valid tree (LC 261)
+14. Accounts merge (LC 721)
+15. Number of provinces (LC 547)
+
+Graph Advanced:
+16. Longest increasing path in matrix (LC 329)
+17. Critical connections (LC 1192)
+18. Swim in rising water (LC 778)
+19. Mincost to connect all points (LC 1584)
+20. Reconstruct itinerary (LC 332)
 ```
 
 ---
@@ -352,13 +403,16 @@ Day 17: Graph Advanced
 
 ```
 Today's Topics:
-- Topological Sort
+- Topological Sort (Kahn's + DFS)
 - Dijkstra's Algorithm
 - Bellman-Ford Algorithm
+- Word ladder BFS
 - 5 problems solved
 
 Key Takeaways:
 - Use topological sort for scheduling
-- Use Dijkstra for shortest path
+- Use Dijkstra for non-negative shortest path
 - Use Bellman-Ford for negative weights
+- Detect cycles: topo count mismatch, negative-cycle check
+- BFS for unweighted shortest path
 ```
