@@ -246,47 +246,273 @@ def find_middle(head):
 # 1 → 2 → 3 → 4 → 5, middle is 3
 ```
 
+### Problem 6: Delete Node in a Linked List
+```
+Delete a node given only access to that node.
+
+Input: node = 5 (from 4→5→1→9)
+Output: 4→1→9
+```
+
+**Solution O(1)**
+```python
+def delete_node(node):
+    node.data = node.next.data
+    node.next = node.next.next
+```
+
+### Problem 7: Palindrome Linked List
+```
+Check if a linked list is a palindrome.
+
+Input: 1 → 2 → 2 → 1
+Output: True
+```
+
+**Solution O(n), slow-fast + reverse**
+```python
+def is_palindrome(head):
+    slow = fast = head
+    # find middle
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    # reverse second half
+    prev = None
+    while slow:
+        nxt = slow.next
+        slow.next = prev
+        prev = slow
+        slow = nxt
+    # compare
+    left, right = head, prev
+    while right:
+        if left.data != right.data:
+            return False
+        left = left.next
+        right = right.next
+    return True
+```
+
+### Problem 8: Remove Duplicates from Sorted List
+```
+Remove duplicates keeping one copy.
+
+Input: 1 → 1 → 2 → 3 → 3
+Output: 1 → 2 → 3
+```
+
+**Solution O(n)**
+```python
+def delete_duplicates(head):
+    current = head
+    while current and current.next:
+        if current.data == current.next.data:
+            current.next = current.next.next
+        else:
+            current = current.next
+    return head
+```
+
+### Problem 9: Intersection of Two Linked Lists
+```
+Find the node where two lists intersect.
+
+Input: common = 8 → 4 → 5; A = 4→1→8..., B = 5→6→1→8...
+Output: node 8
+```
+
+**Solution O(n+m), two-pointer**
+```python
+def get_intersection_node(headA, headB):
+    if not headA or not headB:
+        return None
+    a, b = headA, headB
+    while a != b:
+        a = a.next if a else headB
+        b = b.next if b else headA
+    return a
+```
+
+### Problem 10: Rotate List
+```
+Rotate list to the right by k places.
+
+Input: 1 → 2 → 3 → 4 → 5, k = 2
+Output: 4 → 5 → 1 → 2 → 3
+```
+
+**Solution O(n)**
+```python
+def rotate_right(head, k):
+    if not head or not head.next:
+        return head
+    length, tail = 1, head
+    while tail.next:
+        tail = tail.next
+        length += 1
+    k %= length
+    if k == 0:
+        return head
+    # make it circular
+    tail.next = head
+    for _ in range(length - k):
+        tail = tail.next
+    new_head = tail.next
+    tail.next = None
+    return new_head
+```
+
 ---
 
-## Part 4: Interview Questions (30 minutes)
+## Part 4: Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Losing reference to next node when reversing
+current.next = prev  # before this, save next_node!
+# ✅ Always save next = current.next before breaking the link
+
+# ❌ Mistake 2: Not handling empty list / single node
+# Always check if head is None
+
+# ❌ Mistake 3: Off-by-one in remove_nth_from_end
+# Use a dummy node to avoid removing head edge case
+
+# ❌ Mistake 4: Modifying list recursively → recursion depth (cycle!)
+# Iterative is safer for linked lists
+
+# ❌ Mistake 5: Forgetting data type in Node comparison
+# Use .data not == on nodes (unless __eq__ defined)
+
+# ❌ Mistake 6: Infinite loop in cycle detection without fast.next check
+while fast and fast.next:  # always guard fast.next
+```
+
+---
+
+## Part 5: Template Cheat Sheet
+
+```python
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+# Iterate
+def traverse(head):
+    cur = head
+    while cur:
+        process(cur)
+        cur = cur.next
+
+# Reverse in-place
+def reverse(head):
+    prev, cur = None, head
+    while cur:
+        nxt = cur.next
+        cur.next = prev
+        prev, cur = cur, nxt
+    return prev
+
+# Slow/fast (middle, cycle)
+def slow_fast(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    return slow  # middle
+
+# Dummy node (handles head removal cleanly)
+def with_dummy(head):
+    dummy = Node(0)
+    dummy.next = head
+    prev = dummy
+    # ... mutate prev.next ...
+    return dummy.next
+
+# Two-list merge
+def merge(a, b):
+    dummy = Node(0)
+    cur = dummy
+    while a and b:
+        if a.data < b.data:
+            cur.next = a; a = a.next
+        else:
+            cur.next = b; b = b.next
+        cur = cur.next
+    cur.next = a or b
+    return dummy.next
+```
+
+---
+
+## Part 6: Interview Questions (30 minutes)
 
 ### Q1: What is a linked list?
-**Answer:** Data structure where elements are stored in nodes, each pointing to the next node.
+**Answer:** Data structure where elements are stored in nodes, each pointing to the next node. Non-contiguous memory.
 
 ### Q2: Array vs Linked List?
 **Answer:**
-- Array: Fast access, slow insert/delete
-- Linked List: Slow access, fast insert/delete
+- Array: Fast access O(1), slow insert/delete O(n), contiguous
+- Linked List: Slow access O(n), fast insert/delete O(1) at known position, non-contiguous
 
 ### Q3: How to reverse a linked list?
-**Answer:** Use three pointers: prev, current, next.
+**Answer:** Three pointers: prev, current, next. Save next before redirecting current.next to prev.
 
 ### Q4: How to detect cycle?
-**Answer:** Floyd's cycle detection (slow and fast pointers).
+**Answer:** Floyd's cycle detection (slow and fast pointers). If they meet, there's a cycle.
 
 ### Q5: How to find middle element?
-**Answer:** Use slow and fast pointer technique.
+**Answer:** Slow/fast pointer — fast moves twice as fast; when fast reaches end, slow is at middle.
+
+### Q6: Why use a dummy node?
+**Answer:** Simplifies edge cases where the head itself gets removed or modified; returns `dummy.next` as the new head.
+
+### Q7: What's the time and space complexity of detecting a cycle?
+**Answer:** O(n) time, O(1) space (tortoise and hare). A hash-set approach is O(n) time O(n) space.
+
+### Q8: How to find the start of a cycle?
+**Answer:** After slow/fast meet, reset one to head, move both one step at a time; they meet at cycle start.
+
+### Q9: How do you check if two lists intersect?
+**Answer:** Two-pointer: advance both, switch to the other list's head when hitting None; they meet at intersection.
+
+### Q10: Iterative vs recursive approaches to linked list?
+**Answer:** Iterative uses O(1) space, avoids stack overflow. Recursive is cleaner for some problems but O(n) stack space — risky for large/cyclic lists.
+
+### Q11: What is a doubly linked list advantage?
+**Answer:** Can traverse both directions; delete a node O(1) without needing previous pointer. Used in LRU cache.
 
 ---
 
-## Part 5: Daily Practice (30 minutes)
+## Part 7: 20+ Practice Problems
 
-### Today's Problems
 ```
-1. Reverse Linked List (Easy) ✅
-2. Merge Two Sorted Lists (Easy) ✅
-3. Linked List Cycle (Easy) ✅
-4. Remove Nth Node From End (Medium) ✅
-5. Find Middle of Linked List (Easy) ✅
-```
+Easy:
+1. Reverse linked list (LC 206)
+2. Merge two sorted lists (LC 21)
+3. Linked list cycle (LC 141)
+4. Middle of linked list (LC 876)
+5. Delete node in linked list (LC 237)
+6. Remove duplicates from sorted list (LC 83)
+7. Intersection of two linked lists (LC 160)
 
-### Tomorrow's Preview
-```
-Day 9: Linked List Advanced
-- Add two numbers
-- Copy list with random pointer
-- LRU Cache
-- Merge k sorted lists
+Medium:
+8. Remove nth node from end (LC 19)
+9. Palindrome linked list (LC 234)
+10. Add two numbers (LC 2)
+11. Rotate list (LC 61)
+12. Odd even linked list (LC 328)
+13. Swap nodes in pairs (LC 24)
+14. Sort list (LC 148)
+15. Copy list with random pointer (LC 138)
+
+Hard:
+16. Reverse nodes in k-group (LC 25)
+17. Merge k sorted lists (LC 23)
+18. LRU cache (LC 146)
+19. Flip binary tree to match (LC 971)
+20. Split linked list in parts (LC 725)
 ```
 
 ---
@@ -297,10 +523,12 @@ Day 9: Linked List Advanced
 Today's Topics:
 - Linked list basics
 - Singly linked list operations
-- 5 problems solved
+- 10 problems solved
+- Common mistakes + templates
 
 Key Takeaways:
 - Use two pointers for cycle detection
 - Use dummy node for edge cases
+- Save next before redirecting pointers
 - Practice pointer manipulation
 ```

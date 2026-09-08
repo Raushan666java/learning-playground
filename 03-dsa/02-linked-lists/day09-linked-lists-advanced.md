@@ -228,45 +228,191 @@ def reorder_list(head):
         second = next_second
 ```
 
+### Problem 6: Sort List (Merge Sort)
+```
+Sort linked list in O(n log n) time, O(1) space.
+
+Input: 4 → 2 → 1 → 3
+Output: 1 → 2 → 3 → 4
+```
+
+**Solution O(n log n)**
+```python
+def sort_list(head):
+    if not head or not head.next:
+        return head
+    # split at middle
+    slow = fast = head
+    prev = None
+    while fast and fast.next:
+        prev = slow
+        slow = slow.next
+        fast = fast.next.next
+    prev.next = None
+    # recursively sort halves
+    left = sort_list(head)
+    right = sort_list(slow)
+    # merge
+    return merge_two_lists(left, right)
+
+def merge_two_lists(l1, l2):
+    dummy = Node(0)
+    cur = dummy
+    while l1 and l2:
+        if l1.data < l2.data:
+            cur.next = l1; l1 = l1.next
+        else:
+            cur.next = l2; l2 = l2.next
+        cur = cur.next
+    cur.next = l1 or l2
+    return dummy.next
+```
+
+### Problem 7: Reverse Nodes in k-Group
+```
+Reverse nodes in groups of k.
+
+Input: 1 → 2 → 3 → 4 → 5, k = 2
+Output: 2 → 1 → 4 → 3 → 5
+```
+
+**Solution O(n)**
+```python
+def reverse_k_group(head, k):
+    dummy = Node(0)
+    dummy.next = head
+    prev = dummy
+    
+    while True:
+        kth = prev
+        for _ in range(k):
+            if not kth.next:
+                return dummy.next
+            kth = kth.next
+        # reverse from prev.next to kth
+        group_start = prev.next
+        nxt = kth.next
+        # reverse within group
+        cur = group_start
+        prev_ = nxt
+        while cur != nxt:
+            tmp = cur.next
+            cur.next = prev_
+            prev_ = cur
+            cur = tmp
+        prev.next = kth
+        prev = group_start
+```
+
+### Problem 8: Odd Even Linked List
+```
+Group odd-indexed nodes then even-indexed.
+
+Input: 1 → 2 → 3 → 4 → 5
+Output: 1 → 3 → 5 → 2 → 4
+```
+
+**Solution O(n)**
+```python
+def odd_even_list(head):
+    if not head:
+        return head
+    odd, even = head, head.next
+    even_head = even
+    while even and even.next:
+        odd.next = even.next
+        odd = odd.next
+        even.next = odd.next
+        even = even.next
+    odd.next = even_head
+    return head
+```
+
 ---
 
-## Part 3: Interview Questions (30 minutes)
+## Part 3: Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Not handling carry=1 at end of add_two_numbers
+while l1 or l2 or carry:  # include carry in loop condition!
+
+# ❌ Mistake 2: Recursion depth on large lists
+# Sort/merge with recursion may overflow for 10^5 nodes
+
+# ❌ Mistake 3: In LRU cache forgetting to move_to_end on get
+# get() must refresh recency, otherwise it's just a FIFO cache
+
+# ❌ Mistake 4: In-place modifications without saving next pointers
+# Always save the next node before reassigning .next
+
+# ❌ Mistake 5: heap push with only value (collision)
+# Also push index so tie-breaking is stable:
+heapq.heappush(heap, (node.data, i, node))
+
+# ❌ Mistake 6: Returning head when head may have changed
+# Use dummy node and return dummy.next
+```
+
+---
+
+## Part 4: Interview Questions (30 minutes)
 
 ### Q1: How to add two numbers as linked lists?
-**Answer:** Iterate both lists, add digits with carry.
+**Answer:** Iterate both lists, add digits with carry; loop while either list exists or carry remains.
 
 ### Q2: How to copy list with random pointer?
-**Answer:** Use hash map to map old nodes to new nodes.
+**Answer:** Two-pass with hash map: first pass map old→new nodes, second pass wire next and random. O(n) time and space. Space-optimized: interleave new nodes between originals.
 
 ### Q3: What is LRU Cache?
-**Answer:** Least Recently Used cache with O(1) operations using OrderedDict.
+**Answer:** Least Recently Used cache with O(1) get/put. Implemented with a hash map + doubly linked list (or OrderedDict in Python). Accessed keys move to the most-recent end; eviction removes least-recent.
 
 ### Q4: How to merge k sorted lists?
-**Answer:** Use min-heap to efficiently merge.
+**Answer:** Min-heap (O(n log k)) of list heads, pop min, push its next. Alternative: divide-and-conquer pairwise merge.
 
 ### Q5: How to reorder list?
-**Answer:** Find middle, reverse second half, merge alternately.
+**Answer:** Find middle (slow/fast), reverse second half, merge alternately.
+
+### Q6: Why is sorting a linked list O(n log n) but not O(n log n) with random access?
+**Answer:** Merge sort works well on lists (no random access needed). Quicksort is poor without indexing. Heapsort can't easily build a heap.
+
+### Q7: What's the difference between singly and doubly linked LRU?
+**Answer:** Doubly linked allows O(1) removal of a node given just the node (needs prev). Singly requires reaching the previous node, adding complexity.
+
+### Q8: How do you reverse nodes in k-group in O(1) space?
+**Answer:** Iterate group by group; for each group, find the kth node, reverse the segment, and reconnect, keeping a `prev` pointer.
+
+### Q9: Time complexity of merge k sorted lists with heap?
+**Answer:** O(n log k) where n = total nodes, k = number of lists — heap operations are O(log k).
+
+### Q10: When would you prefer a linked list over an array in production?
+**Answer:** Frequent insertions/deletions at known positions, implementing queues/undolog, LRU caches, where O(1) insert/delete outweighs poor random access.
 
 ---
 
-## Part 4: Daily Practice (30 minutes)
+## Part 5: 20+ Practice Problems
 
-### Today's Problems
 ```
-1. Add Two Numbers (Medium) ✅
-2. Copy List with Random Pointer (Medium) ✅
-3. LRU Cache (Medium) ✅
-4. Merge k Sorted Lists (Hard) ✅
-5. Reorder List (Medium) ✅
-```
-
-### Tomorrow's Preview
-```
-Day 10: Stacks & Queues Basics
-- Stack operations
-- Queue operations
-- Valid parentheses
-- Min stack
+Advanced Linked List Problems:
+1. Add two numbers (LC 2)
+2. Add two numbers II (LC 445)
+3. Copy list with random pointer (LC 138)
+4. LRU cache (LC 146)
+5. Merge k sorted lists (LC 23)
+6. Reorder list (LC 143)
+7. Sort list (LC 148)
+8. Reverse nodes in k-group (LC 25)
+9. Odd even linked list (LC 328)
+10. Swap nodes in pairs (LC 24)
+11. Remove zero sum consecutive nodes (LC 1171)
+12. Split linked list in parts (LC 725)
+13. Next greater node in linked list (LC 1019)
+14. Flatten a multilevel doubly linked list (LC 430)
+15. Insertion sort list (LC 147)
+16. Design a doubly-linked list
+17. Merge sort on list (LC 148)
+18. Partition list (LC 86)
+19. Convert sorted list to BST (LC 109)
+20. Linked list cycle II (LC 142)
 ```
 
 ---
@@ -276,11 +422,14 @@ Day 10: Stacks & Queues Basics
 ```
 Today's Topics:
 - Advanced linked list problems
-- Dummy node, two pointers, recursion
-- 5 problems solved
+- Dummy node, two pointers, recursion, heap
+- 8 problems solved
+- Common mistakes + templates
 
 Key Takeaways:
 - Use dummy node for edge cases
 - Use hash map for random pointer
 - Use heap for merging k lists
+- Save next before modifying pointers
+- Handle carry/tail edge cases explicitly
 ```
