@@ -275,7 +275,79 @@ VPC = private virtual network; subnets (public/private); security groups = state
 
 ---
 
-## Final Recap (memory anchor)
+## Chapter 9 — Worked Problems (interviewers love these)
+
+### W1. Subnet the address and state usable hosts
+`172.16.0.0/20` → mask 255.255.240.0 → 2^(32−20) = 4096 addresses → **hosts = 4096 − 2 = 4094**. Network address 172.16.0.0, broadcast 172.16.15.255. Always compute with `2^(32−prefix) − 2`.
+
+### W2. TCP byte accounting / sequence numbers
+Client sends 1000 bytes starting at seq = 3000. ACK will be `3000 + 1000 = 4000`, meaning "I've received up to byte 3999, send me 4000 next." If the sender gets 3 duplicate ACKs for 4000, it retransmits from 3000 (some bytes may have been delivered — hence fast retransmit).
+
+### W3. Trace a packet through a NAT
+Private host 192.168.1.5:43200 → public 8.8.8.8:80. Router rewrites src IP+port to its public IP with a new source port (PAT) and keeps an entry in the NAT table. Reply from 8.8.8.8:80 → router maps back to 192.168.1.5:43200. Both HTTP exchanges can share one public IP.
+
+### W4. Which layer fails? The debugging story
+- "I can ping the IP but not open the website" → likely **application/HTTP** (port blocked, proxy, TLS). If you can't ping either → **network/routing/firewall**.
+- "Local devices work but internet doesn't" → NAT/DHCP/gateway issue.
+- "Website loads locally but slow for distant users" → **CDN + latency** problem, not code.
+
+### W5. Hand-compute a CDN routing choice
+Two edges (Mumbai = 20ms, Singapore = 120ms). DNS returns the Mumbai edge IP (geo-near). User fetches 5 MB asset → ~5 MB / bandwidth, but the deciding factor is RTT × round trips. That's why CDNs advertise "cut RTT here" and use HTTP/2 + caching for the rest.
+
+---
+
+## Chapter 10 — Common Mistakes in Networking Interviews
+
+```python
+# ❌ Confusing 401 vs 403
+# 401 = no/expired credentials (authenticate first)
+# 403 = creds valid but not allowed (authorization failed)
+
+# ❌ Saying "TLS encrypts the DATA with RSA" — wrong
+# TLS uses asymmetric (RSA/ECDSA/ECDHE) only for handshake/key exchange,
+# then SYMMETRIC AES for the actual data. "Asymmetric ↔ handshake; symmetric ↔ data."
+
+# ❌ Mixing IP TTL with DNS TTL
+# IP TTL = packet hop count (decremented per router); DNS TTL = cache lifetime seconds.
+
+# ❌ "UDP can't be trusted" — it CAN do reliability at higher layers (QUIC does!)
+# QUIC = reliability + ordering built on top of UDP, with 1-RTT/0-RTT connect.
+
+# ❌ Switch vs Router — switch doesn't route IP, router doesn't learn MAC ports
+# (link-layer forwarding vs network-layer forwarding)
+
+# ❌ CORS is enforced by the browser, not the server — server just sends headers.
+# curl bypasses CORS; a crawler sees nothing wrong.
+
+# ❌ Calling everything "the internet is down" when it's DNS — DNS is usually #1 culprit.
+```
+
+---
+
+## Chapter 11 — Deep-Dive Scenarios
+
+### Q45. Why is HTTP/3 faster than HTTP/2 in real life?
+HTTP/2 multiplexes streams over ONE TCP connection, but a single packet loss causes **TCP head-of-line blocking** — the whole connection stalls. HTTP/3 runs over QUIC (UDP), where each stream is independent: one stream's loss doesn't block others. Plus 1-RTT (or 0-RTT resumed) connection setup vs TCP+TLS's 2-3 RTTs.
+
+### Q46. How does `traceroute` work?
+Sends packets with incrementing TTL (1, 2, 3...). Each router that decrements TTL to 0 drops the packet and sends back an **ICMP time-exceeded** message revealing itself. Loop through until reaching the destination → you see every hop + its latency.
+
+### Q47. What is SYN flood / what layer do DDoS attacks target?
+SYN flood: attacker sends endless SYN without completing the handshake → server's backlog queue fills → legit clients can't connect. Mitigations: SYN cookies, tighter timeouts, rate limiting, DDoS protection (scrubbing). Understanding this shows you know TCP state and real-world defense.
+
+### Q48. How do you make a REST API safe and fast over the network?
+- HTTPS everywhere (TLS 1.2+), keep-alive/connection pooling.
+- Compression (gzip/br), pagination, conditional requests (ETag/304).
+- CDN for static + caching headers (Cache-Control, max-age).
+- Rate limiting (429), timeouts + retries with backoff, idempotency keys for POST.
+- IP allow-listing for internal services; mTLS for cluster-internal traffic.
+
+### Q49. What is Eddystone/Beacon vs BLE — or more practically: when would you use WebSocket vs SSE vs long-poll?
+Use **SSE** for one-way server pushes (notifications, live scores) — simpler, auto-reconnect, HTTP-compatible. Use **WebSocket** for mutual real-time (chat, gaming, collab) but you manage reconnection/heartbeats yourself. Avoid long-polling except for legacy.
+
+---
+
+## Chapter 12 — Final Recap (memory anchor)
 
 ```
 PDNTSPA: Physical, Data-link, Network, Transport, Session, Presentation, Application
@@ -287,4 +359,34 @@ HTTP: GET safe, POST not idempotent, 301 vs 302, 401 vs 403, 429, 503
 TLS: handshake asymmetric → data symmetric (ECDHE = forward secrecy)
 DORA: DHCP Discover Offer Request Ack
 L4 vs L7: IP+port vs content | forward proxy = client-side, reverse = server-side
+HTTP/3 = QUIC/UDP kills TCP HOL blocking | traceroute = ICMP TTL-expired
 ```
+
+---
+
+## Chapter Quiz (5 MCQ)
+
+1. During the TCP handshake, the server responds to SYN with:
+   a) ACK  b) SYN-ACK  c) FIN  d) RST
+   **Answer: b**
+
+2. Which protocol is connectionless and best for real-time video?
+   a) TCP  b) UDP  c) ICMP  d) FTP
+   **Answer: b**
+
+3. `172.16.0.0/20` has how many usable hosts per subnet?
+   a) 254  b) 1022  c) 4094  d) 65534
+   **Answer: c**
+
+4. A 403 status code means:
+   a) bad request  b) not authenticated  c) authenticated but not authorized  d) not found
+   **Answer: c**
+
+5. HTTP/3 runs on top of:
+   a) TCP  b) UDP (QUIC)  c) SCTP  d) ICMP
+   **Answer: b**
+
+---
+
+## Next
+Continue with the **System Design framework** (`placement/07-system-design/interview/framework.md`) and the **ML system design cases** (`placement/gap-closure/ml-system-design-cases.md`) to pair networking knowledge with architecture interviews.
