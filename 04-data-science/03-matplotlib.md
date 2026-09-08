@@ -293,9 +293,107 @@ fig, axes = plt.subplots(2, 2)
 plt.plot(x, y, color='red', linestyle='--', marker='o')
 ```
 
+### Q6: What is the object-oriented vs pyplot (stateful) interface?
+**Answer:**
+Pyplot (`plt.plot`) tracks a "current figure/axes" for convenience. The OO interface (`fig, ax = plt.subplots(); ax.plot()`) is explicit and better for subplots, reuse, and clarity. Prefer OO for real code.
+
+### Q7: When would you use a box plot?
+**Answer:**
+Box plots summarize distribution (median, quartiles, outliers) across categories — good for comparing distributions and spotting outliers/IQR.
+
+### Q8: What is the difference between `plt.show()` and `plt.savefig()`?
+**Answer:**
+`savefig` writes to a file; `show` displays interactively. In headless/server environments, always `savefig` and never `show`.
+
+### Q9: How do you avoid overlapping labels and TkAgg issues on servers?
+**Answer:**
+Use `plt.tight_layout()`, `fig.savefig(..., bbox_inches='tight')`, and set an Agg backend (`matplotlib.use('Agg')`) for non-interactive environments.
+
+### Q10: How do you plot a DataFrame directly with Pandas + Matplotlib?
+**Answer:**
+`df.plot(kind='line', x='x', y='y')`, `df['col'].hist()`, `df.plot.scatter(...)`, `df.groupby(...).plot()` — Pandas wraps Matplotlib with sensible defaults.
+
+### Q11: What is `seaborn` and when to use it?
+**Answer:**
+A higher-level statistical visualization library built on Matplotlib. Great for `pairplot`, `heatmap`, `boxplot`, `distplot` with less code. Use for EDA; Matplotlib for fine control.
+
+### Q12: What does `alpha` control and how is it useful for dense scatter plots?
+**Answer:**
+`alpha` sets transparency (0-1). For dense/overlapping points, low alpha reveals density patterns that opaque points would hide.
+
 ---
 
-## 13. Summary
+## 12. Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Calling plt.show() before savefig → blank/one-sided image
+plt.show()
+plt.savefig('x.png')   # ❌ saves empty plot — call savefig BEFORE show
+
+# ❌ Mistake 2: Forgetting to update the current axes (stateful confusion)
+# Use fig, ax = plt.subplots() and explicit ax.* calls
+
+# ❌ Mistake 3: Not closing figures in loops (memory leak)
+for df in frames:
+    fig, ax = plt.subplots()
+    ...
+    plt.close(fig)     # avoid leaking figures
+
+# ❌ Mistake 4: No tight_layout → cropped/overlapping labels
+
+# ❌ Mistake 5: Using plt in a headless server without Agg backend → error
+import matplotlib
+matplotlib.use('Agg')  # non-interactive backend
+```
+
+---
+
+## 13. More Exercises (with solutions)
+
+### Exercise 4: Box plot of two groups
+```python
+import numpy as np
+np.random.seed(1)
+g1 = np.random.normal(0, 1, 100)
+g2 = np.random.normal(2, 1.5, 100)
+plt.boxplot([g1, g2], labels=['Group 1', 'Group 2'])
+plt.title('Box Plot Comparison')
+```
+
+### Exercise 5: Multiple subplots with shared X
+```python
+fig, (ax1, ax2) = plt.subplots(2, 1, sharex=True, figsize=(8, 6))
+ax1.plot([1, 2, 3], [1, 4, 9])
+ax2.plot([1, 2, 3], [1, 8, 27])
+ax1.set_title('Linear'); ax2.set_title('Cubic')
+ax2.set_xlabel('X')
+plt.tight_layout()
+```
+
+### Exercise 6: Annotate max point
+```python
+x = np.arange(0, 10, 0.1)
+y = np.sin(x)
+i = np.argmax(y)
+plt.plot(x, y)
+plt.scatter(x[i], y[i], color='red')
+plt.annotate(f'max {y[i]:.2f}', (x[i], y[i]), textcoords="offset points", xytext=(0, 10), ha='center')
+```
+
+### Exercise 7: Stacked bar chart
+```python
+months = ['Jan', 'Feb', 'Mar']
+direct = [10, 12, 11]
+organic = [8, 9, 10]
+plt.bar(months, direct, label='Direct')
+plt.bar(months, organic, bottom=direct, label='Organic')
+plt.legend()
+plt.ylabel('Traffic')
+```
+
+---
+
+## 14. Summary
 
 | Function | Description |
 |----------|-------------|
@@ -311,8 +409,37 @@ plt.plot(x, y, color='red', linestyle='--', marker='o')
 | plt.legend() | Legend |
 | plt.grid() | Grid |
 | plt.savefig() | Save plot |
+| plt.boxplot() | Box plot |
+| plt.tight_layout() | Fix overlaps |
 
----
+## Practical Takeaways
+- Use the object-oriented interface (`fig, ax`) for clean, reusable plots.
+- `savefig` before `show`; use `Agg` backend on servers.
+- Use `tight_layout()` and `bbox_inches='tight'` to avoid cropping.
+- Overlay `alpha` transparency for dense data readability.
+- Let Pandas/Seaborn handle common EDA plots; drop to Matplotlib for fine control.
+
+## Chapter Quiz (5 MCQ)
+
+1. Which saves a plot to a PNG file?
+   a) `plt.show()`  b) `plt.savefig()'`  c) `plt.write()`  d) `plt.export()`
+   **Answer: b**
+
+2. `fig, ax = plt.subplots(2, 2)` creates:
+   a) 2 figures  b) 4 subplots  c) 2 subplots  d) a 2x2 figure grid
+   **Answer: d**
+
+3. The object passed to `ax.plot()` in the OO interface:
+   a) `figure`  b) `axes`  c) `canvas`  d) `pyplot`
+   **Answer: b**
+
+4. Which backend is used for headless/servers?
+   a) TkAgg  b) Agg  c) QtAgg  d) WebAgg
+   **Answer: b**
+
+5. `bottom=` parameter in `plt.bar()` is used for:
+   a) legend  b) stacked bars  c) gridlines  d) titles
+   **Answer: b**
 
 ## Next: FastAPI
 We'll cover API creation, Pydantic, and database integration.
