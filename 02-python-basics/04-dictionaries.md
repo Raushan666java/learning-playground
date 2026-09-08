@@ -396,9 +396,538 @@ lst = [1, 2, 2, 3, 3, 3]
 print(Counter(lst))  # Counter({3: 3, 2: 2, 1: 1})
 ```
 
+### Q6: What is the difference between get() and setdefault()?
+**Answer:**
+- `get()`: Returns default if key not present, doesn't modify dictionary
+- `setdefault()`: Returns default if key not present, AND adds it to dictionary
+
+```python
+d = {}
+
+# get() - doesn't modify
+print(d.get("a", 0))  # 0
+print(d)              # {} (unchanged)
+
+# setdefault() - modifies
+print(d.setdefault("a", 0))  # 0
+print(d)                     # {'a': 0} (added!)
+```
+
+### Q7: What happens if a key doesn't exist?
+**Answer:**
+- Direct access raises KeyError
+- Use `get()` to avoid error
+- Use `setdefault()` to provide default value
+
+```python
+d = {"a": 1}
+# print(d["b"])  # ❌ KeyError: 'b'
+print(d.get("b", 0))   # 0 (safe)
+print(d.get("b"))      # None (safe)
+```
+
+### Q8: How to merge two dictionaries?
+**Answer:**
+```python
+# Python 3.5+
+d1 = {"a": 1, "b": 2}
+d2 = {"b": 3, "c": 4}
+merged = {**d1, **d2}
+print(merged)  # {'a': 1, 'b': 3, 'c': 4}
+
+# Python 3.9+
+merged = d1 | d2
+print(merged)  # {'a': 1, 'b': 3, 'c': 4}
+
+# update() method (modifies in place)
+d1.update(d2)
+print(d1)  # {'a': 1, 'b': 3, 'c': 4}
+```
+
+### Q9: What is a defaultdict?
+**Answer:** Dictionary subclass that provides default value for missing keys.
+
+```python
+from collections import defaultdict
+
+# With normal dict
+d = {}
+# d["a"] += 1  # ❌ KeyError
+
+# With defaultdict
+dd = defaultdict(int)  # Defaults to 0
+dd["a"] += 1
+print(dd["a"])  # 1
+print(dd["b"])  # 0 (auto-created)
+
+dd_list = defaultdict(list)  # Defaults to []
+dd_list["a"].append(1)
+print(dd_list["a"])  # [1]
+```
+
+### Q10: How to count frequency using dictionary?
+**Answer:**
+```python
+# Method 1: Using get()
+def count_freq(lst):
+    freq = {}
+    for x in lst:
+        freq[x] = freq.get(x, 0) + 1
+    return freq
+
+# Method 2: Using defaultdict
+from collections import defaultdict
+def count_freq2(lst):
+    freq = defaultdict(int)
+    for x in lst:
+        freq[x] += 1
+    return dict(freq)
+
+# Method 3: Using Counter (best)
+from collections import Counter
+print(Counter([1, 2, 2, 3, 3, 3]))  # Counter({3: 3, 2: 2, 1: 1})
+```
+
+### Q11: How to sort a dictionary?
+**Answer:**
+```python
+d = {"c": 3, "a": 1, "b": 2}
+
+# By keys
+sorted_keys = dict(sorted(d.items()))
+print(sorted_keys)  # {'a': 1, 'b': 2, 'c': 3}
+
+# By values
+sorted_by_value = dict(sorted(d.items(), key=lambda x: x[1]))
+print(sorted_by_value)  # {'a': 1, 'b': 2, 'c': 3}
+
+# By values descending
+desc = dict(sorted(d.items(), key=lambda x: x[1], reverse=True))
+print(desc)  # {'c': 3, 'b': 2, 'a': 1}
+```
+
+### Q12: What is the difference between dict.items() and dict.iteritems()?
+**Answer:** `iteritems()` was removed in Python 3. `items()` returns a view in Python 3 (like an iterator, but can be iterated multiple times).
+
+### Q13: What happens when you flip a dictionary (keys become values)?
+**Answer:**
+```python
+d = {"a": 1, "b": 2, "c": 3}
+
+# Flip (values become keys)
+flipped = {v: k for k, v in d.items()}
+print(flipped)  # {1: 'a', 2: 'b', 3: 'c'}
+
+# Careful: If values are not unique, last one wins
+d2 = {"a": 1, "b": 1}
+print({v: k for k, v in d2.items()})  # {1: 'b'}
+```
+
+### Q14: What is a ChainMap?
+**Answer:** Combines multiple dictionaries into a single view for lookups.
+
+```python
+from collections import ChainMap
+
+defaults = {"theme": "light", "font": "Arial"}
+user_config = {"theme": "dark"}
+
+config = ChainMap(user_config, defaults)
+print(config["theme"])  # dark (user override)
+print(config["font"])   # Arial (from defaults)
+```
+
+### Q15: How to handle nested dictionaries?
+**Answer:**
+```python
+data = {"user": {"name": "Raushan", "address": {"city": "Delhi"}}}
+
+# Safe access
+def get_nested(d, *keys):
+    result = d
+    for key in keys:
+        if isinstance(result, dict) and key in result:
+            result = result[key]
+        else:
+            return None
+    return result
+
+print(get_nested(data, "user", "name"))  # Raushan
+print(get_nested(data, "user", "address", "city"))  # Delhi
+print(get_nested(data, "user", "phone"))  # None
+```
+
 ---
 
-## 11. Summary
+## 11. 50+ Practice Problems
+
+### Easy (15 Problems)
+```python
+# 1. Access value safely
+def safe_get(d, key):
+    return d.get(key, "Not found")
+
+# 2. Add key-value pair
+def add_pair(d, key, value):
+    d[key] = value
+    return d
+
+# 3. Count keys in dict
+def dict_length(d):
+    return len(d)
+
+# 4. Get all keys
+def get_keys(d):
+    return list(d.keys())
+
+# 5. Get all values
+def get_values(d):
+    return list(d.values())
+
+# 6. Check if key exists
+def has_key(d, key):
+    return key in d
+
+# 7. Remove key
+def remove_key(d, key):
+    d.pop(key, None)
+    return d
+
+# 8. Remove last item
+def remove_last_item(d):
+    return d.popitem() if d else None
+
+# 9. Merge dictionaries
+def merge_dicts(d1, d2):
+    return {**d1, **d2}
+
+# 10. Get dict with default
+def get_with_default(d, key, default=0):
+    return d.get(key, default)
+
+# 11. Check if dict is empty
+def is_empty(d):
+    return len(d) == 0
+
+# 12. Copy dictionary
+def copy_dict(d):
+    return d.copy()
+
+# 13. Clear dictionary
+def clear_dict(d):
+    d.clear()
+    return d
+
+# 14. Get value or set
+def get_or_set(d, key, default):
+    return d.setdefault(key, default)
+
+# 15. Count occurrences
+def count_occurrences(lst):
+    return {x: lst.count(x) for x in set(lst)}
+```
+
+### Medium (20 Problems)
+```python
+# 16. Count letter frequency
+def count_letters(s):
+    freq = {}
+    for c in s:
+        freq[c] = freq.get(c, 0) + 1
+    return freq
+
+# 17. Most frequent element
+def most_frequent(d):
+    if not d:
+        return None
+    return max(d, key=d.get)
+
+# 18. Find keys with maximum value
+def max_value_keys(d):
+    if not d:
+        return []
+    max_val = max(d.values())
+    return [k for k, v in d.items() if v == max_val]
+
+# 19. Group by key
+def group_by(items, key_func):
+    result = {}
+    for item in items:
+        key = key_func(item)
+        result.setdefault(key, []).append(item)
+    return result
+
+# 20. Invert dictionary
+def invert_dict(d):
+    return {v: k for k, v in d.items()}
+
+# 21. Find missing keys
+def missing_keys(full, partial):
+    return set(full) - set(partial)
+
+# 22. Sort by values
+def sort_by_value(d):
+    return dict(sorted(d.items(), key=lambda x: x[1]))
+
+# 23. Sort by keys
+def sort_by_key(d):
+    return dict(sorted(d.items()))
+
+# 24. Sum of values
+def sum_values(d):
+    return sum(d.values())
+
+# 25. Product of values
+def product_values(d):
+    result = 1
+    for v in d.values():
+        result *= v
+    return result
+
+# 26. Filter by value
+def filter_by_value(d, threshold):
+    return {k: v for k, v in d.items() if v > threshold}
+
+# 27. Count distinct values
+def distinct_values(d):
+    return len(set(d.values()))
+
+# 28. First key-value pair
+def first_pair(d):
+    if not d:
+        return None
+    key = next(iter(d))
+    return (key, d[key])
+
+# 29. Update multiple keys
+def update_many(d, updates):
+    d.update(updates)
+    return d
+
+# 30. Check if two dicts equal
+def dicts_equal(d1, d2):
+    return d1 == d2
+
+# 31. Frequency of frequency
+def freq_of_freq(lst):
+    count = {}
+    for x in lst:
+        count[x] = count.get(x, 0) + 1
+    freq = {}
+    for c in count.values():
+        freq[c] = freq.get(c, 0) + 1
+    return freq
+
+# 32. Find common keys
+def common_keys(d1, d2):
+    return set(d1) & set(d2)
+
+# 33. Find keys in d1 not in d2
+def only_in_d1(d1, d2):
+    return set(d1) - set(d2)
+
+# 34. Nested dict access
+def nested_get(d, path):
+    result = d
+    for key in path:
+        if isinstance(result, dict) and key in result:
+            result = result[key]
+        else:
+            return None
+    return result
+
+# 35. Count total nested keys
+def count_nested_keys(d, depth=0):
+    total = 0
+    for key, value in d.items():
+        total += 1
+        if isinstance(value, dict):
+            total += count_nested_keys(value, depth + 1)
+    return total
+```
+
+### Hard (15 Problems)
+```python
+# 36. Two sum with dict (O(n))
+def two_sum(nums, target):
+    seen = {}
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], i]
+        seen[num] = i
+    return []
+
+# 37. Group anagrams
+def group_anagrams(words):
+    from collections import defaultdict
+    groups = defaultdict(list)
+    for word in words:
+        key = "".join(sorted(word))
+        groups[key].append(word)
+    return list(groups.values())
+
+# 38. Longest substring without repeating
+def length_longest_substring(s):
+    seen = {}
+    left = 0
+    max_len = 0
+    for right, char in enumerate(s):
+        if char in seen and seen[char] >= left:
+            left = seen[char] + 1
+        seen[char] = right
+        max_len = max(max_len, right - left + 1)
+    return max_len
+
+# 39. LRU cache
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.cache = {}
+        self.order = []
+    
+    def get(self, key):
+        if key in self.cache:
+            self.order.remove(key)
+            self.order.append(key)
+            return self.cache[key]
+        return -1
+    
+    def put(self, key, value):
+        if key in self.cache:
+            self.order.remove(key)
+        elif len(self.cache) >= self.capacity:
+            oldest = self.order.pop(0)
+            del self.cache[oldest]
+        self.cache[key] = value
+        self.order.append(key)
+
+# 40. Word ladder (word → number of steps)
+def word_ladder(begin, end, word_list):
+    word_set = set(word_list)
+    if end not in word_set:
+        return 0
+    from collections import deque
+    queue = deque([(begin, 1)])
+    while queue:
+        word, steps = queue.popleft()
+        if word == end:
+            return steps
+        for i in range(len(word)):
+            for c in "abcdefghijklmnopqrstuvwxyz":
+                new_word = word[:i] + c + word[i+1:]
+                if new_word in word_set:
+                    word_set.remove(new_word)
+                    queue.append((new_word, steps + 1))
+    return 0
+
+# 41. Find all duplicates
+def find_duplicates(lst):
+    from collections import Counter
+    return [k for k, v in Counter(lst).items() if v > 1]
+```
+
+---
+
+## 12. Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Direct access to missing key
+d = {"a": 1}
+# print(d["b"])  # ❌ KeyError
+
+# ✅ Correct
+print(d.get("b", 0))
+
+# ❌ Mistake 2: Using mutable default value in setdefault
+d = {}
+d.setdefault("key", []).append(1)
+print(d)  # {'key': [1]} (BUT if called twice...)
+
+# ❌ Mistake 3: Modifying dict while iterating
+d = {"a": 1, "b": 2, "c": 3}
+# for k in d:  # ❌ RuntimeError: dictionary changed size
+#     del d[k]
+
+# ✅ Correct
+for k in list(d.keys()):
+    del d[k]
+
+# ❌ Mistake 4: Using list as key
+# d = {[1, 2]: "value"}  # ❌ TypeError: unhashable type
+
+# ✅ Correct
+d = {(1, 2): "value"}
+
+# ❌ Mistake 5: Not using get() or defaultdict
+freq = {}
+# freq[x] = freq[x] + 1  # ❌ KeyError on first access
+
+# ✅ Correct
+freq[x] = freq.get(x, 0) + 1
+```
+
+---
+
+## 13. Quick Reference Card
+
+```python
+# Creation
+d = {"a": 1, "b": 2}
+d = dict(a=1, b=2)
+d = dict(zip(["a", "b"], [1, 2]))
+d = {k: v for k, v in list_of_pairs}
+
+# Access
+d["a"]             # Direct (raises KeyError if missing)
+d.get("a", 0)      # Safe access with default
+d.setdefault("a",0) # Get or add with default
+
+# Add/Update
+d["c"] = 3          # Add or update
+d.update({"d": 4})  # Update multiple
+
+# Remove
+d.pop("a")          # Remove and return
+d.pop("a", None)    # Safe remove
+del d["a"]          # Remove by key
+d.popitem()         # Remove last
+
+# Common operations
+len(d)              # Size
+"a" in d            # Key existence
+d.keys()            # All keys
+d.values()          # All values
+d.items()           # All pairs
+d.copy()            # Shallow copy
+d.clear()           # Remove all
+
+# Merge
+merged = {**d1, **d2}  # Python 3.5+
+merged = d1 | d2       # Python 3.9+
+```
+
+---
+
+## 14. Time Complexity Cheat Sheet
+
+```
+Operation              Complexity
+──────────────────────────────────
+Access (d[key])        O(1) average
+Insert (d[key]=val)    O(1) average
+Delete (del d[key])    O(1) average
+Search (key in d)      O(1) average
+len(d)                 O(1)
+keys()/values()/items() O(n)
+Iterating              O(n)
+d.get(key)             O(1) average
+d.copy()               O(n)
+```
+
+---
+
+## 15. Summary
 
 | Method | Description | Example |
 |--------|-------------|---------|
