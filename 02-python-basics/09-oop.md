@@ -547,9 +547,156 @@ class Person:
 person = Person("Raushan")
 ```
 
+### Q6: What is the difference between `__str__` and `__repr__`?
+**Answer:**
+`__str__` is the human-friendly string shown by `print()`. `__repr__` is the unambiguous developer string, ideally able to reconstruct the object, used in the REPL/debugging.
+
+### Q7: What is MRO (Method Resolution Order) and why does it matter?
+**Answer:**
+MRO is the order Python searches for methods in inheritance (C3 linearization). Important in multiple inheritance to determine which method runs. Access via `ClassName.__mro__`.
+
+### Q8: How do you implement an abstract class / interface in Python?
+**Answer:**
+Use `abc` module: `class Shape(ABC):` with `@abstractmethod`.
+
+```python
+from abc import ABC, abstractmethod
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+# Shape() → TypeError (can't instantiate abstract)
+```
+
+### Q9: What is method overloading in Python and is it supported?
+**Answer:**
+Python does not support compile-time overloading. Use default args, `*args/**kwargs`, or dispatch inside a single method.
+
+### Q10: What is the difference between `==` and `is`?
+**Answer:**
+`==` checks value equality (can be customized with `__eq__`). `is` checks identity (same object). For small/immutable objects CPython may intern, but don't rely on it.
+
+### Q11: What is method chaining and how is it implemented?
+**Answer:**
+Returning `self` from methods lets you call them in sequence, e.g., `calc.add(5).add(3)`. Common in builders/fluent APIs.
+
+### Q12: When would you use a dataclass over a regular class?
+**Answer:**
+Dataclasses auto-generate `__init__`, `__repr__`, `__eq__` for simple data holders — less boilerplate than hand-writing them.
+
+```python
+from dataclasses import dataclass
+@dataclass
+class Point:
+    x: int
+    y: int
+```
+
 ---
 
-## 11. Summary
+## 11. Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Forgetting `self` as first param of instance methods
+def greet():      # TypeError on call — missing self
+    ...
+
+# ❌ Mistake 2: Using mutable default for attributes shared across instances
+class Bad:
+    def __init__(self, items=[]):   # shared list! use None
+        self.items = items
+
+# ❌ Mistake 3: Confusing class vs instance attributes
+class C:
+    items = []     # shared by ALL instances — mutation leaks
+def __init__(self):
+    ...
+
+# ❌ Mistake 4: Name mangling — __balance is `_Class__balance`, not truly private
+# It's a convention; use property/setter for real control
+
+# ❌ Mistake 5: Not calling super().__init__() in subclass → parent state missing
+class Child(Parent):
+    def __init__(self, name, age):
+        self.age = age        # name never set!
+        # super().__init__(name) missing
+
+# ❌ Mistake 6: Raising NotImplementedError vs defining abstract properly
+```
+
+---
+
+## 12. More Exercises (with solutions)
+
+### Exercise 4: Vector class with operator overloading
+```python
+class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+    def __repr__(self):
+        return f"Vector({self.x}, {self.y})"
+
+v = Vector(1, 2) + Vector(3, 4)
+print(v)  # Vector(4, 6)
+```
+
+### Exercise 5: Abstract Payment interface
+```python
+from abc import ABC, abstractmethod
+class Payment(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+class CreditCard(Payment):
+    def pay(self, amount):
+        return f"Paid {amount} via card"
+
+class UPI(Payment):
+    def pay(self, amount):
+        return f"Paid {amount} via UPI"
+
+for p in [CreditCard(), UPI()]:
+    print(p.pay(100))
+```
+
+### Exercise 6: Singleton class
+```python
+class Config:
+    _instance = None
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+a = Config(); b = Config()
+print(a is b)  # True
+```
+
+### Exercise 7: Class decorator / property validation
+```python
+class Temperature:
+    def __init__(self, celsius):
+        self._celsius = celsius
+    @property
+    def fahrenheit(self):
+        return self._celsius * 9 / 5 + 32
+    @property
+    def celsius(self):
+        return self._celsius
+    @celsius.setter
+    def celsius(self, v):
+        if v < -273.15:
+            raise ValueError("Below absolute zero")
+        self._celsius = v
+```
+
+---
+
+## 13. Summary
 
 | Concept | Description | Example |
 |---------|-------------|---------|
@@ -560,8 +707,36 @@ person = Person("Raushan")
 | Inheritance | Create from existing class | class Child(Parent): |
 | Polymorphism | Same interface, different implementations | animal.speak() |
 | Encapsulation | Hide internal state | self.__balance |
+| Abstraction | ABC / abstractmethod | @abstractmethod |
 
----
+## Practical Takeaways
+- Use OOP to model real-world entities and reduce duplication via inheritance.
+- Encapsulate state; expose via properties/methods for validation.
+- Prefer composition + ABCs for flexible, testable designs.
+- Know `__str__`/`__repr__`/`__eq__` — they make classes usable in print, sets, dicts.
+- Return `self` from mutators to enable fluent/method-chaining style.
+
+## Chapter Quiz (5 MCQ)
+
+1. Which method initializes a new object?
+   a) `__init__`  b) `__new__`  c) `__main__`  d) `__call__`
+   **Answer: a**
+
+2. `class Cat(Animal):` demonstrates:
+   a) encapsulation  b) inheritance  c) polymorphism  d) abstraction
+   **Answer: b**
+
+3. Name mangling changes `__balance` to:
+   a) `_balance`  b) `_Class__balance`  c) `__Class__balance`  d) `balance`
+   **Answer: b**
+
+4. `@abstractmethod` requires the class to inherit from:
+   a) `object`  b) `ABC`  c) `Base`  d) `Interface`
+   **Answer: b**
+
+5. Returning `self` from methods enables:
+   a) recursion  b) method chaining  c) inheritance  d) serialization
+   **Answer: b**
 
 ## Next: Exceptions
 We'll cover exception handling, try/except, and custom exceptions.
