@@ -257,7 +257,118 @@ Compile → link (resolve symbols) → loader maps into virtual memory (text/dat
 
 ---
 
-## Final Recap (memory anchor)
+## Chapter 9 — Worked Problems (the ones interviewers actually write)
+
+### W1. Compute FCFS average waiting time
+Processes: P1(0,5), P2(1,3), P3(2,3), P4(3,1) — (arrival, burst).
+```
+P1: 0-5 (wait 0)
+P2: 5-8 (wait = 5 - 1 = 4)
+P3: 8-11 (wait = 8 - 2 = 6)
+P4: 11-12 (wait = 11 - 3 = 8)
+Average waiting = (0 + 4 + 6 + 8) / 4 = 4.5
+```
+
+### W2. Compute Round Robin average waiting time (q = 2)
+Same jobs, sorted by arrival:
+```
+t=0 P1(5) runs 0-2, remaining 3
+t=2 P2(3) runs 2-4, remaining 1
+t=4 P3(3) runs 4-6, remaining 1
+t=6 P4(1) runs 6-7, done (wait = 6 - 3 = 3)
+t=7 P1(3) runs 7-9, remaining 1
+t=9 P2(1) runs 9-10, done (wait = 4 + 4 = 8)
+t=10 P3(1) runs 10-11, done (wait = 6 + 4 = 10)
+t=11 P1(1) runs 11-12, done (wait = 7 + 2 = 9)
+Average waiting = (9 + 8 + 10 + 3) / 4 = 7.5
+```
+Note: Round Robin has worse average waiting here than SJF but far better **response time** — that's the trade-off.
+
+### W3. SJF (non-preemptive) average waiting time
+Order by burst among arrived jobs:
+```
+P1(0,5) arrives first → runs 0-5 (wait 0)
+Then shortest among P2(3), P3(3), P4(1) at t=5 → P4 runs 5-6 (wait = 5 - 3 = 2)
+Then P2 or P3 (both 3) → P2 runs 6-9 (wait = 6 - 1 = 5), P3 runs 9-12 (wait = 9 - 2 = 7)
+Average waiting = (0 + 5 + 7 + 2) / 4 = 3.5  ← best (optimal)
+```
+
+### W4. Page-replacement trace (FIFO vs LRU) — 3 frames, reference string 7,0,1,2,0,3,0,4
+```
+FIFO:
+7  0  1 | 2 replaces 7 (fault), 0 hit, 3 replaces 0 (fault), 0 fault, 4 replaces 1 (fault)
+Faults: 7,0,1,2,3,0,4 = 7 faults
+
+LRU:
+7  0  1 | 2 evicts 7, 0 hit, 3 evicts 1, 0 hit, 4 evicts 2
+Faults: 7,0,1,2,3,4 = 6 faults
+```
+Always be able to hand-simulate at least FIFO and LRU in an interview.
+
+### W5. Deadlock detection on a wait-for graph
+```
+Thread A holds R1, wants R2
+Thread B holds R2, wants R1
+Cycle: A → R2 → B → R1 → A  ⇒ deadlocked.
+Fix options: order resources (always grab R1 then R2), timeouts, or try-lock.
+```
+
+---
+
+## Chapter 10 — Common Mistakes to Avoid in OS Interviews
+
+```python
+# ❌ Skipping the "why" — interviewers probe "what would happen if..."
+# e.g. "what if you round-robin with q=1ms?" → high context-switch overhead
+
+# ❌ Confusing mutex and semaphore ownership
+# Mutex has an owner and must be released by the same thread;
+# a semaphore is just a counter with acquire/release
+
+# ❌ Forgetting SJF needs future knowledge (arrival times not known ahead)
+# That's why it's theoretical; schedulers approximate it
+
+# ❌ Page faults vs page replacement mixed up
+# Fault = page not in RAM. Replacement = choosing WHICH page to evict.
+
+# ❌ Thinking more frames always helps — Belady's anomaly shows FIFO can
+# get MORE faults with MORE frames
+
+# ❌ Internal vs external fragmentation
+# Internal = wasted space inside a partition/page; External = scattered free holes
+
+# ❌ Zombie vs orphan reversed
+# Zombie: child dead, parent hasn't reaped. Orphan: parent dead first, adopted by init.
+
+# ❌ Saying GIL "doesn't allow threads" — it does, just one runs Python bytecode at a time
+# I/O-bound threads still help; CPU-bound need processes
+```
+
+---
+
+## Chapter 11 — Interview Q&A Deep-Dive (the reasoning proves mastery)
+
+### Q45. Why does the GIL exist and when does it matter in interviews?
+Because CPython's memory management (refcounting) isn't thread-safe. Only one thread executes Python bytecode at a time. **Effect:** CPU-bound threads don't parallelize; I/O-bound still overlap while the interpreter is in C (network/file). Solution: multiprocessing, C extensions, or async for I/O. Mentioning this correctly shows real concurrency awareness.
+
+### Q46. How would you design a thread pool for a web server?
+Fixed N worker threads + a task queue; submit() adds a task, an idle worker dequeues, runs it, returns the result, and goes back to waiting. Benefits: no per-request thread creation cost, bounded resource usage, controlled concurrency. `ThreadPoolExecutor` / `ProcessPoolExecutor` in Python (or asyncio for I/O-bound).
+
+### Q47. What's the difference between a process and a thread in memory terms?
+A **process** has its own address space (text/data/heap/stack) and page tables — switching requires TLB flush (expensive). **Threads** share the process address space (heap + data), each with its own stack + registers — context switch is much cheaper (no TLB flush). This is why threads are preferred for high-concurrency but a crash in one thread can corrupt shared state.
+
+### Q48. What is copy-on-write during fork?
+The child initially shares the parent's physical pages, marked read-only. When either process writes, the OS copies the page and gives the writer a private copy. Fork becomes O(1)-ish and nearly free — this is why container runtimes and Python `multiprocessing` use it to spawn workers fast.
+
+### Q49. How does virtual memory help with security?
+Each process gets its own virtual space → **isolation**: process A can't read/write process B's memory. Combined with ASLR (randomize layout), DEP/NX (non-executable stack), and permissions (read/write/execute bits on pages), it makes exploits much harder.
+
+### Q50. What are file descriptors and how do they relate to sockets?
+A **file descriptor (fd)** is an integer index into the process's **open file table**, which points to the kernel's file/socket representation. Sockets, pipes, and regular files all use fds in Unix. `poll`/`epoll`/`select` monitor many fds for events — the backbone of high-concurrency servers (Node's event loop, nginx, FastAPI's Uvicorn).
+
+---
+
+## Chapter 12 — Final Recap (memory anchor)
 
 ```
 PCB = process identity | Context switch = registers + PC save/load
@@ -266,4 +377,35 @@ Deadlock = ME + HW + NP + CW | Banker = safe sequence
 Paging kills external frag | LRU ≈ clock | Thrash = working set > RAM
 Mutex owns | Semaphore counts | Producer-consumer = empty/full/mutex
 fork = clone me | exec = replace me | WAL = log before data
+GIL: bytecode-serialized, I/O still overlaps | Thread pool = workers + queue
+Virtual memory = isolation + ASLR/DEP | fd → epoll → high-concurrency servers
 ```
+
+---
+
+## Chapter Quiz (5 MCQ)
+
+1. Which scheduling algorithm minimizes average waiting time (theoretically)?
+   a) FCFS  b) SJF  c) Round Robin  d) Random
+   **Answer: b**
+
+2. Which of the 4 deadlock conditions does "global resource ordering" break?
+   a) mutual exclusion  b) hold-and-wait  c) no preemption  d) circular wait
+   **Answer: d**
+
+3. Paging eliminates:
+   a) internal fragmentation  b) external fragmentation  c) both  d) neither
+   **Answer: b**
+
+4. A zombie process is:
+   a) a parent that died first  b) a child that finished but wasn't reaped  c) a running process  d) a blocked process
+   **Answer: b**
+
+5. `kill -9` sends:
+   a) SIGTERM  b) SIGKILL (uncatchable)  c) SIGINT  d) SIGSTOP
+   **Answer: b**
+
+---
+
+## Next
+Continue with the companion **Networks Interview Book** (`00-core-cs/books/networks-interview-book.md`), then the **System Design framework** (`07-system-design/interview/framework.md`) for the same level of depth.
