@@ -240,44 +240,159 @@ grid = [
 print(num_islands(grid))  # 1
 ```
 
+### Problem 6: Online Stock Span
+```
+Return span of stock price (consecutive days <= today).
+
+Input: [100, 80, 60, 70, 60, 75, 85]
+Output: [1, 1, 1, 2, 1, 4, 6]
+```
+
+**Solution O(n) — monotonic stack**
+```python
+def stock_span(prices):
+    result = []
+    stack = []  # (price, span)
+    for p in prices:
+        span = 1
+        while stack and stack[-1][0] <= p:
+            span += stack.pop()[1]
+        stack.append((p, span))
+        result.append(span)
+    return result
+
+print(stock_span([100, 80, 60, 70, 60, 75, 85]))  # [1,1,1,2,1,4,6]
+```
+
+### Problem 7: Simplify Path
+```
+Canonicalize a Unix-style absolute path.
+
+Input: path = "/a/./b/../../c/"
+Output: "/c"
+```
+
+**Solution O(n)**
+```python
+def simplify_path(path):
+    stack = []
+    for part in path.split('/'):
+        if part == '..':
+            if stack:
+                stack.pop()
+        elif part and part != '.':
+            stack.append(part)
+    return '/' + '/'.join(stack)
+
+print(simplify_path("/a/./b/../../c/"))  # "/c"
+```
+
+### Problem 8: Valid Parenthesis String (with wildcard *)
+```
+Check if parentheses string with * (can be empty/(/)) is valid.
+
+Input: s = "(*))"
+Output: True
+```
+
+**Solution O(n)**
+```python
+def check_valid_string(s):
+    low = high = 0
+    for c in s:
+        low += 1 if c == '(' else -1
+        high += 1 if c != ')' else -1
+        if high < 0:
+            return False
+        low = max(low, 0)
+    return low == 0
+
+print(check_valid_string("(*))"))  # True
+```
+
 ---
 
-## Part 3: Interview Questions (30 minutes)
+## Part 3: Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Off-by-one in histogram width
+width = i - stack[-1] - 1   # after pop, stack[-1] is left boundary
+
+# ❌ Mistake 2: Histogram not handling end-of-array bars
+# Must drain remaining stack after the loop
+
+# ❌ Mistake 3: In trap water, breaking when stack has 1 element
+if not stack:      # <-- after pop, no left boundary
+    break
+
+# ❌ Mistake 4: BFS marking visited at pop instead of push
+# Mark visited when adding to queue (otherwise duplicates enqueue)
+
+# ❌ Mistake 5: Array as stack is fine; array as queue (pop(0)) is O(n)
+```
+
+---
+
+## Part 4: Interview Questions (30 minutes)
 
 ### Q1: What is monotonic stack?
-**Answer:** Stack where elements maintain monotonic (increasing/decreasing) order.
+**Answer:** Stack where elements maintain monotonic (increasing/decreasing) order. Enables next-greater/smaller element queries in O(n).
 
 ### Q2: When to use monotonic stack?
-**Answer:** Next greater/smaller element problems, sliding window maximum.
+**Answer:** Next greater/smaller element, sliding window max/min, largest rectangle in histogram, trapping rain water, stock span.
 
 ### Q3: How to implement BFS?
-**Answer:** Use queue to visit nodes level by level.
+**Answer:** Use a queue; mark node visited when enqueued; process level by level. O(V+E).
 
 ### Q4: BFS vs DFS?
-**Answer:** BFS: level order, shortest path. DFS: depth first, uses stack/recursion.
+**Answer:** BFS: level-order, shortest path (unweighted), uses queue. DFS: depth-first, uses stack/recursion, good for connectivity.
 
 ### Q5: How to count islands?
-**Answer:** Use DFS/BFS to mark visited cells.
+**Answer:** Iterate grid; on first '1', DFS/BFS to mark entire connected component, increment count.
+
+### Q6: What is the largest rectangle in histogram approach?
+**Answer:** Maintain a monotonic increasing stack of indices. When a shorter bar appears, pop and compute area using the popped bar as the limiting height.
+
+### Q7: How does the monotonic stack achieve O(n) for next-greater-element?
+**Answer:** Each element is pushed once and popped once, so total operations are O(n) despite the while loop.
+
+### Q8: BFS space complexity?
+**Answer:** O(width) — max nodes in a level. For dense graphs O(V).
+
+### Q9: How do you find shortest path with BFS in a grid?
+**Answer:** Use BFS from start, track distance in a 2D array or store (r,c,dist); first time you reach destination is the shortest (unweighted edges).
+
+### Q10: What real-world scenario uses a monotonic stack?
+**Answer:** Stock-price span (daily), finding nearest larger element, histogram area — anything needing "next greater" in linear time.
 
 ---
 
-## Part 4: Daily Practice (30 minutes)
+## Part 5: 20+ Practice Problems
 
-### Today's Problems
 ```
-1. Next Greater Element (Medium) ✅
-2. Largest Rectangle in Histogram (Hard) ✅
-3. Trapping Rain Water (Hard) ✅
-4. Implement BFS (Medium) ✅
-5. Number of Islands (Medium) ✅
-```
+Monotonic Stack:
+1. Next greater element I (LC 496)
+2. Next greater element II (LC 503)
+3. Daily temperatures (LC 739)
+4. Stock span (LC 901)
+5. Largest rectangle in histogram (LC 84)
+6. Maximal rectangle (LC 85)
+7. Trapping rain water (LC 42)
+8. Sum of subarray minimums (LC 907)
+9. Remove duplicate letters (LC 316)
+10. Asteroid collision (LC 735)
 
-### Tomorrow's Preview
-```
-Day 12: Week 2 Review + Mock
-- Review all problems
-- Solve 5 mixed problems
-- Mock interview
+Queue/BFS:
+11. Number of islands (LC 200)
+12. Rotting oranges (LC 994)
+13. Walls and gates (LC 286)
+14. Open the lock (LC 752)
+15. Binary tree level order (LC 102)
+16. Shortest path in binary matrix (LC 1091)
+17. Course schedule (LC 207)
+18. 01 matrix (LC 542)
+19. Rotten oranges / flood fill
+20. Sliding window maximum (LC 239)
 ```
 
 ---
@@ -288,10 +403,13 @@ Day 12: Week 2 Review + Mock
 Today's Topics:
 - Monotonic stack
 - BFS traversal
-- 5 problems solved
+- 8 problems solved
+- Common mistakes + templates
 
 Key Takeaways:
 - Use monotonic stack for next greater/smaller
 - Use queue for BFS
 - Use DFS for connected components
+- Each stack element pushed/popped once → O(n)
+- Mark visited on enqueue in BFS
 ```

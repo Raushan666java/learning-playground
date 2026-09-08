@@ -278,7 +278,7 @@ Input: temperatures = [73, 74, 75, 71, 69, 72, 76, 73]
 Output: [1, 1, 4, 2, 1, 1, 0, 0]
 ```
 
-**Solution O(n)**
+**Solution O(n) — monotonic stack**
 ```python
 def daily_temperatures(temperatures):
     n = len(temperatures)
@@ -299,46 +299,213 @@ print(daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73]))
 # [1, 1, 4, 2, 1, 1, 0, 0]
 ```
 
+### Problem 6: Next Greater Element I
+```
+Find next greater element for each element from nums1 in nums2.
+
+Input: nums1 = [4,1,2], nums2 = [1,3,4,2]
+Output: [-1,3,-1]
+```
+
+**Solution O(n+m) — monotonic stack + map**
+```python
+def next_greater_element(nums1, nums2):
+    nge = {}
+    stack = []
+    for num in nums2:
+        while stack and stack[-1] < num:
+            nge[stack.pop()] = num
+        stack.append(num)
+    return [nge.get(num, -1) for num in nums1]
+```
+
+### Problem 7: Implement Stack using Queues
+```
+Implement stack using only queue operations.
+
+Input: push(1), push(2), top()→2, pop()→2
+```
+
+**Solution O(n) push, O(1) pop**
+```python
+from collections import deque
+
+class MyStack:
+    def __init__(self):
+        self.q = deque()
+    
+    def push(self, x):
+        self.q.append(x)
+        # rotate so newest is at front
+        for _ in range(len(self.q) - 1):
+            self.q.append(self.q.popleft())
+    
+    def pop(self):
+        return self.q.popleft()
+    
+    def top(self):
+        return self.q[0]
+    
+    def empty(self):
+        return not self.q
+```
+
+### Problem 8: Remove All Adjacent Duplicates
+```
+Remove adjacent duplicates repeatedly until stable.
+
+Input: s = "abbaca"
+Output: "ca"
+```
+
+**Solution O(n)**
+```python
+def remove_duplicates(s):
+    stack = []
+    for c in s:
+        if stack and stack[-1] == c:
+            stack.pop()
+        else:
+            stack.append(c)
+    return "".join(stack)
+
+print(remove_duplicates("abbaca"))  # "ca"
+```
+
+### Problem 9: Baseball Game / Score Stack
+```
+Compute final score from operations.
+
+Input: ops = ["5","2","C","D","+"]
+Output: 30
+```
+
+**Solution O(n)**
+```python
+def cal_points(ops):
+    stack = []
+    for op in ops:
+        if op == 'C':
+            stack.pop()
+        elif op == 'D':
+            stack.append(2 * stack[-1])
+        elif op == '+':
+            stack.append(stack[-1] + stack[-2])
+        else:
+            stack.append(int(op))
+    return sum(stack)
+```
+
+### Problem 10: Backspace String Compare
+```
+Compare two strings after applying backspaces (#).
+
+Input: s = "ab#c", t = "ad#c"
+Output: True (both "ac")
+```
+
+**Solution O(n+m)**
+```python
+def backspace_compare(s, t):
+    def build(st):
+        stack = []
+        for c in st:
+            if c == '#':
+                if stack:
+                    stack.pop()
+            else:
+                stack.append(c)
+        return ''.join(stack)
+    return build(s) == build(t)
+
+print(backspace_compare("ab#c", "ad#c"))  # True
+```
+
 ---
 
-## Part 4: Interview Questions (30 minutes)
+## Part 4: Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Not checking if stack is empty before access
+stack.pop()   # IndexError on empty!
+# ✅ Guard: if stack: ...
+
+# ❌ Mistake 2: Using list as queue (O(n) pop(0))
+queue = []
+queue.pop(0)   # O(n) shift!
+# ✅ Use collections.deque (O(1) popleft)
+
+# ❌ Mistake 3: Forgetting negative numbers in RPN division
+# Use int(a/b) to truncate toward zero, not // (floors)
+
+# ❌ Mistake 4: MinStack — forgetting <= in push (allows duplicates)
+if val <= self.min_stack[-1]:   # use <= not <
+    self.min_stack.append(val)
+
+# ❌ Mistake 5: Monotonic stack — pushing index instead of value
+# Store indices when you need distances (daily temps)
+```
+
+---
+
+## Part 5: Template Cheat Sheet
+
+```python
+# Monotonic increasing stack (next smaller / prev greater)
+stack = []
+for i, x in enumerate(arr):
+    while stack and arr[stack[-1]] >= x:
+        stack.pop()
+    # stack[-1] is next smaller's index
+    stack.append(i)
+
+# Monotonic decreasing stack (next greater element)
+stack = []
+for i, x in enumerate(arr):
+    while stack and arr[stack[-1]] < x:
+        nge[stack.pop()] = x
+    stack.append(i)
+
+# Two-stack queue
+in_stack, out_stack = [], []
+# push -> in_stack.append; pop -> move in->out when out empty
+
+# Min stack: parallel stack tracking running min
+```
+
+---
+
+## Part 6: Interview Questions (30 minutes)
 
 ### Q1: What is a stack?
-**Answer:** LIFO data structure - last element added is first removed.
+**Answer:** LIFO (Last In First Out) — add/remove from top. O(1) push/pop/peek.
 
 ### Q2: What is a queue?
-**Answer:** FIFO data structure - first element added is first removed.
+**Answer:** FIFO (First In First Out) — add to back, remove from front. O(1) enqueue/dequeue with deque.
 
 ### Q3: When to use stack?
-**Answer:** Undo operations, function calls, parentheses matching, DFS.
+**Answer:** Undo operations, function call stack (recursion), parentheses matching, expression evaluation, DFS, monotonic stack for next greater/smaller.
 
 ### Q4: When to use queue?
-**Answer:** BFS, scheduling, printing queue, order processing.
+**Answer:** BFS, scheduling, task/order processing, streaming buffers, breadth-first algorithms.
 
 ### Q5: How to implement queue using stacks?
-**Answer:** Use two stacks - one for input, one for output.
+**Answer:** Two stacks — push into `in`; pop moves all from `in` to `out` (reversing order) then pops from `out`. Amortized O(1).
 
----
+### Q6: What is a monotonic stack?
+**Answer:** A stack that maintains increasing/decreasing order. Used to find next greater/smaller element in O(n) instead of O(n²).
 
-## Part 5: Daily Practice (30 minutes)
+### Q7: List some real-world uses of queues (from your own work).
+**Answer:** Message queues (RabbitMQ/Kafka), task scheduling, request queues, BFS for pathfinding, streaming data buffers.
 
-### Today's Problems
-```
-1. Valid Parentheses (Easy) ✅
-2. Min Stack (Medium) ✅
-3. Queue using Stacks (Easy) ✅
-4. Evaluate RPN (Medium) ✅
-5. Daily Temperatures (Medium) ✅
-```
+### Q8: Difference between stack and array?
+**Answer:** A stack is an abstract data type with restricted operations (push/pop). An array is a raw contiguous storage with arbitrary access. Stacks are often implemented on arrays.
 
-### Tomorrow's Preview
-```
-Day 11: Stacks & Queues Advanced
-- Sliding window maximum
-- Largest rectangle in histogram
-- Alien dictionary
-- BFS with queue
-```
+### Q9: What are the directions of LIFO/FIFO and give an example each?
+**Answer:** LIFO: browser back button. FIFO: printer queue / people queuing.
+
+### Q10: How do you detect balanced parentheses with multiple bracket types?
+**Answer:** Stack; push open brackets, pop and compare mapping on close brackets; mismatched or non-empty stack → invalid.
 
 ---
 
@@ -348,10 +515,13 @@ Day 11: Stacks & Queues Advanced
 Today's Topics:
 - Stack and Queue basics
 - When to use each
-- 5 problems solved
+- 10 problems solved
+- Common mistakes + templates
 
 Key Takeaways:
 - Stack: LIFO for DFS, undo, parentheses
 - Queue: FIFO for BFS, scheduling
 - Use monotonic stack for next greater/smaller element
+- Use deque for O(1) queue operations
+- Track running min with a parallel stack
 ```
