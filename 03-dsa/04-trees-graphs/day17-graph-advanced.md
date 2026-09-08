@@ -278,42 +278,95 @@ def find_ladders(beginWord, endWord, wordList):
 
 ---
 
-## Part 4: Interview Questions (30 minutes)
+## Part 3: Common Mistakes to Avoid
 
-### Q1: What is Union Find?
-**Answer:** Data structure for tracking disjoint sets with find and union operations.
+```python
+# ❌ Mistake 1: UnionFind rank/union by size mix-ups
+# Union by rank keeps trees shallow; attach shorter under taller
 
-### Q2: When to use Union Find?
-**Answer:** Connected components, cycle detection, Kruskal's MST.
+# ❌ Mistake 2: find() without path compression → O(n) chains
+# Always compress: self.parent[x] = self.find(self.parent[x])
 
-### Q3: What is MST?
-**Answer:** Minimum weight spanning tree that connects all vertices.
+# ❌ Mistake 3: Kruskal needs edges SORTED by weight first
+# Forgetting sort gives wrong MST
 
-### Q4: Kruskal vs Prim?
-**Answer:** Kruskal: sort edges, Union Find. Prim: grow from vertex using priority queue.
+# ❌ Mistake 4: Bipartite check must handle disconnected graphs
+# Loop ALL nodes, not just start node
 
-### Q5: What is bipartite graph?
-**Answer:** Graph whose vertices can be divided into two disjoint sets with no edges within sets.
+# ❌ Mistake 5: Redundant connection — return FIRST edge that creates a cycle
+# (The edge whose union returns False)
+
+# ❌ Mistake 6: Accounts merge — sorting emails is required for output order
+```
 
 ---
 
-## Part 5: Daily Practice (30 minutes)
+## Part 4: Interview Questions (30 minutes)
 
-### Today's Problems
-```
-1. Number of Connected Components (Medium) ✅
-2. Redundant Connection (Medium) ✅
-3. Accounts Merge (Medium) ✅
-4. Is Graph Bipartite? (Medium) ✅
-5. Word Ladder II (Hard) ✅
-```
+### Q1: What is Union Find?
+**Answer:** Disjoint-set data structure supporting find (which set) and union (merge sets), near O(α(n)) with path compression + union by rank.
 
-### Tomorrow's Preview
+### Q2: When to use Union Find?
+**Answer:** Connected components, cycle detection in undirected graphs, Kruskal's MST, redundant connections, accounts merge.
+
+### Q3: What is MST?
+**Answer:** Minimum-weight spanning tree connecting all vertices with n-1 edges and no cycles.
+
+### Q4: Kruskal vs Prim?
+**Answer:** Kruskal: sort all edges, add via Union Find. Prim: grow from a vertex using a priority queue. Kruskal good for sparse, Prim good for dense.
+
+### Q5: What is bipartite graph?
+**Answer:** Vertices can be split into two sets with no edge within the same set (2-colorable, no odd-length cycles). Check via BFS/DFS coloring.
+
+### Q6: What is the time complexity of Union Find with path compression?
+**Answer:** Nearly O(1) amortized — O(α(n)) inverse Ackermann, effectively constant for practical n.
+
+### Q7: Why does a bipartite check fail on odd cycles?
+**Answer:** An odd cycle forces two adjacent nodes to have the same color, violating the 2-coloring.
+
+### Q8: When is Union Find better than BFS/DFS for connected components?
+**Answer:** Union Find is dynamic — handles incremental edge additions (online) gracefully; BFS/DFS require re-traversal.
+
+### Q9: How would you detect a cycle in an undirected graph with Union Find?
+**Answer:** For each edge (u,v), if find(u) == find(v), a cycle exists; otherwise union(u,v).
+
+### Q10: Explain an MST real-world use.
+**Answer:** Designing a minimum-cost network (roads, cables, servers) connecting all nodes while minimizing total edge cost.
+
+---
+
+## Part 5: 20+ Practice Problems
+
 ```
-Day 18: Week 3 Review + Mock
-- Review all problems
-- Solve 5 mixed problems
-- Mock interview
+Union Find:
+1. Number of connected components (LC 323)
+2. Redundant connection (LC 684)
+3. Redundant connection II (LC 685)
+4. Number of provinces (LC 547)
+5. Accounts merge (LC 721)
+6. Graph valid tree (LC 261)
+7. Most stones removed (LC 947)
+
+Spanning Trees:
+8. Min cost to connect all points (LC 1584)
+9. Network/connecting cities (LC 1135)
+10. Critical connections (LC 1192)
+
+Bipartite/Two-color:
+11. Is graph bipartite (LC 785)
+12. Possible bipartition (LC 886)
+
+DFS/BFS Advanced:
+13. Word ladder II (LC 126)
+14. Clone graph (LC 133)
+15. Course schedule (LC 207)
+16. Number of islands (LC 200)
+17. Alien dictionary (LC 269)
+
+Topological / Scheduling:
+18. Course schedule II (LC 210)
+19. Minimum height trees (LC 310)
+20. Reconstruct itinerary (LC 332)
 ```
 
 ---
@@ -323,12 +376,15 @@ Day 18: Week 3 Review + Mock
 ```
 Today's Topics:
 - Union Find
-- Kruskal's MST
+- Kruskal's MST + Prim's
 - Bipartite check
 - 5 problems solved
+- Common mistakes + templates
 
 Key Takeaways:
 - Union Find for connected components
-- Kruskal's for MST (sort edges)
-- BFS/DFS for bipartite check
+- Kruskal's for MST (sort edges + Union Find)
+- BFS/DFS coloring for bipartite check
+- Always handle disconnected graphs
+- Path compression + union by rank → O(α(n))
 ```
