@@ -336,9 +336,106 @@ for x in arr:
 result = arr * 2
 ```
 
+### Q6: What is the difference between `view` and `copy` (and `flatten` vs `ravel`)?
+**Answer:**
+A view shares memory with the original (fast, but changes affect original); a copy is independent. `flatten()` returns a copy; `ravel()` returns a view when possible. Use `.copy()` when you need safety.
+
+### Q7: What is a universal function (ufunc)?
+**Answer:**
+A vectorized, element-wise function like `np.add`, `np.exp`, `np.sqrt`. They operate on the whole array in compiled C, bypassing Python's slow loop overhead.
+
+### Q8: How does NumPy achieve speed over pure Python lists?
+**Answer:**
+Homogeneous contiguous memory (fixed dtype) + C-implemented operations + cache-friendly access. Python lists store object pointers and iterate via the interpreter.
+
+### Q9: What is the difference between `np.dot`, `@`, and `*` for arrays?
+**Answer:**
+`*` is element-wise (Hadamard). `np.dot` / `@` is matrix multiplication (sum of products across the contracted axis).
+
+### Q10: How do you handle NaN values in computation?
+**Answer:**
+Use `np.nanmean`, `np.nansum`, etc., or filter them with `arr[np.isnan(arr) == False]` / boolean masking.
+
+### Q11: What are boolean masks and where are they useful?
+**Answer:**
+A mask is a boolean array of the same shape that filters/selects elements.
+
+```python
+arr = np.array([1, 2, 3, 4, 5])
+print(arr[arr > 3])   # [4 5]
+```
+
 ---
 
-## 11. Summary
+## 10. Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Mutating a view thinking it's a copy (or vice versa)
+b = a.view()
+b[0] = 99   # also changes a! Use .copy() if you need independence
+
+# ❌ Mistake 2: Using Python loops instead of vectorized ops (slow)
+for i in range(n): arr[i] = arr[i] * 2   # ❌
+arr = arr * 2                            # ✅ vectorized
+
+# ❌ Mistake 3: Confusing `*` (element-wise) with `@`/`dot` (matmul)
+# For neural nets / linear algebra you need @, not *
+
+# ❌ Mistake 4: Modifying an array that is a view of training data
+# Cache-friendly but dangerous — use .copy() at data split boundaries
+
+# ❌ Mistake 5: Ignoring dtype — int arrays truncate division
+# np.array([1,2]) / ... — ensure float dtype for probabilities
+
+# ❌ Mistake 6: Forgetting shapes mismatch before broadcasting
+```
+
+---
+
+## 11. More Exercises (with solutions)
+
+### Exercise 4: Normalize a feature column
+```python
+data = np.array([10, 20, 30, 40, 50])
+mean = data.mean()
+std = data.std()
+normalized = (data - mean) / std
+print(normalized)  # z-score normalized
+```
+
+### Exercise 5: Compute one-hot encoding without loops
+```python
+labels = np.array([0, 1, 2, 1, 2, 0])
+n_classes = 3
+one_hot = np.eye(n_classes)[labels]
+print(one_hot)  # (6, 3) matrix
+```
+
+### Exercise 6: Matrix-vector product (manual)
+```python
+W = np.array([[1, 2], [3, 4]])
+x = np.array([1, 1])
+y = W @ x
+print(y)  # [3 7]
+```
+
+### Exercise 7: Find indices where condition is True
+```python
+arr = np.array([5, 12, 8, 15, 3])
+print(np.where(arr > 8))  # (array([1, 3]),) indices
+```
+
+### Exercise 8: Compute softmax
+```python
+def softmax(z):
+    e = np.exp(z - np.max(z))  # numerical stability
+    return e / np.sum(e)
+print(softmax(np.array([1.0, 2.0, 3.0])))
+```
+
+---
+
+## 12. Summary
 
 | Function | Description | Example |
 |----------|-------------|---------|
@@ -352,8 +449,37 @@ result = arr * 2
 | sum() | Sum elements | np.sum(arr) |
 | mean() | Average | np.mean(arr) |
 | std() | Standard deviation | np.std(arr) |
+| where() | Conditional indices | np.where(cond) |
+| eye() | Identity matrix | np.eye(3) |
 
----
+## Practical Takeaways
+- Use vectorized ops (`arr * 2`, `np.exp`) instead of Python loops for speed.
+- Know view vs copy; use `.copy()` at data boundaries.
+- Use `@`/`np.dot` for matrix multiplication, `*` only for element-wise.
+- Use boolean masks and `np.where` for filtering/selection.
+- Prefer NumPy arrays as the base tensor type for all ML.
+
+## Chapter Quiz (5 MCQ)
+
+1. What does `np.arange(0, 10, 2)` produce?
+   a) `[0 1 2 ... 9]`  b) `[0 2 4 6 8]`  c) `[2 4 6 8]`  d) `[0 2 4 6 8 10]`
+   **Answer: b**
+
+2. `a * b` for two NumPy arrays performs:
+   a) matrix multiplication  b) element-wise multiplication  c) dot product  d) cross product
+   **Answer: b**
+
+3. Which returns a copy (not a view)?
+   a) `ravel()`  b) `flatten()`  c) both  d) neither
+   **Answer: b**
+
+4. `arr[arr > 10]` is an example of:
+   a) broadcasting  b) boolean masking  c) reshaping  d) vectorization only (no filtering)
+   **Answer: b**
+
+5. `@` operator in NumPy performs:
+   a) element-wise multiply  b) matrix multiplication  c) addition  d) transpose
+   **Answer: b**
 
 ## Next: Pandas
 We'll cover DataFrames, data cleaning, and analysis.
