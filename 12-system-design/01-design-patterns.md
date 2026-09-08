@@ -334,17 +334,91 @@ print(editor.text)  # (empty)
 ### Q1: Singleton — Thread safe?
 **Answer:** Use double-checked locking or metaclass.
 
+**Thread-safe Singleton Implementation:**
+```python
+import threading
+
+class ThreadSafeSingleton:
+    _instance = None
+    _lock = threading.Lock()
+    
+    def __new__(cls):
+        if cls._instance is None:
+            with cls._lock:
+                if cls._instance is None:
+                    cls._instance = super().__new__(cls)
+        return cls._instance
+```
+
+**Interview tip:** Mention double-checked locking pattern.
+
 ### Q2: Factory vs Builder?
 **Answer:** Factory creates single object. Builder constructs complex object step by step.
+
+**Real-world examples:**
+- Factory: Payment gateway (CreditCard, UPI, PayPal)
+- Builder: Building a house (walls, roof, furniture)
 
 ### Q3: When to use Strategy pattern?
 **Answer:** When you have multiple algorithms and want to switch at runtime.
 
+**Real-world examples:**
+- Sorting: Switch between bubble sort, quick sort
+- Authentication: Switch between JWT, OAuth, API key
+- Pricing: Different pricing algorithms for different users
+
 ### Q4: Observer vs Pub/Sub?
 **Answer:** Observer is synchronous. Pub/Sub is asynchronous with message broker.
 
+**Comparison:**
+```
+Observer:
+- Direct communication
+- Synchronous
+- Tight coupling
+
+Pub/Sub:
+- Via message broker
+- Asynchronous
+- Loose coupling
+```
+
 ### Q5: Real-world example of Adapter?
 **Answer:** Python's `json.dumps()` adapts Python objects to JSON format.
+
+**Other examples:**
+- Power adapter: Converts 220V to 5V
+- Card reader: Adapts SD card to USB
+- Payment adapter: Adapts old payment system to new interface
+
+### Q6: When to use Decorator pattern?
+**Answer:** When you need to add responsibilities dynamically without subclassing.
+
+**Real-world examples:**
+- Adding logging to functions
+- Adding caching to API calls
+- Adding authentication to endpoints
+
+### Q7: What is the difference between Adapter and Proxy?
+**Answer:**
+- Adapter: Converts interface to another interface
+- Proxy: Controls access to original object
+
+### Q8: When to use Command pattern?
+**Answer:** When you need to encapsulate requests as objects for undo/redo, queuing, or logging.
+
+**Real-world examples:**
+- Text editor undo/redo
+- Transaction rollback
+- Task queue
+
+### Q9: What is the difference between Factory and Abstract Factory?
+**Answer:**
+- Factory: Creates single product
+- Abstract Factory: Creates families of related products
+
+### Q10: How to implement Observer in Python?
+**Answer:** Use callback functions or `blinker` library for signal-based observer.
 
 ---
 

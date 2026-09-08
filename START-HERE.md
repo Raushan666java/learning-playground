@@ -35,6 +35,12 @@ Step 4: Continue with folders in order
 09-projects/          ← Build 4 projects
 10-interview-prep/    ← Final weeks
 11-tools/             ← Study helpers
+12-system-design/     ← Design Patterns
+13-mlops/             ← Docker, K8s
+14-cloud/             ← AWS
+15-advanced-dsa/      ← 170+ more problems
+16-500-interview-qa/  ← 500+ Q&A
+17-core-subjects/     ← OS, CN, DBMS, SQL
 ```
 
 ---
@@ -60,6 +66,19 @@ Weeks 17-24: Machine Learning
 Weeks 25-32: Deep Learning
 Weeks 33-40: GenAI/LLM
 Projects:    4 portfolio projects
+```
+
+---
+
+## 📄 Key Documents
+
+```
+CONTENT-IMPROVEMENT-PLAN.md       ← Improvement plan
+01-getting-started/DETAILED-STUDY-PLAN.md  ← Hour-by-hour plan
+10-interview-prep/INTERVIEW-PREPARATION-GUIDE.md  ← Interview guide
+CONTENT-INDEX.md                  ← All files index
+STUDY-TRACKER.md                  ← Track progress
+STUDY-TRACKER.md                  ← Daily tracking
 ```
 
 ---
