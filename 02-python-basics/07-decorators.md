@@ -455,9 +455,130 @@ class MyClass:
         return f"Class: {cls.__name__}"
 ```
 
+### Q6: What happens if you forget to return the wrapper from the decorator?
+**Answer:**
+The function is replaced by `None`, so calling it raises `TypeError: 'NoneType' object is not callable`. Always return the wrapper.
+
+### Q7: How do decorators work under the hood (chaining)?
+**Answer:**
+`@a @b def f` is `f = a(b(f))`. They apply bottom-up: the innermost decorator runs first.
+
+### Q8: What is the difference between a decorator (no args) and a decorator with args syntactically?
+**Answer:**
+No-arg: `@decorator` applies decorator directly. With args: `@decorator(args)` first calls `decorator(args)` which returns the real decorator (double nesting).
+
+### Q9: When is `@lru_cache` useful vs harmful?
+**Answer:**
+Useful for deterministic pure functions with repeated calls (fibonacci). Harmful for functions with side effects, non-hashable args, or huge unbounded caches.
+
+### Q10: How do you make a decorator that works on methods (with `self`)?
+**Answer:**
+Just accept `*args, **kwargs`; `self` is passed as the first positional argument, so the wrapper forwards it.
+
+```python
+def log_call(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print(f"Calling {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
+
+class Greeter:
+    @log_call
+    def greet(self, name):
+        return f"Hello, {name}"
+```
+
 ---
 
-## 11. Summary
+## 11. Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Calling the decorated function inside the decorator recursively
+def decorator(func):
+    def wrapper():
+        return wrapper()   # infinite recursion! Should call func()
+    return wrapper
+
+# ❌ Mistake 2: Forgetting functools.wraps — loses __name__/__doc__
+# Debugging becomes hard and tooling (Sphinx, help()) breaks
+
+# ❌ Mistake 3: Forgetting to return func() (not just call it)
+def wrapper():
+    func()        # returns None — caller gets None instead of result
+
+# ❌ Mistake 4: Wrong nesting for decorators with arguments
+@repeat(3)        # correct
+# @repeat          # wrong — repeat expects n, not func
+
+# ❌ Mistake 5: Using mutable state in decorators without a list/closure
+# Counters need a mutable container: count = [0] or nonlocal
+```
+
+---
+
+## 12. More Exercises (with solutions)
+
+### Exercise 4: Time-based cache
+```python
+import time, functools
+def ttl_cache(seconds):
+    def decorator(func):
+        cached = {}
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            key = (args, frozenset(kwargs.items()))
+            if key in cached and time.time() - cached[key][1] < seconds:
+                return cached[key][0]
+            result = func(*args, **kwargs)
+            cached[key] = (result, time.time())
+            return result
+        return wrapper
+    return decorator
+```
+
+### Exercise 5: Call counter decorator
+```python
+def count_calls(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        wrapper.calls += 1
+        return func(*args, **kwargs)
+    wrapper.calls = 0
+    return wrapper
+
+@count_calls
+def square(x):
+    return x * x
+
+square(2); square(3)
+print(square.calls)  # 2
+```
+
+### Exercise 6: Ensure-strings decorator
+```python
+def ensure_str(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        args = [str(a) for a in args]
+        return func(*args, **kwargs)
+    return wrapper
+```
+
+### Exercise 7: Deprecated warning decorator
+```python
+import warnings
+def deprecated(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        warnings.warn(f"{func.__name__} is deprecated", DeprecationWarning)
+        return func(*args, **kwargs)
+    return wrapper
+```
+
+---
+
+## 13. Summary
 
 | Decorator | Description | Example |
 |-----------|-------------|---------|
@@ -467,7 +588,34 @@ class MyClass:
 | @functools.wraps | Preserve metadata | @functools.wraps(func) |
 | @functools.lru_cache | Cache results | @functools.lru_cache |
 
----
+## Practical Takeaways
+- Always use `@functools.wraps` in custom decorators to keep metadata.
+- Use `*args, **kwargs` in wrappers to support any signature.
+- Return `func(...)` from the wrapper to pass through results.
+- Use decorators for cross-cutting concerns: logging, timing, caching, auth, retry.
+- For decorators with arguments, remember the extra nesting level.
+
+## Chapter Quiz (5 MCQ)
+
+1. `@deco def f(): pass` is equivalent to:
+   a) `def f(): pass; f = deco`  b) `f = deco(f)`  c) `deco = f`  d) `f(f)`
+   **Answer: b**
+
+2. What does `@functools.wraps(func)` do?
+   a) adds logging  b) preserves `__name__`/`__doc__`  c) caches results  d) retries
+   **Answer: b**
+
+3. Which built-in decorator lets you access a class, not an instance?
+   a) `@staticmethod`  b) `@property`  c) `@classmethod`  d) `@abstractmethod`
+   **Answer: c**
+
+4. If a decorator forgets to return its wrapper, calling the decorated function raises:
+   a) `ValueError`  b) `AttributeError`  c) `TypeError: 'NoneType' object is not callable`  d) nothing
+   **Answer: c**
+
+5. `@a @b def f()` applies `a` and `b` in which order?
+   a) a then b  b) b then a (b first, then a)  c) both simultaneously  d) random
+   **Answer: b**
 
 ## Next: Generators
 We'll cover generator functions, yield, and iterator patterns.

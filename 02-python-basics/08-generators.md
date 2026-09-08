@@ -440,9 +440,133 @@ def main():
 - Don't store entire sequence in memory
 - Use when working with large datasets
 
+### Q6: What is `itertools` and why is it useful with generators?
+**Answer:**
+`itertools` provides lazy iterators like `cycle`, `chain`, `islice`, `groupby`, `permutations`. They compose naturally with generators and stay memory-efficient.
+
+```python
+import itertools
+for x in itertools.islice(itertools.count(10, 2), 5):
+    print(x, end=" ")   # 10 12 14 16 18
+```
+
+### Q7: When should you use a generator expression vs a list comprehension?
+**Answer:**
+Use a generator when you only need to iterate once and/or the data is large. Use a list if you need random access, length, or iterate multiple times.
+
+### Q8: Can you `return` a value from a generator?
+**Answer:**
+Yes — `return` in a generator raises `StopIteration`. The value becomes the `StopIteration.value` attribute (used by `yield from`, coroutines).
+
+```python
+def gen():
+    yield 1
+    return "done"   # becomes StopIteration.value
+```
+
+### Q9: How do generator pipelines save memory?
+**Answer:**
+Each stage yields one item at a time; only one item is in memory at once, rather than all intermediate lists.
+
+### Q10: What's the difference between `yield` and `yield from`?
+**Answer:**
+`yield` yields one value. `yield from` delegates the entire iteration of a sub-generator (or any iterable) to the caller, forwarding `send`/`throw`/`close` — more efficient than manual looping.
+
+### Q11: How does `send()` support two-way communication with a generator?
+**Answer:**
+`yield` can receive a value: `value = yield something`. `gen.send(x)` resumes the generator and makes `yield` evaluate to `x`. Requires an initial `next(gen)` or `gen.send(None)` to start.
+
 ---
 
-## 11. Summary
+## 11. Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Reusing an exhausted generator
+gen = (x for x in range(3))
+list(gen)   # [0,1,2]
+list(gen)   # [] — already exhausted! Create a new one
+
+# ❌ Mistake 2: generator expressions vs list comprehension parentheses
+gen = (x for x in range(3))    # generator (parens)
+lst = [x for x in range(3)]    # list (brackets)
+
+# ❌ Mistake 3: Calling next() past the end → StopIteration
+# Catch it or use a for loop (which handles it)
+
+# ❌ Mistake 4: Infinite generator without breaking
+for x in infinite_counter():   # never ends!
+    ...
+
+# ❌ Mistake 5: Closing a generator and reusing it
+gen.close()
+# next(gen) → StopIteration
+
+# ❌ Mistake 6: Forgetting generators are single-use
+# If you need to iterate twice, materialize to a list first
+```
+
+---
+
+## 12. More Exercises (with solutions)
+
+### Exercise 4: Infinite prime generator
+```python
+def primes():
+    n = 2
+    while True:
+        for i in range(2, int(n**0.5) + 1):
+            if n % i == 0:
+                break
+        else:
+            yield n
+        n += 1
+
+import itertools
+print(list(itertools.islice(primes(), 7)))  # [2,3,5,7,11,13,17]
+```
+
+### Exercise 5: zip generator (interleave)
+```python
+def interleave(*iters):
+    iterators = [iter(it) for it in iters]
+    while iterators:
+        for it in iterators[:]:
+            try:
+                yield next(it)
+            except StopIteration:
+                iterators.remove(it)
+
+print(list(interleave([1,2,3], [4,5], [6,7,8,9])))
+# [1, 4, 6, 2, 5, 7, 3, 8, 9]
+```
+
+### Exercise 6: sliding window generator
+```python
+def window(seq, n):
+    it = iter(seq)
+    win = list(itertools.islice(it, n))
+    if len(win) == n:
+        yield win
+    for x in it:
+        win = win[1:] + [x]
+        yield win
+
+print(list(window([1,2,3,4,5], 3)))
+# [[1,2,3],[2,3,4],[3,4,5]]
+```
+
+### Exercise 7: `max` over generator without loading all
+```python
+def running_max(iterable):
+    best = None
+    for x in iterable:
+        best = x if best is None or x > best else best
+        yield best
+```
+
+---
+
+## 13. Summary
 
 | Feature | Generator | List |
 |---------|-----------|------|
@@ -451,7 +575,41 @@ def main():
 | Speed | Lazy evaluation | Eager evaluation |
 | Use case | Large data, infinite sequences | Small data, random access |
 
----
+## Practical Takeaways
+- Generators produce values lazily — ideal for large/streaming data.
+- They can represent infinite sequences (fibonacci, counters).
+- Use `yield from` to delegate and flatten.
+- `send()` gives two-way communication; `itertools` composes well.
+- Generators are single-use — recreate them when needed.
+
+## Chapter Quiz (5 MCQ)
+
+1. What is the output?
+   ```python
+   def g():
+       yield 1
+       yield 2
+   gen = g()
+   print(next(gen), next(gen))
+   ```
+   a) `1 2`  b) `2 1`  c) `1 1`  d) `2 2`
+   **Answer: a**
+
+2. Which is a generator expression?
+   a) `[x for x in range(3)]`  b) `(x for x in range(3))`  c) `{x for x in range(3)}`  d) `{x: x for x in range(3)}`
+   **Answer: b**
+
+3. What happens when `next()` reaches a generator's end?
+   a) returns `None`  b) raises `StopIteration`  c) restarts  d) raises `ValueError`
+   **Answer: b**
+
+4. `yield from` is used to:
+   a) restart a generator  b) delegate to a sub-generator  c) close a generator  d) send data
+   **Answer: b**
+
+5. Generators are memory efficient because:
+   a) they compress data  b) they produce values lazily one at a time  c) they precompute  d) they store in tuples
+   **Answer: b**
 
 ## Next: OOP
 We'll cover classes, objects, inheritance, and polymorphism.

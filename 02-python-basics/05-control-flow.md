@@ -448,9 +448,154 @@ for i, val in enumerate(["a", "b", "c"]):
 # 2 c
 ```
 
+### Q6: How does the loop `else` clause work?
+**Answer:**
+The `else` runs only if the loop completes normally (no `break`). Useful for search loops.
+
+```python
+def find_first_even(nums):
+    for x in nums:
+        if x % 2 == 0:
+            print(f"Found {x}")
+            break
+    else:
+        print("No even number found")
+
+find_first_even([1, 3, 5])  # No even number found
+find_first_even([1, 2, 5])  # Found 2
+```
+
+### Q7: What is the difference between `range()` and `xrange()`?
+**Answer:**
+In Python 3 there is only `range()`, which is a lazy sequence (generates values on demand — memory efficient for large ranges). `xrange()` was the Python 2 lazy version.
+
+### Q8: When would you use `while True` plus `break`?
+**Answer:**
+Menus / REPL loops / listening loops where the exit condition is inside the body (e.g., `if command == "quit": break`).
+
+### Q9: How do you iterate over a dictionary?
+**Answer:**
+```python
+d = {"a": 1, "b": 2}
+for k in d:                    # keys
+    ...
+for k, v in d.items():          # both
+    ...
+for v in d.values():            # values
+    ...
+```
+
+### Q10: What is short-circuit evaluation and how can loops/ifs exploit it?
+**Answer:**
+`and`/`or` evaluate lazily: `a and b` only evaluates `b` if `a` is truthy; `a or b` only evaluates `b` if `a` is falsy. Avoids errors and wasted computation.
+
+```python
+if x is not None and x > 10:   # safe — x>10 only if x not None
+```
+
 ---
 
-## 10. Summary
+## 10. Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Infinite loop — forgetting to update the condition
+count = 0
+while count < 5:      # count never incremented → infinite loop
+    print(count)
+# ✅ count += 1 inside the loop
+
+# ❌ Mistake 2: Using assignment = instead of comparison == in conditions
+if x = 5:            # SyntaxError — must be x == 5
+
+# ❌ Mistake 3: Off-by-one with range
+list(range(5))       # [0,1,2,3,4] — NOT up to 5 inclusive
+# Use range(1, n+1) for 1..n
+
+# ❌ Mistake 4: Mutating a list while iterating it
+for x in nums:
+    if x < 0:
+        nums.remove(x)      # skips elements — dangerous
+# ✅ Iterate over a copy: for x in nums[:]:
+
+# ❌ Mistake 5: Forgetting 'else' associates with the loop (for-else), not if
+for i in range(3):
+    if i == 5:
+        break
+else:
+    print("Only runs if no break")
+
+# ❌ Mistake 6: Using mutable default comparisons / re-checking conditions
+# Be explicit with conditions; avoid deep nested ifs (use guard clauses)
+```
+
+---
+
+## 11. More Exercises (with solutions)
+
+### Exercise 5: Find the largest number without max()
+```python
+nums = [3, 7, 2, 9, 5]
+largest = nums[0]
+for n in nums[1:]:
+    if n > largest:
+        largest = n
+print(largest)  # 9
+```
+
+### Exercise 6: Count words in a sentence
+```python
+sentence = "the quick brown fox jumps over the lazy dog"
+words = sentence.split()
+count = {}
+for w in words:
+    count[w] = count.get(w, 0) + 1
+print(count["the"])  # 2
+```
+
+### Exercise 7: Generate Fibonacci up to n with a while loop
+```python
+def fib_up_to(n):
+    a, b = 0, 1
+    result = []
+    while a <= n:
+        result.append(a)
+        a, b = b, a + b
+    return result
+print(fib_up_to(50))  # [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+```
+
+### Exercise 8: Print a right triangle pattern
+```python
+n = 5
+for i in range(1, n + 1):
+    print("*" * i)
+```
+
+### Exercise 9: Find common elements of two lists (loop version)
+```python
+a = [1, 2, 3, 4, 5]
+b = [4, 5, 6, 7]
+common = []
+for x in a:
+    if x in b:
+        common.append(x)
+print(common)  # [4, 5]
+```
+
+### Exercise 10: Implement linear search
+```python
+def linear_search(items, target):
+    for i, val in enumerate(items):
+        if val == target:
+            return i
+    return -1
+print(linear_search([10, 20, 30, 40], 30))  # 2
+print(linear_search([10, 20, 30, 40], 99))  # -1
+```
+
+---
+
+## 12. Summary
 
 | Statement | Description | Example |
 |-----------|-------------|---------|
@@ -462,8 +607,40 @@ for i, val in enumerate(["a", "b", "c"]):
 | break | Exit loop | break |
 | continue | Skip iteration | continue |
 | pass | Do nothing | pass |
+| else (loop) | Runs when no break | for..else |
 
----
+## Practical Takeaways
+- Use `for` when iteration count is known, `while` when it depends on a condition.
+- Use list/dict comprehensions for concise, readable transformations.
+- Prefer `enumerate` over manual index tracking.
+- Avoid mutating collections while iterating — iterate over a copy.
+- Use `for...else` to express "not found" cleanly.
+
+## Chapter Quiz (5 MCQ)
+
+1. What does the following print?
+   ```python
+   for i in range(1, 4):
+       print(i, end=" ")
+   ```
+   a) `1 2 3 4`  b) `1 2 3`  c) `0 1 2 3`  d) `0 1 2`
+   **Answer: b**
+
+2. Which keyword exits a loop immediately?
+   a) `continue`  b) `break`  c) `pass`  d) `else`
+   **Answer: b**
+
+3. `[x for x in range(10) if x % 2 == 0]` produces:
+   a) all evens 0-8  b) all odds 0-9  c) all numbers 0-9  d) squares
+   **Answer: a**
+
+4. The `else` clause on a `for` loop runs when:
+   a) the loop always runs  b) the loop completes without `break`  c) a `continue` occurs  d) never
+   **Answer: b**
+
+5. Which loop construct is best for "read input until user types 'quit'"?
+   a) `for i in range(...)`  b) `while True` with `break`  c) list comprehension  d) dictionary comprehension
+   **Answer: b**
 
 ## Next: Functions
 We'll cover function definition, parameters, return values, and scope.
