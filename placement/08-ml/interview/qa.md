@@ -1,37 +1,172 @@
 ﻿# ML Interview Questions & Answers
 
-## Q1: Explain bias-variance tradeoff
-**A**: High bias = underfitting (too simple model). High variance = overfitting (too complex). Goal: find the sweet spot. Use cross-validation to detect.
+## Q1: Explain the bias-variance tradeoff
+**A**: Bias is error from overly simplistic assumptions — the model underfits. Variance is error from sensitivity to training data fluctuations — the model overfits. Total error = Bias^2 + Variance + Irreducible Noise. A linear model on nonlinear data has high bias; a deep decision tree has high variance. Use cross-validation to diagnose: high train error = bias problem; high train-test gap = variance problem.
 
-## Q2: How does gradient descent work?
-**A**: Iteratively move parameters in direction of steepest descent of loss function. Learning rate controls step size. Types: Batch GD (all data), SGD (one sample), Mini-batch (batch).
+```python
+from sklearn.model_selection import cross_val_score
+scores = cross_val_score(model, X, y, cv=5, scoring='neg_mse')
+print(f"Mean MSE: {-scores.mean():.3f} +/- {scores.std():.3f}")
+```
 
-## Q3: What's the difference between L1 and L2 regularization?
-**A**: L1 (Lasso) adds |w| penalty → sparse weights (feature selection). L2 (Ridge) adds w² penalty → small but non-zero weights. Elastic Net combines both.
+## Q2: How does gradient descent work and what are its variants?
+**A**: Gradient descent minimizes a loss function by iteratively moving parameters in the direction of the negative gradient. Learning rate controls step size — too large diverges, too small converges slowly. Batch GD uses the full dataset per step. SGD uses one sample per step (noisy but fast). Mini-batch (e.g., 32-256) balances both. Adam adds momentum (exponential moving average of gradients) and adaptive per-parameter learning rates (via second-moment estimates).
+
+```python
+# Manual gradient descent step
+lr = 0.01
+w = w - lr * (2/N) * X.T @ (X @ w - y)   # linear regression
+```
+
+## Q3: What is the difference between L1 and L2 regularization?
+**A**: L1 (Lasso) adds `lambda * |w|` penalty, driving small weights to exactly zero — producing sparse models and implicit feature selection. L2 (Ridge) adds `lambda * w^2` penalty, shrinking weights toward zero but never exactly. Elastic Net combines both: `L1_ratio` controls the mix. L1 is preferred when you suspect many irrelevant features; L2 when all features contribute.
 
 ## Q4: Explain decision tree splitting criteria
-**A**: Gini impurity = 1 - sum(p²). Entropy = -sum(p * log(p)). Information gain = parent impurity - weighted child impurities. Pick split with highest gain.
+**A**: Gini impurity = `1 - sum(p_i^2)` — probability of misclassifying a random sample. Entropy = `-sum(p_i * log(p_i))` — information disorder. Information Gain = parent impurity - weighted sum of child impurities. CART uses Gini by default; ID3/C4.5 use entropy. Trees greedily pick the split with maximum gain. Deeper trees fit training data better but overfit — prune using max_depth, min_samples_leaf, or cost-complexity pruning.
 
 ## Q5: What is the kernel trick in SVM?
-**A**: Map data to higher dimension without computing the transformation explicitly. Common kernels: RBF (Gaussian), polynomial, sigmoid. Enables non-linear decision boundaries.
+**A**: SVMs find the maximum-margin hyperplane. For non-linearly separable data, the kernel trick maps features to a higher-dimensional space where a linear separator exists — without explicitly computing the transformation. K(x_i, x_j) = phi(x_i) . phi(x_j). Common kernels: linear, polynomial `(x.y + c)^d`, RBF `exp(-gamma * ||x-y||^2)`. RBF is the default choice; tune C (margin softness) and gamma (kernel width) via grid search.
 
-## Q6: How do you handle imbalanced data?
-**A**: Resampling (SMOTE, undersampling), class weights, anomaly detection algorithms, synthetic data generation, eval with precision/recall/F1 (not accuracy).
+## Q6: How do you handle imbalanced datasets?
+**A**: 1) Class weighting (`class_weight='balanced'` in sklearn). 2) Oversampling minority (SMOTE generates synthetic samples via k-NN interpolation). 3) Undersampling majority. 4) Use precision-recall AUC, F1, or Cohen's kappa instead of accuracy. 5) Threshold tuning — shift the classification threshold from 0.5 based on the PR curve. 6) Ensemble methods like BalancedRandomForest or EasyEnsemble.
+
+```python
+from imblearn.over_sampling import SMOTE
+X_res, y_res = SMOTE().fit_resample(X_train, y_train)
+```
 
 ## Q7: What evaluation metrics would you use for classification?
-**A**: Accuracy, precision, recall, F1-score, ROC-AUC, log loss, confusion matrix. For imbalanced: precision-recall curve, balanced accuracy.
+**A**: Accuracy = (TP+TN)/N — misleading for imbalanced data. Precision = TP/(TP+FP) — "of predicted positives, how many are correct." Recall = TP/(TP+FN) — "of actual positives, how many did we catch." F1 = harmonic mean of precision and recall. ROC-AUC measures discrimination ability across thresholds. PR-AUC is better for rare-event detection. Log loss penalizes confident wrong predictions. Always check the confusion matrix for class-level breakdown.
 
-## Q8: Explain ensemble methods
-**A**: Bagging (Random Forest) — train models in parallel on bootstrap samples, average predictions. Boosting (XGBoost) — train sequentially, each model corrects previous errors. Stacking — train meta-model on base model outputs.
+## Q8: Explain ensemble methods — Bagging, Boosting, Stacking
+**A**: Bagging trains models in parallel on bootstrap samples and averages predictions — reduces variance (Random Forest). Boosting trains models sequentially — each model focuses on previous errors via reweighting (AdaBoost) or gradient fitting (Gradient Boosting, XGBoost, LightGBM, CatBoost). Stacking trains a meta-learner on base model predictions. XGBoost uses regularized objective + histogram binning. LightGBM adds leaf-wise growth and Gradient-based One-Side Sampling. CatBoost handles categorical features natively with ordered boosting.
+
+```python
+import xgboost as xgb
+model = xgb.XGBClassifier(
+    n_estimators=500, max_depth=6, learning_rate=0.1,
+    subsample=0.8, colsample_bytree=0.8, eval_metric='logloss'
+)
+model.fit(X_train, y_train, eval_set=[(X_val, y_val)], early_stopping_rounds=50)
+```
 
 ## Q9: What is cross-validation and why use it?
-**A**: Split data into k folds, train on k-1, test on 1, repeat k times. More reliable than single train/test split. Common: k=5 or k=10. Stratified CV preserves class distribution.
+**A**: K-fold CV splits data into k folds, trains on k-1, tests on 1, rotates k times. Gives a more reliable performance estimate than a single split. Stratified K-fold preserves class ratios. Leave-one-out CV (k=N) is expensive but useful for tiny datasets. Time-series requires walk-forward validation — never shuffle temporal data. Nested CV (inner loop for tuning, outer for evaluation) avoids information leakage during hyperparameter search.
 
 ## Q10: How do you detect and handle outliers?
-**A**: Detection: Z-score (>3), IQR (Q1-1.5*IQR, Q3+1.5*IQR), DBSCAN, Isolation Forest. Handling: remove, cap/floor, transform (log), treat separately.
+**A**: Detection: Z-score > 3 (assumes normality), IQR method (below Q1-1.5*IQR or above Q3+1.5*IQR), DBSCAN clusters points with few neighbors as noise, Isolation Forest isolates anomalies with random splits. Handling: remove (if data entry errors), cap at percentile (winsorization), log-transform skewed features, or use robust models like RobustScaler + Gradient Boosting that are less sensitive.
 
-## Practice Checklist
-- [ ] Can explain each algorithm from scratch
-- [ ] Can write the math for loss functions
-- [ ] Can discuss tradeoffs between algorithms
-- [ ] Can design an ML system for a given problem
+## Q11: What is PCA and when would you use it?
+**A**: Principal Component Analysis finds orthogonal directions of maximum variance via eigendecomposition of the covariance matrix. Project data onto top-k components to reduce dimensionality while retaining most variance. Use for: visualization (project to 2D/3D), removing multicollinearity, speeding up training. Downside: components lose interpretability. Use `PCA(n_components=0.95)` to retain 95% of variance automatically.
+
+```python
+from sklearn.decomposition import PCA
+pca = PCA(n_components=0.95)
+X_reduced = pca.fit_transform(X_scaled)
+print(f"Reduced from {X.shape[1]} to {X_reduced.shape[1]} dimensions")
+```
+
+## Q12: How do you engineer features for ML models?
+**A**: Numerical: scaling (StandardScaler, MinMaxScaler), binning, log transforms for skewed distributions, polynomial features. Categorical: one-hot encoding (low cardinality), target encoding (high cardinality), ordinal encoding. Text: TF-IDF, word counts, embeddings. DateTime: day of week, month, hour, is_holiday. Domain-specific: ratios, aggregations, rolling statistics. Always check for data leakage — no feature should use information from the target or test set.
+
+## Q13: When would you choose kNN over a more complex model?
+**A**: kNN is a lazy learner — no training phase, just stores data and computes distances at prediction time. Good for: small datasets (<10k), low-dimensional features, recommendation systems, anomaly detection. It suffers from the curse of dimensionality (distance becomes meaningless in high dimensions) and slow inference (O(n*d) per query). Always scale features first since kNN is distance-based.
+
+## Q14: Explain K-means and DBSCAN clustering
+**A**: K-means partitions n points into k clusters by alternating between assigning points to nearest centroid and recomputing centroids. Sensitive to initialization (use k-means++), assumes spherical clusters, requires k upfront. DBSCAN groups dense regions and labels sparse regions as noise — parameterized by eps (neighborhood radius) and min_samples. Finds arbitrary-shaped clusters, handles outliers, but struggles with varying densities. Use silhouette score or elbow method to evaluate.
+
+## Q15: How do you handle missing data?
+**A**: 1) Deletion: drop rows (>5% missing) or columns (>50% missing). 2) Imputation: mean/median (numerical), mode (categorical), KNN imputer, iterative imputer (MICE). 3) Model-based: XGBoost and CatBoost handle missing values natively. 4) Create a "missing" indicator feature — missingness itself may be informative. Always split data before imputing to prevent leakage. Quantify the missingness pattern first — MCAR, MAR, or MNAR determines the best strategy.
+
+## Q16: How do you select and tune hyperparameters?
+**A**: Random search is more efficient than grid search for high-dimensional spaces (Bergstra & Bengio, 2012). Bayesian optimization (Optuna, Hyperopt) builds a surrogate model of the objective and selects promising parameters to evaluate. Key parameters: learning_rate + n_estimators (inverse relationship), max_depth, regularization terms. Use early stopping for gradient boosting. Always tune on a validation set or via cross-validation — never on the test set.
+
+```python
+import optuna
+def objective(trial):
+    lr = trial.suggest_float('learning_rate', 0.01, 0.3, log=True)
+    depth = trial.suggest_int('max_depth', 3, 10)
+    model = xgb.XGBClassifier(learning_rate=lr, max_depth=depth, n_estimators=500)
+    return cross_val_score(model, X, y, cv=5, scoring='f1').mean()
+study = optuna.create_study(direction='maximize')
+study.optimize(objective, n_trials=50)
+```
+
+## Q17: What is feature scaling and why does it matter?
+**A**: Many algorithms (SVM, kNN, gradient descent, PCA) are sensitive to feature magnitudes — a feature ranging 0-1000 dominates one ranging 0-1. StandardScaler: `(x - mean) / std` gives zero mean and unit variance. MinMaxScaler: `(x - min) / (max - min)` maps to [0,1]. RobustScaler uses median and IQR, resistant to outliers. Tree-based models are invariant to scaling. Always fit the scaler on training data only, then transform test data.
+
+## Q18: How do you approach an ML problem end-to-end?
+**A**: 1) Frame the problem (classification/regression/clustering). 2) Collect and explore data (EDA, distributions, correlations). 3) Clean data (missing values, outliers, duplicates). 4) Feature engineer and select. 5) Choose baseline model (simple, fast). 6) Iterate with more complex models. 7) Tune hyperparameters. 8) Evaluate on held-out test set. 9) Monitor for data drift in production. Start simple — a well-tuned logistic regression often beats a poorly-tuned deep model.
+
+---
+
+## Common Mistakes
+
+- **Using accuracy for imbalanced data**: A 99%-1% split gives 99% accuracy by always predicting the majority class. Use F1 or PR-AUC instead.
+- **Fitting scaler on full data before split**: Causes data leakage — test set statistics influence training preprocessing. Fit on train, transform on test.
+- **Ignoring feature scaling for distance-based models**: kNN and SVM produce garbage results when features have different scales.
+- **Tuning on test set**: Inflates performance estimates. Use a separate validation set or cross-validation for tuning; keep test set locked until final evaluation.
+- **Using too many trees in boosting without early stopping**: Wastes compute and can overfit. Always set early_stopping_rounds with an eval set.
+- **Dropping outliers blindly**: Outliers may be the most informative points (fraud, anomalies). Investigate before removing.
+- **Assuming linear models can't capture non-linear patterns**: Add polynomial features or use kernel approximations to capture non-linearity while keeping interpretability.
+- **Not checking for data leakage**: Features derived from the target variable or future data silently inflate metrics. Audit every feature's derivation.
+- **Skipping EDA**: Jumping straight to modeling misses obvious patterns, distributions, and issues visible from simple plots and statistics.
+- **Using the same CV strategy for time-series**: Random K-fold shuffles temporal data. Always use walk-forward or TimeSeriesSplit.
+
+---
+
+## Chapter Quiz (5 MCQ)
+
+**Q1**: You have a dataset with 10,000 samples and 500 features. After training a 100-deep decision tree, training accuracy is 100% but test accuracy is 60%. What is the most likely issue?
+
+- A) The model has high bias
+- B) The model has high variance (overfitting)
+- C) The learning rate is too high
+- D) The data is too clean
+
+**Answer: B**
+
+**Q2**: Which regularization technique is most suitable when you believe many of the 500 features are irrelevant?
+
+- A) L2 (Ridge)
+- B) Dropout
+- C) L1 (Lasso)
+- D) Batch normalization
+
+**Answer: C**
+
+**Q3**: In XGBoost, what is the relationship between learning_rate and n_estimators?
+
+- A) They should both be maximized
+- B) Lower learning_rate requires more n_estimators for the same performance
+- C) They are independent hyperparameters
+- D) Higher learning_rate always gives better results
+
+**Answer: B**
+
+**Q4**: You have a binary classification problem with 95% negative and 5% positive samples. Your model predicts all negatives. What is its accuracy and why is this misleading?
+
+- A) 5% — the model is terrible
+- B) 95% — the model looks good but catches zero positives
+- C) 50% — the model is random
+- D) 95% — the model is excellent
+
+**Answer: B**
+
+**Q5**: Which clustering algorithm requires you to specify the number of clusters beforehand and assumes spherical cluster shapes?
+
+- A) DBSCAN
+- B) Hierarchical clustering
+- C) K-means
+- D) Mean Shift
+
+**Answer: C**
+
+---
+
+## Next
+
+- `09-dl/interview/qa.md` — Deep Learning interview questions (backprop, CNNs, RNNs, optimization)
+- `07-statistics/interview/qa.md` — Probability and statistics foundations
+- `11-llms/interview/qa.md` — LLM-specific interview questions for AI engineering roles
+- `placement/08-ml/practice/` — Hands-on ML practice files

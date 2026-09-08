@@ -1,323 +1,244 @@
-﻿# DSA Interview Q&A — 10 Essential Topics
+﻿# DSA Interview Q&A
 
-> Placement-focused answers covering complexity, patterns, and strategy.
+## Q1: How do you quickly analyze time complexity in an interview?
+**A**: Follow this mental checklist: single loop over n is O(n), nested independent loops are O(n^2), divide-in-half each step is O(log n), recursion with branching factor b and depth d is O(b^d), DP memoization is O(states x transitions), BFS/DFS on a graph is O(V + E), sorting is O(n log n). Drop constants and lower-order terms. Always say "worst-case" explicitly: "This is O(n^2) worst-case but O(n) average."
 
----
+## Q2: Walk through your approach to solving a DP problem.
+**A**: Use the 5-step framework: (1) Define state: what does dp[i] represent? (2) Find recurrence: how does dp[i] relate to smaller subproblems? (3) Base cases: what are the simplest inputs? (4) Order: top-down (memoization) or bottom-up (tabulation)? (5) Space optimization: can you reduce O(n) to O(1)? Red flags suggesting DP: "maximum/minimum" with choices, "number of ways to...", overlapping subproblems + optimal substructure. Start with recursion, add memoization, then convert to bottom-up.
 
-## 1. Time Complexity Analysis Tips
+## Q3: When should you use DFS vs BFS?
+**A**: DFS uses a stack (or recursion) and explores deep first; BFS uses a queue and explores level by level. Use DFS for: path existence, cycle detection, topological sort, exploring all possibilities (backtracking). Use BFS for: shortest path in unweighted graphs, level-order traversal, finding closest node. DFS uses O(h) space (h = height); BFS uses O(w) (w = max width). For trees, DFS is usually simpler; for graphs with cycles, always track visited nodes.
 
-**Q: How do you quickly analyze time complexity in an interview?**
+## Q4: How do you decide which DSA pattern applies to a given problem?
+**A**: Match keywords: contiguous subarray/substring with max/min and fixed/variable window -> Sliding Window. Sorted input, find pair/triplet, compare from ends -> Two Pointers. Shortest path, level-order, unweighted graph -> BFS. Permutations, subsets, constraints -> Backtracking. Optimal substructure + overlapping subproblems -> DP. "Top k", "kth largest" -> Heap. Prefix search, autocomplete -> Trie. Nearest greater/smaller -> Monotonic Stack. Scan for sorted input first, then contiguous subarray, then subsets, then max/min with choices.
 
-**A:** Follow this mental checklist:
+## Q5: Compare arrays vs linked lists.
+**A**: Arrays store elements contiguously in memory. Access by index is O(1). Insert/delete in the middle is O(n) due to shifting. Cache-friendly due to spatial locality. Linked lists store nodes scattered in memory with pointers. Access by index is O(n). Insert/delete at a known position is O(1) (just pointer rewiring). Not cache-friendly. Use arrays when you need random access and know the size; use linked lists when you do frequent insertions/deletions at arbitrary positions (e.g., LRU cache).
 
-| Code Pattern | Complexity | Example |
-|-------------|------------|---------|
-| Single loop over n | O(n) | `for (let i = 0; i < n; i++)` |
-| Nested loops (independent) | O(n²) | `for i..n { for j..n }` |
-| Nested loops (logarithmic) | O(n log n) | `for i..n { j = i; j > 0; j /= 2 }` |
-| Divide in half each time | O(log n) | Binary search, balanced BST |
-| Recursion with branching factor b, depth d | O(b^d) | Fibonacci naive (2^n) |
-| DP memoization | O(states × transitions) | Unique paths O(m × n) |
-| BFS/DFS on graph | O(V + E) | Adjacency list traversal |
-| Sorting | O(n log n) | Timsort, mergesort, heapsort |
+## Q6: What is the difference between a HashMap and a TreeMap?
+**A**: HashMap (hash table) provides O(1) average-case lookup, insert, and delete by hashing keys. It does not maintain order. TreeMap (balanced BST, usually Red-Black) provides O(log n) operations but keeps keys sorted. Use HashMap for fast lookups with no ordering requirement. Use TreeMap when you need ordered iteration, range queries (floorKey, ceilingKey), or sorted traversal. In Python, dict is a HashMap; there is no built-in TreeMap (use sortedcontainers.SortedDict).
 
-**Key rules:**
-- Drop constants: O(2n) → O(n)
-- Drop lower-order terms: O(n² + n) → O(n²)
-- Amortized analysis: dynamic array push is O(1) amortized
-- Recursion + memoization: count unique states, not recursive calls
-- When stuck, count operations in terms of input size
+## Q7: Explain the sliding window technique with an example.
+**A**: Sliding window maintains a window (subarray/substring) that expands or contracts as you iterate. Fixed window: window size is constant (e.g., max sum of k elements). Variable window: expand right until constraint is violated, then contract left. Example -- maximum sum subarray of size k: maintain sum of current window, slide right by subtracting left element and adding right element, track max. Time O(n). Space O(1).
 
-**Pro tip:** Always state "worst-case" explicitly: "This runs in O(n²) worst-case, but O(n) average."
+## Q8: When should you use recursion vs iteration?
+**A**: Recursion is natural for tree traversals, divide-and-conquer (mergesort), backtracking, and problems with recursive structure. Iteration is better when: the recursion depth could exceed stack limits (n > 10^4), you need O(1) space (iterative DP), or you want to avoid function call overhead. Convert tail recursion to iteration when the language does not optimize tail calls (Python). Always consider: is the problem naturally recursive? If yes, start with recursion, then optimize.
 
----
+## Q9: Compare sorting algorithms and when to use each.
+**A**: Quicksort: O(n log n) average, O(n^2) worst, in-place, not stable -- general purpose. Mergesort: O(n log n) guaranteed, O(n) space, stable -- when you need stability or guaranteed performance. Heapsort: O(n log n) guaranteed, in-place, not stable -- when memory is constrained. Timsort (Python's sorted): O(n log n), stable, optimized for real-world partially sorted data. Insertion sort: O(n^2) but O(n) on nearly sorted data -- small arrays (n < 50). Radix/counting sort: O(nk) -- when input is integers in a known range.
 
-## 2. How to Approach DP Problems
+## Q10: What is a heap and when do you use it?
+**A**: A heap (priority queue) is a complete binary tree where the parent is always >= (max-heap) or <= (min-heap) its children. Insert and extract-min/max are O(log n); peek is O(1). Use heaps for: top-K problems (maintain a heap of size K), median of a stream (two heaps), Dijkstra's shortest path (min-heap for frontier), task scheduling (priority-based). Python's heapq module provides a min-heap; negate values for max-heap behavior.
 
-**Q: Walk through your approach to solving a DP problem step by step.**
+## Q11: What is a trie and when is it useful?
+**A**: A trie (prefix tree) stores strings character by character in a tree structure. Each node represents a character, and paths from root to leaf form complete words. Lookup, insert, and delete are O(m) where m is the word length (independent of how many words are stored). Use tries for: autocomplete, spell checkers, prefix search, word games (Boggle), IP routing (longest prefix match). Space-optimized with compressed tries (radix trees).
 
-**A:** Use the **5-step framework**:
+## Q12: Explain dynamic programming vs greedy algorithms.
+**A**: Greedy makes the locally optimal choice at each step and hopes for a global optimum. It works when the problem has greedy choice property + optimal substructure (e.g., activity selection, Huffman coding). DP explores all choices and picks the best combination, storing subproblem results. DP is correct for problems where greedy fails (e.g., 0/1 knapsack, coin change with arbitrary denominations). DP is slower but always correct. Greedy is O(n) or O(n log n); DP is often O(n^2) or O(n*w).
 
-| Step | Action | Question to Answer |
-|------|--------|-------------------|
-| 1. Define state | What does `dp[i]` or `dp[i][j]` represent? | "What subproblem am I solving?" |
-| 2. Find recurrence | How does `dp[i]` relate to smaller subproblems? | "What's the decision at each step?" |
-| 3. Base cases | What are the simplest inputs? | "What do I know without computation?" |
-| 4. Order of computation | Top-down or bottom-up? | "Which subproblems must be ready first?" |
-| 5. Optimize space | Can I reduce O(n) → O(1) or O(n²) → O(n)? | "Do I need all previous states?" |
+## Q13: What is backtracking and how does it differ from DFS?
+**A**: Backtracking is DFS with undo: explore a path, and if it leads to a dead end, undo the last choice and try the next option. It systematically explores all candidate solutions and prunes branches that cannot lead to a valid solution. DFS is a traversal strategy; backtracking is a problem-solving paradigm built on DFS. Examples: N-Queens (place queen, check conflicts, backtrack if invalid), Sudoku solver, generating all permutations.
 
-**Example — House Robber (198):**
-1. `dp[i]` = max money robbing houses 0..i
-2. `dp[i] = max(dp[i-1], dp[i-2] + nums[i])` — skip or rob
-3. `dp[0] = nums[0]`, `dp[1] = max(nums[0], nums[1])`
-4. Bottom-up: iterate i = 2 → n
-5. Space: only need two previous values → O(1)
+## Q14: How do you find the shortest path in a weighted graph?
+**A**: Dijkstra's algorithm for non-negative weights: O(E log V) with a min-heap. It greedily relaxes edges from the closest unvisited node. Bellman-Ford for graphs with negative weights: O(VE). It relaxes all edges V-1 times and detects negative cycles. Floyd-Warshall for all-pairs shortest path: O(V^3). Use Dijkstra for single-source non-negative (most interviews), Bellman-Ford when negative edges exist, BFS for unweighted graphs (O(V+E)).
 
-**Red flags that suggest DP:**
-- "Maximum/minimum" with choices
-- "Number of ways to..."
-- Overlapping subproblems + optimal substructure
-- Input constraints suggest O(n²) is acceptable
+## Q15: What are common string problems and techniques?
+**A**: Key techniques: two pointers (palindrome check, reverse words), sliding window (longest substring without repeats, minimum window substring), hash map (anagram grouping, frequency counting), trie (autocomplete, word search II), KMP/Rabin-Karp (pattern matching in O(n+m) instead of O(n*m)). Common problems: valid palindrome, longest palindromic substring (expand around center or DP), group anagrams (sorted key or character count), edit distance (DP), string-to-integer (careful edge cases).
 
----
+## Q16: Explain the two pointers technique.
+**A**: Two pointers use two indices moving through a data structure (usually sorted array) to find pairs or subarrays. Opposite ends: move left/right inward based on comparison (two sum sorted, container with most water). Same direction: slow/fast pointers (cycle detection in linked list, finding middle element). Time is usually O(n) because each pointer moves at most n steps. Works on sorted input or when you need to compare elements from both ends.
 
-## 3. Tree vs Graph Traversal Choice
+## Q17: What is a monotonic stack and when do you use it?
+**A**: A monotonic stack maintains elements in increasing or decreasing order. Push elements; when the order is violated, pop and process. Used for: next greater element (O(n) instead of O(n^2)), daily temperatures, stock span problem, largest rectangle in histogram. The key insight: when you pop an element, the current element is its "next greater" (or smaller). Each element is pushed and popped at most once, giving O(n) total.
 
-**Q: When should you use a tree traversal vs a graph traversal algorithm?**
+## Q18: How do you detect a cycle in a linked list?
+**A**: Floyd's tortoise and hare algorithm: use two pointers, one moving one step and the other two steps. If they meet, a cycle exists. To find the cycle start: reset one pointer to head, then move both one step at a time -- they meet at the cycle start. Time O(n), space O(1). Alternative: use a hash set to store visited nodes, but that costs O(n) space.
 
-**A:** Compare by property:
+## Q19: What is Union-Find and when do you use it?
+**A**: Union-Find (Disjoint Set Union) tracks elements partitioned into non-overlapping sets. Supports two operations: find (which set does element x belong to?) and union (merge two sets). With path compression and union by rank, both operations are nearly O(1) amortized. Use for: cycle detection in undirected graphs, connected components, Kruskal's minimum spanning tree, percolation problems.
 
-| Criterion | Tree | Graph |
-|-----------|------|-------|
-| Cycles | None (acyclic by definition) | May have cycles |
-| Root | Single root | No root (unless rooted tree) |
-| Traversal | Simpler (no visited set) | Need visited set / marking |
-| Direction | Implicit parent→child | Explicit direction or undirected |
-| DFS | Recursive or stack | Stack + visited + handle cycles |
-| BFS | Queue for level-order | Queue + visited + shortest path |
-
-**Decision matrix:**
-
-| Task | Approach |
-|------|----------|
-| Search in BST | BST search O(log n) |
-| Level-order print | Tree BFS with queue |
-| Shortest path in unweighted graph | Graph BFS from source |
-| Detect cycle | Graph DFS with visiting state |
-| Topological ordering | Graph: Kahn's (BFS) or DFS post-order |
-| Lowest common ancestor | Tree-specific LCA algorithm |
-| All paths from root to leaf | Tree DFS (no cycles to worry about) |
-| All paths between nodes | Graph DFS with backtracking + visited |
-
-**Rule of thumb:** If there are no cycles and you have a well-defined root, it's a tree problem. If you need `visited`, it's a graph.
+## Q20: Explain prefix sum and when it helps.
+**A**: Prefix sum is a precomputed array where prefix[i] = sum of elements from 0 to i-1. Allows range sum queries in O(1) after O(n) preprocessing: sum(i..j) = prefix[j+1] - prefix[i]. Use for: subarray sum equals K (combine prefix sum with hash map), range update with difference array, 2D prefix sums for matrix queries. Example: to find subarrays with sum K, store prefix sums as hash map keys and count occurrences.
 
 ---
 
-## 4. When to Use Each Pattern
+## Common Mistakes
 
-**Q: How do you decide which DSA pattern applies to a given problem?**
-
-**A:** Match problem keywords to patterns:
-
-| Problem Signal | Pattern |
-|----------------|---------|
-| Contiguous subarray/substring, max/min, fixed/variable window | **Sliding Window** |
-| Sorted input, find pair/triplet, compare from ends | **Two Pointers** |
-| Shortest path, level-order, unweighted graph | **BFS** |
-| Permutations, subsets, combinations, constraints | **Backtracking** |
-| Optimal substructure, overlapping subproblems | **DP** |
-| "Top k", "kth largest/smallest", median | **Heap** |
-| Interval merging, schedule, overlap | **Intervals** |
-| Left/right boundaries, nearest greater/smaller | **Monotonic Stack** |
-| Prefix search, autocomplete, word dictionary | **Trie** |
-| XOR operations, bit masks, fast math | **Bit Manipulation** |
-| Cycle detection, reverse, merge sorted lists | **Linked List** |
-| "Number of ways", "minimum cost", "maximum profit" | **DP** |
-
-**Process:**
-1. Scan for sorted input → Two Pointers / Binary Search
-2. Contiguous subarray/substring → Sliding Window
-3. Subsets/permutations/constraint satisfaction → Backtracking
-4. Max/min with choices → DP or Greedy
-5. Graph/connectivity → BFS/DFS/Union-Find
-
----
-
-## 5. How to Handle Edge Cases
-
-**Q: What edge cases should you always check in DSA interviews?**
-
-**A:** Systematic edge case checklist:
-
-| Category | Edge Cases |
-|----------|------------|
-| **Empty input** | Empty array `[]`, empty string `""`, null, 0-length |
-| **Single element** | `[5]`, `"a"`, single node tree |
-| **Two elements** | Base of two-pointer, sorting, comparative logic |
-| **Already sorted** | Ascending, descending |
-| **All same values** | `[5,5,5,5]`, `"aaaa"` |
-| **Boundary values** | Min/max int, overflow, negative numbers |
-| **Duplicates** | Adjacent duplicates, scattered duplicates |
-| **No valid answer** | Should return -1, null, or empty |
-| **Large input** | Performance test (but mention you'd optimize) |
-| **Negative values** | Products, sums, indices |
-
-**Example — Two Sum sorted:**
-- Empty? → return []
-- Only one element? → return []
-- No pair exists? → return []
-- Duplicate values? → pointers handle correctly if sorted
-- Answer at ends? → [1, 100000] with target = 100001
-
-**Pro tip:** Before writing code, physically list 3–5 edge cases on the whiteboard/notepad.
-
----
-
-## 6. Tradeoffs Between Approaches
-
-**Q: Compare different approaches for a given problem and their tradeoffs.**
-
-**A:** Common tradeoff matrix:
-
-| Problem | Approach | Time | Space | Tradeoff |
-|---------|----------|------|-------|----------|
-| Two Sum | Brute force | O(n²) | O(1) | Simple but slow |
-| Two Sum | Hash map | O(n) | O(n) | Fast but extra memory |
-| Two Sum | Sort + pointers | O(n log n) | O(1) | Modifies input |
-| Max Subarray | Brute force | O(n²) | O(1) | All subarrays computed |
-| Max Subarray | Kadane's | O(n) | O(1) | Optimal, non-obvious |
-| Top K Frequent | Sort map | O(n log n) | O(n) | Simple |
-| Top K Frequent | Bucket sort | O(n) | O(n) | Faster, needs max freq |
-| LCS | Recursion | O(2^n) | O(n) | No extra space, exponential |
-| LCS | Memoization | O(n²) | O(n²) | Cache all states |
-| LCS | Tabulation | O(n²) | O(n²) | Iterative, all computed |
-| LCS | Space-optimized | O(n²) | O(n) | Only two rows kept |
-
-**Decision factors:**
-- Input size: n ≤ 20 → backtracking; n ≤ 5000 → O(n²); n ≤ 10⁵ → O(n log n) or O(n)
-- Memory limit: embedded/low-memory → prefer O(1) space
-- Interview context: start with brute force, then optimize
-- Mutability: avoid modifying input unless allowed
-
----
-
-## 7. Common Interview Mistakes
-
-**Q: What are the most common mistakes candidates make in DSA interviews?**
-
-**A:** Top 10 mistakes categorized:
-
-| # | Mistake | Why It Hurts | Fix |
-|---|---------|-------------|-----|
-| 1 | Jumping to code | Missed pattern, bad approach | Write steps/pseudocode first |
-| 2 | Not clarifying constraints | Wrong complexity assumption | Ask n range, sorted?, duplicates? |
-| 3 | Ignoring edge cases | Code crashes on empty/null | Check input bounds first |
-| 4 | Off-by-one errors | Index out of bounds | Dry-run with small example |
-| 5 | Infinite loops | Wrong termination condition | Trace one full iteration |
-| 6 | Missing visited set | Cycles cause infinite recursion | Graph problems: always track visited |
-| 7 | Confusing `i` vs `i-1` | DP recurrence wrong | Write recurrence on whiteboard |
-| 8 | No space complexity discussion | Assume O(1) but use O(n) | Mention space tradeoff explicitly |
-| 9 | Giving up on optimization | Accept brute force as final | Try at least one optimization |
-| 10 | Not testing | Bugs undetected | Walk through 2-3 test cases |
-
-**How to avoid each:**
-- ✋ **Before coding**: clarify, pattern match, pseudocode, ask about constraints
-- 🧪 **While coding**: dry-run on simple input, check bounds
-- ✅ **After coding**: walk through test case, mention edge cases, discuss complexity
-
----
-
-## 8. How to Optimize Brute Force
-
-**Q: Walk through the process of optimizing a brute-force solution.**
-
-**A:** Systematic optimization ladder:
-
-| Level | Technique | Example |
-|-------|-----------|---------|
-| 1. Brute force | Try all possibilities | O(n²) nested loops |
-| 2. Precompute | Store repeated calculations | Prefix sum, frequency map |
-| 3. Eliminate work | Prune impossible branches | Backtracking with constraints |
-| 4. Change data structure | Use hash map, heap, BST | O(n²) → O(n) with hash map |
-| 5. Change algorithm | DP, two pointers, binary search | O(n²) → O(n log n) |
-| 6. Greedy | Optimal choice at each step | Interval scheduling |
-| 7. Specialized | Specific algorithm for problem | KMP for string matching |
-
-**Example — Subarray Sum Equals K:**
-- **Brute**: Check all i..j, sum each → O(n²)
-- **Prefix sum**: Compute prefix[i] in O(n), then nested loops → still O(n²)
-- **Hash map**: Store prefix sums as keys, count occurrences → O(n)
-
-**Rule of three:** If you cannot optimize, at minimum:
-1. State brute force clearly
-2. Identify the bottleneck
-3. Propose a better approach (even if not fully implemented)
-
----
-
-## 9. Space-Time Tradeoff Examples
-
-**Q: Give examples of sacrificing space for time (or vice versa).**
-
-**A:** Classic tradeoff scenarios:
-
-| Scenario | Space-for-Time | Time-for-Space |
-|----------|---------------|----------------|
-| Fibonacci | DP table O(n) → O(n) time | Recursion O(1) space → O(2^n) time |
-| Two Sum | Hash map O(n) → O(n) time | Brute force O(1) → O(n²) time |
-| Sorting | Mergesort O(n) → O(n log n) time | Heapsort O(1) → O(n log n) time |
-| Graph shortest path | Dijkstra O(V) → O(E log V) | Bellman-Ford O(V) → O(VE) |
-| Substring search | KMP O(m) → O(n+m) | Naive O(1) → O(n×m) |
-| LRU Cache | Map + DLL O(n) → O(1) ops | Simple array O(n) → O(n) search |
-| Sorted list search | BST O(n) → O(log n) | Sorted array O(1) → O(log n) (binary search) |
-| Median of stream | Two heaps O(n) → O(log n) per op | Sorted list O(n) → O(n) per insert |
-
-**When to sacrifice space:**
-- Performance-critical (real-time systems)
-- Large input size where O(n²) is unacceptable
-- Interview expectation (hash map optimization)
-
-**When to sacrifice time:**
-- Memory-constrained (embedded, mobile)
-- Input is always small (n ≤ 100)
-- Interview follow-up: "Can you do it in O(1) space?"
-
----
-
-## 10. How to Practice Effectively
-
-**Q: Describe a structured DSA practice routine for placement preparation.**
-
-**A:** **The 3×3×3 Method** — 3 phases, 3 passes per problem, 3 problems per day.
-
-### Phase 1: Pattern Familiarity (Weeks 1–4)
-- Focus on **one pattern per week**
-- Solve 3 easy + 3 medium per pattern
-- Use the problem bank to select curated problems
-- Goal: recognize the pattern from problem description
-
-### Phase 2: Depth & Variation (Weeks 5–8)
-- Solve 2 medium + 1 hard per pattern
-- Mix patterns in single session (no pattern labels)
-- Time yourself: 30 min per problem, then peek at solution
-- Supplement with mock interviews (peer or platform)
-
-### Phase 3: Interview Simulation (Weeks 9–12)
-- Random problem from any pattern
-- 45-minute timed sprint: understand → pattern match → code → test
-- Practice explaining approach aloud
-- Track mistakes in a journal
-
-### The 3-Pass Method (per problem)
-
-| Pass | Time | Activity |
-|------|------|----------|
-| Pass 1 | 5 min | Understand problem, identify pattern, write brute force |
-| Pass 2 | 15 min | Optimize, code solution, handle edge cases |
-| Pass 3 | 5 min | Walk through test cases, state complexity, reflect |
-
-### Daily Routine
-
+**1. Not handling edge cases before coding**
 ```python
-# 1 problem × 3 passes = ~25 min
-# 3 problems per day = ~75 min
+# WRONG: immediately coding without checking constraints
+def two_sum(nums, target):
+    for i in range(len(nums)):  # crashes on empty list
+        for j in range(i+1, len(nums)):
+            ...
 
-# Week structure:
-# Mon–Fri: New problems (3 per day)
-# Sat: Review week's problems (re-solve 2 hardest)
-# Sun: Rest / system design (if applicable)
+# RIGHT: handle edge cases first
+def two_sum(nums, target):
+    if len(nums) < 2:
+        return []
+    seen = {}
+    for i, num in enumerate(nums):
+        if target - num in seen:
+            return [seen[target - num], i]
+        seen[num] = i
+    return []
 ```
 
-### Progress Tracking
-- Maintain a solved count per pattern (see Mastery Checklist)
-- Revisit any pattern with < 8/12 solved
-- Every 2 weeks: solve 5 random problems under timed conditions
-- Track in `../../tracker/progress-tracker.md`
+**2. Off-by-one in binary search**
+```python
+# WRONG: infinite loop when lo == hi
+while lo <= hi:
+    mid = (lo + hi) // 2
+    if nums[mid] < target:
+        lo = mid    # should be mid + 1
 
-### Tools
-- **Pattern matching**: Refer to the pattern cheat sheet in [README.md](../README.md)
-- **3-pass method**: Full guide at `../../learning-methods/3-pass-dsa.md`
-- **Spaced repetition**: Use `../../learning-methods/sm-2-algorithm.py` to schedule reviews
-- **Problem bank**: `../practice/problem-bank.md` for curated LC problems
+# RIGHT: always move past mid
+while lo <= hi:
+    mid = (lo + hi) // 2
+    if nums[mid] < target:
+        lo = mid + 1
+```
 
-> **Consistency > Intensity**: Solve 3 problems daily for 90 days = 270 problems. That's placement-ready.
+**3. Missing visited set in graph DFS**
+```python
+# WRONG: infinite recursion on cyclic graph
+def dfs(graph, node):
+    for neighbor in graph[node]:
+        dfs(graph, neighbor)  # revisits nodes forever
+
+# RIGHT: track visited
+def dfs(graph, node, visited=set()):
+    if node in visited:
+        return
+    visited.add(node)
+    for neighbor in graph[node]:
+        dfs(graph, neighbor, visited)
+```
+
+**4. Assuming Python list pop(0) is O(1)**
+```python
+# WRONG: pop(0) is O(n) -- shifts all elements
+queue = [1, 2, 3]
+queue.pop(0)  # O(n)
+
+# RIGHT: use collections.deque for O(1) popleft
+from collections import deque
+queue = deque([1, 2, 3])
+queue.popleft()  # O(1)
+```
+
+**5. Modifying input when not allowed**
+```python
+# WRONG: sorts the original array (side effect)
+def is_anagram(s, t):
+    return sorted(s) == sorted(t)  # modifies reference
+
+# RIGHT: work on copies or use frequency count
+def is_anagram(s, t):
+    if len(s) != len(t):
+        return False
+    from collections import Counter
+    return Counter(s) == Counter(t)
+```
+
+**6. Using recursion without memoization for overlapping subproblems**
+```python
+# WRONG: O(2^n) Fibonacci
+def fib(n):
+    if n <= 1: return n
+    return fib(n-1) + fib(n-2)
+
+# RIGHT: memoized O(n)
+from functools import lru_cache
+@lru_cache(maxsize=None)
+def fib(n):
+    if n <= 1: return n
+    return fib(n-1) + fib(n-2)
+```
+
+**7. Not considering space complexity**
+```python
+# WRONG: claims O(1) space but builds a hash map
+def has_duplicates(nums):
+    seen = set()  # O(n) space
+    for num in nums:
+        if num in seen:
+            return True
+        seen.add(num)
+    return False
+
+# RIGHT: sort first for true O(1) space (if allowed to modify)
+def has_duplicates(nums):
+    nums.sort()  # O(n log n) time, O(1) space
+    for i in range(1, len(nums)):
+        if nums[i] == nums[i-1]:
+            return True
+    return False
+```
+
+**8. Forgetting to return in recursive base case**
+```python
+# WRONG: missing return causes None propagation
+def tree_height(node):
+    if not node:
+        tree_height(node.left)  # missing return
+        tree_height(node.right)
+
+# RIGHT: always return from recursive calls
+def tree_height(node):
+    if not node:
+        return 0
+    return 1 + max(tree_height(node.left), tree_height(node.right))
+```
+
+---
+
+## Chapter Quiz (5 MCQ)
+
+**Q1: What is the time complexity of inserting into a hash map in the average case?**
+- A) O(log n)
+- B) O(1)
+- C) O(n)
+- D) O(n log n)
+
+**Answer: B**
+
+**Q2: Which data structure is best for finding the kth largest element in a stream?**
+- A) Sorted array
+- B) Min-heap of size k
+- C) Balanced BST
+- D) Linked list
+
+**Answer: B**
+
+**Q3: Floyd's cycle detection algorithm uses:**
+- A) A hash set to track visited nodes
+- B) Two pointers moving at different speeds
+- C) A depth-first search with backtracking
+- D) A breadth-first search with level tracking
+
+**Answer: B**
+
+**Q4: Which sorting algorithm is stable and has O(n log n) worst-case guarantee?**
+- A) Quicksort
+- B) Heapsort
+- C) Mergesort
+- D) Selection sort
+
+**Answer: C**
+
+**Q5: A greedy algorithm is guaranteed to produce the optimal solution when:**
+- A) The problem has overlapping subproblems
+- B) The problem has greedy choice property and optimal substructure
+- C) The input is always sorted
+- D) The problem can be solved in polynomial time
+
+**Answer: B**
+
+---
+
+## Next
+
+- Continue with [04-git-linux/interview/qa.md](../04-git-linux/interview/qa.md) for Git and Linux interview prep
+- See [03-dsa/practice/](../03-dsa/practice/) for hands-on coding exercises
+- Review the DSA interview book for deeper pattern explanations and problem walkthroughs
