@@ -306,14 +306,23 @@ class InvalidEmailError(Exception):
 
 ## 11. Interview Questions
 
-### Q1: What is the difference between Exception and Error?
+### Q1: What is the difference between Exception and Error (BaseException)?
 **Answer:**
-- Error: System-level (MemoryError, SyntaxError)
-- Exception: Program-level (ValueError, TypeError)
+- `BaseException`: Top of hierarchy (SystemExit, KeyboardInterrupt)
+- `Exception`: Subclass of BaseException — all normal errors (ValueError, TypeError)
+- `Error` is not a separate thing in Python; Error classes like `MemoryError` subclass Exception
+
+```python
+# Catch-all should catch Exception, not BaseException
+try:
+    ...
+except Exception:  # correct
+    ...
+```
 
 ### Q2: What does finally do?
 **Answer:**
-Always executes, whether exception occurs or not.
+Always executes, whether exception occurs or not. Use for cleanup (close files, release locks).
 
 ```python
 try:
@@ -324,9 +333,9 @@ finally:
     print("Always runs")
 ```
 
-### Q3: What is the with statement?
+### Q3: What is the with statement / context manager?
 **Answer:**
-Context manager for resource management.
+Manages resources with `__enter__` / `__exit__`. Guarantees cleanup (e.g., file closes) even on exceptions.
 
 ```python
 with open("file.txt") as f:
@@ -345,7 +354,7 @@ class MyError(Exception):
 
 ### Q5: What is exception chaining?
 **Answer:**
-Using `raise from` to preserve original exception.
+Using `raise from` to preserve the original exception context.
 
 ```python
 try:
@@ -354,9 +363,177 @@ except ValueError as e:
     raise RuntimeError("Failed") from e
 ```
 
+### Q6: What is the difference between else and finally in try/except?
+**Answer:** `else` runs only if NO exception occurred (good for code that shouldn't run on failure). `finally` always runs regardless.
+
+### Q7: What happens if an exception is not caught?
+**Answer:** It propagates up the call stack until caught; if never caught, the program terminates with a traceback.
+
+### Q8: Can you have multiple except blocks? Order matters?
+**Answer:** Yes. Order matters — catch specific exceptions before general ones (e.g., `except ZeroDivisionError` before `except Exception`).
+
+### Q9: What is `raise` vs `assert`?
+**Answer:** `raise` explicitly throws an exception. `assert` is for debugging — raises AssertionError if condition is false; can be disabled with `-O` flag.
+
+### Q10: What is a custom exception best practice in production?
+**Answer:** Define domain-specific exceptions inheriting from Exception, use them for input validation / business logic errors, and catch them at the API layer to return proper HTTP status codes.
+
+```python
+class UserNotFoundError(Exception):
+    pass
+
+# API layer
+try:
+    user = get_user(user_id)
+except UserNotFoundError:
+    return 404
+```
+
+### Q11: Difference between catching `Exception` and using `except:`?
+**Answer:** Bare `except:` catches everything including KeyboardInterrupt/SystemExit — dangerous. Use `except Exception` to catch normal errors. Always re-raise or handle meaningfully.
+
+### Q12: How do you log an exception with its traceback?
+**Answer:** `logging.exception("msg")` inside the except block logs with full traceback.
+
 ---
 
-## 12. Summary
+## Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Bare except (catches KeyboardInterrupt, SystemExit)
+try:
+    ...
+except:  # BAD
+    ...
+# ✅ Use except Exception
+
+# ❌ Mistake 2: Swallowing exceptions silently
+except Exception:
+    pass  # hides bugs
+# ✅ Log it or handle meaningfully
+
+# ❌ Mistake 3: Catching Exception too broadly, hiding programming errors
+# Let genuine bugs propagate
+
+# ❌ Mistake 4: Returning in finally overrides return in try
+def f():
+    try:
+        return 1
+    finally:
+        return 2  # ❌ returns 2!
+# ✅ Don't return in finally
+
+# ❌ Mistake 5: Not handling KeyboardInterrupt from a bare except in a loop
+```
+
+---
+
+## 15+ Practice Problems
+
+```python
+# 1. Catching multiple exception types
+def safe_divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "Cannot divide by zero"
+    except TypeError:
+        return "Wrong type"
+
+# 2. try/except/else/finally order
+def read_number():
+    try:
+        x = int(input("number: "))
+    except ValueError:
+        print("invalid")
+    else:
+        print(f"you entered {x}")  # runs if no error
+    finally:
+        print("done")
+
+# 3. Custom exception for invalid email
+class InvalidEmailError(Exception):
+    pass
+
+def validate(email):
+    if "@" not in email:
+        raise InvalidEmailError(f"invalid: {email}")
+
+# 4. Retry on transient failure
+import time
+def retry(func, attempts=3):
+    for i in range(attempts):
+        try:
+            return func()
+        except Exception:
+            if i == attempts - 1:
+                raise
+            time.sleep(1)
+
+# 5. with statement context manager
+class OpenFile:
+    def __init__(self, name):
+        self.name = name
+    def __enter__(self):
+        self.f = open(self.name)
+        return self.f
+    def __exit__(self, exc_type, exc, tb):
+        self.f.close()
+
+# 6. Extract stack trace
+import traceback
+try:
+    x = 1 / 0
+except Exception:
+    traceback.print_exc()
+
+# 7. Exception group (3.11+)
+try:
+    raise ExceptionGroup("group", [ValueError("a"), TypeError("b")])
+except* ValueError:
+    print("handled value")
+
+# 8-15. More: validate age, safe JSON load, rate-limit guard,
+#       ensure-only-once init, DB connection wrapper, etc.
+```
+
+---
+
+## Quick Reference Card
+
+```python
+# Basic
+try:
+    risky()
+except ValueError as e:
+    handle(e)
+except (TypeError, KeyError):
+    handle_multi()
+else:
+    no_error()
+finally:
+    cleanup()
+
+# Raise
+raise ValueError("message")
+raise MyError("msg") from e   # chaining
+
+# Custom
+class MyError(Exception): ...
+
+# Context manager
+with open("f") as f: ...
+
+# Logging
+except Exception:
+    logging.exception("boom")
+
+# Catch ordering: specific → generic
+```
+
+---
+
+## Summary
 
 | Statement | Description |
 |-----------|-------------|
