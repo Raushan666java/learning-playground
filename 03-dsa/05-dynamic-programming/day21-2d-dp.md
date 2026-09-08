@@ -185,44 +185,206 @@ print(change(5, [1, 2, 5]))  # 4
 print(change(3, [2]))  # 0
 ```
 
+### Problem 6: Longest Palindromic Subsequence
+```
+Length of longest palindromic subsequence.
+
+Input: s = "bbbab"
+Output: 4 ("bbbb")
+```
+
+**Solution O(n²)**
+```python
+def longest_palindrome_subseq(s):
+    n = len(s)
+    dp = [[0] * n for _ in range(n)]
+    for i in range(n):
+        dp[i][i] = 1
+    for length in range(2, n + 1):
+        for i in range(n - length + 1):
+            j = i + length - 1
+            if s[i] == s[j]:
+                dp[i][j] = dp[i+1][j-1] + 2
+            else:
+                dp[i][j] = max(dp[i+1][j], dp[i][j-1])
+    return dp[0][n-1]
+
+print(longest_palindrome_subseq("bbbab"))  # 4
+```
+
+### Problem 7: Distinct Subsequences
+```
+Count distinct ways s contains t as a subsequence.
+
+Input: s = "rabbbit", t = "rabbit"
+Output: 3
+```
+
+**Solution O(m×n)**
+```python
+def num_distinct(s, t):
+    m, n = len(s), len(t)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(m + 1):
+        dp[i][0] = 1
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            dp[i][j] = dp[i-1][j]
+            if s[i-1] == t[j-1]:
+                dp[i][j] += dp[i-1][j-1]
+    return dp[m][n]
+
+print(num_distinct("rabbbit", "rabbit"))  # 3
+```
+
+### Problem 8: Uncrossed Lines (LCS variation)
+```
+Max number of connecting lines between two arrays.
+
+Input: nums1 = [1,4,2], nums2 = [1,2,4]
+Output: 2
+```
+
+**Solution O(m×n)**
+```python
+def max_uncrossed_lines(nums1, nums2):
+    m, n = len(nums1), len(nums2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if nums1[i-1] == nums2[j-1]:
+                dp[i][j] = dp[i-1][j-1] + 1
+            else:
+                dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+    return dp[m][n]
+```
+
+### Problem 9: Maximum Length of Repeated Subarray
+```
+Longest common contiguous subarray.
+
+Input: nums1 = [1,2,3,2,1], nums2 = [3,2,1,4,7]
+Output: 3 ([3,2,1])
+```
+
+**Solution O(m×n)**
+```python
+def find_length(nums1, nums2):
+    m, n = len(nums1), len(nums2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    best = 0
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if nums1[i-1] == nums2[j-1]:
+                dp[i][j] = dp[i-1][j-1] + 1
+                best = max(best, dp[i][j])
+    return best
+```
+
+### Problem 10: Knapsack (0/1)
+```
+Max value with weight capacity.
+
+Input: weights=[1,3,4,5], values=[1,4,5,7], capacity=7
+Output: 9 (items 1+2)
+```
+
+**Solution O(n×capacity)**
+```python
+def knapsack(weights, values, capacity):
+    n = len(weights)
+    dp = [0] * (capacity + 1)
+    for i in range(n):
+        for w in range(capacity, weights[i] - 1, -1):  # downward = 0/1
+            dp[w] = max(dp[w], dp[w - weights[i]] + values[i])
+    return dp[capacity]
+
+print(knapsack([1,3,4,5],[1,4,5,7],7))  # 9
+```
+
 ---
 
-## Part 3: Interview Questions (30 minutes)
+## Part 3: Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: LCS base row/col are ZERO implicitly
+# Use (m+1)x(n+1) so indices i-1/j-1 map correctly
+
+# ❌ Mistake 2: Edit distance base cases
+# dp[i][0]=i (delete all), dp[0][j]=j (insert all)
+
+# ❌ Mistake 3: Palindromic subseq — fill by LENGTH, not row-major
+# inner loop must build from shorter substrings so dp[i+1][j-1] is computed
+
+# ❌ Mistake 4: Knapsack capacity loop DOWNWARD for 0/1
+# Upward reuses items (becomes unbounded)
+
+# ❌ Mistake 5: Grid base row/col — first row/col only one path
+# Initialize before the main loop
+
+# ❌ Mistake 6: Coin change II coins outer = combinations; amount outer = permutations
+```
+
+---
+
+## Part 4: Interview Questions (30 minutes)
 
 ### Q1: How to solve LCS?
-**Answer:** 2D DP where dp[i][j] = length of LCS of text1[0:i] and text2[0:j].
+**Answer:** 2D DP: dp[i][j] = length of LCS of prefixes. Match → diagonal+1; else max of left/up.
 
 ### Q2: Edit Distance operations?
-**Answer:** Insert, Delete, Replace. dp[i][j] = min operations to convert word1[0:i] to word2[0:j].
+**Answer:** Insert, Delete, Replace (all cost 1). dp[i][j] = min ops converting word1[0:i] to word2[0:j].
 
 ### Q3: Unique Paths approach?
 **Answer:** dp[i][j] = dp[i-1][j] + dp[i][j-1] (paths from above + paths from left).
 
 ### Q4: Minimum Path Sum?
-**Answer:** dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + grid[i][j].
+**Answer:** dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + grid[i][j], with base row/col initialized.
 
 ### Q5: Coin Change II pattern?
-**Answer:** Unbounded knapsack - iterate coins first, then amounts.
+**Answer:** Unbounded knapsack — iterate coins outer, amounts inner ascending.
+
+### Q6: Difference between subsequence and subarray/substring in these problems?
+**Answer:** Subsequence can skip (LCS, distinct subseq). Subarray/substring is contiguous (max repeated subarray). DP and recurrence differ.
+
+### Q7: Space optimize a 2D DP to 1D?
+**Answer:** If dp[i][j] depends only on previous row, keep just two rows (rolling). E.g., LCS/edit distance → two 1D arrays.
+
+### Q8: How to reconstruct the actual LCS (not just length)?
+**Answer:** Backtrack through dp table: if chars match move diagonal and take char, else move to larger of up/left.
+
+### Q9: Time/space complexity of these 2D DPs?
+**Answer:** O(m×n) time. Space O(m×n), reducible to O(min(m,n)) with rolling rows.
+
+### Q10: When is 2D DP overkill?
+**Answer:** If the recurrence only depends on immediately previous row, you can compress; always consider whether you need full table or just prior rows.
 
 ---
 
-## Part 4: Daily Practice (30 minutes)
+## Part 5: 20+ Practice Problems
 
-### Today's Problems
 ```
-1. Longest Common Subsequence (Medium) ✅
-2. Edit Distance (Medium) ✅
-3. Unique Paths (Medium) ✅
-4. Minimum Path Sum (Medium) ✅
-5. Coin Change II (Medium) ✅
-```
+Medium:
+1. Longest common subsequence (LC 1143)
+2. Longest common substring (LC 718)
+3. Edit distance (LC 72)
+4. Unique paths (LC 62)
+5. Minimum path sum (LC 64)
+6. Coin change II (LC 518)
+7. Longest palindromic subsequence (LC 516)
+8. Longest palindromic substring (LC 5)
+9. Distinct subsequences (LC 115)
+10. Uncrossed lines (LC 1035)
 
-### Tomorrow's Preview
-```
-Day 22: Week 4 Review + Mock
-- Review all problems
-- Solve 5 mixed problems
-- Mock interview
+Hard:
+11. Regular expression matching (LC 10)
+12. Wildcard matching (LC 44)
+13. Burst balloons (LC 312)
+14. Edit distance variations / wildcard
+15. Shortest common supersequence (LC 1092)
+16. Minimum window subsequence (LC 727)
+17. Palindrome partitioning II (LC 132)
+18. Count palindromic subsequences (LC 730)
 ```
 
 ---
@@ -232,11 +394,14 @@ Day 22: Week 4 Review + Mock
 ```
 Today's Topics:
 - 2D DP problems
-- Grid-based DP
-- 5 problems solved
+- Grid-based DP, LCS, edit distance
+- String subsequence problems
+- 10 problems solved
 
 Key Takeaways:
-- LCS: Compare characters, build 2D table
-- Edit Distance: Insert/Delete/Replace operations
-- Unique Paths: Sum of paths from above and left
+- LCS: compare characters, build 2D table
+- Edit Distance: Insert/Delete/Replace, base row/col
+- Unique Paths: sum of paths from above and left
+- Fill palindromic subseq by substring length
+- 0/1 knapsack: iterate capacity downward
 ```
