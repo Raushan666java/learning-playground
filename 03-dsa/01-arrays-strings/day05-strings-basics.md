@@ -226,28 +226,282 @@ print(length_of_longest_substring("abcabcbb"))  # 3
 print(length_of_longest_substring("bbbbb"))     # 1
 ```
 
+### Problem 6: Reverse Words in a String
+```
+Reverse the order of words in a string.
+
+Input: s = "the sky is blue"
+Output: "blue is sky the"
+```
+
+**Solution O(n)**
+```python
+def reverse_words(s):
+    words = s.split()
+    return " ".join(words[::-1])
+
+print(reverse_words("the sky is blue"))
+```
+
+### Problem 7: Longest Common Prefix
+```
+Find longest common prefix among array of strings.
+
+Input: strs = ["flower", "flow", "flight"]
+Output: "fl"
+```
+
+**Solution O(n*m)**
+```python
+def longest_common_prefix(strs):
+    if not strs:
+        return ""
+    
+    prefix = strs[0]
+    
+    for s in strs[1:]:
+        while s.find(prefix) != 0:
+            prefix = prefix[:-1]
+            if not prefix:
+                return ""
+    
+    return prefix
+
+print(longest_common_prefix(["flower", "flow", "flight"]))  # "fl"
+```
+
+### Problem 8: First Unique Character
+```
+Find first non-repeating character index.
+
+Input: s = "loveleetcode"
+Output: 2 ("v")
+```
+
+**Solution O(n)**
+```python
+from collections import Counter
+
+def first_unique_char(s):
+    count = Counter(s)
+    
+    for i, char in enumerate(s):
+        if count[char] == 1:
+            return i
+    
+    return -1
+
+print(first_unique_char("loveleetcode"))  # 2
+```
+
+### Problem 9: Valid Parentheses
+```
+Check if string has valid parentheses.
+
+Input: s = "()[]{}"
+Output: True
+```
+
+**Solution O(n)**
+```python
+def is_valid(s):
+    stack = []
+    mapping = {")": "(", "}": "{", "]": "["}
+    
+    for char in s:
+        if char in mapping:
+            if not stack or stack.pop() != mapping[char]:
+                return False
+        else:
+            stack.append(char)
+    
+    return not stack
+
+print(is_valid("()[]{}"))  # True
+print(is_valid("([)]"))    # False
+```
+
+### Problem 10: Add Strings (Big Integer)
+```
+Add two non-negative integers represented as strings, without using int().
+
+Input: num1 = "11", num2 = "123"
+Output: "134"
+```
+
+**Solution O(n)**
+```python
+def add_strings(num1, num2):
+    i, j = len(num1) - 1, len(num2) - 1
+    carry = 0
+    result = []
+    
+    while i >= 0 or j >= 0 or carry:
+        d1 = int(num1[i]) if i >= 0 else 0
+        d2 = int(num2[j]) if j >= 0 else 0
+        total = d1 + d2 + carry
+        result.append(str(total % 10))
+        carry = total // 10
+        i -= 1
+        j -= 1
+    
+    return "".join(reversed(result))
+
+print(add_strings("11", "123"))  # "134"
+```
+
 ---
 
-## Part 3: Interview Questions (30 minutes)
+## Part 3: Common Mistakes to Avoid
 
-### Q1: What is the difference between string and array?
-**Answer:** String is immutable in Python, array (list) is mutable.
+```python
+# ❌ Mistake 1: Assuming strings are mutable
+s = "Hello"
+# s[0] = "h"  # TypeError!
+
+# ✅ Convert to list when needed
+
+# ❌ Mistake 2: String concatenation in a loop (O(n²))
+result = ""
+for char in words:
+    result += char + " "  # O(n²)!
+
+# ✅ Use join
+result = " ".join(words)  # O(n)
+
+# ❌ Mistake 3: Slicing assumes contiguous; not using correct index
+s[::-1]  # reverse
+
+# ❌ Mistake 4: Not handling uppercase/lowercase in palindrome
+# Always use .lower() before comparing
+
+# ❌ Mistake 5: Forgetting alphanumeric filter in palindrome
+# Skip non-alphanumeric characters with .isalnum()
+```
+
+---
+
+## Part 4: Python String Tricks Cheat Sheet
+
+```python
+# Common operations
+s[::-1]              # reverse
+s.strip()            # remove whitespace
+s.lower() / s.upper()
+
+# Joining
+", ".join(["a", "b"])   # "a, b"
+"".join(reversed(s))    # reverse via join
+
+# Splitting
+s.split()           # split on whitespace
+s.split(",")        # split on comma
+s.splitlines()      # split on newlines
+
+# Searching
+s.find(sub)         # index or -1
+s.index(sub)        # index or ValueError
+s.count(sub)
+s.startswith(prefix)
+s.endswith(suffix)
+
+# Replacing
+s.replace(old, new)
+s.translate(str.maketrans(...))  # multiple char replace
+
+# Is-checks
+s.isalpha()
+s.isdigit()
+s.isalnum()
+s.islower()
+s.isupper()
+
+# Conversions
+ord("A")      # 65
+chr(65)       # "A"
+int("5")      # 5
+str(5)        # "5"
+
+# Char frequency
+from collections import Counter
+Counter(s)    # sorted dict
+
+# Code points / unicode
+s.isascii()
+len(s.encode("utf-8"))  # byte length
+```
+
+---
+
+## Part 5: Interview Questions (30 minutes)
+
+### Q1: Difference between string and array?
+**Answer:** String is immutable in Python, array (list) is mutable. Strings support `.join()`, slicing, most sequence ops.
 
 ### Q2: How to check if two strings are anagrams?
-**Answer:** Sort both and compare, or use hash map to count characters.
+**Answer:** Sort both and compare (O(n log n)), or use hash map / Counter (O(n)).
 
 ### Q3: What is string compression?
-**Answer:** Replace repeated characters with character + count.
+**Answer:** Replace repeated characters with character + count, e.g., "aaabbc" → "a3b2c". Return compressed length for in-place array version.
 
 ### Q4: How to reverse a string?
-**Answer:** Use two pointers from both ends, swap characters.
+**Answer:** Two pointers swapping from both ends, or slicing `s[::-1]`.
 
 ### Q5: What is the time complexity of string concatenation?
-**Answer:** O(n) - Need to create new string.
+**Answer:** O(n) for a single concat (creates new string). Repeated `+=` in a loop is O(n²) — use `.join()`.
+
+### Q6: What is the time complexity of slicing a string?
+**Answer:** O(k) where k is slice length — creates a new string.
+
+### Q7: Difference between find() and index()?
+**Answer:** `find()` returns -1 if not found; `index()` raises ValueError.
+
+### Q8: How to count character frequency without Counter?
+**Answer:** Use a dict: `count[char] = count.get(char, 0) + 1`.
+
+### Q9: Why is a string immutable in Python?
+**Answer:** Safety (hashable, usable as dict keys), caching/interned strings, thread safety.
+
+### Q10: How to check if a string is a valid integer?
+**Answer:** `s.isdigit()` handles digits; for negative/float use try/except `int(s)`.
 
 ---
 
-## Part 4: Daily Practice (30 minutes)
+## Part 6: 20+ Practice Problems
+
+```
+Easy:
+1. Reverse string (LC 344)
+2. Valid palindrome (LC 125)
+3. Valid anagram (LC 242)
+4. Roman to integer (LC 13)
+5. Longest common prefix (LC 14)
+6. First unique character (LC 387)
+7. Valid parentheses (LC 20)
+8. Reverse words in a string III (LC 557)
+9. Length of last word (LC 58)
+10. Is subsequence (LC 392)
+
+Medium:
+11. String compression (LC 443)
+12. Longest substring without repeating (LC 3)
+13. Group anagrams (LC 49)
+14. Find all anagrams in string (LC 438)
+15. Add strings (LC 415)
+16. Multiply strings (LC 43)
+17. Decode string (LC 394)
+18. Palindromic substrings (LC 647)
+
+Hard:
+19. Minimum window substring (LC 76)
+20. Word break II (LC 140)
+21. Interleaving string (LC 97)
+22. Regular expression matching (LC 10)
+```
+
+---
+
+## Part 7: Daily Practice (30 minutes)
 
 ### Today's Problems
 ```
@@ -256,6 +510,11 @@ print(length_of_longest_substring("bbbbb"))     # 1
 3. Valid Anagram (Easy) ✅
 4. String Compression (Medium) ✅
 5. Longest Substring Without Repeating (Medium) ✅
+6. Reverse Words in a String (Medium) ✅
+7. Longest Common Prefix (Easy) ✅
+8. First Unique Character (Easy) ✅
+9. Valid Parentheses (Easy) ✅
+10. Add Strings (Easy) ✅
 ```
 
 ### Tomorrow's Preview
@@ -275,11 +534,13 @@ Day 6: Anagram + Palindrome Problems
 Today's Topics:
 - String basics, operations
 - Common string problems
-- 5 problems solved
+- 10 problems solved
+- Common mistakes and tricks
 
 Key Takeaways:
 - String is immutable in Python
 - Use two pointers for palindrome
 - Use hash map for anagram
+- Use join, not += in loops
 - Sliding window for substring problems
 ```

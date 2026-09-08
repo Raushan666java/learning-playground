@@ -269,21 +269,108 @@ print(first_unique_char("leetcode"))  # 0
 print(first_unique_char("aabb"))      # -1
 ```
 
+### Mock Question 3
+```
+Given a sorted array, remove duplicates in-place, return new length.
+
+Input: nums = [0,0,1,1,1,2,2,3,3,4]
+Output: 5 (first 5 = [0,1,2,3,4])
+```
+
+**Solution O(n)**
+```python
+def remove_duplicates(nums):
+    if not nums:
+        return 0
+    write = 1
+    for read in range(1, len(nums)):
+        if nums[read] != nums[read - 1]:
+            nums[write] = nums[read]
+            write += 1
+    return write
+
+print(remove_duplicates([0,0,1,1,1,2,2,3,3,4]))  # 5
+```
+
+### Mock Question 4
+```
+Product of array except self (no division).
+
+Input: nums = [1, 2, 3, 4]
+Output: [24, 12, 8, 6]
+```
+
+**Solution O(n)**
+```python
+def product_except_self(nums):
+    n = len(nums)
+    result = [1] * n
+    left = 1
+    for i in range(n):
+        result[i] = left
+        left *= nums[i]
+    right = 1
+    for i in range(n - 1, -1, -1):
+        result[i] *= right
+        right *= nums[i]
+    return result
+
+print(product_except_self([1, 2, 3, 4]))  # [24, 12, 8, 6]
+```
+
 ---
 
-## Part 4: Week 1 Summary (30 minutes)
+## Part 4: Self-Assessment Quiz (30 minutes)
+
+Answer before checking the solutions.
+
+```
+Q1: What is the time complexity of the sliding-window technique and why?
+    → O(n). Each element enters the window once (as right expands) and
+      leaves once (as left shrinks), so each is processed at most twice.
+
+Q2: Given all-negative array [-3,-1,-2], what does naive Kadane's (init 0)
+    return? How do you fix it?
+    → Returns 0 incorrectly. Initialize max_current and max_global with
+      nums[0] instead of 0.
+
+Q3: When can you NOT use sliding window with a sum target?
+    → When the array contains negative numbers; the window sum is no
+      longer monotonically increasing, breaking the shrink-logic.
+
+Q4: How to convert an "exactly k" subarray problem to "at most k"?
+    → Use the identity: exactly(k) = at_most(k) - at_most(k-1).
+
+Q5: Why use {0: 1} seed in the "subarray sum equals k" hash map?
+    → It accounts for subarrays that start at index 0 (prefix sum 0).
+
+Q6: Difference between substring and subsequence palindrome?
+    → Substring is contiguous (expand around center, O(n²));
+      subsequence can skip characters (DP, O(n²)).
+
+Q7: What makes a string rearrangeable into a palindrome?
+    → At most one character has an odd frequency.
+
+Q8: Why is string concatenation in a loop O(n²)?
+    → Strings are immutable; each += creates a new O(len) string.
+      Use "".join(...) for O(n).
+```
+
+---
+
+## Part 5: Week 1 Summary (30 minutes)
 
 ### Problems Solved
 ```
 Day 1: 5 problems (Arrays, Python)
 Day 2: 5 problems (Two Pointer)
-Day 3: 5 problems (Sliding Window)
-Day 4: 5 problems (Prefix Sum, Kadane's)
-Day 5: 5 problems (Strings)
-Day 6: 5 problems (Anagram, Palindrome)
-Day 7: 5 problems (Review + Mock)
+Day 3: 10 problems (Sliding Window)
+Day 4: 10 problems (Prefix Sum, Kadane's)
+Day 5: 10 problems (Strings)
+Day 6: 10 problems (Anagram, Palindrome)
+Day 7: 8 problems (Review + Mock)
 
-Total: 35 problems
+Total: 58 problems
 ```
 
 ### Key Takeaways
@@ -293,6 +380,16 @@ Total: 35 problems
 3. Practice under interview pressure
 4. Always ask clarifying questions
 5. Start with brute force, then optimize
+```
+
+### Pattern → Problem Map
+```
+Two Pointer        → sorted pair sum, palindrome, container
+Sliding Window     → max sum, longest substring, min window
+Prefix Sum         → range query, subarray sum == k
+Kadane's           → max subarray, max product
+Hash Map           → two sum, anagram, char counting
+Expand-around-center → palindromic substring count
 ```
 
 ### Next Week Preview

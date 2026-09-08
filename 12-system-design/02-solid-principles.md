@@ -300,7 +300,7 @@ service = UserService(PostgreSQLDatabase())
 ## Interview Questions
 
 ### Q1: What is SOLID?
-**Answer:** 5 principles for writing maintainable, scalable code.
+**Answer:** 5 principles for writing maintainable, scalable code: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.
 
 ### Q2: Why Single Responsibility?
 **Answer:** Changes in one responsibility don't affect others. Easier to test and maintain.
@@ -314,6 +314,79 @@ service = UserService(PostgreSQLDatabase())
 ### Q5: Dependency Inversion benefit?
 **Answer:** Easy to swap implementations (MySQL → PostgreSQL), easier to test with mocks.
 
+### Q6: Can you give a real-world example of each principle you have used?
+**Answer:**
+- **SRP:** Split a fat `ReportGenerator` into `ReportDataFetcher`, `ReportFormatter`, `ReportPrinter`.
+- **OCP:** Plugin architecture — add new payment gateways by adding new classes, not editing `process()`.
+- **LSP:** All transport types implement a `Transport` interface so a `RoutePlanner` works with car/bike/bus interchangeably.
+- **ISP:** A `ScannerPrinter` interface made of `Scanner` and `Printer` interfaces so a fax-only device isn't forced.
+- **DIP:** Service classes take a `Database` interface via constructor injection (dependency injection) instead of instantiating a concrete DB.
+
+### Q7: What's the difference between Liskov and Dependency Inversion?
+**Answer:** LSP is about inheritance correctness (subtypes must be substitutable). DIP is about dependency direction (depend on abstractions, inject concrete implementations).
+
+### Q8: How does dependency injection relate to DIP?
+**Answer:** Dependency Injection is a technique to implement DIP — you inject dependencies (via constructor, setter, or framework) rather than creating them inside the class.
+
+### Q9: Which Python constructs help implement SOLID?
+**Answer:** Abstract Base Classes (`abc.ABC`, `@abstractmethod`), interfaces/protocols, dependency injection, factory pattern, strategy pattern.
+
+### Q10: Is SOLID always appropriate?
+**Answer:** No. For small scripts or prototypes, strict SOLID adds ceremony. Apply it where the code will grow, be tested, and change frequently. Balance pragmatism with design.
+
+---
+
+## Common SOLID Violations & Fixes
+
+```python
+# ❌ SRP violation: God class doing everything
+class Order:
+    def validate(self): ...
+    def save_db(self): ...
+    def send_email(self): ...
+    def generate_invoice(self): ...
+
+# ✅ Split into Order, OrderRepository, NotificationService, InvoiceService
+
+# ❌ OCP violation: if/elif for each new type
+def process(payment: str):
+    if payment == "card": ...
+    elif payment == "upi": ...
+    elif payment == "crypto": ...  # Requires editing function
+
+# ✅ Use a PaymentMethod interface + registry/dict dispatch
+
+# ❌ LSP violation: Square extends Rectangle
+class Square(Rectangle):
+    def set_width(self, w):
+        self.width = self.height = w  # breaks client's assumption
+
+# ✅ Prefer composition or separate Shape classes
+
+# ❌ ISP violation: worker interface with methods some clients don't need
+# ✅ Split into Workable, Feedable, Sleepable
+
+# ❌ DIP violation: new-ing up dependencies inside class
+class Service:
+    def __init__(self):
+        self.db = MySQLDatabase()  # hard-coded
+
+# ✅ Inject: def __init__(self, db: Database):
+```
+
+---
+
+## Quick Reference Card
+
+```
+SOLID principle → ask yourself:
+S: Does this class have ONE job? (one reason to change)
+O: Can I add a feature WITHOUT editing existing code?
+L: Would every subclass work where the parent is used?
+I: Does this interface force unused methods on clients?
+D: Do high-level modules depend on abstractions, not concretions?
+```
+
 ---
 
 ## Summary
@@ -326,4 +399,9 @@ Open/Closed            Extend, don't modify
 Liskov Substitution    Subtypes must work
 Interface Segregation  Small, specific interfaces
 Dependency Inversion   Depend on abstractions
+
+Interview tip: For AI/ML roles, connect SOLID to:
+- Base-model/strategy pattern for model swapping (DIP)
+- Feature extractors as pluggable components (OCP)
+- Data-loading split from model/pipeline (SRP)
 ```
