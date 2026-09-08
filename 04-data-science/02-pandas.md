@@ -360,9 +360,89 @@ df.iloc[0]       # First row (by position)
 - `apply`: Apply function to row/column
 - `map`: Apply function to each element
 
+### Q6: What are the copy/view warnings in Pandas?
+**Answer:**
+Modern Pandas uses "copy-on-write" semantics; chained assignments (`df[df.x>1]['y'] = ...`) can raise `SettingWithCopyWarning` and not work as expected. Use `.loc[]` for assignment, or make an explicit `.copy()`.
+
+### Q7: What is the difference between `groupby().agg()` and `groupby().sum()`?
+**Answer:**
+`.agg()` lets you apply multiple/arbitrary functions (including a dict per column); `.sum()` is a shortcut for one aggregation on all columns.
+
+### Q8: How do you handle categorical data with Pandas?
+**Answer:**
+Convert to `category` dtype for memory/performance, and use `.cat.codes` / `pd.get_dummies()` / `pd.Categorical` for encoding into numeric form for ML.
+
+### Q9: What is `pivot_table` and how does it differ from `groupby`?
+**Answer:**
+`pivot_table` reshapes data with index, columns, values, and a fill/agg — a cross-tab. `groupby` returns a grouped object for aggregation on a single index.
+
+### Q10: How do you deal with very large Datasets that don't fit in memory?
+**Answer:**
+Read in chunks (`chunksize`), use `dask`/`vaex`, use appropriate dtypes (category, smaller ints), select columns before load, or use a database.
+
+### Q11: Difference between `Series` and `DataFrame`?
+**Answer:**
+A `Series` is a 1D labeled array (single column). A `DataFrame` is a 2D labeled table of multiple Series sharing an index.
+
+### Q12: What is `SettingWithCopyWarning` and how do you fix it?
+**Answer:**
+It warns you may be mutating a copy instead of the original. Fix: use `.loc[row_idx, col] = value` to operate on the original DataFrame in place.
+
 ---
 
-## 12. Summary
+## 11. Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: Chained assignment causing data loss
+df[df['Age']>25]['City'] = 'X'   # ❌ unreliable — use df.loc[df['Age']>25, 'City']='X'
+
+# ❌ Mistake 2: Overwriting the same df repeatedly instead of method chaining
+# Prefer: cleaned = (df.dropna().drop_duplicates().reset_index(drop=True))
+
+# ❌ Mistake 3: Not resetting index after filter/sort
+young = df[df['Age']<30].reset_index(drop=True)
+
+# ❌ Mistake 4: Forgetting inplace=False default; assignments create new objects
+
+# ❌ Mistake 5: Using non-vectorized apply in hot loops (slow)
+# Prefer native vectorized column ops over row-wise apply when possible
+
+# ❌ Mistake 6: Mutable default values / mutating shared data across functions
+```
+
+---
+
+## 12. More Exercises (with solutions)
+
+### Exercise 4: Add an encoded column
+```python
+df['City_code'] = df['City'].astype('category').cat.codes
+```
+
+### Exercise 5: Compute a rolling mean (time series)
+```python
+df['Amount_smooth'] = df['Amount'].rolling(window=3).mean()
+```
+
+### Exercise 6: One-hot encode a column
+```python
+encoded = pd.get_dummies(df['City'], prefix='City')
+df = pd.concat([df, encoded], axis=1)
+```
+
+### Exercise 7: Fill missing with forward fill
+```python
+df['Price'] = df['Price'].ffill()   # or .bfill()
+```
+
+### Exercise 8: Rank customers by sales
+```python
+df['Rank'] = df.groupby('Region')['Sales'].rank(ascending=False)
+```
+
+---
+
+## 13. Summary
 
 | Method | Description |
 |--------|-------------|
@@ -378,8 +458,37 @@ df.iloc[0]       # First row (by position)
 | merge() | Merge DataFrames |
 | sort_values() | Sort by column |
 | apply() | Apply function |
+| loc/iloc | Label/integer selection |
+| pivot_table() | Cross-tab reshape |
 
----
+## Practical Takeaways
+- Use `.loc` for safe assignments to avoid copy warnings.
+- Prefer vectorized column operations over `apply` loops.
+- Group by then aggregate for summary stats quickly.
+- Handle NaNs deliberately: drop, fill, or interpolate.
+- Get comfortable with merge/join for relational data.
+
+## Chapter Quiz (5 MCQ)
+
+1. `df.loc[0]` selects a row by:
+   a) position  b) label  c) value  d) condition
+   **Answer: b**
+
+2. Which removes rows with any missing value?
+   a) `fillna()`  b) `dropna()`  c) `isnull()`  d) `drop_duplicates()`
+   **Answer: b**
+
+3. `pd.merge(df1, df2, how='left')` keeps:
+   a) only common rows  b) all rows from df1  c) all rows from both  d) all rows from df2
+   **Answer: b**
+
+4. `df.groupby('City')['Salary'].mean()` gives:
+   a) per-city total salary  b) per-city average salary  c) overall average  d) median salary
+   **Answer: b**
+
+5. `pd.get_dummies()` is used to:
+   a) remove duplicates  b) one-hot encode categoricals  c) fill NaNs  d) sort values
+   **Answer: b**
 
 ## Next: Matplotlib
 We'll cover basic plots, subplots, and customization.
