@@ -198,45 +198,220 @@ def level_order(root):
     return result
 ```
 
+### Problem 6: Delete Node in BST
+```
+Delete a node keeping BST property.
+
+Input: root = [5,3,6,2,4,null,7], key = 3
+Output: [5,4,6,2,null,null,7]
+```
+
+**Solution O(h)**
+```python
+def delete_node(root, key):
+    if not root:
+        return None
+    if key < root.data:
+        root.left = delete_node(root.left, key)
+    elif key > root.data:
+        root.right = delete_node(root.right, key)
+    else:
+        if not root.left:
+            return root.right
+        if not root.right:
+            return root.left
+        # two children: replace with inorder successor
+        successor = root.right
+        while successor.left:
+            successor = successor.left
+        root.data = successor.data
+        root.right = delete_node(root.right, successor.data)
+    return root
+```
+
+### Problem 7: Binary Tree Right Side View
+```
+Return nodes visible from right side (level by level).
+
+Input: [1, 2, 3, None, 5, None, 4]
+Output: [1, 3, 4]
+```
+
+**Solution O(n) — BFS**
+```python
+def right_side_view(root):
+    if not root:
+        return []
+    result = []
+    queue = deque([root])
+    while queue:
+        n = len(queue)
+        for i in range(n):
+            node = queue.popleft()
+            if i == n - 1:
+                result.append(node.data)
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+    return result
+```
+
+### Problem 8: Lowest Common Ancestor of Binary Tree (not just BST)
+```
+Find LCA in general binary tree (values not ordered).
+
+Input: root = [3,5,1,6,2,0,8,null,null,7,4], p=5, q=1
+Output: 3
+```
+
+**Solution O(n)**
+```python
+def lowest_common_ancestor(root, p, q):
+    if not root or root.data == p or root.data == q:
+        return root
+    left = lowest_common_ancestor(root.left, p, q)
+    right = lowest_common_ancestor(root.right, p, q)
+    if left and right:
+        return root
+    return left or right
+```
+
+### Problem 9: Flatten Binary Tree to Linked List
+```
+Flatten tree into right-skewed linked list (preorder).
+
+Input: [1,2,5,3,4,null,6]
+Output: [1,2,3,4,5,6]
+```
+
+**Solution O(n) — reverse preorder**
+```python
+def flatten(root):
+    prev = None
+    def dfs(node):
+        nonlocal prev
+        if not node:
+            return
+        dfs(node.right)
+        dfs(node.left)
+        node.right = prev
+        node.left = None
+        prev = node
+    dfs(root)
+    return root
+```
+
+### Problem 10: Construct Binary Tree from Preorder and Inorder
+```
+Rebuild tree from its traversal arrays.
+
+Input: preorder=[3,9,20,15,7], inorder=[9,3,15,20,7]
+Output: [3,9,20,null,null,15,7]
+```
+
+**Solution O(n)**
+```python
+def build_tree(preorder, inorder):
+    index_map = {v: i for i, v in enumerate(inorder)}
+    pre_idx = [0]
+    def helper(left, right):
+        if left > right:
+            return None
+        root_val = preorder[pre_idx[0]]
+        pre_idx[0] += 1
+        root = TreeNode(root_val)
+        mid = index_map[root_val]
+        root.left = helper(left, mid - 1)
+        root.right = helper(mid + 1, right)
+        return root
+    return helper(0, len(inorder) - 1)
+```
+
 ---
 
-## Part 3: Interview Questions (30 minutes)
+## Part 3: Common Mistakes to Avoid
+
+```python
+# ❌ Mistake 1: LCA in BST without checking both < / >
+# If p and q split (one left, one right), root is the LCA
+
+# ❌ Mistake 2: Delete node with two children — must use successor/predecessor
+
+# ❌ Mistake 3: Sorted array→BST choosing mid = len//2 (ok) but slicing is O(n)
+# Prefer passing l, r indices to avoid O(n) slicing cost
+
+# ❌ Mistake 4: flatten — must visit right THEN left (reverse preorder)
+# Visiting left first overwrites the right links
+
+# ❌ Mistake 5: BST validation — only comparing to immediate parent
+# MUST pass an overall low/high bound down the recursion
+```
+
+---
+
+## Part 4: Interview Questions (30 minutes)
 
 ### Q1: What is BST?
-**Answer:** Binary tree where left subtree < root < right subtree.
+**Answer:** Binary tree where left subtree < root < right subtree for every node. Supports O(log n) average search/insert.
 
 ### Q2: How to validate BST?
-**Answer:** Check each node against min/max bounds recursively.
+**Answer:** Check each node against min/max bounds recursively, or verify inorder is strictly increasing.
 
 ### Q3: What is LCA?
-**Answer:** Lowest common ancestor is deepest node that is ancestor of both.
+**Answer:** Deepest node that is an ancestor of both p and q. BST: O(log n) via property. General tree: O(n) postorder.
 
 ### Q4: How to find kth smallest in BST?
-**Answer:** Inorder traversal, count nodes.
+**Answer:** Inorder traversal with a counter; return when counter reaches k. Iterative inorder with stack.
 
 ### Q5: What is level order traversal?
-**Answer:** Visit nodes level by level using queue (BFS).
+**Answer:** Visit nodes level by level using a queue (BFS).
+
+### Q6: Why is a balanced BST important?
+**Answer:** Guarantees O(log n) operations. A skewed BST degrades to O(n) like a linked list.
+
+### Q7: How do you keep a BST balanced?
+**Answer:** Self-balancing trees — AVL (rotations) and Red-Black trees. Or use a B-tree/AVL structure.
+
+### Q8: What is an inorder successor and how do you find it?
+**Answer:** The smallest node greater than given node. If right subtree exists, leftmost of it; otherwise climb ancestors where node is in left subtree.
+
+### Q9: Complexity of BST operations?
+**Answer:** O(log n) average balanced, O(n) worst-case skewed. Space O(h).
+
+### Q10: How to serialize/deserialize a tree?
+**Answer:** Use preorder with null markers (e.g., "1,2,None,None,3,None,None"); or level order. Deserialize by parsing back.
 
 ---
 
-## Part 4: Daily Practice (30 minutes)
+## Part 5: 20+ Practice Problems
 
-### Today's Problems
 ```
-1. Validate BST (Medium) ✅
-2. Lowest Common Ancestor (Medium) ✅
-3. Kth Smallest in BST (Medium) ✅
-4. Sorted Array to BST (Medium) ✅
-5. Level Order Traversal (Medium) ✅
-```
+Easy/Medium:
+1. Validate BST (LC 98)
+2. Lowest common ancestor BST (LC 235)
+3. Kth smallest element (LC 230)
+4. Convert sorted array to BST (LC 108)
+5. Level order traversal (LC 102)
+6. Right side view (LC 199)
+7. Insert into BST (LC 701)
+8. Delete node in BST (LC 450)
 
-### Tomorrow's Preview
-```
-Day 15: Graphs Basics
-- Graph representation
-- Adjacency list
-- BFS on graphs
-- DFS on graphs
+Medium:
+9. Lowest common ancestor binary tree (LC 236)
+10. Flatten binary tree to linked list (LC 114)
+11. Construct tree from preorder/inorder (LC 105)
+12. Binary tree zigzag level order (LC 103)
+13. Populating next right pointers (LC 116)
+14. BST iterator (LC 173)
+
+Hard:
+15. Serialize and deserialize binary tree (LC 297)
+16. Recover binary search tree (LC 99)
+17. Binary tree maximum path sum (LC 124)
+18. Search in rotated BST / count nodes (LC 222)
+19. Binary tree cameras (LC 968)
+20. Sum of distances in tree (LC 834)
 ```
 
 ---
@@ -245,13 +420,15 @@ Day 15: Graphs Basics
 
 ```
 Today's Topics:
-- BST operations
-- Validate BST
-- Level order traversal
-- 5 problems solved
+- BST operations (insert/search/delete)
+- Validate BST, LCA, kth smallest
+- Level order traversal + advanced traversals
+- 10 problems solved
 
 Key Takeaways:
-- BST allows O(log n) search
+- BST allows O(log n) search on balanced trees
 - Use inorder for sorted order
 - Use queue for level order traversal
+- Validate BST with min/max bounds
+- LCA: BST property vs general O(n) postorder
 ```
