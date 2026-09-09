@@ -194,6 +194,191 @@ changes, month 3 add features from requests, and ongoing weekly edge-case review
 doc updates. Show you understand that deployment is the start, not the end. A project
 that iterates impresses far more than one that ships and forgets.
 
+## Q26: How do you frame a capstone problem and write a strong hypothesis?
+**A**: Convert a vague ask into a testable hypothesis: "We believe that a model using
+[features/signals] can [predict/classify/detect] [outcome] within [constraint] and
+achieve [metric target]." Then define the null baseline you must beat and the minimum
+viable improvement. This lets an interviewer follow your methods, connects to real
+decision-making, and prevents you from chasing infinite model accuracy. A crisp
+hypothesis is the top signal that you think like an engineer, not just a notebook user.
+
+## Q27: How do you explain a capstone with a Mermaid diagram?
+**A**: Use one diagram to show the system end to end: data sources, preprocessing,
+model, and serving. Keep it to 6-10 nodes, one direction, and label edges with data or
+decisions. Present it before the code so the interviewer sees the architecture in
+seconds.
+
+```mermaid
+flowchart LR
+    A[Raw data] --> B[Clean + validate]
+    B --> C[Feature store]
+    C --> D[Train + track]
+    D --> E[Model registry]
+    E --> F[FastAPI endpoint]
+    F --> G[UI / users]
+    F --> H[Drift monitor]
+```
+
+## Q28: What is the most important metric a capstone should track?
+**A**: The business or outcome metric, because it is what a stakeholder cares about and
+what survives an interview. Model metrics (accuracy, F1, AUC) prove the model works;
+the business metric proves it matters. Track the model metric for debugging and the
+business metric for impact, and be ready to show they align. If the model metric
+improves but the business metric does not, that is a finding worth discussing, not
+something to hide.
+
+## Q29: How do you handle a capstone where the model underperforms?
+**A**: Treat underperformance as a finding, not a failure. Debug systematically: check
+data leakage and label noise, verify the train/test split, compare against the
+baseline, run error analysis to find where it fails, and try one change at a time.
+Document what you tried and why it did not help. "I found the model could not beat a
+baseline because the signals were missing, and here is the evidence" is a strong
+interview answer because it shows rigor and honesty.
+
+## Q30: How do you present a live demo without it failing in front of an interviewer?
+**A**: Prepare three fallbacks: a recorded video of a successful run, static
+screenshots of each step, and a scripted set of inputs known to work. Test the full
+flow end to end before the call, use deterministic inputs and seeds so results are
+stable, keep the model on a warm endpoint, and fix the latency expectation. If
+something fails live, say what happened, show the fallback, and explain the fix: poise
+under a demo failure often impresses more than a perfect demo.
+
+## Q31: How do you choose the technology stack for a capstone?
+**A**: Choose a stack you can defend and that matches the role you target: scikit-learn
+or PyTorch for modeling, FastAPI for serving, Docker for packaging, MLflow or W&B for
+tracking, and Streamlit or Gradio for the UI, deployed on Hugging Face Spaces or
+Render. Justify each choice: why this framework, why this database, why this deploy
+target. A coherent, explainable stack is more impressive than a pile of buzzwords, and
+being able to swap one component shows you understand tradeoffs.
+
+## Q32: How do you quantify the impact of a capstone in an interview?
+**A**: Use a three-layer impact stack: technical impact (accuracy, latency, robustness),
+user impact (time saved, errors reduced, users served), and business impact (cost or
+revenue). Lead with the business number, support with the technical number. Example:
+"Deployed a fraud detection model that serves 5000 requests a day, reduces false
+positives by 35% (from 8% to 5.2%), and saves a reviewer about an hour a day."
+Quantified layers make the impact concrete and verifiable.
+
+## Q33: What is the difference between a capstone and a real production system, and how do you bridge it?
+**A**: A capstone usually has no real users, no live traffic, and limited scale, so it
+lacks the operational realities of a production system: autoscaling, monitoring
+alerts, cost governance, security review, and incident response. Bridge the gap by
+deploying to a reachable endpoint, adding logging and basic monitoring, using CI, and
+documenting limits. Be explicit with interviewers about what is "production-like"
+versus "prototype-like," because honesty here shows engineering maturity.
+
+## Q34: How do you prepare a five-minute project pitch and a two-minute version?
+**A**: Build your content once, then fit it to the time. A two-minute pitch: problem,
+one-line approach, headline result, one lesson. A five-minute pitch: add the data story,
+key technical decisions and tradeoffs, an architecture overview, a metric table, and a
+failure you handled. Practice both with a timer, and memorize the structure so you can
+jump to the right depth when asked. Interviewers rarely give you a full five minutes
+uninterrupted, so be able to compress to the most valuable beats on demand.
+
+## Q35: How do you defend an architecture choice in a capstone interview?
+**A**: Anchor the defense in the requirements and constraints, not preference. State the
+options you considered, the criteria (latency, cost, simplicity, data size,
+maintainability), and the evidence for your choice, then name the tradeoff you accepted.
+For example: "I chose FastAPI over a heavier framework because the service is a thin
+inference endpoint, and the +10ms overhead of a full framework was not worth its
+complexity; if latency-critical throughput became the bottleneck, I would switch to a
+lighter stack or gRPC." A justified choice with a known tradeoff beats an unexplained
+buzzword pick.
+
+## Q36: How do you talk about data limitations honestly in an interview?
+**A**: State the limitation, its impact, and your mitigation, all in one breath. For
+example: "My dataset had only 5K labeled samples, so I used stratified CV and a strong
+baseline, and I acknowledge the model may not generalize to unseen segments; with more
+data I would add supervised domain adaptation." Honesty about limitations, paired with
+the mitigation you already tried, reads as maturity. Never hide a data problem you
+already discovered; the interviewer will find it, and acknowledging it first shows
+ownership.
+
+## Q37: How do you quantify "impact" when a capstone has no real users?
+**A**: Use proxies that are honest and measurable: benchmark against a published baseline
+or competing tool, show a before/after in latency or accuracy, simulate a business
+scenario with your own cost model (e.g., "at 10K predictions/day this saves X hours"),
+or run a small pilot with a few real users. Clearly label estimates as estimates and
+state your assumptions. Even without live users you can back an impact claim with a
+reproducible number, which is what separates quantified work from hand-waving.
+
+## Q38: What is a good way to walk an interviewer through a metric table?
+**A**: Do not dump every number. Lead with the one metric that best proves the project,
+show it against a baseline so improvement is visible, then connect it to a business
+outcome, and finally reveal one honest weakness. For example: "The model reached 0.91
+AUC versus a 0.78 majority baseline; at our volume that means roughly 300 fewer manual
+reviews a month, though it still struggles on rare categories, which I documented." This
+order keeps the story positive, evidence-based, and credible.
+
+## Q39: How do you handle a capstone with a codebase you are not proud of?
+**A**: Acknowledge the reality and frame it as a learning point, then show what you would
+do differently. Name one specific improvement with reasoning: "My first version had all
+logic in one script; I would now separate data, feature, model, and serving modules and
+add tests." If time allows, actually refactor a small slice to prove you can. Interviewers
+value self-awareness and growth over a perfect codebase, especially since everyone's
+first project has rough edges.
+
+## Q40: How do you choose which capstone to present when you have several?
+**A**: Pick the project that best balances depth (you can defend it in detail), impact
+(you can quantify a result), and relevance (it matches the target role). If one is
+deep and deployed while another is flashy but shallow, present the deep one and mention
+the other as supporting work. You want the one the interviewer can probe without it
+falling apart, because a shallow project under scrutiny hurts more than a moderately
+impressive deep one.
+
+## Q41: How do you demonstrate reproducibility in a capstone interview?
+**A**: Show a one-command reproduce path: a pinned `requirements.txt` or lock file,
+seeded random generators, a Dockerfile that builds the environment, and versioned data
+(DVC or a sample with a hash) so a stranger can rebuild your results. Walk through "from
+a clean checkout, you run `make setup` then `make train` and get the model". Mention that
+why this matters, one of the cleanest signals that you think like a production engineer
+rather than a notebook user, and give you a strong, concrete answer to "how do we trust
+your results?"
+
+## Q42: What is the "why it matters" hook for a capstone, and how do you phrase it?
+**A**: The hook is the real-world need your project addresses, stated in a way a
+non-expert instantly values: "Teams spend hours manually reviewing support tickets to
+find urgent ones, and this model surfaces the most critical first." Phrase it as a
+problem someone already has and how your work removes friction or risk, with a concrete
+before/after. A clear hook makes the interview memorable and gives every later detail
+context, so open with it and return to it in your conclusion.
+
+## Worked Example: A capstone architecture diagram
+
+```mermaid
+flowchart LR
+    A[Raw data] --> B[Clean + validate]
+    B --> C[Feature store]
+    C --> D[Train + track]
+    D --> E[Model registry]
+    E --> F[FastAPI endpoint]
+    F --> G[UI / users]
+    F --> H[Drift monitor]
+```
+
+## Worked Example: A metric report for a capstone
+
+| Tier | Metric | Value | Why it matters |
+|------|--------|-------|----------------|
+| Model | F1 / AUC | 0.87 / 0.93 | proves the model distinguishes classes |
+| System | p95 latency | 180 ms | proves it is fast enough to serve |
+| Business | time saved / day | ~2 hours | proves real value to a stakeholder |
+
+## Worked Example: A resume bullet with the three impact layers
+
+> Deployed a churn-prediction service (FastAPI + XGBoost) on Hugging Face Spaces
+> serving 400+ predictions/day; reduced churn misclassification by 28% and estimated
+> $30K/month in retained revenue.
+
+## Worked Example: A scoped capstone plan
+
+| Week | Deliverable | Success gate |
+|------|-------------|--------------|
+| W1 | Problem, data, baseline | baseline logged in W&B |
+| W2 | Feature engineering + model | beats baseline on validation |
+| W3 | Eval, error analysis | metrics report + failure review |
+| W4 | Deploy + README + demo | live endpoint + 3-command run |
+
 ## Common Mistakes
 - **Choosing scope too large**: "I will build a full self-driving car stack" instead
   of "lane detection on a fixed route." Narrow scope with deep execution wins every time.
@@ -259,6 +444,25 @@ that iterates impresses far more than one that ships and forgets.
 - D) The number of epochs trained
 
 **Answer: C**
+
+## Summary + Key Takeaways
+
+A capstone is your proof that you can execute the full ML lifecycle and communicate it.
+What interviewers actually screen for:
+
+- **Structure**: problem definition, data, modeling, evaluation, deployment, monitoring,
+  each documented and reproducible. A finished, scoped project beats an unfinished broad one.
+- **Impact, not accuracy**: quantify business/user/system impact in layers. A deployed
+  endpoint with a metric like "saves an hour a day" outranks an untested 98% notebook.
+- **Rigor**: baselines, error analysis, ablation studies, statistical significance, and
+  honest failure documentation are the clearest signals of engineering maturity.
+- **Production-like thinking**: a live endpoint, Docker, monitoring, tests, and iteration
+  show you understand deployment is the start of a model's life.
+- **Storytelling**: the "Why, What, How, So What" arc with quantified results makes a
+  five-minute walkthrough memorable, and a well-handled live-demo failure can be a win.
+
+Treat the capstone as a production system from day one, document as you go, and be
+ready to defend every decision with evidence.
 
 ## Next
 - [Resume Template](resume-template.md) - Craft a resume that highlights your capstone

@@ -60,6 +60,152 @@
 ## Q20: How do you implement WebSockets with authentication?
 **A**: WebSockets do not support standard HTTP middleware for auth. Options: pass token as query parameter (ws://host/ws?token=xxx) and validate in the endpoint, use the initial HTTP upgrade headers (WebSocket supports Authorization header in the handshake), or implement a two-phase connect: send token as first message after accept, disconnect if invalid. Validate JWT the same way as HTTP endpoints. Store authenticated user in connection state for subsequent messages.
 
+## Q21: How do you implement pagination in a FastAPI endpoint?
+Use query parameters `limit` and `offset` (or cursor-based). Validate bounds with query constraints; return a paginated response envelope. Keyset (cursor) pagination is preferred for large datasets and stable orderings — it avoids OFFSET's page-depth cost. Always pair pagination with ORDER BY on a unique column. FastAPI's `Query(ge=1, le=100)` validates the limit.
+
+```python
+from fastapi import FastAPI, Query
+
+class Page(BaseModel):
+    items: list[ItemOut]
+    next_cursor: str | None
+    total: int | None = None
+
+@app.get("/items", response_model=Page)
+def list_items(
+    limit: int = Query(20, ge=1, le=100),
+    cursor: str | None = Query(None),
+    db: Session = Depends(get_db),
+):
+    q = db.query(Item).order_by(Item.id)
+    if cursor:
+        q = q.filter(Item.id > int(cursor))   # keyset: > last seen id
+    items = q.limit(limit).all()
+    next_cursor = str(items[-1].id) if len(items) == limit else None
+    return Page(items=items, next_cursor=next_cursor)
+```
+
+## Q22: How do you use FastAPI's exception handlers and custom exception classes?
+Define custom exceptions, then register handlers with `@app.exception_handler(MyError)`. FastAPI maps HTTPException to its status code automatically; unhandled built-in exceptions return 500. Custom handlers let you return a consistent error envelope (`{"error": {"code": ..., "message": ...}}`). Log the exception and include a request ID so production debugging traces back to the exact request.
+
+```python
+from fastapi import FastAPI, Request, HTTPException
+from fastapi.responses import JSONResponse
+
+class OrderNotFound(Exception):
+    def __init__(self, order_id: int):
+        self.order_id = order_id
+
+@app.exception_handler(OrderNotFound)
+async def order_not_found_handler(request: Request, exc: OrderNotFound):
+    # Log with request context
+    return JSONResponse(
+        status_code=404,
+        content={"error": {"code": "ORDER_NOT_FOUND", "order_id": exc.order_id}},
+    )
+
+@app.get("/orders/{order_id}")
+def get_order(order_id: int):
+    order = ...  # lookup
+    if order is None:
+        raise OrderNotFound(order_id)
+    return order
+```
+
+## Q23: What is the difference between OAuth2PasswordBearer, OAuth2PasswordRequestForm, and external OAuth2?
+`OAuth2PasswordBearer(tokenUrl="auth/token")` only *extracts* the bearer token from the Authorization header — it does not validate. `OAuth2PasswordRequestForm` accepts form fields for username/password (used with the `/auth/token` endpoint). Together they implement the password flow of OAuth2 — a client gets a token, then uses it. External OAuth2 (Google/GitHub, or Keycloak/Auth0) delegates authentication: the app receives an authorization code, exchanges it for tokens, and validates the ID token's signature/audience. FastAPI is provider-agnostic — you wire any of these into a `get_current_user` dependency.
+
+```python
+from fastapi.security import OAuth2PasswordBearer
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/token")
+
+def get_current_user(token: str = Depends(oauth2_scheme)) -> User:
+    payload = jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
+    user = users.get(payload["sub"])
+    if user is None:
+        raise HTTPException(401, "Invalid token")
+    return user
+
+@app.post("/auth/token")
+def login(form: OAuth2PasswordRequestForm = Depends()):
+    user = authenticate(form.username, form.password)
+    token = jwt.encode({"sub": user.id}, SECRET_KEY, algorithm="HS256")
+    return {"access_token": token, "token_type": "bearer"}
+```
+
+## Q24: How do you handle database sessions correctly across requests?
+Create a session per request via a generator dependency: yield the session, close it in `finally`. This guarantees cleanup even on exceptions. Use the same session for the whole request so transactions are consistent. Open transactions explicitly with `with db.begin():` for multi-statement atomic blocks. Avoid holding a session across awaited calls (session is not thread/event-loop safe in async SQLAlchemy — use `AsyncSession` instead).
+
+```python
+from sqlalchemy.orm import Session
+from app.database import SessionLocal
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+@app.get("/users/{user_id}")
+def get_user(user_id: int, db: Session = Depends(get_db)):
+    user = db.get(User, user_id)
+    if not user:
+        raise HTTPException(404, "User not found")
+    return user
+```
+
+## Q25: What is the difference between startup, lifespan, and middleware initialization?
+`@app.on_event("startup")` (deprecated) runs once before serving traffic. The modern approach is `lifespan`: an async context manager executed at app startup and shutdown, ideal for creating a DB pool, the Redis client, or a model in memory. Middleware wraps every request — not app startup. Key distinction: lifespan code runs once (state shared across requests); middleware runs per request. For expensive one-time resources (ML model load, DB engine), use lifespan.
+
+```python
+import time
+from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def lifespan(app):
+    app.state.engine = create_async_engine(DATABASE_URL)   # startup
+    app.state.model = load_inference_model()               # one model, shared
+    yield
+    await app.state.engine.dispose()                       # shutdown
+
+app = FastAPI(lifespan=lifespan)
+
+@app.middleware("http")
+async def add_process_time(request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)
+    response.headers["X-Process-Time"] = str(time.perf_counter() - start)
+    return response
+```
+
+## Q26: How do you add security headers and rate limiting in production FastAPI?
+Security headers: implement with middleware — HSTS, X-Content-Type-Options, X-Frame-Options, Content-Security-Policy. Use a library or a simple custom middleware. Rate limiting: `slowapi` (in-memory, single process) for development; `fastapi-limiter` + Redis for production (distributed, survives restarts, per-IP/per-user). Add `Cache-Control: no-store` for authenticated responses. TLS termination at the proxy (Nginx/Traefik/ALB), never in uvicorn.
+
+```python
+from fastapi.middleware.cors import CORSMiddleware
+
+@app.middleware("http")
+async def security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    return response
+
+# Per-endpoint rate limit with slowapi (dev) — switch to Redis-backed in prod
+from slowapi import Limiter
+from slowapi.util import get_remote_address
+limiter = Limiter(key_func=get_remote_address)
+app.state.limiter = limiter
+
+@app.get("/search")
+@limiter.limit("10/minute")
+def search(request: Request):
+    ...
+```
+
 ---
 
 ## Common Mistakes
@@ -192,6 +338,107 @@ class Settings(BaseSettings):
 settings = Settings()
 ```
 
+**8. Forgetting CORS configuration in production**
+```python
+# WRONG: no CORS middleware — browser blocks all cross-origin requests
+app = FastAPI()
+
+# RIGHT: configure allowed origins explicitly
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://myapp.com"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+```
+
+**9. Not validating response models**
+```python
+# WRONG: returning arbitrary data without schema enforcement
+@app.get("/users")
+def get_users():
+    return db.query(User).all()  # could return internal fields
+
+# RIGHT: use response_model to filter output
+from pydantic import BaseModel
+
+class UserOut(BaseModel):
+    id: int
+    name: str
+
+@app.get("/users", response_model=list[UserOut])
+def get_users():
+    return db.query(User).all()  # only id and name returned
+```
+
+**10. Ignoring async context managers for database sessions**
+```python
+# WRONG: session leaks if an error occurs before explicit close
+def get_db():
+    db = SessionLocal()
+    yield db
+    db.close()  # never reached on exception
+
+# RIGHT: use try/finally to guarantee cleanup
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+```
+
+**11. Not using `response_model` for Pydantic serialization**
+```python
+# WRONG: leaking internal fields (password hashes, DB IDs) to clients
+@app.get("/users/{id}")
+def get_user(id: int, db: Session = Depends(get_db)):
+    return db.query(User).get(id)   # returns every User column
+
+# RIGHT: response_model filters to the public shape
+class UserOut(BaseModel):
+    id: int
+    username: str
+    email: EmailStr
+
+@app.get("/users/{id}", response_model=UserOut)
+def get_user(id: int, db: Session = Depends(get_db)):
+    return db.query(User).get(id)
+```
+
+**12. Catching broad exceptions and returning 200**
+```python
+# WRONG: converts every failure into a success response with a flag
+try:
+    result = process(data)
+    return {"ok": True, "result": result}
+except Exception:
+    return {"ok": False}   # 200 with error body! monitors won't catch it
+
+# RIGHT: let FastAPI's handler return the proper status, log the real error
+try:
+    result = process(data)
+except ValueError as e:
+    raise HTTPException(422, str(e))
+return {"ok": True, "result": result}
+```
+
+**13. Ignoring the thread pool size with sync endpoints**
+```python
+# Sync endpoints run in a fixed threadpool (default = up to 40 workers).
+# A sync endpoint that calls a slow external API uses ONE thread per request.
+# Combine: hold the CPU-heavy parts in sync def, then delegate I/O to async.
+# For genuinely parallel external calls, switching to async + httpx wins you concurrency.
+@app.get("/chain")
+async def chain():
+    r1 = await httpx.get("https://a.example.com/x")   # concurrent
+    r2 = await httpx.get("https://b.example.com/y")   # concurrent
+    ...
+```
+
 ---
 
 ## Chapter Quiz (5 MCQ)
@@ -235,6 +482,25 @@ settings = Settings()
 - D) ASGI does not require Python
 
 **Answer: B**
+
+---
+
+## Summary
+
+FastAPI interviews cluster around four themes: async/sync endpoint behavior and event loop safety, Pydantic validation and schema design, dependency injection (including testing with overrides), and production deployment (ASGI servers, middleware, CORS, configuration, security headers, rate limiting). The ability to explain *when* async helps and *when* it hurts — how to use lifespan for one-time resources, how to structure dependency-injected database sessions, and how to test endpoints in isolation — separates strong candidates from the rest.
+
+## Key Takeaways
+
+- `async def` endpoints must not call blocking code; `def` endpoints are automatically run in a threadpool.
+- `Depends()` is FastAPI's dependency injection system — use it for DB sessions, auth, and config.
+- Always use `response_model` to filter output and enforce schema; never return raw ORM objects.
+- Pydantic v2 validates with Rust-backed pydantic-core — dramatically faster than v1.
+- Override dependencies in tests with `app.dependency_overrides[dep] = override_dep`.
+- Use `lifespan` context manager (not deprecated `on_event`) for DB pools, Redis, ML model loading.
+- Database sessions must be created per request and closed in `finally` via a generator dependency.
+- Security headers and rate limiting (Redis-backed) are production requirements, not optional extras.
+- Use keyset/cursor pagination over offset for stable, deep-page-friendly results.
+- CORS must be configured explicitly; never use `allow_origins=["*"]` in production.
 
 ---
 

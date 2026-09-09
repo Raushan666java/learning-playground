@@ -60,7 +60,188 @@
 ## Q20: How do you use curl and netcat for network debugging?
 **A**: curl tests HTTP endpoints: curl -v https://api.example.com/health (verbose output shows headers). curl -X POST -H "Content-Type: application/json" -d '{"key":"val"}' sends JSON. curl -o /dev/null -s -w "%{http_code}" returns only the status code. netcat (nc) tests raw TCP: nc -zv host 80 checks if port 80 is open. nc -l 8080 listens on a port. Use ping for ICMP connectivity, traceroute for path, and dig/nslookup for DNS resolution.
 
+## Q21: Explain git object model — blobs, trees, and commits
+Git stores everything as objects in `.git/objects`: **blobs** (file contents), **trees** (directories mapping names to blobs/subtrees), **commits** (snapshot pointers with parent, author, message, tree), and **tags** (named pointers to commits). A commit references a tree, which references blobs and subtrees. Two commits that share identical file content share the same blob — this is how Git deduplicates storage. Branches are just named pointers to commits. This model is why Git operations are fast and why "Git only stores snapshots" is the correct mental model (it stores snapshots via a content-addressed object graph).
+
+```
+commit (hash)
+  ├── tree (root directory)
+  │     ├── blob "main.py"
+  │     ├── tree "src"
+  │     │     └── blob "utils.py"
+  │     └── blob "README.md"
+  ├── parent (previous commit hash)
+  ├── author / committer
+  └── message
+```
+
+```bash
+# Inspect the object graph
+git cat-file -t <hash>      # type: commit, tree, blob, tag
+git cat-file -p <hash>      # pretty-print the object
+git log --graph --oneline   # visualize the commit chain
+```
+
+## Q22: What is the difference between a squash merge, a merge commit, and a rebase merge?
+**Merge commit**: preserves all individual commits plus a merge commit joining the branch. History records exactly what happened, including parallel development. **Squash merge** (`git merge --squash`): collapses all branch commits into one new commit on the target. Clean linear history, but loses granularity and attribution of individual commits. **Rebase merge** (`git rebase` then fast-forward): rewrites the branch's commits on top of main, then fast-forwards. Linear history with full commit granularity, but the original commit SHAs change. Modern PR workflows (GitHub squash/rebase buttons) combine these patterns.
+
+## Q23: How do you configure git — global vs local, and useful aliases
+Git config has three scopes: `--system` (all users, /etc/gitconfig), `--global` (your user, ~/.gitconfig), `--local` (current repo, .git/config). Local overrides global overrides system. Useful aliases: `git config --global alias.co checkout`, `alias.s "status"`, `alias.lg "log --oneline --graph --decorate"`, `alias.last "log -1 HEAD"`. Set user identity: `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`. Check with `git config --list`. Use `git config --global init.defaultBranch main`.
+
+## Q24: What is .gitignore and how do you manage ignored files?
+.gitignore defines patterns that Git should not track. Rules: `/pattern` anchors to the repo root; `dir/` ignores a directory; `*` matches inside a directory but not across `/`; patterns starting with `!` re-include. Use `git check-ignore -v file` to debug why a file is ignored. Once a file is tracked, .gitignore has no effect — you must `git rm --cached file` to untrack it while keeping it on disk.
+
+```bash
+# Common .gitignore for a Python/FastAPI project
+# __pycache__/
+# *.py[cod]
+# .venv/
+# .env
+# *.log
+# .pytest_cache/
+# .mypy_cache/
+# dist/
+
+# Untrack a file but keep it on disk
+git rm --cached .env
+git commit -m "stop tracking .env"
+```
+
+## Q25: What is the difference between `git diff`, `git diff --cached`, `git diff HEAD`, and `git diff main...branch`?
+- `git diff` — unstaged changes (working tree vs index).
+- `git diff --cached` (or `--staged`) — staged changes (index vs HEAD).
+- `git diff HEAD` — everything (staged + unstaged) vs the last commit.
+- `git diff main...branch` — changes on branch since it diverged from main (great for PR review).
+
+```bash
+git diff                      # unstaged
+git diff --cached             # staged
+git diff HEAD                 # both
+git diff --stat               # summary instead of full diff
+git diff main feature -- file.txt  # diff one file between branches
+```
+
+## Q26: What are Linux file descriptors and why do you see fd 0, 1, 2?
+A file descriptor (fd) is a number the kernel uses to identify an open file, socket, pipe, or device for a process. Standard conventions: 0 = stdin, 1 = stdout, 2 = stderr. Redirection manipulates these: `cmd > file` sends stdout to file, `cmd 2>&1` merges stderr into stdout, `cmd 2>/dev/null` discards stderr, `cmd < file` reads stdin from file. File descriptors beyond 2 come from opening files, sockets, or pipes. `ulimit -n` caps how many a process can open (default 1024 — a common cause of "too many open files" errors in high-traffic apps).
+
+```bash
+# Redirection examples
+command > output.log     # stdout to file
+command 2> error.log     # stderr to file
+command > all.log 2>&1   # both to the same file
+command 2>/dev/null      # discard errors
+command < input.txt      # stdin from file
+
+# See open fds for a process
+ls -l /proc/<pid>/fd
+# lrwx------ 1 user group 0 ... 0 -> /dev/null
+# lrwx------ 1 user group 0 ... 1 -> /var/log/app.log
+```
+
+## Q27: Explain `top`/`htop` metrics exactly — load average, CPU%, memory
+`uptime` (or the top header) shows load average: the number of runnable + uninterruptible processes averaged over 1/5/15 minutes. Note it is NOT CPU percentage — load 4.0 on an 8-core machine is fine (50% used), on a 2-core machine it is overloaded (200% of one core). CPU% in top is per-core-ish: `100%` on an 8-core box means one full core. iowait% means the CPU is idle waiting on disk — check disk health. Memory: `free -h` — `available` matters more than `free` because the kernel uses free RAM as page cache. Treat `buff/cache` as reclaimable.
+
+```bash
+# Correct interpretation
+free -h
+#               total  used  free  shared  buff/cache  available
+# Mem:          31Gi   12Gi  2.1Gi  456Mi      17Gi      17Gi
+# available (17Gi) is what new processes get — NOT free (2.1Gi)
+
+# Read load average with context
+nproc   # core count — compare load against this
+```
+
+## Q28: How do you work with git submodules safely?
+Submodules embed one repository inside another (`git submodule add <url> path`). Key commands: `git submodule update --init --recursive` (clone submodules after a fresh checkout), `git submodule foreach git pull` (update all). Pitfalls: submodules pinned to a commit (not a branch) — the parent repo records exactly which commit the submodule should be at, so `git pull` in a submodule alone changes nothing until the parent records it. Moving/deleting submodules is awkward (must `git rm --cached` + edit .gitmodules + `git submodule deinit`). Prefer monorepos or subtrees for most teams; use submodules for third-party pinned dependencies.
+
+```bash
+# Clone a repo with submodules
+git clone --recurse-submodules <url>
+
+# Update submodules to the recorded commit
+git submodule update --init --recursive
+
+# Commit a submodule update within the parent
+cd submodule && git checkout v2.0 && cd ..
+git add submodule
+
+# Remove a submodule safely
+git submodule deinit -f path && git rm -f path
+```
+
+## Q29: What are git log, git show, git blame — and what do you use each for?
+`git log` walks commit history (filters: `--oneline`, `--graph`, `--author`, `--since`, `-S "string"` to find when a string was added/removed, `-- path` to limit to a file). `git show <commit>` shows one commit's stats + diff. `git blame file` annotates every line with the commit/author that last touched it — the answer to "who broke this line?" `git log -S "trustme" --all` is a favorite debugging trick for deleted code.
+
+```bash
+# Find when a specific string was introduced
+git log -S "rate_limit" --oneline -- src/
+
+# Who changed line 42 of a file, and what did they do
+git blame -L 42,42 main.py
+git show abc1234 --stat
+
+# History of just one file
+git log --oneline --follow -- src/app/main.py
+```
+
+## Q30: How do Linux job control and process management work?
+Job control manages foreground/background tasks in a shell: `cmd &` backgrounds a job, `fg` brings it forward, `bg` resumes a stopped job in the background, `Ctrl+Z` suspends the foreground job, `jobs -l` lists jobs. A job that exits when you close the terminal gets SIGHUP — use `nohup` (ignore HUP + redirect) or `disown` to detach it. For real services, systemd is the correct tool; shell job control is for ad-hoc work.
+
+```bash
+# Foreground to background
+sleep 100
+Ctrl+Z                  # suspend
+bg                      # resume in background
+jobs -l                 # list jobs with PIDs
+disown %1               # detach from shell so closing it doesn't kill the job
+
+# Survive terminal exit
+nohup python app.py > app.log 2>&1 &
+
+# Wait for a background job
+wait %1
+
+# Run a command only if the previous succeeded/failed
+cmd1 && echo "ok" || echo "failed"
+```
+
 ---
+
+## Q31: You just pushed a bad commit to a shared branch. How do you undo it safely?
+Two scenarios. (1) The commit is pushed but you are the only person who has pulled: `git revert <sha>` (adds an inverse commit — safe, history stays intact) or, if you fully own the branch, an interactive rebase discarding the commit and `--force-with-lease` push. (2) Teammates already pulled: never rewrite. Use `git revert` and move on. `git revert` is the default answer in interviews for shared branches; `--force-with-lease` is the safer form of `--force` because it aborts if the remote moved since you fetched.
+
+```bash
+# Revert the last commit (1: bad, 2: revert)
+git revert HEAD
+
+# Revert a specific commit from weeks ago
+git revert abc1234 -m 1
+
+# Own the branch and want a clean history
+git reset --hard HEAD~1
+git push --force-with-lease origin feature
+
+# Inspect what a revert would do before committing it
+git revert --no-commit abc1234
+```
+
+## Q32: How do you find files by size or time, and archive them?
+`find` is the Swiss-army knife: `-size +100M`, `-mtime -7`, `-newer ref`, `-name`, then `-exec`/`-delete`/`-print0 | xargs -0` for safe piping of spaces. Archive with `tar -czf` (gzip), `-j` (bzip2), or `-I zstd` for speed/compression. Backups worth having in production: combine `pg_dump`/`mysqldump` with `tar` and rotation, never just `cp` a live database file.
+
+```bash
+# Files over 100MB, sorted by size
+find /var/log -type f -size +100M -exec ls -lh {} \; | sort -k5 -h
+
+# Files modified in the last 7 days
+find . -type f -mtime -7 -not -path "./.git/*"
+
+# Archive + compress excluding junk huge dirs
+tar -czf backup-$(date +%F).tar.gz --exclude=node_modules --exclude=.git ./
+
+# Feed filenames (even with spaces) safely to a command
+find . -name "*.log" -print0 | xargs -0 grep -l "ERROR"
+```
 
 ## Common Mistakes
 
@@ -142,6 +323,58 @@ git bisect good v1.0.0
 git bisect run pytest tests/test_regress.py
 ```
 
+**9. Using git checkout for both switching branches and restoring files**
+```bash
+# WRONG: git checkout is ambiguous
+git checkout feature   # switch branch
+git checkout -- file   # restore file
+
+# RIGHT: use the dedicated commands (Git 2.23+)
+git switch feature     # switch branch
+git restore file       # restore file
+```
+
+**10. Forgetting to set correct ownership on deploy directories**
+```bash
+# WRONG: application can't write to its data dir
+# (running as deploy user, dir owned by root)
+
+# RIGHT: set ownership before starting the service
+sudo chown -R deploy:deploy /opt/myapp/data
+```
+
+**11. Using `rm` with globs that can expand unexpectedly**
+```bash
+# WRONG: glob expands to nothing → rm -rf "delete:*" error; worse: accidental matches
+rm -rf delete:*
+# If a file literally named "delete:" exists, you just deleted something else
+
+# RIGHT: protect against glob failure and inspect first
+rm -rf -- delete:* 2>/dev/null
+find . -maxdepth 1 -name "delete:*" -print
+```
+
+**12. Forgetting `git rm --cached` when a file is already tracked**
+```bash
+# WRONG: adding .env to .gitignore has no effect — it's still tracked
+echo ".env" >> .gitignore  # tracked file stays tracked
+
+# RIGHT: untrack it explicitly (keeps the file on disk)
+git rm --cached .env
+git commit -m "stop tracking .env"
+```
+
+**13. Killing a process without checking its PIDs children**
+```bash
+# WRONG: deleting the app dir while the process still writes to it
+kill -9 "$(pgrep -f 'python app.py')"
+
+# RIGHT: graceful shutdown, give time to flush
+pkill -TERM -f "python app.py"
+sleep 5
+pgrep -f "python app.py" | xargs -r kill -9   # force only if still alive
+```
+
 ---
 
 ## Chapter Quiz (5 MCQ)
@@ -185,6 +418,28 @@ git bisect run pytest tests/test_regress.py
 - D) Both A and C are correct
 
 **Answer: D**
+
+---
+
+## Summary
+
+Git questions test workflow knowledge (merge vs rebase, fetch vs pull, revert vs reset), object-model understanding (blobs/trees/commits, why Git dedupes and keeps history), and safety awareness (force-push risks, shared branch rules, submodule pitfalls). Linux questions focus on practical operations: file permissions, process management, text processing (grep/awk/sed), and network debugging (curl/netcat/dig). The ability to combine commands with pipes for data processing, interpret load average correctly, and handle file descriptors and redirection properly are strong signals of Linux proficiency.
+
+## Key Takeaways
+
+- Never rebase or force-push commits that have been pushed to a shared branch.
+- `git fetch` is safe (no side effects); `git pull` is fetch + merge and can cause conflicts.
+- Squash merge = one clean commit; rebase merge = linear but changed SHAs; merge commit = full history.
+- Git stores snapshots via a content-addressed graph of blobs/trees/commits — deduplication comes from shared blobs.
+- `git rm --cached` untracks a file that is already tracked; .gitignore only affects untracked files.
+- `chmod 644` for config files, `chmod 755` for executables — never `chmod 777` on production.
+- Load average is runnable + uninterruptible processes over 1/5/15 min — compare it against `nproc`, not 100%.
+- `free -h`: use `available`, not `free` — the kernel reclaims `buff/cache` under pressure.
+- fd 0/1/2 = stdin/stdout/stderr — `2>&1` and `2>/dev/null` are the two redirects you must know cold.
+- Quote shell variables (`"$VAR"`) to avoid word splitting on spaces.
+- `git reflog` is your safety net — it tracks every HEAD movement for 90 days.
+- On shared branches, `git revert` beats force-push; if you must rewrite, always `--force-with-lease`.
+- `find -print0 | xargs -0` handles filenames with spaces — always prefer it over raw `xargs` piping.
 
 ---
 

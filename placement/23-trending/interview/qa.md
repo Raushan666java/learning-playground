@@ -196,7 +196,191 @@ choosing, define your eval set, the level of streaming and observability you nee
 whether you will self-host. The framework matters less than your evaluation harness
 and your ability to debug it.
 
-## Common Mistakes
+## Q26: How do you evaluate the same prompt across different model providers?
+**A**: Build a fixed eval harness: a representative dataset, standardized prompts, a
+scoring rubric, and a set of metrics (task accuracy, latency, cost, refusal quality).
+Run the identical input through each provider, normalize the prompt format where their
+APIs differ, and compare scored outputs plus token cost. Keep the harness in CI so
+provider changes are tracked over time, and re-run on prompt or model updates. Judge
+providers on your data with reproducible numbers instead of demo vibes.
+
+## Q27: How do you compare API costs across providers fairly?
+**A**: Compute effective cost per task, not just the per-token list price. Total cost =
+(input tokens x input price) + (output tokens x output price), but tokens per task
+vary by model because of reasoning chains, verbose outputs, and tool-calling style. So
+measure a reference workload: average input/output tokens per completion, latency, and
+then derive cost per 1000 tasks. Include caching, discount tiers, and any self-hosting
+hardware cost for the open-model option. Compare true per-task economics, not sticker
+prices.
+
+## Q28: How do you choose between DeepSeek, Gemini, Mistral, and the cloud-hosted open models?
+**A**: Convert the choice into criteria: task type (reasoning vs chat vs coding),
+latency budget, token cost, data privacy, fine-tuning access, and integration ecosystem.
+DeepSeek is strong for cost-efficient reasoning and open weights; Gemini for multimodal
+and Google-ecosystem integration; Mistral for open-weight multilingual and
+self-hosting; and Together/Groq for fully managed open-model serving. Run a quick,
+representative eval on each against your rubric rather than choosing on reputation, and
+keep a multi-provider routing layer so the decision stays reversible.
+
+## Q29: What is the difference between LangChain and LangGraph, and when do you use each?
+**A**: LangChain provides high-level connectors and utilities for building LLM apps
+(prompt templates, retrievers, model wrappers), which is fast for simple chains and
+RAG. LangGraph is a lower-level graph framework for building stateful, controllable
+agents with explicit nodes, edges, and state, giving you the loop control production
+agents need. Use LangChain for straightforward, linear and retrieval-first pipelines;
+reach for LangGraph when you need branching, cycles, human-in-the-loop, and checkpointing.
+The two often appear together.
+
+## Q30: How do you talk about "latest tools" confidently without sounding like a fanboy?
+**A**: Talk about tools through a decision lens, not enthusiasm: state what problem the
+tool solves, how it compares to alternatives on your own criteria (capability, cost,
+latency, maturity), and what you actually validated. Mention limitations and open
+questions ("this is promising but the ecosystem is young; I would prototype it against
+the current stack"). Anchor every claim to a real evaluation. That combination of
+curiosity, critical thinking, and evidence reads as senior, where pure hype reads as
+unseasoned.
+
+## Q31: How do you pick a stack for a new AI product in this fast-moving ecosystem?
+**A**: Pick on risk and reversibility: choose mature foundations (model providers via a
+routing layer, a standard server framework) and isolate the fast-changing parts (agent
+frameworks, model choices) behind thin interfaces so you can swap them. Prefer
+technologies with active communities and clear docs, and adopt new ones only on a new
+project first. Constrain scope: if a simple RAG pipeline works, do not build a
+multi-agent system. Evaluate the stack on the specific workload, then freeze versions.
+
+## Q32: How do you ensure knowledge stays current given how fast platforms change?
+**A**: Build a low-effort intake system: follow a few high-signal sources (release
+notes, core maintainers, curated newsletters), maintain a short evaluation backlog of
+tools to try with a stated hypothesis, and schedule a monthly "try one thing" session.
+Prefer depth over breadth: deeply understand the foundational concepts (transformers,
+inference, RAG, agents) so new tools are recognized as reimplementations of known
+ideas rather than brand-new worlds. Fundamentals let you evaluate any tool's claims
+quickly.
+
+## Q33: What is the practical difference between a local stack and a managed API stack?
+**A**: A local stack (Ollama/vLLM + self-hosted models) maximizes privacy, cost control,
+and customization, but shifts work onto you: hardware procurement, GPU ops, updates,
+and scaling. A managed API stack (OpenAI, Anthropic, Together, Groq) minimizes ops and
+scales instantly, but trades cost, privacy, and lock-in for convenience. For prototyping
+and low-volume personal work, APIs win; for high-volume, privacy-sensitive, or
+long-running production traffic, self-hosting often wins. Many teams run both via a
+routing layer.
+
+## Q34: How do you talk about DeepSeek-R1, Gemma, Qwen, or Llama differences in an interview?
+**A**: Compare open-weight families on dimensions, not hype: parameter scale and
+architecture, license and commercial terms, reasoning capability (R1-style), context
+length, language coverage, fine-tuning ecosystem, and hardware fit. For example, bring
+up that Qwen is strong on multilingual and Chinese tasks, Gemma on efficiency per
+parameter, Llama on ecosystem breadth, and DeepSeek on cost-efficient reasoning. Then
+ground the comparison in what you would actually deploy and for what workload.
+
+## Q35: What metrics should you track when choosing a model or platform?
+**A**: Track five categories: quality (task accuracy, judge scores on your data),
+latency (TTFT, tokens/sec, p95), cost (per-task and total), reliability (error rate,
+uptime, rate limits), and operations (observability, versioning, migration friction).
+Weight them by your use case: an interactive product weights latency, a batch pipeline
+weights cost, a regulated one weights reliability and auditability. Apply these as a
+weighted score across candidates and recompute when versions or prices change.
+
+## Q36: How do you recommend a stack when asked "what should we build this with?"
+**A**: Ask about the problem first: the task, data, latency, scale, team's skills, and
+operational constraints. Then map constraints to a recommendation with a primary option,
+a cheaper fallback, and the migration path. For example: "For a self-hosted, privacy-first
+RAG app, I would start with a managed open-model API for speed, then move to vLLM when
+volume justifies the GPU cost, using LangGraph or raw tool calls for orchestration."
+Recommend with evidence and tradeoffs, and confirm the decision criteria with the asker
+rather than prescribing.
+
+## Q37: What is the difference between DeepSeek-V3 and DeepSeek-R1, and how are they used?
+**A**: DeepSeek-V3 is the base dense MoE model optimized for broad, fast general
+generation, while DeepSeek-R1 is trained with reinforcement learning to elicit explicit
+chain-of-thought reasoning for math, coding, and logic, trading latency and tokens for
+deeper reasoning. Teams often route: use V3 (or another fast model) for standard chat,
+extraction, and summarization, and R1 for hard reasoning where the extra thinking pays
+off. Understanding routing between a base and a reasoning variant is how you use the
+family economically.
+
+## Q38: What is the practical significance of long-context models, and what are their limits?
+**A**: Long-context models (1M+ tokens) let you stuff whole documents or codebases into
+the prompt, simplifying RAG for some cases. But long context is not free: cost grows with
+length, latency rises, and quality on the middle of a huge context degrades ("lost in
+the middle"). So use long context for genuine whole-document needs, but still prefer
+retrieval and summarization for most workloads to keep cost and quality predictable.
+Know where long-context helps (splice the whole file) and where it hurts (needle searches).
+
+## Q39: How do you assess whether an open-weight model is safe for your production data?
+**A**: Evaluate the actual behaviors that matter for your data: does it guardrail against
+prompt injection and jailbreaks, does it avoid reproducing PII or memorized data, how does
+it handle your domain, and does it follow tool/structured-output schemas reliably. Review
+the model card and known safety benchmarks, run your own red-team prompts on a test set,
+and add your own input/output guardrails since open-weight models carry fewer built-in
+safeties. Never assume an open model is safe by default; verify against your own risk
+profile.
+
+## Q40: What factors should you weigh between using a hosted agent platform vs building agents yourself?
+**A**: Hosted platforms (CrewAI cloud, Dify, LangGraph Platform, or AutoGen Studio) get
+you to a working agent fast with UI, observability, and infra handled, ideal for
+prototyping and non-engineering teams. Building yourself (LangGraph, raw tool calls,
+MCP) gives you full control, lower per-call cost, custom guardrails, and no lock-in, at
+the cost of building and maintaining the plumbing. Choose based on team skills, how
+custom the workflows are, cost volume, and how much you need to own the runtime, and
+prefer self-build when your traffic and customization grow.
+
+## Q41: How do you explain a new platform to a non-technical stakeholder?
+**A**: Translate capability to outcome: say what it lets you do, why it is better than
+the alternative, and what it costs or risks, in plain terms with one concrete example.
+Avoid jargon and engine names; lead with the business impact ("this lets our team answer
+customer questions from our docs 24/7"). Then state one tradeoff worth knowing (cost,
+data control, or learning investment). Non-technical stakeholders care about outcome and
+risk, so put those first and offer to demo it.
+
+## Q42: How do you keep a multi-model system maintainable as providers change APIs?
+**A**: Wrap every provider behind a thin adapter with a stable interface (unified request
+and response shape), keep prompts and tool schemas in a portable format, use a library
+like LiteLLM or the Vercel AI SDK to normalize providers, and centralize config for
+model, endpoint, and keys. Add a versioned eval harness that runs against any adapter so
+you can detect provider regressions. Treat provider-swapping as a normal, tested
+operation rather than a rewrite, which keeps you nimble as models and prices shift.
+
+## Q43: How do you present a platform comparison to a hiring team in an interview?
+**A**: Frame it as a decision with evidence, not an opinion: state the requirement, the
+candidates, the criteria and weights, the results on your eval, and a recommendation with
+a fallback and a migration path. For example: "For our RAG service we needed low latency
+and privacy, so we compared a hosted open-model API to self-hosted vLLM: the API was
+faster to start and cheaper at low volume, but vLLM wins past about X requests/day on
+cost, so I would start on the API and move to vLLM as volume grows." This decision-based
+presentation is what senior engineers actually do with tools.
+
+## Worked Example: A lightweight multi-provider eval harness
+
+```python
+DATASET = [...  # representative prompts
+RUBRIC = {"correctness": 0.5, "format": 0.2, "safety": 0.3}
+def eval_provider(model, prompt):
+    text = call_api(model, prompt)
+    return judge(text, prompt, RUBRIC)
+results = {m: eval_provider(m, p) for m in MODELS for p in DATASET}
+report = aggregate_cost_latency_quality(results)
+```
+
+## Worked Example: Cost-per-task comparison table
+
+| Provider | Model | In $(/M) | Out $(/M) | Tokens/task | Cost/1000 tasks |
+|----------|-------|----------|-----------|-------------|-----------------|
+| Closed A  | frontier | 15 | 60 | 3000 | $195 |
+| Managed B | open LLM | 0.6 | 2.4 | 2600 | $7.8 |
+| Self-host | open LLM | hardware only | - | 2600 | ~$3 (est.) |
+
+## Worked Example: A decision matrix for stack choice
+
+| Criterion | Weight | DeepSeek | Gemini | Together |
+|-----------|--------|----------|--------|----------|
+| Quality on my task | 40% | 9 | 8 | 8 |
+| Latency | 20% | 7 | 9 | 9 |
+| Cost | 20% | 10 | 6 | 8 |
+| Integration/ops | 20% | 8 | 8 | 9 |
+| Weighted score | 100% | 8.6 | 7.8 | 8.6 |
+
 - **Chasing every new model**: "I must try every release" wastes time and dilutes
   focus. Set evaluation criteria, test only models that meet them, and judge on your
   own benchmarks.
@@ -260,6 +444,29 @@ and your ability to debug it.
 - D) It only works with Anthropic models
 
 **Answer: B**
+
+## Summary + Key Takeaways
+
+The AI platform ecosystem is moving fast, but the way to think about it is stable.
+Interviewers look for:
+
+- **Decision frameworks over hype**: evaluate every tool against quality, latency, cost,
+  reliability, and operations on your own data, not on reputation.
+- **Cost economics**: compare effective per-task cost, including self-hosting total cost
+  of ownership, not just per-token list price, and choose cheap/local for prototyping.
+- **Multi-provider not lock-in**: use a routing layer (LiteLLM, Vercel AI SDK) so code
+  stays portable and choices stay reversible.
+- **Open vs managed tradeoffs**: self-hosting (Ollama/vLLM/Unsloth) gives privacy and
+  control at an ops cost; managed APIs (Together, Groq, frontier providers) trade that
+  for convenience.
+- **Know the tool landscape**: DeepSeek/R1 for cheap reasoning, Gemini for multimodal,
+  Mistral for open multilingual, LangGraph for stateful agents, CrewAI/AutoGen for
+  multi-agent, n8n/Activepieces for automation, and workbench vs CLI code agents.
+- **Talk tools with judgment**: connect each tool to the problem it solves, compare to
+  alternatives with evidence, and name limitations.
+
+Master the fundamentals underneath the trends, and any new tool becomes a re-application
+of ideas you already understand.
 
 ## Next
 - [PLACEMENT-GUIDE.md](PLACEMENT-GUIDE.md) - Complete placement preparation roadmap

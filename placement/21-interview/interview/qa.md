@@ -191,7 +191,181 @@ stack, news, and key people; be honest about timelines with recruiters; and use
 parallel processes as negotiation leverage. Multiple offers give negotiating power and
 reduce anxiety, so having a backup removes the desperation that weakens negotiation.
 
-## Common Mistakes
+## Q26: What does each round of an onsite loop actually test?
+**A**: Typical rounds and their signals: an algorithmic/DSA round tests coding speed,
+edge-case handling, and communication under pressure; an ML/machine learning round
+tests concepts, tradeoffs, and API fluency; a system design round tests how you
+architecture at scale and clarify requirements; a behavioral round tests fit, values,
+and how you collaborate; and a hiring-manager round tests alignment with the team and
+role. Knowing what each round wants lets you allocate your energy where it counts
+instead of treating every round as the same interview.
+
+## Q27: How do you run a phone screen well?
+**A**: A recruiter screen is a logistics and fit check, not a deep technical exam.
+Prepare a crisp 30-60 second intro, be ready to talk through 1-2 projects in two
+minutes each, ask about the role and the team, and clarify logistics (location, level,
+timeline, salary range). Answer "why this company" with genuine reasons. Keep it
+conversational, ask good questions, and end by confirming next steps. Recruiters filter
+on enthusiasm and match, so your warmth and clarity matter more than technical depth.
+
+## Q28: What is whiteboard etiquette and how do you nail it?
+**A**: Etiquette comes down to communication and organization: introduce your approach
+before writing, ask clarifying questions, state time and space complexity, write clean
+and readable code with meaningful names, handle edge cases, and narrate as you go.
+Treat the board (or shared editor) as a communication medium, not a scratchpad. If you
+get stuck, say what you are thinking and ask a pointed question. Interviewers grade the
+journey: a candidate who talks through a partial solution often beats a silent
+final answer.
+
+## Q29: What is the think-aloud technique and why is it essential?
+**A**: Think-aloud is narrating your reasoning live: restate the problem, state
+assumptions, explore approaches aloud, explain tradeoffs, and say what you are
+considering next. It lets the interviewer follow your logic and, crucially, rescue you
+with a hint when you drift. Because interviewers score process, thinking aloud converts
+your internal reasoning into visible, gradeable progress. Practice it until it feels
+natural, since silent problem-solving is the single biggest cause of lost credit.
+
+## Q30: When is the right time to ask questions in an interview, and what should you ask?
+**A**: Ask questions after you finish your answers, and always prepare 3-5 genuine ones
+in advance. Avoid going first with schedule or comp; those belong at the offer stage.
+Good timing: ask about the team's technical challenges, how decisions are made, what
+success looks like in 90 days, and the interviewer's own path. Asking thoughtful
+questions shows interest and lets you evaluate whether you actually want the role,
+which is the purpose of the reverse interview.
+
+## Q31: How do you manage time per round, especially in a multi-part onsite?
+**A**: For a 45-60 minute coding round, budget roughly: 2-5 minutes clarifying, 5
+minutes for a brute-force plan, 25-30 minutes coding, and 5-10 minutes for tests,
+complexity, and optimization, leaving a few minutes for questions. Watch the clock and
+say "let me check my time" and reallocate if you are behind. For system design, use the
+six-step framework with explicit time limits. Practicing under a timer builds the
+instinct to prioritize the highest-value work when time is tight.
+
+## Q32: How do you use STAR responses with concrete examples?
+**A**: Use the STAR structure with a concrete, quantified example for each competency.
+For a technical challenge, an example answer: "In a course project (Situation), I was
+responsible for reducing the model's false-positive rate (Task). I instrumented the
+pipeline with W&B, ran an error analysis, and found the training data had label noise,
+then I cleaned labels and used class weighting (Action). This cut false positives by
+38% on the validation set (Result)." Prepare 5-7 such stories and keep the Result
+measurable.
+
+## Q33: What red flags should you watch for in an interview as a candidate?
+**A**: Real red flags in a hiring process: interviewers bragging rather than evaluating,
+unclear or absent success criteria for the role, constant re-orgs or unexplained team
+churn, avoidance of your questions, negative talk about current employees, and a vague
+or duplicative interview loop. Hours of unpaid take-home work without compensation is
+also a signal to weigh carefully. You are interviewing the company as much as they are
+interviewing you, so trust what the process reveals about their culture.
+
+## Q34: What is the post-interview reflection, and why does it matter?
+**A**: Right after each interview, write down what you were asked, what you did well,
+and what you would improve, while it is fresh. Over several interviews, patterns emerge
+(a recurring weak category, a time-management issue, a specific stumble), and you can
+target those instead of guessing. Reflection turns every interview, pass or fail, into
+learning. It also feeds your follow-up email with a specific "I really enjoyed our
+conversation about X" detail, which leaves a stronger impression.
+
+## Q35: How do you handle multiple offers and negotiate several at once?
+**A**: Collect details from each offer (base, bonus, equity, signing, RSU/vesting
+schedule), compare total comp over 1-4 years, not just base, and use the strongest offer
+to move the others with concrete asks. Let competing companies know you have a deadline
+and ask them to respond by it. Negotiate once per company with specific, evidence-based
+numbers, then confirm any verbal agreement in writing. Keep everything professional;
+the market is small and today's negotiator is tomorrow's colleague.
+
+## Q36: How do you answer "Why do you want to work here?" with a genuine, not generic, answer?
+**A**: Research the company on three levels: the product and mission, the technology
+stack and how they build, and the specific team/role. Then connect one of those to your
+own experience and goals: "I have been building RAG systems for months, and your team is
+solving document retrieval at scale, which is exactly the problem I want to go deep on."
+Specificity signals genuine interest, and it shows you have done homework. A generic "I
+love AI" answer does neither, and interviewers hear it all day.
+
+## Q37: How do you handle an interviewer who goes quiet or gives no feedback mid-problem?
+**A**: Keep talking through your reasoning, since silence may be deliberate to see how
+you behave under ambiguity. Restate where you are, state your next hypothesis, and ask a
+pointed question like "Does this direction match what you had in mind, or should I
+explore X?" If genuinely stuck, say so and propose the most reasonable next step. Treat
+the quiet as a prompt to make your process explicit; a strong candidate stays productive
+and communicative without external direction.
+
+## Q38: What is the best way to handle a brutal or intentionally hard coding problem?
+**A**: Do not panic or let speed dominate. Re-read the problem, ask clarifying questions,
+and establish a brute-force solution for correctness first, even if it is not optimal,
+because a working simple answer earns partial credit and a base to optimize. Then
+optimize in visible increments, narrating complexity as you go. If time runs out, state
+your working solution, its complexity, and the next optimization you would pursue. A
+collected, communicative partial solution far outperforms a rushed, silent wrong one.
+
+## Q39: How do you use the STAR method when your story has no impressive numeric result?
+**A**: Quantify what you can honestly: percentage improvements, time saved, number of
+users or edge cases, or a decision with a measurable rationale. If a real number does
+not exist, describe the outcome's quality and the criteria you used to judge success,
+and why it was the right outcome for the situation. Not every story has a metric, but
+every good story has a clear outcome and a reflection on what you learned. Honesty about
+scale beats an inflated number the interviewer can poke holes in.
+
+## Q40: How do you decide when to accept an offer versus keep interviewing?
+**A**: Weigh the offer against your criteria: comp, growth, team, tech, and values, and
+against your walk-away number and timeline. If the offer meets your bottom line, you
+should probably accept even if a slightly better one may appear; if it does not, decline
+or negotiate rather than accepting and resenting. Use the "regret test": would you regret
+passing more than accepting? Decide in advance what constitutes a yes, so you are not
+swayed by the excitement of any single offer.
+
+## Q41: How do you prepare a portfolio walkthrough for a technical interview?
+**A**: Prepare for each project a 2-minute and a 5-minute version, a Mermaid architecture
+diagram, a metric table, and a set of anticipated hard questions (data quality, leakage,
+tradeoffs, failures, and what you would do differently). Re-read your own code before the
+call so you can discuss implementation details. Walk through in "Why, What, How, So What"
+order and let the interviewer drill down. A prepared deep walkthrough turns a project
+discussion into a showcase of your judgment rather than a casual review.
+
+## Q42: How do you manage nerves and stay composed during an onsite?
+**A**: Preparation reduces nerves: know the format, have a plan per round, and practice
+aloud. On the day, use techniques that work for you: deep breathing, positive
+rehearsal, a comfortable setup, and water nearby. Reframe the stakes, since each round is
+one data point and you have multiple processes. If you feel yourself faltering, slow
+down, breathe, and restate the problem; poise under pressure is itself a skill
+interviewers look for. Nerves are normal; the goal is to perform your preparation, not
+to eliminate anxiety entirely.
+
+## Q43: How do you decide how many interviews to schedule at once?
+**A**: Balance coverage against quality: having 2-4 active processes gives you
+negotiation leverage and reduces desperation without spreading your prep too thin.
+Stage them so you can learn from earlier rounds and apply the lesson to later ones, and
+keep a spreadsheet of stages and deadlines. Too many simultaneous processes cause
+burnout and weaker performance; too few leaves you vulnerable to a single rejection.
+Match the number to your prep time and treat each round as practice for the next.
+
+## Worked Example: A six-step system-design framework with a time anchor
+
+| Step | Focus | Time |
+|------|-------|------|
+| Clarify | requirements, constraints | 2 min |
+| Scale | users, QPS, data volume | 3 min |
+| Data model | features, labels, storage | 5 min |
+| Components | training / serving / monitoring | 10 min |
+| Tradeoffs | latency vs cost vs complexity | 5 min |
+| Deep dive | bottlenecks, edge cases | 5 min |
+
+## Worked Example: A STAR answer template
+
+> S: context and scope
+> T: your specific responsibility and goal
+> A: what YOU did, with tools and steps
+> R: a measurable outcome ("cut latency by 40%", "improved recall by 25%")
+
+## Worked Example: A follow-up email structure
+
+> Subject: Thank you - [Role] - [Your Name]
+> 1. Thanks + enthusiasm for the role
+> 2. One specific topic you enjoyed discussing (from reflection notes)
+> 3. Why you remain a good fit
+> 4. Call to action (happy to provide anything further)
+> Keep under 150 words, sent within 24 hours.
+
 - **Memorizing behavioral answers**: Scripted answers sound robotic. Practice the
   structure but speak in natural, conversational language.
 - **Not asking questions**: "I have no questions" signals low interest. Always prepare
@@ -210,6 +384,8 @@ reduce anxiety, so having a backup removes the desperation that weakens negotiat
   Always ask scope questions first.
 - **Forgetting to follow up**: No thank-you email signals low interest. Always follow
   up within 24 hours.
+- **Not reflecting after each interview**: Failing to write down what happened means you
+  repeat the same mistakes across companies. Run a quick post-interview reflection every time.
 
 ## Chapter Quiz (5 MCQ)
 
@@ -252,6 +428,31 @@ reduce anxiety, so having a backup removes the desperation that weakens negotiat
 - D) ATS systems reject non-tailored resumes 100% of the time
 
 **Answer: B**
+
+## Summary + Key Takeaways
+
+Interview success is a mix of preparation, communication, and self-management. Core
+principles:
+
+- **Understand the process**: a phone screen, technical screen, possible take-home, and
+  an onsite loop each test different things; prepare energy and content for each round.
+- **Communication is graded**: the think-aloud technique and whiteboard etiquette make
+  your reasoning visible and rescues you with hints; narrating a partial solution beats
+  silent correctness.
+- **Use structured frameworks**: STAR for behavioral stories, the six-step framework for
+  system design, and a time budget per round keep you organized under pressure.
+- **Turn every interview into feedback**: reflect after each one, follow up within 24
+  hours, and address patterns across rejections.
+- **Negotiate and evaluate as a partner**: know the market, compare total comp, red-flag
+  unhealthy processes, and remember you are interviewing the company too.
+- **Practice aloud and deliberately**: mock interviews, recordings, and re-reviewing
+  build the fluency and calm that interviews demand.
+- **And remember the reverse interview**: you are evaluating the company's process and
+  culture as much as they are evaluating you, so trust what the process reveals.
+- **Stay organized across processes**: tracking, staggering, and a prep doc per company
+  convert the chaos of job hunting into calm, sequential execution.
+
+Preparation turns interviews from tests you dread into conversations you control.
 
 ## Next
 - [PLACEMENT-GUIDE.md](PLACEMENT-GUIDE.md) - Complete placement preparation roadmap

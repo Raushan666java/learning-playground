@@ -60,6 +60,242 @@
 ## Q20: How do EXPLAIN plans work?
 **A**: EXPLAIN shows the query planner's execution strategy without running the query; EXPLAIN ANALYZE runs it and shows actual timings. Look for: Seq Scan (full table scan, often needs an index), Index Scan (good), Nested Loop vs Hash Join vs Merge Join (compare for your data size), and estimated vs actual row counts (large mismatch means stale statistics). Run ANALYZE periodically to update planner statistics.
 
+## Q21: Explain window functions vs GROUP BY with a concrete example
+GROUP BY collapses rows: `SELECT department, COUNT(*) FROM emp GROUP BY department` produces one row per department. Window functions keep all rows while computing aggregates: `SELECT name, department, salary, RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rank FROM emp` returns every employee row with a computed rank. Use GROUP BY for summaries; use window functions when you need the aggregate alongside individual rows.
+
+```sql
+-- GROUP BY: collapses rows
+SELECT department, AVG(salary) AS avg_sal
+FROM employees
+GROUP BY department;
+
+-- Window function: keeps all rows, adds computed column
+SELECT name, department, salary,
+       AVG(salary) OVER (PARTITION BY department) AS dept_avg,
+       salary - AVG(salary) OVER (PARTITION BY department) AS diff_from_avg
+FROM employees;
+```
+
+## Q22: What is MVCC and why does it matter for concurrency?
+Multi-Version Concurrency Control keeps multiple versions of each row. Readers never block writers, writers never block readers — each transaction sees a snapshot as of its start time. PostgreSQL uses MVCC via tuple visibility (old versions stay in the table until vacuumed). MySQL InnoDB uses undo logs for MVCC. The tradeoff: dead tuples accumulate and need vacuuming/undo management. MVCC is why PostgreSQL defaults to READ COMMITTED with no read locks.
+
+## Q23: What is a covering index and when should you create one?
+A covering index includes all columns needed by a query, so the database answers the query entirely from the index without touching the table (index-only scan). Great for read-heavy, narrow queries. The downside: wider indexes consume more disk and slow writes.
+
+```sql
+-- Query: SELECT user_id, created_at FROM orders WHERE status = 'shipped'
+
+-- Regular index on status: still needs table lookup for user_id, created_at
+CREATE INDEX idx_orders_status ON orders(status);
+
+-- Covering index: index-only scan, no table access
+CREATE INDEX idx_orders_covering ON orders(status, user_id, created_at);
+```
+
+Check with EXPLAIN — look for "Index Only Scan" in the plan. In PostgreSQL, the visibility map must be up-to-date for index-only scans.
+
+## Q24: Explain the difference between WHERE and HAVING
+WHERE filters rows before grouping/aggregation (cannot use aggregate functions). HAVING filters groups after GROUP BY (can use aggregate functions). Put non-aggregate filters in WHERE for performance (reduces rows before grouping); put aggregate filters in HAVING.
+
+```sql
+-- WHERE filters before aggregation (fast: fewer rows to group)
+-- HAVING filters after aggregation (only for group-level conditions)
+SELECT department, COUNT(*) AS cnt
+FROM employees
+WHERE hire_date >= '2023-01-01'     -- row-level filter
+GROUP BY department
+HAVING COUNT(*) >= 5;               -- group-level filter
+```
+
+Common mistake: putting aggregate conditions in WHERE. `WHERE COUNT(*) >= 5` is a syntax error.
+
+## Q25: What is a materialized view and when does it help?
+A materialized view stores the result of a query physically on disk, unlike a regular view which re-executes the query each time. Refresh it periodically (in PostgreSQL: `REFRESH MATERIALIZED VIEW CONCURRENTLY`). Use when: complex aggregations run on large datasets, dashboards need fast reads, or JOINs across many tables are too slow to compute live. The tradeoff: data is stale until refreshed, and refresh is expensive.
+
+```sql
+-- Create materialized view for a slow dashboard query
+CREATE MATERIALIZED VIEW mv_monthly_sales AS
+SELECT date_trunc('month', created_at) AS month,
+       product_id, SUM(amount) AS total_sales
+FROM orders
+GROUP BY 1, 2;
+
+-- Refresh (PostgreSQL: CONCURRENTLY allows reads during refresh)
+REFRESH MATERIALIZED VIEW CONCURRENTLY mv_monthly_sales;
+```
+
+## Q26: How do you handle NULLs correctly in SQL?
+NULL means "unknown" — it is not equal to anything, not even itself. Use `IS NULL` / `IS NOT NULL` for checks. `NULL = NULL` returns NULL (not TRUE). `NULL + 5` returns NULL. `COUNT(*)` counts all rows; `COUNT(column)` ignores NULLs. `COALESCE(a, b)` returns the first non-NULL value. `NULLIF(a, b)` returns NULL if a = b (useful to avoid division by zero).
+
+```sql
+-- Common NULL pitfalls and fixes
+SELECT * FROM users WHERE age = NULL;         -- WRONG: returns nothing
+SELECT * FROM users WHERE age IS NULL;        -- RIGHT
+
+SELECT COALESCE(nickname, username) AS display FROM users;  -- fallback
+
+-- Avoid division by zero
+SELECT total / NULLIF(count, 0) AS average FROM stats;
+```
+
+## Q27: What is query plan analysis and what should you look for in EXPLAIN?
+EXPLAIN output shows the execution tree: which tables are scanned first, what join algorithm is used, estimated row counts, and cost estimates. Key things to check:
+- **Seq Scan on large tables**: likely missing an index on the filtered column.
+- **Nested Loop on large datasets**: hash join or merge join may be faster.
+- **Estimated vs actual rows**: large mismatch means stale statistics (run ANALYZE).
+- **Sort operations**: if not using an index for ORDER BY, add one.
+
+```sql
+-- PostgreSQL: detailed analysis
+EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT)
+SELECT * FROM orders WHERE user_id = 42 AND status = 'pending';
+-- Look for: Index Scan (good), Seq Scan (bad for large tables)
+-- Buffers: shared hit = cache, shared read = disk
+```
+
+## Q28: Explain table partitioning and when it helps
+Partitioning splits a large table into smaller physical pieces (partitions) based on a key (e.g., date range). The query planner only scans relevant partitions (partition pruning). PostgreSQL supports range and list partitioning. Benefits: faster queries on recent data, easier data lifecycle management (drop old partitions), and better vacuuming performance. Downside: cross-partition queries are slower, and partition management adds complexity.
+
+```sql
+-- PostgreSQL range partitioning by date
+CREATE TABLE orders (
+    id BIGSERIAL,
+    created_at TIMESTAMP NOT NULL,
+    amount NUMERIC
+) PARTITION BY RANGE (created_at);
+
+CREATE TABLE orders_2024_q1 PARTITION OF orders
+    FOR VALUES FROM ('2024-01-01') TO ('2024-04-01');
+CREATE TABLE orders_2024_q2 PARTITION OF orders
+    FOR VALUES FROM ('2024-04-01') TO ('2024-07-01');
+
+-- Query only scans relevant partition
+SELECT * FROM orders WHERE created_at >= '2024-03-01';
+```
+
+## Q29: What is the difference between clustered and non-clustered indexes?
+A **clustered index** determines the physical order of rows in a table — there can be only one (the primary key is clustered by default in MySQL InnoDB). The index leaves contain the actual data rows. Range scans are fast because rows are physically adjacent. A **non-clustered index** is a separate structure that stores the indexed columns plus a pointer to the actual row (or to the clustered key in InnoDB). You can have many non-clustered indexes. When a non-clustered index lookup requires columns not in the index, it does a "key lookup" back to the clustered index (extra disk I/O).
+
+```sql
+-- MySQL InnoDB: PRIMARY KEY is the clustered index
+CREATE TABLE orders (
+    id BIGINT PRIMARY KEY,        -- clustered
+    user_id BIGINT NOT NULL,
+    created_at TIMESTAMP,
+    status VARCHAR(20),
+    INDEX idx_status (status),    -- non-clustered
+    INDEX idx_user_date (user_id, created_at)  -- composite
+);
+
+-- PostgreSQL: tables are heaps; all indexes are non-clustered,
+-- each row is referenced via a page/offset (ctid)
+```
+
+## Q30: What is the difference between lock-based and MVCC-based concurrency control?
+**Lock-based** (SQL Server, some MySQL modes): transactions acquire shared/exclusive locks; writers block readers and vice versa. Simple correctness, reduced concurrency. **MVCC** (PostgreSQL, InnoDB): each transaction sees a consistent snapshot; writers don't block readers and vice versa. Versions of rows are kept; old versions are cleaned up (vacuum/undo). MVCC is why read-heavy OLTP workloads scale: reads never wait on writes, writes never wait on reads. The cost: dead tuple overhead, more storage, and the need for background cleanup.
+
+| Aspect | Lock-based | MVCC |
+|--------|-----------|------|
+| Reader vs writer | Blocked | Non-blocking |
+| Storage overhead | Minimal | Dead tuples/undo |
+| Cleanup | Not needed | Vacuum/undo management |
+| Latency under contention | Higher | Lower |
+| Example DBs | SQL Server | PostgreSQL, InnoDB |
+
+## Q31: What is horizontal vs vertical partitioning?
+**Horizontal partitioning (sharding)**: split a table's rows across multiple tables/nodes (e.g., `users_0`, `users_1` by user_id mod 2). Scales write throughput — each shard handles its own writes. Tradeoff: cross-shard queries (JOINs) become expensive; you must choose the shard key carefully. **Vertical partitioning**: split a table's columns across multiple tables (common columns in one table, rarely-used large TEXT/BLOB columns in another). Reduces row width, improves cache efficiency, but requires JOINs to reassemble.
+
+```sql
+-- Horizontal partitioning (by range)
+CREATE TABLE events (
+    id BIGSERIAL,
+    created_at TIMESTAMP NOT NULL,
+    metadata JSONB
+) PARTITION BY RANGE (created_at);
+
+-- Vertical partitioning pattern
+-- users table: id, name, email (hot columns)
+-- user_profiles table: user_id, bio, avatar_url (cold columns)
+```
+
+## Q32: Explain write-ahead logging (WAL) and why it exists
+WAL records every data change to a log *before* modifying the actual data pages. On crash, the DB replays the WAL to restore committed transactions (durability). Benefits: crash recovery is fast (no need to scan all pages), writes are batchable, and read replicas can stream the WAL (streaming replication in PostgreSQL).
+
+```sql
+-- PostgreSQL settings
+SHOW wal_level;            -- replica / logical / minimal
+SHOW synchronous_commit;   -- on (blocking, safe) | local | off (faster, data-loss window)
+
+-- Check WAL location
+SELECT pg_current_wal_lsn() AS current_lsn;
+```
+
+Why it matters in interviews: durability (ACID D) is implemented via WAL, not by fsyncing every data page. RPO (Recovery Point Objective) is driven by how frequently WAL is archived.
+
+## Q33: What is SQL injection prevention — parameterized queries vs escaping?
+Parameterized queries (prepared statements) separate the SQL statement from the data — the database parses the statement once, then treats parameters purely as values. The SQL structure cannot be manipulated. Escaping (e.g., `addslashes`) modifies the input, which is fragile and can be bypassed (character-set tricks). Always use parameterized queries; never build SQL by string concatenation.
+
+```python
+# WRONG: string concatenation
+cursor.execute(f"SELECT * FROM users WHERE name = '{name}'")
+# name = "'; DROP TABLE users; --"  → catastrophic
+
+# RIGHT: parameterized query
+cursor.execute("SELECT * FROM users WHERE name = %s", (name,))
+
+# ORM parameterization (SQLAlchemy / Django ORM) handles this for you
+```
+
+## Q34: What are shared and exclusive locks, and what causes deadlocks?
+**Shared locks (S)**: multiple transactions can hold them simultaneously — allow reads, block writes. **Exclusive locks (X)**: only one holder — allow writes, block both reads and writes. Deadlocks occur when transactions lock resources in different orders (Txn A locks row 1 then wants row 2; Txn B locks row 2 then wants row 1 → both wait forever). Detection: MySQL detects "wait-for" graphs and rolls back one victim; PostgreSQL reports `40P01 deadlock detected`. Prevention: always lock in the same deterministic order (e.g., ascending ID), keep transactions short, and avoid user interaction inside transactions.
+
+```sql
+-- Deadlock-prone: two transactions lock in different orders
+BEGIN;
+UPDATE accounts SET balance = balance - 100 WHERE id = 1;  -- then wants id = 2
+-- Txn B does the reverse → deadlock
+
+-- Fix: both transactions update id = 1 first, then id = 2 (consistent order)
+```
+
+## Q35: What is backup and recovery — RTO, RPO, and the three backup types?
+**RPO (Recovery Point Objective)**: how much data you can afford to lose (5 minutes → 5-minute window). **RTO (Recovery Time Objective)**: how fast you must recover (4 hours to restore the service). Backup types:
+- **Full backup**: complete snapshot — slow, large, needed as baseline for restore.
+- **Incremental backup**: only changes since the last backup — fast, small, but restore requires replaying the full snapshot + all increments.
+- **Point-in-time recovery (PITR)**: full backup + continuous WAL archiving — can restore to any minute, RPO of minutes.
+
+```bash
+# PostgreSQL: pg_basebackup + WAL archiving for PITR
+pg_basebackup -D /backup/full -F tar -z -P
+# postgresql.conf: archive_mode = on, archive_command = 'cp %p /archive/%f'
+
+# MySQL: logical backup via mysqldump + binary logs
+mysqldump --single-transaction --all-databases > full.sql
+```
+
+## Q36: What is sharding and what are its pitfalls?
+Sharding splits a database across multiple physical machines by a shard key; each shard holds a subset of rows. Benefits: distributes write load, scales beyond a single node. Pitfalls: cross-shard JOINs become application-level, distributed transactions are needed for multi-shard writes, shard key selection is critical (a bad key creates one hot shard), resharding is painful, and global secondary indexes must be maintained separately.
+
+```python
+# Shard key selection
+# GOOD: user_id — read/write locality per user, natural distribution
+def shard_key(user_id):
+    return user_id % SHARD_COUNT
+
+# BAD: created_at — all writes burst onto ONE hot shard
+```
+
+## Q37: When do you choose SQL vs NoSQL? The "one true answer."
+The best interview answer has three parts: (1) SQL gives strong consistency, ACID transactions, and flexible ad-hoc queries via JOINs; (2) NoSQL gives horizontal scaling, flexible schemas, and simpler write scaling — at the cost of consistency and complex queries; (3) modern systems are polyglot: PostgreSQL for core relational data, Redis for cache/queues, Elasticsearch for search, DynamoDB for hot-path reads. Always anchor on access patterns and workload, not on fashion.
+
+| Capability | SQL (PostgreSQL/MySQL) | NoSQL (DynamoDB/MongoDB) |
+|-----------|----------------------|--------------------------|
+| Schema | Strict, enforced | Flexible, per-document |
+| Transactions | ACID, multi-row | Single-row or limited |
+| Queries | Any join/filter | Pre-designed access patterns |
+| Scale | Vertical first, sharding hard | Horizontal by design |
+| Consistency | Strong by default | Eventual or configurable |
+
 ---
 
 ## Common Mistakes
@@ -139,6 +375,42 @@ for post in posts:
 posts = session.query(Post).options(joinedload(Post.comments)).all()
 ```
 
+**9. Assuming indexed columns are always fast**
+```sql
+-- WRONG: function on indexed column prevents index usage
+SELECT * FROM users WHERE YEAR(created_at) = 2024;
+
+-- RIGHT: use range condition that the index can serve
+SELECT * FROM users WHERE created_at >= '2024-01-01' AND created_at < '2025-01-01';
+```
+
+**10. Forgetting that ORDER BY on non-indexed column causes a sort**
+```sql
+-- Check with EXPLAIN: if you see "Sort" node, add an index
+CREATE INDEX idx_orders_created ON orders(created_at);
+```
+
+**11. Not understanding transaction boundaries in ORMs**
+```python
+# WRONG: every statement auto-commits, partial writes on failure
+for user in users:
+    db.execute(bonus_update, user.id)  # some succeed, some fail
+
+# RIGHT: wrap in a single transaction (all-or-nothing)
+with db.transaction():
+    for user in users:
+        db.execute(bonus_update, user.id)
+```
+
+**12. Creating indexes during peak production load**
+```sql
+-- WRONG: blocks writes while building the index
+CREATE INDEX idx_users_email ON users(email);
+
+-- RIGHT (PostgreSQL): build without locking the table
+CREATE INDEX CONCURRENTLY idx_users_email ON users(email);
+```
+
 ---
 
 ## Chapter Quiz (5 MCQ)
@@ -182,6 +454,25 @@ posts = session.query(Post).options(joinedload(Post.comments)).all()
 - D) Using OFFSET with LIMIT 1
 
 **Answer: B**
+
+---
+
+## Summary
+
+SQL placement questions cluster around five themes: join types and query writing, indexing and query optimization (EXPLAIN, covering indexes, clustered vs non-clustered), transaction isolation and ACID (MVCC, WAL, locking and deadlocks), window functions vs GROUP BY, and pagination strategies. The ability to read an EXPLAIN plan, explain MVCC concurrency, and diagnose slow queries are the most practical skills tested in SQL interviews.
+
+## Key Takeaways
+
+- INNER JOIN returns matched rows; LEFT JOIN preserves the left table; FULL OUTER JOIN preserves both.
+- Window functions compute across related rows without collapsing them; GROUP BY collapses rows.
+- OFFSET pagination degrades at high page depths; keyset (cursor) pagination is O(1).
+- Always use EXPLAIN ANALYZE before adding indexes — measure, don't guess.
+- MVCC (PostgreSQL, InnoDB) means readers never block writers and vice versa — key for OLTP scalability.
+- WAL + point-in-time recovery gives an RPO of minutes; full + incremental backups give coarser recovery.
+- Deadlocks are prevented by locking resources in one consistent order everywhere in the codebase.
+- NULL is not equal to anything; use IS NULL, COALESCE, and NULLIF for correct handling.
+- Parameterized queries are the only reliable defense against SQL injection.
+- SQL vs NoSQL is not a popularity contest — anchor on access patterns, consistency needs, and workload.
 
 ---
 

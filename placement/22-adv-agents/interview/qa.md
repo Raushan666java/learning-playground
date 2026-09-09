@@ -195,7 +195,188 @@ drops. Benchmarks tell you how good an approach can be; regression evals tell yo
 whether your latest prompt, tool, or code change made it worse. You need both:
 benchmarks to choose the baseline, regression evals to protect production.
 
-## Common Mistakes
+## Q26: What are planner/executor and reflect architectures for agents?
+**A**: Planner/executor splits the loop: a planner (often a stronger model) reasons
+about the goal and decomposes it into a plan or selected tools while an executor
+carries out each step, returning results to the planner for the next decision.
+Reflection architectures add a self-review step: after generating an answer or taking
+an action, the agent critiques its own output against criteria and revises before
+finishing. Both reduce error and token waste compared to a naive give-the-model-everything
+loop, and are common building blocks in production agent stacks.
+
+## Q27: How do self-correction loops work and when do they help?
+**A**: Self-correction is a cycle: generate -> evaluate own output -> revise -> re-evaluate,
+stopping when a criterion passes or a max iteration is hit. It helps when errors are
+detectable by the model itself (formatting, contradiction, missing steps, tool misuse)
+and the cost of retrying is less than the cost of a final error. It does not help when
+the model cannot recognize its own mistakes or iterates blindly and inflates cost. Design
+correction to be guarded by a validator (schema, checks) rather than pure self-judgment,
+and cap the loop.
+
+## Q28: How do you design memory hierarchies (STM/LTM/vector/episodic) for an agent?
+**A**: A robust agent uses several memories: a short-term working buffer for the current
+task's recent context that fits the window; a long-term semantic store (vector DB) for
+facts and past knowledge retrieved by relevance; an episodic store for summaries of past
+experiences or sessions ("what I did last time and how it went"); and optionally a
+procedural store for learned skills. The design question is what goes where: high-signal
+recent steps stay hot, stable facts go to the vector store, and whole past sessions get
+compressed into episodic summaries. Getting this right keeps context small and behavior
+consistent.
+
+## Q29: What is tool orchestration and how do you design a tool layer?
+**A**: Tool orchestration is deciding which tool, in what order, with what retry and
+fallback, and how results feed the next step. A good tool layer has typed, validated
+schemas, a registry the model can discover, permission metadata, idempotency for
+destructive actions, and last-mile validation before execution. It also defines fallbacks
+(when one tool fails, use another) and batching (parallel independent calls). The tool
+layer is the contract between model intent and real-world effect, so it must be robust
+to mis-selection, malformed output, and partial failure.
+
+## Q30: How do you engineer guardrails into an agent beyond content filtering?
+**A**: Engineering guardrails means putting controls at every boundary: input scope
+(topic, length, allowlist), tool permissions (read vs write, per-service), output
+validators (schema, groundedness), budget caps (tokens, cost, time), loop guards, and
+human-in-the-loop gates for high-stakes actions. Prefer deterministic, code-level
+checks over prompt-level rules where possible, since code cannot be "prompted" away.
+Log every guardrail decision so you can audit and tune it. Guardrails should be
+configurable per task, not a one-size-fits-all block.
+
+## Q31: How do you optimize cost for long agent loops?
+**A**: Attack the three cost drivers: tokens, retries, and model tier. Reduce tokens by
+compressing context, using retrieval instead of dumping history, and batching parallel
+independent calls. Reduce retries by validating tool schemas and adding deterministic
+checks. Reduce per-call cost by tiering models: a cheap/fast model for routing,
+classification, and simple steps, and a stronger model only for complex reasoning.
+Cache repeated tool results, cap iterations, and monitor cost per task with alerts.
+Together these can cut an agent's token spend dramatically.
+
+## Q32: How do you implement observability and tracing for agents (LangSmith/OTel)?
+**A**: Capture the full trace of every run: inputs, model calls with latency and token
+count, tool calls and their results, guardrail decisions, state transitions, and the
+final output. Tracing tools like LangSmith and LangFuse provide this for LangChain-style
+agents, while OpenTelemetry gives you vendor-neutral spans and metrics you can pipe into
+Prometheus/Grafana. Link traces to the invoking user and task ID so you can explore a
+single failure end to end. Alert on anomalies: excessive retries, high latency, token
+spikes. Without this you cannot debug, so observability is a design requirement, not an add-on.
+
+## Q33: How do you build eval harnesses for agents?
+**A**: An agent eval harness automates graded runs against a dataset. Define variable
+inputs, expected outcomes or trajectories, and a grading method: exact/contains checks,
+code-run success, LLM-as-judge with a rubric, or human spot checks. Run it on every
+prompt, tool, and code change, track pass rate and cost per task over time, and compare
+architecture variants (ReAct vs Plan-and-Execute). Use a small, fast suite for dev and a
+larger review suite for releases. Eval infrastructure is how you keep an agent from
+regressing silently, so treat it as critical software.
+
+## Q34: How do you manage latency budgets and human-in-the-loop gates in agents?
+**A**: Set explicit latency budgets per step and per task (for example p95 < 2s per
+tool step), and engineer to meet them: tier models, cache, batch, run cheap steps in
+parallel, and cap the max number of steps. Plan human-in-the-loop gates where trust or
+risk is high: before sending, deleting, or paying, pause and ask for approval, and mark
+the task as awaiting-review so the agent does not proceed. Balance automation against
+safety: the more consequential the action, the more a human should be in the loop, and
+this must be designed into the flow, not improvised.
+
+## Q35: What are common multi-agent design patterns and when do you use each?
+**A**: Common patterns: role-based teams (CrewAI) with workers each owning a capability;
+conversational multi-agent (AutoGen) where peers exchange messages toward a shared goal;
+a router/orchestrator with specialized sub-agents; the handoff pattern where control
+passes between agents; and hierarchical supervisor/task-manager designs. Choose by task
+shape: assembly-line tasks favor role-based structuring; open-ended problem-solving
+favors conversational; and risky or wide-scope tasks favor supervisor plus human gates.
+Use the simplest pattern that meets the reliability, latency, and cost requirements.
+
+## Q36: How do you implement checkpointing and resumability for long-running agents?
+**A**: Persist agent state (conversation, tool results, step counter, plan) to a durable
+store (a DB or serialized checkpoint) at defined points, so a crash or interruption can
+resume rather than restart. Store both the input and the model/tool versions. On resume,
+rehydrate the state, validate it is consistent, and continue from the last checkpoint.
+This is essential for long, multi-hour tasks and for cost control, since a restart is
+expensive. Frameworks like LangGraph support built-in checkpointing, which you should
+leverage rather than hand-rolling.
+
+## Q37: How do you choose between a single powerful agent and multiple specialized agents?
+**A**: Choose a single agent when the task is coherent and one model with a broad toolset
+can handle it, which is simpler, cheaper, and easier to debug. Choose multiple
+specialized agents when the task decomposes into distinct expertise areas with different
+tools, when isolation is needed for security or scale, or when a single agent hits
+context or reliability limits. The rule of thumb: prefer the fewest agents that meet the
+requirements, since each extra agent adds orchestration, latency, cost, and failure modes.
+
+## Q38: What is model routing in an agent and why does it matter for cost and quality?
+**A**: Model routing assigns each step or task to the cheapest model that is good enough
+for it: a fast small model for classification, extraction, and simple decisions; a
+stronger model for complex reasoning; and a reasoning model for hard multi-step logic.
+A router classifies the incoming task (by complexity, modality, or risk) and selects the
+tier. This can cut cost 5-10x while preserving quality, because most agent steps are
+simple. It also lets you degrade gracefully, sending a hard case to the top model only
+when needed.
+
+## Q39: How do you implement rate limiting and quota management within an agent?
+**A**: Agent calls to LLM and tool APIs can spike and hit rate limits or blow budgets.
+Implement: per-task token and step budgets, a rate limiter with exponential backoff and
+retry, a queue to smooth bursts, per-user quotas, and circuit breakers that pause a tool
+when it is failing. Track remaining quota and switch to a fallback model or cache when
+limits approach. Because agents amplify requests, quota management must be designed in,
+or a single runaway agent can exhaust a whole account's budget.
+
+## Q40: How do you design a human-in-the-loop review that does not block progress?
+**A**: Structure the flow so a human reviews only the high-stakes or ambiguous decision
+points, not every step: the agent proceeds on safe, reversible actions and pauses only
+for the consequential ones, carrying state forward in parallel where possible. Surface a
+clear review UI with the proposed action, evidence, and risk, and define a timeout:
+if the human does not respond, either default to safe behavior or escalate. Log the
+human's decision and feedback so you can tune what needs review. HITL should flag and
+gate decisions, not become a bottleneck.
+
+## Q41: How do you evaluate the quality of an agent's planning step, not just the final result?
+**A**: Evaluate intermediate artifacts: is the plan decomposable and complete, are the
+tool choices appropriate, did the agent recover from errors, and did it stay within
+budget? Score plan quality with task-specific checks or an LLM-as-judge against criteria,
+and compare planned vs actual steps. A good final answer from a wasteful or circular
+trajectory is still a poor agent. Track trajectory quality metrics (plan quality, tool
+relevance, step efficiency) in your eval harness alongside final correctness.
+
+## Q42: What are the main failure modes of agents in production and how do you prevent them?
+**A**: The common failure modes: infinite or wasteful loops, tool mis-selection,
+hallucinated tool arguments, context blowout, silent wrong answers, security abuse, and
+cost overruns. Prevent with hard step/cost caps, strict tool schema validation, context
+compression, groundedness validation, input/output guardrails, least-privilege tool
+permissions, and per-task budgets. Monitor for these (excessive retries, high token use,
+tool failure spikes) with tracing and alerts. Production agent reliability is mostly the
+chronic prevention of these known failure modes, not a search for one bug.
+
+## Worked Example: A LangGraph-style reflector loop (pseudo)
+
+```python
+def node_generate(state):    return {"answer": llm(state["question"])}
+def node_reflect(state):
+    critique = llm(f"Evaluate this answer against the rubric: {state['answer']}")
+    return {"critique": critique, "guardrail_pass": rubric_passes(critique)}
+graph = add_node(generate).add_node(reflect)
+graph.add_edge(START, "generate") \
+     .add_conditional_edges("reflect", should_revise, {"yes": "generate", "no": END})
+```
+
+## Worked Example: Agent cost levers
+
+| Lever | How | Impact |
+|-------|-----|--------|
+| Model tiering | small model for routing | fewer expensive calls |
+| Context compression | summarize old history | fewer tokens/call |
+| Tool caching | cache repeated lookups | fewer calls |
+| Parallel batching | run independent tools together | lower wall-clock |
+| Iteration caps | max steps and retries | bounded worst cost |
+
+## Worked Example: A memory hierarchy decision table
+
+| Memory | Store | Retrieved how | Use |
+|--------|-------|---------------|-----|
+| Working buffer | Python list / window | in-context | current steps |
+| Semantic (LTM) | vector DB | embedding search | facts, knowledge |
+| Episodic | summary store | by session id | "how it went last time" |
+| Procedural | tool/prompt registry | by task | learned skills |
+
 - **Using agents for everything**: A simple if-else pipeline does not need an LLM.
   Agents add latency, cost, and unpredictability; use them only when dynamic reasoning
   is required.
@@ -259,6 +440,29 @@ benchmarks to choose the baseline, regression evals to protect production.
 - D) Tasks requiring no LLM calls
 
 **Answer: B**
+
+## Summary + Key Takeaways
+
+Advanced agents move from prompt hacks to engineered systems with guarantees. The core
+themes interviewers test:
+
+- **Architectures**: planner/executor, reflection, and self-correction loops structure
+  agent reasoning; state machines keep it predictable and loop-safe.
+- **Memory as a system**: combine working/short-term, long-term/vector, and episodic
+  memory, and compress context to control cost and continuity.
+- **Tool orchestration**: typed, validated tool layers with fallbacks convert model
+  intent into safe, reliable real-world effects.
+- **Guardrail and security engineering**: input scope, least-privilege tool permissions,
+  deterministic validators, budget caps, and human gates at every boundary.
+- **Cost and latency budgets**: tier models, cache, batch, compress, and cap iterations;
+  these are first-class design goals, not afterthoughts.
+- **Observability and evals**: tracing (LangSmith/OpenTelemetry) plus regression evals
+  on every change are how you keep a complex agent from regressing silently.
+- **Multi-agent patterns**: role-based, conversational, router/worker, handoff, and
+  supervisor designs, chosen to match the task shape.
+
+The field is shifting from art (prompts) to engineering (formal systems, testing, and
+observability), and strong answers reflect that mindset.
 
 ## Next
 - [PLACEMENT-GUIDE.md](PLACEMENT-GUIDE.md) - Complete placement preparation roadmap

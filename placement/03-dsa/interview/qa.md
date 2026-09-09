@@ -60,6 +60,169 @@
 ## Q20: Explain prefix sum and when it helps.
 **A**: Prefix sum is a precomputed array where prefix[i] = sum of elements from 0 to i-1. Allows range sum queries in O(1) after O(n) preprocessing: sum(i..j) = prefix[j+1] - prefix[i]. Use for: subarray sum equals K (combine prefix sum with hash map), range update with difference array, 2D prefix sums for matrix queries. Example: to find subarrays with sum K, store prefix sums as hash map keys and count occurrences.
 
+## Q21: What makes a hash table O(1) on average — and what are the tradeoffs?
+A hash table stores entries in buckets determined by `hash(key) mod size`. Insert/lookup/delete are O(1) average assuming a good hash function and load factor below 0.75. Tradeoffs: (1) worst case degrades to O(n) if hash collisions cluster (insertion in one bucket), (2) order is not preserved, (3) hash functions cost time for large keys, (4) memory: table + rolling resizing, (5) hashable types only. Python dicts handle collisions via open addressing and rehash when the load factor crosses ~2/3. Interview answer: "O(1) average, O(n) worst case under adversarial keys or a pathological hash."
+
+```python
+# Python dict behavior — ordered, O(1) average
+d = {}
+for i in range(10):
+    d[f"user_{i}"] = i
+print(list(d))  # insertion order preserved
+```
+
+## Q22: Sorted arrays vs BST vs hash map for 3 common operations — the comparison table
+| Operation | Sorted Array | Balanced BST | Hash Map |
+|-----------|--------------|--------------|----------|
+| Search | O(log n) | O(log n) | O(1) avg |
+| Insert | O(n) (shift) | O(log n) | O(1) avg |
+| Delete | O(n) (shift) | O(log n) | O(1) avg |
+| Ordered iteration | O(n) | O(n) in-order | Not supported |
+| Range query | O(k + log n) | O(k + log n) | Not supported |
+
+Pick: hash map for pure lookups; BST for ordered data with insert/delete; sorted array for static data with binary search.
+
+## Q23: How do you invert a binary tree, and what are the tree traversal variants?
+Inverting a tree swaps left/right children at every node. Traversal variants: in-order (left, node, right — sorted for a BST), pre-order (node, left, right — used to serialize), post-order (left, right, node — used to delete), level-order (BFS, breadth-first). Interview tip: know the recursive and iterative versions; iterative in-order uses an explicit stack; level-order uses a queue.
+
+```python
+def invert_tree(root):
+    if not root:
+        return None
+    root.left, root.right = root.right, root.left
+    invert_tree(root.left)
+    invert_tree(root.right)
+    return root
+```
+
+## Q24: What are the common complexity traps in interview analysis?
+1. Ignoring the recursion call stack — a recursive function over n calls the stack O(n) space even if the algorithm is O(1) auxiliary.
+2. Counting string concatenation as O(1) — concatenating k strings of length n is O(k*n), not O(k).
+3. Forgetting hash collisions worsen worst case — say "O(1) average, O(n) worst."
+4. Treating `list.index()` / `in list` as O(1) — it is O(n).
+5. Doubling an array via `+` in a loop is O(n^2) — `list.append` amortized O(1) is the fix.
+6. Comparing with sorted input: sorting adds O(n log n) to everything after it.
+
+```python
+# Trap: string concatenation in a loop
+def build(s, n):
+    out = ""
+    for _ in range(n):
+        out += s          # O(n^2) — new string each iteration
+    return out
+
+# Fix: join (O(n))
+def build_fast(s, n):
+    return "".join(s for _ in range(n))
+```
+
+## Q25: BFS vs DFS space complexity — the trap most candidates miss
+BFS uses O(w) space (w = max width of the tree/level of the frontier). For a balanced binary tree, w ≈ n/2 → BFS is O(n) space. DFS uses O(h) space (h = height). For a balanced tree, h = log n → O(log n) space. But for a skewed tree (like a linked list), h = n → DFS is O(n). The trap: saying "DFS is always O(log n)" is wrong — it is O(h), which depends on the tree shape. Also, in a graph, both need an O(V) visited set anyway.
+
+## Q26: Binary search — the exact details that get you the job
+Binary search works on a sorted array: compare the middle element, halve the search space each time. O(log n). Edge details interviewers punish: the loop condition must be `lo < hi` or `lo <= hi` consistently with how you move pointers; always move `lo = mid + 1` and `hi = mid - 1` (you already checked mid); compute `mid = lo + (hi - lo) // 2` to avoid overflow; check both `nums[l] == target` and `nums[h] == target` for insert-position variants. The three variants: exact match, lower bound (first >= target), upper bound (first > target).
+
+```python
+def lower_bound(nums, target):
+    """First index where nums[i] >= target."""
+    lo, hi = 0, len(nums)
+    while lo < hi:
+        mid = lo + (hi - lo) // 2
+        if nums[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+
+arr = [1, 3, 3, 5, 7, 9]
+print(lower_bound(arr, 3))   # 1 — first 3
+print(lower_bound(arr, 4))   # 3 — where 4 would be inserted
+```
+
+## Q27: Tree problems — the 3 reusable patterns
+Every tree interview reduces to three patterns: (1) **traversal** (in-order/pre-order/post-order/level-order — know iterative versions), (2) **divide and conquer** (compute left answer, right answer, combine — height, diameter, max path sum), (3) **root-to-leaf path tracking** (backtrack with a path list, check at leaves — path sum, all paths, serialize).
+
+```python
+# Pattern 2: divide and conquer (diameter = longest path between any two nodes)
+def diameter(root):
+    best = 0
+    def height(node):
+        nonlocal best
+        if not node:
+            return 0
+        l, r = height(node.left), height(node.right)
+        best = max(best, l + r)   # combine
+        return 1 + max(l, r)
+    height(root)
+    return best
+
+# Pattern 3: path tracking
+def has_path_sum(root, target):
+    if not root:
+        return False
+    if not root.left and not root.right:   # at a leaf
+        return target == root.val
+    return (has_path_sum(root.left, target - root.val)
+            or has_path_sum(root.right, target - root.val))
+```
+
+## Q28: Graph problems — adjacency list vs matrix, and the two search templates
+Adjacency list: `{node: [neighbors]}` — O(V+E) space, iterate neighbors quickly; the default. Adjacency matrix: `VxV bool grid` — O(V^2) space, good for dense graphs and quick edge queries. BFS template: queue + visited + neighbor loop, processing level by level (record level for shortest path). DFS template: visited set + recursion (or explicit stack), exploring all paths (good for connectivity).
+
+```python
+from collections import deque
+
+def bfs_shortest(graph, start, target):
+    q = deque([(start, 0)])
+    visited = {start}
+    while q:
+        node, dist = q.popleft()
+        if node == target:
+            return dist
+        for neighbor in graph.get(node, []):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                q.append((neighbor, dist + 1))
+    return -1
+```
+
+## Q29: How do you track top-K without sorting everything? The heap pattern
+For "top K largest/smallest," maintain a heap of size K: min-heap of size K keeps the K largest (evict the smallest each insert, O(log K) per element). This is O(n log K) total vs O(n log n) for full sort, and uses O(K) memory — crucial for streams where you cannot store the whole dataset. Variants: two-heap for median of a stream (max-heap of the lower half, min-heap of the upper half, rebalance), and k-way merge (heap of the current head of each stream).
+
+---
+
+## Solve These: Practice Set (6 problems)
+
+**Problem 1: Two Sum (Easy)**
+Given an array of integers and a target, return indices of two numbers that add up to target. Each input has exactly one solution. Must be O(n) time.
+**Approach:** Hash map — for each number, check if `target - num` exists in the map. O(n) time, O(n) space.
+**Edge cases:** empty list (return []), duplicates, negative numbers, target sum near integer overflow.
+
+**Problem 2: Maximum Subarray (Medium)**
+Find the contiguous subarray with the largest sum.
+**Approach:** Kadane's algorithm: maintain `current_sum = max(nums[i], current_sum + nums[i])`, track the global max. O(n) time, O(1) space.
+**Edge cases:** all-negative array (the answer is the largest single element), single-element array.
+
+**Problem 3: Validate BST (Medium)**
+Check if a binary tree is a valid BST.
+**Approach:** Pass (min, max) bounds down recursively; every node must lie within bounds. Alternative: in-order traversal must be strictly increasing. O(n) time, O(h) space.
+**Edge cases:** duplicate values (BST usually forbids them), integer min/max bounds, empty tree (valid).
+
+**Problem 4: Number of Islands (Medium)**
+Given a 2D grid of '1's (land) and '0's (water), count connected components of land.
+**Approach:** BFS/DFS from each unvisited '1', marking all reachable cells visited. O(m*n) time, O(m*n) space for visited (or mutate the grid).
+**Edge cases:** single cell, all land, all water, non-contiguous islands diagonal but not adjacent.
+
+**Problem 5: LRU Cache (Hard)**
+Design a data structure supporting get and put in O(1) time with LRU eviction on capacity.
+**Approach:** Hash map (key → node) + doubly linked list (recently used at head, evict at tail). Move accessed node to head on get/put; evict tail on oversize.
+**Edge cases:** get of missing key (return -1), put of existing key (update + move to head), capacity 1.
+
+**Problem 6: Merge Intervals (Medium)**
+Given a list of intervals, merge all overlapping intervals and return non-overlapping intervals.
+**Approach:** Sort by start time, then scan: if current.start <= previous.end, merge; else push previous. O(n log n) time (sort), O(n) space.
+**Edge cases:** unsorted input, adjacent intervals (e.g., [1,3] and [3,5] merge), fully-contained intervals, single interval.
+
 ---
 
 ## Common Mistakes
@@ -191,6 +354,18 @@ def tree_height(node):
     return 1 + max(tree_height(node.left), tree_height(node.right))
 ```
 
+**9. Using BFS when DFS suffices (and vice versa)**
+BFS on a tree uses O(w) space where w is max width; for a balanced tree, w ~ n/2. DFS uses O(h) where h ~ log n. Use BFS when you need shortest path in unweighted graphs. Use DFS when exploring all paths or when the tree is deep but narrow. Never use BFS on a graph with cycles without a visited set — infinite loop.
+
+**10. Forgetting that sorting changes the approach entirely**
+Many problems become trivial after sorting: two-sum on sorted array → two pointers O(n). Minimum difference → scan adjacent pairs after sorting O(n log n). Always ask: "what if the input were sorted?" If sorting helps, mention the time tradeoff explicitly.
+
+**11. Not counting the space for the recursion stack**
+Recursive solutions hide O(n) space: a recursive merge sort uses O(n log n) total stack if you count every frame, but the peak call stack is O(n) (one path down). When interviewers ask "space complexity," say "O(n) because of the call stack, even though the auxiliary data is O(1)." This distinction is exactly what separates average candidates from strong ones.
+
+**12. Claiming O(1) for a hash operation without the caveat**
+Always qualify: "O(1) average, O(n) worst case under adversarial hashing." Interviewers reward precision. Python dicts, Java HashMaps, and Go maps all degrade under crafted keys.
+
 ---
 
 ## Chapter Quiz (5 MCQ)
@@ -234,6 +409,55 @@ def tree_height(node):
 - D) The problem can be solved in polynomial time
 
 **Answer: B**
+
+---
+
+## Q30: Grid problems — the matrix traversal template (Number of Islands family)
+2D-grid problems (islands, flood fill, surrounded regions, rotten oranges) share one template: a visited/seen approach where each found cell triggers a DFS/BFS that marks the whole connected component. Number of Islands = count how many times you start a fresh DFS from an unseen '1'.
+
+```python
+def num_islands(grid):
+    if not grid:
+        return 0
+    rows, cols = len(grid), len(grid[0])
+    seen = set()
+
+    def dfs(r, c):
+        if (r < 0 or c < 0 or r >= rows or c >= cols
+                or grid[r][c] == "0" or (r, c) in seen):
+            return
+        seen.add((r, c))
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            dfs(r + dr, c + dc)
+
+    count = 0
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == "1" and (r, c) not in seen:
+                count += 1          # a new island
+                dfs(r, c)
+    return count
+```
+
+Note the variations: rotten-oranges uses BFS with a queue seeded by all initially-rotten cells (multi-source BFS, and answer = level reached); surrounded-regions flips the traversal to start from border cells only.
+
+## Summary
+
+DSA interviews test pattern recognition: sliding window for contiguous subarrays, two pointers for sorted input, BFS for shortest path, backtracking for subsets/permutations, DP for optimal substructure with overlapping subproblems, and heaps for top-K. The ability to identify the right pattern from problem keywords — and articulate time/space tradeoffs — is what interviewers evaluate. Advanced preparation means nailing the details: binary search variants, tree divide-and-conquer, graph search templates, and the exact space cost of BFS vs DFS (which depends on tree shape, not a fixed log n).
+
+## Key Takeaways
+
+- Start with edge cases and constraints before coding; state your time/space complexity explicitly.
+- Binary search: use `mid = lo + (hi - lo) // 2`, always move past mid, and learn the lower-bound variant.
+- Prefer adjacency lists for graphs (O(V+E)); matrices only for dense graphs.
+- Tree problems reduce to three patterns: traversal, divide-and-conquer, root-to-leaf path tracking.
+- Use `deque` for O(1) queue operations in BFS; Python `list.pop(0)` is O(n).
+- Memoize recursive solutions with overlapping subproblems; without it, exponential time is common.
+- Top-K on a stream: min-heap of size K gives O(n log K) without storing all data.
+- Know the stable sort algorithms: mergesort and timsort; quicksort and heapsort are not stable.
+- Prefix sum converts range-sum queries from O(n) to O(1) after O(n) preprocessing.
+- The 6-problem practice set covers the core patterns: hash map, Kadane, BST validation, DFS/BFS, LRU cache, and interval merging.
+- Grid problems reuse one template: for each unseen cell, DFS/BFS to mark the whole component — and multi-source BFS for distance-based variants like rotten oranges.
 
 ---
 

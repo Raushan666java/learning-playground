@@ -1,4 +1,4 @@
-﻿# NLP & Transformers — Interview Q&A
+# NLP & Transformers — Interview Q&A
 
 ## Q1: How does tokenization work in NLP?
 **A**: Tokenization splits raw text into tokens — words, subwords, or characters. Word-level tokenization creates large vocabularies and cannot handle out-of-vocabulary (OOV) words. Subword tokenization (BPE, WordPiece, SentencePiece) balances vocabulary size and coverage: common words stay whole; rare words decompose into known subwords like "un##able" or "playing". Byte-pair encoding iteratively merges the most frequent character pairs. HuggingFace `AutoTokenizer` handles this automatically per model.
@@ -107,6 +107,70 @@ X = vec.fit_transform(documents)
 ## Q30: What is the difference between extractive and abstractive summarization?
 **A**: Extractive summarization picks the most informative sentences from the source verbatim — techniques like TextRank or BERT-based sentence scoring; always faithful to the source but prone to choppy, repetitive output. Abstractive summarization generates new sentences that compress and rephrase content — typically encoder-decoder models (BART, Pegasus) or LLM prompting; more fluent and controllable but risks hallucination. Production systems often combine them: extract candidate sentences first, then let an abstractive model rewrite while constraining to the extracted evidence.
 
+## Q31: What is causal masking in decoder-only Transformers and why does it matter?
+**A**: Causal (look-ahead) masking ensures that when predicting token at position t, the model can only attend to tokens at positions 0 through t-1 — never future tokens. Without this mask, the model could "cheat" by seeing the answer during training. The mask is applied as an additive matrix of -inf before softmax, zeroing out attention to future positions. This is what makes GPT autoregressive: each token prediction depends only on the past. During training, all positions are processed in parallel (teacher forcing); during inference, tokens are generated one at a time.
+
+```python
+# Causal mask: upper triangle is -inf
+seq_len = 5
+mask = torch.triu(torch.ones(seq_len, seq_len), diagonal=1).bool()
+scores = scores.masked_fill(mask, float('-inf'))
+```
+
+## Q32: What is semi-supervised learning in NLP and when should you use it?
+**A**: Semi-supervised learning leverages a small labeled dataset combined with a large unlabeled corpus. Techniques: 1) Self-training — train on labeled data, predict pseudo-labels on unlabeled data, add high-confidence predictions to the training set. 2) Consistency regularization — apply different augmentations to unlabeled data and encourage consistent predictions. 3) Language model pre-training — the unlabeled corpus trains a language model (BERT-style) that is then fine-tuned on the small labeled set. Use when labels are expensive to obtain (medical, legal, specialized domains) and unlabeled text is abundant.
+
+## Q33: What is knowledge distillation and how is it applied in NLP?
+**A**: Knowledge distillation trains a smaller "student" model to mimic the output distribution of a larger "teacher" model. The student learns from the teacher's soft probability distributions (which contain more information than hard labels) using a KL-divergence loss combined with the standard task loss. Temperature scaling softens the probability distribution to reveal inter-class relationships. Applied in NLP: DistilBERT (66M params, 97% of BERT performance), TinyBERT, and ALBERT. Essential for deploying NLP models where latency or model size is constrained.
+
+```python
+import torch.nn.functional as F
+def distillation_loss(student_logits, teacher_logits, labels, temperature=2.0, alpha=0.5):
+    soft_loss = F.kl_div(
+        F.log_softmax(student_logits / temperature, dim=-1),
+        F.softmax(teacher_logits / temperature, dim=-1),
+        reduction='batchmean'
+    ) * (temperature ** 2)
+    hard_loss = F.cross_entropy(student_logits, labels)
+    return alpha * soft_loss + (1 - alpha) * hard_loss
+```
+
+## Q34: What is LoRA and how is it applied to language models?
+**A**: LoRA (Low-Rank Adaptation) freezes the pre-trained model weights and injects trainable low-rank decomposition matrices into attention layers. Instead of updating all parameters, LoRA adds `B * A` matrices (rank r << d_model) to the query and value projections. This trains only ~0.1-1% of parameters while matching full fine-tuning quality. For NLP tasks, LoRA is applied to the attention weight matrices of transformer layers. After training, the adapter can be merged into the base weights for zero-overhead inference or kept separate for multi-tenant serving.
+
+```python
+from peft import LoraConfig, get_peft_model
+config = LoraConfig(r=16, lora_alpha=32, target_modules=["q_proj", "v_proj"], lora_dropout=0.05)
+model = get_peft_model(model, config)
+print(f"Trainable params: {model.print_trainable_parameters()}")
+```
+
+## Q35: What is the difference between N-gram models and neural language models?
+**A**: N-gram models compute the probability of the next word from the counts of the last N-1 words — sparse, high-dimensional, no generalization beyond seen contexts, and exponential data needs as N grows. Neural language models (RNN/Transformer) learn a dense continuous representation and produce a probability for the next token from context — they generalize to unseen combinations, share statistical strength across contexts, and scale better. The key conceptual jump: neural models learn smooth similarities (dog~hound) so they can estimate probabilities for contexts they never saw, while n-gram models literally cannot back off beyond fixed context. Modern LLMs are neural LMs scaled with enormous data and compute, trained on next-token prediction.
+
+## Q36: How do you handle rare or unseen words with an embedding model?
+**A**: Rare/OOV words break vocabulary-based embeddings. Options: 1) Subword tokenization (BPE/WordPiece) — decompose unknown words into known subword pieces; this is why modern Transformers rarely hit a true OOV. 2) Train/fine-tune on a vocabulary that includes your domain tokens (domain-specific names, product codes). 3) Character-level fallback — represent truly unknown strings at character/subword level. 4) FastText subword embeddings — also handle OOV by summing subword vectors for words absent from the training vocab. 5) Contextual embeddings (BERT/GPT) still represent unseen words as their seen subwords with contextual meaning. In practice: BPE subwords + fastText fallback covers nearly everything; never fall back to a random token.
+
+## Q37: What is the difference between language modeling and text classification pretraining?
+**A**: Language modeling (next-token prediction) is a self-supervised pretraining objective: predict the next token given past tokens — it needs only raw unlabeled text and teaches the model grammar, facts, and reasoning patterns, but it does not directly optimize any downstream task. Text classification trains on labeled (text, class) pairs with cross-entropy on the class — it optimizes the task directly but needs labels and transfers poorly to other tasks. The modern pattern: pretrain/fine-tune a large LM on unlabeled data first (self-supervised), then task-fine-tune (supervised) on labeled data, or prompt the pretrained model. This is the transfer-learning paradigm that made LLMs possible — one shared pretrained model powers unlimited downstream tasks.
+
+## Q38: How do you choose the number of layers and heads in a Transformer?
+**A**: These are design parameters with no universal optimum: 1) More layers = deeper representations + more compute and harder training; standard stacks are 6-12 (BERT-base 12, GPT-2 12-48). 2) Heads per layer (8-16 in most models) let each layer attend to multiple relationship types; too few heads capture only coarse patterns, too many add compute with diminishing gains. 3) Head dimension is typically ~64, so embedding dim = num_heads x head_dim. The job-specific guidance is empirical: start from a published architecture (BERT-base: 12 layers, 12 heads, 768 hidden; GPT-2: 12 layers, 12 heads), then scale layers/hidden by your data/compute budget, and evaluate to decide. In interviews, name the sizes you know and treat them as tuning knobs driven by eval.
+
+## Q39: What is the difference between spaCy and Transformers for NLP production?
+**A**: spaCy is a fast, production-grade pipeline for classic NLP — tokenization, POS tagging, NER, dependency parsing, rule-based matching (Matcher, EntityRuler) with small, fast, pretrained models; ideal when you need deterministic, millisecond-level text processing and structured output. Transformers (HuggingFace) provide state-of-the-art models (BERT, GPT, etc.) for understanding and generation — more accurate on complex semantics, but heavier and sometimes slower to serve. The pragmatic combination: use spaCy for text normalization, tokenization, and rule-based extraction where they are exact and cheap, and Transformers where deep semantics matter (classification, generation, QA). Many pipelines do both: rules+spaCy for the mechanical part, a Transformer for the semantic part.
+
+## Q40: What is the difference between hard attention and soft attention?
+**A**: Soft attention computes a weighted average of all values, with learned weights summing to 1, and lets gradients flow to every position — used in standard Transformers (the "attention is all you need" mechanism). Hard attention picks exactly one (or a few) positions via argmax/sampling — cheaper at inference and more interpretable, but non-differentiable (needs REINFORCE/st-ann tricks for training) and harder to optimize. In practice, modern Transformers use soft attention everywhere; hard attention appears in specialized research or efficiency designs. Interviewers use the contrast to check whether you understand the weights are learnable distributions, not fixed switches.
+
+## Q41: What is the difference between multilingual tokenization and language-specific tokenization?
+**A**: A shared multilingual tokenizer (used by mBERT, XLM-R, mT5) maps all supported languages through one subword vocabulary — the model shares words across languages, enables transfer (e.g., knowledge learned in English helps Spanish), and simplifies handling code-switching; the cost is that rare-language words fragment into more subword tokens (longer sequences, sometimes worse per-token quality). Language-specific tokenizers (one per language, e.g., separate BERT variants) keep each language's vocabulary compact and accurate but prevent cross-lingual sharing and complicate routing. Choose a shared multilingual tokenizer when you serve many languages with one model; choose per-language when one language dominates and quality/cost matters.
+
+## Q42: What is gradient clipping and why is it important for RNNs?
+**A**: Gradient clipping caps the norm of the gradient before the optimizer step (e.g., clip to norm 5.0) — it prevents exploding gradients, most dangerous in RNNs/LSTMs where repeated weight multiplication across many timesteps makes the gradient grow or shrink exponentially (vanishing/exploding). Exploding gradients manifest as NaN losses or divergence; clipping bounds the update so training stabilizes. It also protects against pathological loss spikes on outlier batches. Vanishing gradients (the gradient shrinking toward zero) are NOT fixed by clipping — they need gating (LSTM/GRU), residual connections, or better activations. Know the difference: clipping fixes explosion; architecture fixes vanishing.
+
+---
+
 ## Common Mistakes
 
 - **Using word-level tokenization for production NLP**: Cannot handle OOV words, spelling errors, and morphological variants. Use subword tokenization (BPE/WordPiece).
@@ -119,6 +183,105 @@ X = vec.fit_transform(documents)
 - **Ignoring tokenization alignment in NER**: Subword tokens don't align 1:1 with words — must aggregate subword token predictions to word-level entities.
 - **Using raw similarity scores across different embedding models**: Cosine thresholds are only valid within a single model — mixing models makes thresholds meaningless. Normalize embeddings and benchmark thresholds on your own corpus.
 - **Applying one decoding strategy to every task**: Greedy/beam search fits extraction and translation; top-k/top-p sampling fits open-ended generation. Greedy decoding on creative tasks produces repetitive text, while sampling on factual tasks causes inconsistency.
+- **Forgetting to set pad_token_id for batched inference**: Many models (GPT-2) have no default pad token, causing errors or silent misalignment during batched generation. Set `tokenizer.pad_token = tokenizer.eos_token`.
+- **Not handling variable-length sequences properly**: Truncating long sequences loses information; padding wastes computation. Use dynamic padding (pad to longest in batch) and stride-based processing for long documents.
+
+## Q43: What is attention masking and why is it essential in Transformers?
+**A**: Attention masking prevents tokens from attending to positions they should not see. Two main types: 1) Padding mask — prevents attention to padding tokens added for batch processing (set those positions to -inf before softmax). 2) Causal/look-ahead mask — prevents decoder tokens from attending to future positions (upper triangular -inf mask). Without padding masks, padding tokens corrupt attention scores. Without causal masks, the decoder "cheats" by seeing the answer during training. In encoder-decoder models, a third mask prevents the decoder from attending to encoder padding tokens. All masks are additive matrices applied before the softmax in scaled dot-product attention.
+
+```python
+def create_causal_mask(seq_len):
+    mask = torch.triu(torch.ones(seq_len, seq_len), diagonal=1)
+    return mask.masked_fill(mask == 1, float('-inf'))
+
+def create_padding_mask(attention_scores, pad_token_id):
+    padding_mask = (input_ids == pad_token_id).unsqueeze(1).unsqueeze(2)
+    return attention_scores.masked_fill(padding_mask, float('-inf'))
+```
+
+## Q44: What is tokenization alignment and why does it matter for NER?
+**A**: When using subword tokenization (BPE, WordPiece), a single word may be split into multiple tokens ("unbreakable" -> ["un", "##break", "##able"]). For sequence labeling tasks like NER, you need to align subword token predictions back to word-level labels. Strategy: assign the label to the first subword token and ignore (-100) subsequent subword tokens during loss computation. At prediction time, aggregate subword predictions by taking the label of the first subword for each word. Failing to handle this alignment causes incorrect entity boundaries and degraded F1 scores. HuggingFace tokenizers provide `word_ids()` to map tokens back to original words.
+
+## Q45: How do you handle out-of-vocabulary (OOV) words in NLP?
+**A**: OOV words are tokens not seen during training. Solutions: 1) Subword tokenization (BPE/WordPiece) decomposes unknown words into known subwords — "chatgpt" -> ["chat", "g", "##pt"]. 2) Character-level models handle any word by processing characters. 3) fastText uses character n-gram embeddings, so any word is the sum of its n-gram vectors. 4) `<UNK>` token — replace OOV words with a special token (baseline, loses information). 5) Contextual embeddings (BERT) rarely encounter true OOV because the vocabulary is large and subword-based. For production systems, always use subword tokenization and pre-tokenize domain-specific terms into the vocabulary.
+
+## Q46: What is text normalization and what are its key steps?
+**A**: Text normalization standardizes text before processing: 1) Lowercasing — reduces vocabulary size but may lose information (named entities, acronyms). 2) Punctuation handling — remove or tokenize separately. 3) Number normalization — replace with a `<NUM>` token or keep as-is depending on task. 4) Stop word removal — remove common words (the, is, at) for bag-of-words models; keep them for Transformer models that need full context. 5) Stemming (Porter, Snowball) — crude suffix removal ("running" -> "run"); faster but less accurate. 6) Lemmatization (spaCy, WordNet) — dictionary-based ("better" -> "good"); slower but more accurate. The right normalization depends on the task: sentiment analysis needs negation handling; search needs lemmatization; Transformers often need minimal normalization.
+
+## Q47: What is sparse attention and when would you use it?
+**A**: Standard self-attention is O(n^2) in sequence length — quadratic memory and compute. Sparse attention patterns reduce this by limiting which positions can attend to which: 1) Local/sliding window — each token attends only to nearby tokens (Longformer, BigBird). 2) Strided/dilated — attend to every k-th token. 3) Random — random subset of attention connections. 4) Combined — local + global + random (Longformer). Use sparse attention for long documents (>4k tokens) where full attention is prohibitive. Flash Attention (Dao 2022) is a different optimization — it computes the exact same attention but with IO-aware tiling, achieving 2-4x speedup and O(n) memory without approximating the result.
+
+## Q48: How do you build a text classification pipeline from scratch?
+**A**: 1) Data collection and labeling (1000+ samples per class minimum). 2) Text preprocessing (lowercasing, removing HTML, normalizing unicode). 3) Tokenization (BPE/WordPiece for transformers, word-level for classical ML). 4) Feature extraction: TF-IDF for baselines, embeddings for neural models. 5) Model: start with logistic regression + TF-IDF (strong baseline), then try fine-tuned BERT. 6) Train/validation/test split (80/10/10 stratified). 7) Hyperparameter tuning on validation set. 8) Evaluate with classification report (precision, recall, F1 per class) and confusion matrix. 9) Error analysis — examine misclassified examples to find patterns. 10) Deploy with monitoring for data drift.
+
+```python
+from sklearn.pipeline import Pipeline
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report
+
+pipeline = Pipeline([
+    ('tfidf', TfidfVectorizer(max_features=10000, ngram_range=(1, 2))),
+    ('clf', LogisticRegression(C=1.0, max_iter=1000))
+])
+pipeline.fit(X_train, y_train)
+y_pred = pipeline.predict(X_test)
+print(classification_report(y_test, y_pred))
+```
+
+## Q49: What is sentence similarity and how do you compute it?
+**A**: Sentence similarity measures how semantically close two sentences are. Approaches: 1) Cosine similarity of sentence embeddings — encode each sentence with a model (Sentence-BERT, OpenAI embeddings) and compute cosine distance. 2) Cross-encoder — feed both sentences into BERT jointly for a similarity score (more accurate but O(n^2) for pairs). 3) Token overlap — Jaccard similarity, BLEU score (surface-level, misses semantics). 4) NLI-based — fine-tune a model on natural language inference datasets to predict entailment/contradiction. For production, use Sentence-BERT (bi-encoder) for speed and cross-encoder for re-ranking. Applications: semantic search, paraphrase detection, deduplication, and clustering.
+
+## Q50: What is text-to-SQL and how is it used in modern NLP?
+**A**: Text-to-SQL converts natural language questions into SQL queries: "How many orders in Q4?" -> `SELECT COUNT(*) FROM orders WHERE quarter = 'Q4'`. Approaches: 1) Schema-linked prompting — provide the LLM with database schema (tables, columns, types) and ask for the SQL. 2) Fine-tuned models — domain-specific text-to-SQL models (SQLCoder, CodeLlama variants). 3) Retrieval-augmented — retrieve similar question-SQL pairs from a vector DB for few-shot examples. 4) Constrained decoding — restrict output to valid SQL tokens. Challenges: schema ambiguity, domain-specific terms, and query-guidance (the model must know the database structure). For production, validate the generated SQL on a test database before executing on live data.
+
+## Q51: What is prompt-based text classification?
+**A**: Prompt-based classification transforms a classification task into a language modeling problem. Instead of training a classifier head, you construct a template: "The sentiment of the review 'X' is ___. The answer is ___. Options: [positive, negative, neutral]." The model then fills in the blank or selects from the options. Benefits: 1) Zero-shot — works without training data. 2) Few-shot — add examples to improve. 3) Adaptable — no fine-tuning needed for new labels. 4) Leverages pre-trained knowledge. Limitations: slower and more expensive than a fine-tuned classifier, less consistent on ambiguous cases, and sensitive to template design. Use fine-tuned classifiers for high-volume production; use prompt-based for dynamic label sets or rapid prototyping.
+
+## Q52: How do you handle code in NLP tasks (code generation, code review)?
+**A**: Code introduces challenges distinct from natural language: 1) Tokenization — code tokenizes differently (operators, identifiers, strings, comments). 2) Syntax — indentation and brackets are semantically meaningful. 3) Long-range dependencies — functions reference variables defined far away. 4) Structured output — must generate valid, compilable code. Approaches: 1) Use code-specialized models (CodeLlama, StarCoder, DeepSeek-Coder) pre-trained on code corpora. 2) Fine-tune on commented code pairs. 3) AST-based representation for analysis tasks. 4) Prompt with the surrounding function/class context, not just the current line. 5) Validate generated code by compiling/executing it. Evaluation: pass@k (fraction of problems solved by k samples), test case accuracy, and human review.
+
+## Q53: What are the differences between ROUGE-1, ROUGE-2, and ROUGE-L?
+**A**: ROUGE measures overlap between generated and reference summaries. ROUGE-N counts n-gram overlap: ROUGE-1 uses unigrams (single words), ROUGE-2 uses bigrams (word pairs). Bigram match requires both the exact word sequence, making it a stronger test of fluency and ordering but more brittle to paraphrasing. ROUGE-L uses the longest common subsequence (LCS) — it measures the longest sequence of words present in both in the same order, capturing sentence-level structure without requiring contiguous matches. In practice, report ROUGE-1 and ROUGE-L (and often ROUGE-2) together. ROUGE-2 is hardest to game; ROUGE-L is more robust to rephrasing. All ROUGE variants are recall-oriented and imperfect proxies for human judgment.
+
+## Q54: What are the differences between encoder-only, decoder-only, and encoder-decoder Transformers?
+**A**: Encoder-only (BERT, RoBERTa, ALBERT): bidirectional self-attention, all tokens attend to each other. Best for understanding tasks: classification, NER, sentence similarity, extraction. Decoder-only (GPT, LLaMA, Mistral): causal (masked) self-attention, each token attends only to past tokens. Best for generation: chat, completion, reasoning. Encoder-decoder (T5, BART, mT5): encoder reads the input bidirectionally, decoder generates the output with cross-attention to the encoder. Best for conditional generation: translation, summarization, QA where input and output differ. Choosing the right architecture matters: use encoder-only for classification/extraction, decoder-only for open-ended generation, encoder-decoder for transformation tasks.
+
+## Q55: What is negative sampling in word2vec and why does it exist?
+**A**: In the skip-gram model, the softmax over the full vocabulary is computationally expensive (O(V) per update, V = vocab size). Negative sampling approximates the softmax: instead of computing the true probability of every word, it trains the model to distinguish the correct context words (positive examples) from a small set of randomly sampled "negative" words. For each positive example, sample k negative words (typically 5-20) not in the context and optimize a binary classification objective. This makes training O(k) instead of O(V). The choice of negative words matters — sample proportional to their frequency (with tempering) to avoid rare words dominating. This trick scales word2vec to huge vocabularies.
+
+## Q56: What is the difference between word-level and character-level models for text?
+**A**: Word-level models treat words as tokens — good for capturing meaning and syntax, but suffer from OOV words, large vocabularies, and cannot handle typos or novel words. Character-level models process each character — no OOV problem, handle any word and typo, but have very long sequences (5-6x more tokens) and difficulty capturing word-level semantics. Subword models (BPE, WordPiece) are the middle ground: common words are whole tokens, rare words decompose into known subwords. Use word-level for classic NLP (TF-IDF, bag-of-words), subword for modern Transformers, and character-level only for special cases (language identification, generating names from scratch, handling noisy/creative text).
+
+## Q57: What is syntactic parsing and why is it still relevant?
+**A**: Syntactic parsing analyzes the grammatical structure of a sentence — dependency parsing generates a tree showing how words relate (subject-verb-object, modifier relationships); constituency parsing builds phrase-structure trees (noun phrases, verb phrases). While modern neural models (BERT, GPT) implicitly learn syntax, which makes explicit parsing less critical, it remains relevant for: 1) Rule-based systems and domain-specific grammars. 2) Interpretability — explaining why the model believes something. 3) Low-resource or structured settings where grammar matters (SQL generation, clinical notes). 4) Spacy and Stanford CoreNLP still provide high-quality parsers. Understanding parse trees helps you debug errors in tasks like NER, relation extraction, and question answering.
+
+## Q58: What are the main biases in NLP systems and how do you mitigate them?
+**A**: NLP systems inherit biases from training data: 1) Gender bias — occupation stereotypes ("nurse" associated with female, "engineer" with male); embeddings and models absorb these correlations. 2) Racial/ethnic bias — sentiment or toxicity scorers disproportionately flag text from certain dialects (AAVE). 3) Representation bias — under-representation of minority groups or low-resource languages in training data. 4) Selection bias — training on a specific source (news, Wikipedia) skews the model toward that style. Mitigation: 1) Use debiasing techniques (gender-neutral debiasing, removing bias directions from embeddings). 2) Diversify training data. 3) Audit models with bias benchmarks (BBQ, WinoBias, CrowS-Pairs). 4) Monitor for disparate impact in deployment. 5) Use content moderation and human review for sensitive applications.
+
+---
+
+## Practice Problems and Worked Examples
+
+**Problem 1: Pick a text representation for a sentiment classifier.** You have 50k customer reviews. Worked answer: start with TF-IDF + Logistic Regression as a fast, interpretable baseline, then try a fine-tuned small Transformer (e.g., DistilBERT) for accuracy. Why the escalation: TF-IDF captures word importance cheaply but misses word order and context; a Transformer captures context and negation ("not good") which TF-IDF gets wrong. Evaluate F1 (imbalanced sentiment), and use the baseline to set expectations before investing compute in a Transformer. In interviews, lead with the baseline, not the fanciest model.
+
+**Problem 2: Your NER system misses multiword names.** Explain why and fix it. Worked answer: cause — a token-level/tag-per-token architecture that does not enforce entity boundaries (BIO/BIOES labeling) or is mistuned on long entities. Fixes: 1) use the BIO/BIOES tagging scheme so the model knows entity start/continuation; 2) ensure training data has enough multiword entities; 3) use a pretrained model/embeddings that handle context; 4) add a post-processing pass that merges adjacent entity tags or uses a CRF layer for label consistency; 5) evaluate with entity-level precision/recall, not token-level. Multiword failures often come from boundary errors and under-trained spans.
+
+**Problem 3: Compute precision, recall, and F1 for a binary classifier.** You predicted 40 positives, 30 are truly positive-flagged, and there are 25 total true positives. Worked answer: TP = 30 (predicted pos and truly pos? given cross-check), compute from a confusion matrix: precision = TP/(TP+FP); recall = TP/(TP+FN); F1 = 2*P*R/(P+R). Reasoning: precision is how many predicted positives are correct; recall is how many true positives you captured. F1 balances both. Always draw the confusion matrix before computing — it prevents arithmetic errors on wordy questions.
+
+**Problem 4: Your chatbot gives repetitive, nonsensical replies.** Diagnose it. Worked answer: likely causes — decoder sampling settings (greedy/too-low temperature repeats, too-high temperature becomes gibberish; use top-k/top-p sampling), a model that is too small or undertrained, or training on a low-diversity corpus. Fixes: tune decoding (temperature ~0.7, top-p ~0.9, repetition penalty, beam or nucleus sampling), increase data diversity, or switch to a larger/pretrained generative model. In production prefer nucleus sampling with a repetition penalty over pure greedy for coherent, non-repetitive text.
+
+**Problem 5: Your language model needs to handle a new language with few resources.** Worked answer: leverage multilingual pretrained models (mBERT, XLM-R) that already share multilingual representations; use transfer learning with a small annotated set; apply subword tokenization (BPE) that handles the language's morphology; use language-identification to route to the right model; consider data augmentation/back-translation to expand the small training set; evaluate per-language so the new language does not drag down overall metrics. Pretrained multilingual models are the key — you rarely train language understanding from scratch.
+
+**Checklist for any NLP answer:**
+- [ ] Did you separate understanding (encoder) vs generation (decoder) needs?
+- [ ] Did you choose tokenization/representation appropriate to the data?
+- [ ] Did you evaluate with the right metric (F1 for imbalance, BLEU/ROUGE for generation)?
+- [ ] Did you consider context (Transformers/attention) vs local (n-gram/word) features?
+- [ ] Did you include a baseline before complex models?
+- [ ] Did you address data scarcity, bias, and low-resource languages where relevant?
+
+---
 
 ## Chapter Quiz (5 MCQ)
 
@@ -166,6 +329,117 @@ X = vec.fit_transform(documents)
 - D) It is faster to train
 
 **Answer: B**
+
+**Q6**: What is the purpose of causal masking in decoder-only Transformers?
+
+- A) To allow bidirectional attention
+- B) To prevent the model from attending to future tokens during autoregressive generation
+- C) To reduce the number of parameters
+- D) To improve training speed
+
+**Answer: B**
+
+**Q7**: In cross-attention (used in encoder-decoder models like T5), where do Q, K, and V come from?
+
+- A) All from the decoder
+- B) Q from the decoder, K and V from the encoder
+- C) All from the encoder
+- D) Q from the encoder, K and V from the decoder
+
+**Answer: B**
+
+**Q8**: What is the primary advantage of semi-supervised learning in NLP?
+
+- A) It eliminates the need for any labeled data
+- B) It leverages large unlabeled corpora to improve performance when labeled data is scarce
+- C) It always outperforms fully supervised methods
+- D) It requires less compute than supervised learning
+
+**Answer: B**
+
+**Q9**: When compressing a BERT model for production deployment, what technique preserves the most performance?
+
+- A) Random pruning of weights
+- B) Knowledge distillation to a smaller student model
+- C) Reducing the embedding dimension only
+- D) Using fewer training epochs
+
+**Answer: B**
+
+**Q10**: How does RoPE (Rotary Position Embeddings) encode position information?
+
+- A) By adding a learned vector to each token embedding
+- B) By rotating Q and K vectors based on their position in the sequence
+- C) By using fixed sinusoidal functions added to the input
+- D) By appending position tokens to the sequence
+
+**Answer: B**
+
+---
+
+## Summary and Key Takeaways
+
+**The NLP pipeline in three eras**:
+1. Rule-based -> statistical (bag-of-words, TF-IDF, n-grams) — sparse, no meaning.
+2. Neural embeddings (word2vec, GloVe) — dense vectors where similar words are close.
+3. Transformers (BERT, GPT) — context-aware representations and generation.
+
+**Core concepts to memorize**:
+- Tokenization -> embeddings -> attention -> representation. Attention weighs how relevant each token is to every other token.
+- Self-attention is parallel and global (every token attends to every token), unlike RNN's sequential local memory.
+- Multi-head attention lets the model attend to multiple relationship types at once.
+- Positional encoding gives the otherwise order-agnostic attention its sense of sequence order.
+- BERT = bidirectional encoder (understanding); GPT = causal decoder (generation).
+
+**Evaluation metrics**: accuracy, precision/recall/F1, Bleu (precision-based), ROUGE (recall-based), Perplexity (lower = better for language modeling).
+
+**Interview one-liners to reuse**:
+- "TF-IDF weighs words by frequency in a doc vs rarity across the corpus."
+- "Word2vec learns embeddings by predicting context (CBOW) or target (skip-gram)."
+- "BPE (byte-pair encoding) splits rare/unknown words into known subword tokens — the standard tokenizer."
+- "Attention solves the long-dependency and parallelism limits of RNNs."
+- "A Transformer layer = multi-head self-attention + feed-forward + residual connections + layer norm."
+
+**Why it matters for AI engineering**: LLMs are scaled-up Transformers. Grasping tokenization, attention, and the encoder/decoder split is the difference between using models blindly and engineering them — prompt design, RAG, and fine-tuning all build on this.
+
+---
+
+## Quick Reference Cheat Sheet
+
+**Text representation ladder**:
+- Bag-of-words / TF-IDF — sparse counts, no semantics; good cheap baseline.
+- Word2vec / GloVe — static dense vectors; similar words nearby; no context.
+- ELMo — contextual static; BERT — bidirectional contextual; GPT — causal contextual/generation.
+- Subword (BPE/WordPiece) — splits rare words into known pieces; the standard tokenizer today.
+
+**Key model pieces**:
+- Self-attention — weighted combination of all tokens (each token attends to every other).
+- Multi-head — several attention views per layer (e.g., 12 heads), head dim ~64.
+- Positional encoding — injects order into order-agnostic attention.
+- Residual + LayerNorm — stabilizes deep stacks (called a "Transformer block").
+
+**Architecture choice**:
+- Encoder-only (BERT): classification, NER, similarity, extraction.
+- Decoder-only (GPT): generation, chat, reasoning, code.
+- Encoder-decoder (T5/BART): translation, summarization, conditional generation.
+
+**Metrics**:
+- Classification: accuracy (only if balanced), precision/recall/F1, AUC-ROC.
+- Generation: BLEU (precision-style), ROUGE (recall-style), chrF, perplexity (lower better).
+- Clustering/sim: purity, silhouette, cosine similarity.
+
+**Important gotchas**:
+- Token is not a word: 1 token ≈ 0.75 English word; watch token counts for cost and context.
+- TF-IDF & embeddings give very different nearest neighbors — match the method to the task.
+- Preprocessing (normalize, lowercase, segment) massively affects traditional NLP and barely affects Transformers.
+- Diagnostics: check per-class F1, error samples, and calibration — not just the headline number.
+
+**Interview one-liners to reuse**:
+- "BPE tokenization is why Transformers can handle any word — rare ones split into known subwords."
+- "Attention is all you need: every token sees every token, weighted; that's the parallelism and the long-range power."
+- "Encoder for understanding, decoder for generating, encoder-decoder for transforming."
+- "Perplexity is the exponential of next-token cross-entropy — lower means the model is less surprised."
+- "Start with a TF-IDF baseline before a Transformer; know the delta you're paying for."
 
 ---
 
