@@ -304,27 +304,331 @@ def is_palindrome(s):
 ```
 Time O(n), Space O(n). **Pattern:** basic two pointers / string filtering.
 
-### 1.4 Quick-Fire List (Pattern-Match These Without Full Re-derivation)
+---
 
-16. Sort Colors (Dutch flag, 3-way partition) — two pointers with a mid pointer
-17. Remove Duplicates from Sorted Array — two pointers, write index
-18. Move Zeroes — two pointers, write index
-19. Four Sum — sort + fix two + two pointers
-20. Boats to Save People — sort + two pointers greedy
-21. Minimum Size Subarray Sum — sliding window, shrink while sum ≥ target
-22. Find All Anagrams in a String — fixed-size sliding window + frequency map
-23. Permutation in String — fixed-size sliding window + frequency map
-24. Fruit Into Baskets — sliding window, at most 2 distinct types
-25. Longest Substring with At Most K Distinct Characters — sliding window + hashmap size check
-26. Range Sum Query - Immutable — prefix sum array
-27. Continuous Subarray Sum (multiple of k) — prefix sum % k + hashmap
-28. Maximum Product Subarray — track running max AND min (negative flips)
-29. Next Permutation — find pivot from right, swap, reverse suffix
-30. Spiral Matrix — four-boundary shrinking traversal
-31. Rotate Image — transpose + reverse rows
-32. Set Matrix Zeroes — use first row/col as marker for O(1) space
-33. Gas Station — greedy, track total + running tank
-34. Jump Game — greedy, track max reachable index
-35. First Missing Positive — index-as-hashmap in-place trick
+**Problem 16: Longest Substring with At Most K Distinct Characters**
+```python
+def length_of_longest_substring_k_distinct(s, k):
+    count = defaultdict(int)
+    left = result = 0
+    for right, ch in enumerate(s):
+        count[ch] += 1
+        while len(count) > k:
+            count[s[left]] -= 1
+            if count[s[left]] == 0:
+                del count[s[left]]
+            left += 1
+        result = max(result, right - left + 1)
+    return result
+```
+Time O(n), Space O(k). **Pattern:** variable-size sliding window — window valid while distinct count ≤ k; shrink by removing left chars until valid again. This is the "fruit into baskets" / "longest substring k-distinct" family — the shrink condition (len(count) > k) is the whole trick.
 
 ---
+
+**Problem 17: Find All Anagrams in a String**
+```python
+from collections import Counter
+
+def find_anagrams(s, p):
+    need = Counter(p)
+    result = []
+    left = 0
+    matched = 0
+    for right, ch in enumerate(s):
+        if ch in need:
+            need[ch] -= 1
+            if need[ch] == 0:
+                matched += 1
+        if right >= len(p):  # window exceeds size of p, shrink left
+            left_ch = s[left]
+            if left_ch in need:
+                if need[left_ch] == 0:
+                    matched -= 1
+                need[left_ch] += 1
+            left += 1
+        if matched == len(need):  # every char count matched exactly
+            result.append(left)
+    return result
+```
+Time O(n), Space O(alphabet). **Pattern:** fixed-size sliding window (size = len(p)) with a "matched chars" counter to avoid comparing full dicts each step. Compare against the naive O(n·k) version (comparing Counter each position) and understand why the matched-counter is O(n).
+
+---
+
+**Problem 18: Maximum Product Subarray**
+```python
+def max_product(nums):
+    result = max_product = min_product = nums[0]
+    for n in nums[1:]:
+        if n < 0:
+            max_product, min_product = min_product, max_product
+        max_product = max(n, max_product * n)
+        min_product = min(n, min_product * n)
+        result = max(result, max_product)
+    return result
+```
+Time O(n), Space O(1). **Pattern:** track BOTH the running max and running min product — because a negative number can flip a big negative min into a big positive max. This is the key difference from Kadane's for sums: multiplication cares about sign.
+
+---
+
+**Problem 19: First Missing Positive**
+```python
+def first_missing_positive(nums):
+    n = len(nums)
+    for i in range(n):
+        while 1 <= nums[i] <= n and nums[nums[i] - 1] != nums[i]:
+            nums[nums[i] - 1], nums[i] = nums[i], nums[nums[i] - 1]
+    for i in range(n):
+        if nums[i] != i + 1:
+            return i + 1
+    return n + 1
+```
+Time O(n), Space O(1). **Pattern:** use the array itself as a hashmap — place each number x in position x-1. The answer is the first position i where nums[i] != i+1. Constant extra space requirement rules out a set.
+
+---
+
+**Problem 20: Next Permutation**
+```python
+def next_permutation(nums):
+    n = len(nums)
+    i = n - 2
+    while i >= 0 and nums[i] >= nums[i + 1]:
+        i -= 1
+    if i >= 0:
+        j = n - 1
+        while nums[j] <= nums[i]:
+            j -= 1
+        nums[i], nums[j] = nums[j], nums[i]
+    nums[i + 1:] = reversed(nums[i + 1:])
+```
+Time O(n), Space O(1). **Pattern:** scan from the right for the first descent (nums[i] < nums[i+1]), swap with the next greater value to its right, then reverse the suffix. If no descent found, the whole array is descending — reverse everything (next of the max is the min).
+
+---
+
+**Problem 21: Rotate Image (in-place 90°)**
+```python
+def rotate(matrix):
+    n = len(matrix)
+    for i in range(n):
+        for j in range(i + 1, n):
+            matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
+    for row in matrix:
+        row.reverse()
+```
+Time O(n²), Space O(1). **Pattern:** transpose (swap across the main diagonal) then reverse each row. Two obvious in-place operations compose into the rotation. Always start with this composition trick for matrix rotation/reflections.
+
+---
+
+**Problem 22: 3Sum Closest**
+```python
+def three_sum_closest(nums, target):
+    nums.sort()
+    closest = sum(nums[:3])
+    for i in range(len(nums) - 2):
+        l, r = i + 1, len(nums) - 1
+        while l < r:
+            s = nums[i] + nums[l] + nums[r]
+            if abs(s - target) < abs(closest - target):
+                closest = s
+            if s < target:
+                l += 1
+            elif s > target:
+                r -= 1
+            else:
+                return s
+    return closest
+```
+Time O(n²), Space O(1). **Pattern:** same sort + fix one + two pointers as 3Sum, but instead of collecting exact matches, track the closest sum seen so far. No deduplication needed here since we're tracking a value, not collecting tuples.
+
+---
+
+**Problem 23: Remove Duplicates from Sorted Array**
+```python
+def remove_duplicates(nums):
+    write = 1
+    for read in range(1, len(nums)):
+        if nums[read] != nums[write - 1]:
+            nums[write] = nums[read]
+            write += 1
+    return write
+```
+Time O(n), Space O(1). **Pattern:** two-pointer "write index" technique — a slow pointer marks where to write, a fast pointer scans for the next unique element. This is the canonical in-place array compaction pattern used by Remove Duplicates and many partition problems.
+
+---
+
+**Problem 24: Move Zeroes**
+```python
+def move_zeroes(nums):
+    write = 0
+    for read in range(len(nums)):
+        if nums[read] != 0:
+            nums[write], nums[read] = nums[read], nums[write]
+            write += 1
+```
+Time O(n), Space O(1). **Pattern:** same write-index two-pointer, but with a swap instead of overwrite — preserves the relative order of non-zero elements (which simple compaction would break if not done via swap).
+
+---
+
+**Problem 25: Minimum Size Subarray Sum**
+```python
+def min_subarray_len(target, nums):
+    left = total = 0
+    result = float('inf')
+    for right, n in enumerate(nums):
+        total += n
+        while total >= target:
+            result = min(result, right - left + 1)
+            total -= nums[left]
+            left += 1
+    return result if result != float('inf') else 0
+```
+Time O(n), Space O(1). **Pattern:** variable-size sliding window — expand right, shrink left while the sum is ≥ target, tracking the minimum window length. All windows are "valid" once sum ≥ target, so we shrink as far as possible.
+
+---
+
+**Problem 26: Permutation in String**
+```python
+def check_inclusion(s1, s2):
+    need = [0] * 26
+    for ch in s1:
+        need[ord(ch) - ord('a')] += 1
+    left = 0
+    for right, ch in enumerate(s2):
+        need[ord(ch) - ord('a')] -= 1
+        while left <= right and need[ord(s2[left]) - ord('a')] < 0:
+            need[ord(s2[left]) - ord('a')] += 1
+            left += 1
+        if right - left + 1 == len(s1):
+            return True
+    return False
+```
+Time O(n), Space O(1). **Pattern:** sliding window where the window is valid if all remaining counts are >= 0; a window of exactly len(s1) with a valid count histogram means it's a permutation. Alternative: fixed window comparing two frequency arrays.
+
+---
+
+**Problem 27: Find All Duplicates in an Array (indices 1..n)**
+```python
+def find_duplicates(nums):
+    result = []
+    for n in nums:
+        idx = abs(n) - 1
+        if nums[idx] < 0:
+            result.append(abs(n))
+        else:
+            nums[idx] = -nums[idx]
+    return result
+```
+Time O(n), Space O(1). **Pattern:** sign-flipping trick — since values are in [1, n], use the array index as a hash key and negate the value at nums[val-1] to mark it as seen; a negative value means it was visited twice. This O(1)-space trick is asked a LOT at placements.
+
+---
+
+### 1.4 Edge Cases & Pitfalls
+
+**Edge cases to always check for this chapter:**
+- Empty array / empty string — many solutions break if you access index 0 without checking
+- Single element — two-pointer loops `while left < right` become no-ops, return correct base case
+- All elements equal — two-pointer/sliding window often gives the full length (or 1), verify it's right
+- Negative numbers — especially for product subarray (sign flip), prefix sum (can go negative), sorted assumptions
+- Duplicates — break two-pointer dedup logic (3Sum) and index-based hashing (First Missing Positive)
+- Array with a single non-zero element (Move Zeroes) — write index never advances past it
+- Integer overflow — product subarray can use bounded values in tests, but mention `MAX*MAX` risk in interviews
+- Target not found / no valid window — return the specified sentinel (-1, 0, empty string)
+
+**Common pitfalls:**
+- **Two-pointer on unsorted array:** Two pointers ONLY work when the direction of movement is determined by a sorted property. On unsorted arrays, use a hashmap instead (e.g., don't two-pointer for Two Sum on unsorted input).
+- **Sliding window shrinkage off-by-one:** When shrinking, remove the element at `left` FIRST, then increment — or you'll remove the wrong char.
+- **Forgetting to `continue` on duplicate skip in 3Sum:** The inner skip loops must double-check bounds after l/r change, or you'll index out of range.
+- **Mutable row reversal in Rotate Image:** Use `row.reverse()` on the reference to the actual list, not a copy.
+- **Next Permutation edge:** If the array is fully descending, `i` becomes -1 — the reversal `nums[i+1:]` handles it as `nums[0:]`.
+- **Product subarray sign flip:** If you don't swap max and min when `n < 0`, large positive products get lost when multiplied by a negative.
+
+### 1.5 Mock Drill
+
+Run through all of these quickly (aim for 5-10 min each) without looking at the solutions:
+
+1. Two Sum — hashmap complement (O(n))
+2. Container With Most Water — two pointers, move shorter
+3. Longest Substring Without Repeating — sliding window + last-index map
+4. Minimum Window Substring — sliding window + "missing count"
+5. Subarray Sum Equals K — prefix hashmap
+6. Maximum Product Subarray — track min AND max
+
+**Mock interview questions to answer out loud:**
+- For Minimum Window Substring: "Why can't we just use two pointers on a sorted version?" — because the ordering of characters matters, you need a frequency-map window.
+- For First Missing Positive: "How do we achieve O(1) extra space?" — use the array as a hashmap via swap-to-position.
+- For Rotate Image: "Can you do it without extra matrix?" — yes, transpose + reverse, both in place.
+
+---
+
+### 1.6 Quick-Fire List (Pattern-Match These Without Full Re-derivation)
+
+16. Longest Substring with At Most K Distinct Characters — sliding window, len(countmap) > k shrink (Full Solution 16 above)
+17. Find All Anagrams in a String — fixed-size sliding window + matched counter (Full Solution 17 above)
+18. Maximum Product Subarray — track running max AND min (negative flips) (Full Solution 18 above)
+19. First Missing Positive — index-as-hashmap in-place trick (Full Solution 19 above)
+20. Next Permutation — find pivot from right, swap, reverse suffix (Full Solution 20 above)
+21. Rotate Image — transpose + reverse rows (Full Solution 21 above)
+22. 3Sum Closest — sort + fix one + two pointers, track closest (Full Solution 22 above)
+23. Remove Duplicates from Sorted Array — write-index two pointers (Full Solution 23 above)
+24. Move Zeroes — write-index two pointers with swap (Full Solution 24 above)
+25. Minimum Size Subarray Sum — sliding window, shrink while sum ≥ target (Full Solution 25 above)
+26. Permutation in String — fixed-size sliding window + frequency map (Full Solution 26 above)
+27. Find All Duplicates in an Array — sign-flipping in place (Full Solution 27 above)
+28. Sort Colors (Dutch flag, 3-way partition) — three pointers: low, mid, high
+29. Four Sum — sort + fix two + two pointers
+30. Boats to Save People — sort + two pointers greedy
+31. Fruit Into Baskets — same as "At Most 2 Distinct" sliding window
+32. Range Sum Query - Immutable — prefix sum array
+33. Continuous Subarray Sum (multiple of k) — prefix sum % k + hashmap
+34. Spiral Matrix — four-boundary shrinking traversal
+35. Set Matrix Zeroes — use first row/col as marker for O(1) space
+
+---
+
+### 1.7 Chapter Quiz
+
+**1. When can you safely use the two-pointer technique on an array?**
+(a) Any array
+(b) Only sorted arrays, or when the problem has a monotonic property
+(c) Only arrays with unique elements
+(d) Only when the array is small
+
+**2. In Maximum Product Subarray, why do we track the minimum running product?**
+(a) To handle negative numbers, which can flip a large positive to negative and vice versa
+(b) To return it as a fallback
+(c) Because the problem asks for it
+(d) To avoid integer overflow
+
+**3. What is the key difference between Minimum Window Substring and Longest Substring Without Repeating Characters?**
+(a) Minimum window shrinks only when all chars are present; longest shrinks when a repeat is found
+(b) They're identical
+(c) One is O(n), the other is O(n²)
+(d) One uses two pointers, the other uses a queue
+
+**4. The "write index" two-pointer technique is best used for what?**
+(a) Sorting
+(b) In-place array compaction / partitioning
+(c) Finding subarrays
+(d) Calculating prefix sums
+
+**5. What makes First Missing Positive require O(1) space?**
+(a) The interviewer asked to
+(b) The problem explicitly forbids extra space, so we use the array as a hashmap
+(c) It's impossible otherwise
+(d) There's no such requirement
+
+**Answers: 1-b, 2-a, 3-a, 4-b, 5-b**
+
+---
+
+### 1.8 Exercises
+
+1. Implement Two Sum without a hashmap (O(n²) brute force), then the O(n) hashmap version. Compare their running times on an array of 100k elements.
+
+2. Solve "A: Longest Substring Without Repeating" using the brute force O(n²) approach (check every substring), then the O(n) sliding window. Verify both pass basic tests.
+
+3. For Minimum Window Substring, trace through `s = "ADOBECODEBANC", t = "ABC"` by hand, writing out the window and missing count at each step.
+
+4. Rewrite Move Zeroes / Remove Duplicates to see the difference between overwrite and swap compaction.
+
+5. Given two sorted arrays, use two pointers to merge them in O(n+m) time without using sort().
+

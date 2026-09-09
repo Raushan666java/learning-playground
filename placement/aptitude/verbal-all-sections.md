@@ -308,3 +308,205 @@ Opener: no pronoun references back
 Connectors: however=contrast, therefore=result
 Idioms: always figurative meaning
 ```
+
+---
+
+## Section 11 — Error Identification Drills
+
+Spot the error in each sentence. Some sentences are correct. Identify the wrong part.
+
+### Worked Examples
+
+1. "Neither of the candidates (A) have submitted (B) the form (C)." → error: **B** —
+   "neither" takes a singular verb → "has submitted".
+2. "The team (A) are (B) playing well (C) this season." → **B** — as a unit, "team"
+   takes singular "is" (accept "are" if members are emphasized, but placement tests want
+   singular).
+3. "She is (A) senior than (B) me (C)." → **B** — "senior to", not "senior than".
+4. "He has (A) been working (B) since five years (C)." → **C** — "since" → "for".
+5. "Between you and I (A), this plan (B) will fail (C)." → **A** — "between you and me".
+
+### Practice Drill (identify the error; some correct)
+
+1. "Each of the players were given a medal." → *(Answer: were → was)*
+2. "The data show that sales increased." → *(Answer: correct — data is plural here)*
+3. "If it will rain, we cancel the match." → *(Answer: will rain → rains)*
+4. "He is more smarter than his brother." → *(Answer: more smarter → smarter)*
+5. "The number of errors are decreasing." → *(Answer: are → is — "the number of" is
+   singular)*
+6. "There is many reasons to celebrate." → *(Answer: is → are)*
+7. "Neither the manager nor the employees was informed." → *(Answer: was → were —
+   verb agrees with nearer subject "employees")*
+8. "She sang more beautiful than anyone." → *(Answer: beautiful → beautifully — adverb)*
+
+---
+
+## Section 12 — Complete Timed Verbal Mock
+
+A full 40-question verbal mock (45 minutes). Answers at the end.
+
+### Part A — Reading Comprehension (Q1-6, ~8 minutes)
+
+**Passage 1:**
+"Solar power has become dramatically cheaper in the last decade, making it a realistic
+energy source for developing nations that lack reliable grids. However, solar is
+intermittent: it produces nothing at night and less on cloudy days. Storage batteries
+are improving, but they remain the largest cost. Countries adopting solar therefore
+pair it with natural gas plants that can switch on quickly when the sun fades. This
+'mixed grid' is practical, even if it is not perfectly clean."
+
+1. Main idea? → *(Answer: solar is viable but needs backup because it is intermittent)*
+2. Why do countries pair solar with gas? → *(Answer: gas plants can start quickly when
+   solar output drops)*
+3. The word "intermittent" most nearly means? → *(Answer: not continuous / stops and
+   starts)*
+4. What remains the largest cost of solar? → *(Answer: storage batteries)*
+5. Which is NOT stated? → *(Answer: solar is cheaper than all fossil fuels — not stated)*
+6. Tone of the passage? → *(Answer: neutral / objective)*
+
+**Passage 2:**
+"The gig economy gives workers freedom to choose when and where they work. Critics argue
+this freedom comes at the cost of security, since gig workers rarely receive health
+insurance or pensions. Supporters counter that platforms let people earn across multiple
+jobs, spreading risk. The truth likely lies between: some workers thrive on flexibility,
+while others struggle with unpredictable income."
+
+7. Which group values flexibility most? → *(Answer: supporters of the gig economy)*
+8. A criticism of gig work is that it? → *(Answer: lacks benefits like insurance /
+   pensions)*
+9. What does "spreading risk" mean here? → *(Answer: working multiple jobs reduces
+   income dependence on one)*
+10. The author's position is best described as? → *(Answer: balanced / nuanced)*
+
+### Part B — Sentence Correction (Q11-15)
+
+11. Choose the correct sentence:
+    A) Each of the boys have a bicycle. B) Each of the boys has a bicycle.
+    → *(Answer: B)*
+12. Choose the correct sentence:
+    A) He is senior than me. B) He is senior to me. → *(Answer: B)*
+13. Choose the correct: A) I have lived here since 2015. B) I have lived here for 2015.
+    → *(Answer: A)*
+14. Choose the correct: A) The committee are divided. B) The committee is divided.
+    → *(Answer: B in placement tests — committee as a unit)*
+15. Choose the correct: A) She dances more beautifully than I. B) She dances more
+    beautiful than I. → *(Answer: A)*
+
+### Part C — Fill in the Blanks (Q16-20)
+
+16. He was ____ of the risk but proceeded anyway. → *(Answer: aware)*
+17. Despite ____ difficulties, the team succeeded. → *(Answer: the / many)*
+18. The new policy was ____ to both employees and management. → *(Answer: acceptable)*
+19. She is ____ enough to admit her errors. → *(Answer: humble)*
+20. The ____ rain flooded the streets. → *(Answer: heavy)*
+
+### Part D — Para Jumbles (Q21-24)
+
+21. (a) It was a small shop. (b) He had saved for months to open it. (c) Ramesh quit his
+    job. (d) This was his dream come true. → *(Answer: c, a, b, d)*
+22. (a) As a result, rivers flooded. (b) The monsoon arrived early. (c) It rained for
+    weeks without pause. → *(Answer: b, c, a)*
+23. (a) They trained the model on clean data. (b) Accuracy rose sharply. (c) The team
+    cleaned the dataset. (d) Errors finally fell. → *(Answer: c, a, b / c, a, d —
+    pick the coherent chain that ends on the final result)*
+24. (a) He finally understood the problem. (b) The teacher explained it twice.
+    (c) At first the concept seemed confusing. → *(Answer: c, b, a)*
+
+### Part E — Cloze Test (Q25-27)
+
+"Remote work (25) ____ in popularity during the pandemic. Many employees found they
+(26) ____ the commute, so companies (27) ____ hybrid models."
+
+25. → *(Answer: grew / increased)*
+26. → *(Answer: disliked / hated)*
+27. → *(Answer: adopted / introduced)*
+
+### Part F — Synonyms / Antonyms (Q28-32)
+
+28. Synonym of "prudent" → *(Answer: cautious)*
+29. Antonym of "expand" → *(Answer: contract / shrink)*
+30. Synonym of "eloquent" → *(Answer: fluent)*
+31. Antonym of "transparent" → *(Answer: opaque)*
+32. Synonym of "mitigate" → *(Answer: lessen)*
+
+### Part G — Idioms & Phrases (Q33-36)
+
+33. "To break the ice" → *(Answer: start a conversation)*
+34. "A blessing in disguise" → *(Answer: misfortune that turns out well)*
+35. "To cost an arm and a leg" → *(Answer: be very expensive)*
+36. "Hold your horses" → *(Answer: wait / be patient)*
+
+### Part H — Error Identification (Q37-40)
+
+37. "One of my friends are coming today." → *(Answer: are → is)*
+38. "He does not have no money." → *(Answer: double negative — "does not have any money")*
+39. "She is more taller than her sister." → *(Answer: more taller → taller)*
+40. "Neither of the answers are right." → *(Answer: are → is)*
+
+### Verbal Mock Answer Key
+
+1. solar is viable but needs backup
+2. gas plants start quickly when solar drops
+3. not continuous
+4. storage batteries
+5. solar cheaper than all fossil fuels
+6. neutral/objective
+7. supporters
+8. lacks insurance/pensions
+9. multiple jobs reduce dependence
+10. balanced/nuanced
+11. B
+12. B
+13. A
+14. B
+15. A
+16. aware
+17. the/many
+18. acceptable
+19. humble
+20. heavy
+21. c,a,b,d
+22. b,c,a
+23. c,a,b
+24. c,b,a
+25. grew/increased
+26. disliked/hated
+27. adopted/introduced
+28. cautious
+29. contract/shrink
+30. fluent
+31. opaque
+32. lessen
+33. start a conversation
+34. misfortune that turns out well
+35. be very expensive
+36. wait/be patient
+37. are → is
+38. double negative
+39. more taller → taller
+40. are → is
+
+---
+
+## Section 13 — Common Mistakes That Lie Beyond the Rules
+
+1. **Grammar theory without application** — knowing the rule "one of + singular" is
+   useless if you miss it under time pressure. Drill error-identification daily.
+2. **Not reading the whole cloze passage** — later blanks depend on earlier context.
+   Read fully before filling any blank.
+3. **Skipping RC questions-first** — reading the passage cold wastes time; skim
+   questions first, then locate answers.
+4. **General-knowledge answers in RC** — every placement RC answer must be traceable to
+   a line in the passage.
+5. **Literal idiom readings** — the wrong options are always literal. Pick figurative.
+6. **Not matching parts of speech** in synonyms/antonyms.
+7. **Tense jumping** without a time signal.
+8. **Ignoring "not" in questions** — "Which is NOT mentioned" flips the whole logic.
+   Underline "NOT".
+
+## Suggested Mock Cadence
+
+- 1 full verbal mock per week (use Section 12).
+- Daily: 10 error-identification + 10 vocab.
+- Review the answer key only after finishing the full mock.
+- Log every wrong answer's reason, then redo it after 48 hours.

@@ -278,28 +278,39 @@ COMMIT;  -- or ROLLBACK if either fails
 ## Common Mistakes to Avoid (SQL interviews + work)
 
 ```sql
--- ❌ Mistake 1: Using GROUP BY without aggregating the other selected columns
+-- Mistake 1: Using GROUP BY without aggregating the other selected columns
 SELECT name, department_id, COUNT(*) FROM employees GROUP BY department_id;
--- name is not in GROUP BY and not aggregated → error / wrong in ONLY_FULL_GROUP_BY
+-- name is not in GROUP BY and not aggregated -> error / wrong in ONLY_FULL_GROUP_BY
 
--- ❌ Mistake 2: Applying functions to indexed columns kills the index
-WHERE YEAR(hire_date) = 2024        -- ❌ no index use
-WHERE hire_date >= '2024-01-01' AND hire_date < '2025-01-01'  -- ✅
+-- Mistake 2: Applying functions to indexed columns kills the index
+WHERE YEAR(hire_date) = 2024        -- no index use
+WHERE hire_date >= '2024-01-01' AND hire_date < '2025-01-01'  -- uses index
 
--- ❌ Mistake 3: Leading wildcard LIKE
-WHERE name LIKE '%abc'              -- ❌ can't use index
-WHERE name LIKE 'abc%'              -- ✅ prefix can use index
+-- Mistake 3: Leading wildcard LIKE
+WHERE name LIKE '%abc'              -- can't use index
+WHERE name LIKE 'abc%'              -- prefix can use index
 
--- ❌ Mistake 4: Using WHERE on the result of an aggregate (should be HAVING)
--- ❌ WHERE COUNT(*) > 5   →  ✅ HAVING COUNT(*) > 5
+-- Mistake 4: Using WHERE on the result of an aggregate (should be HAVING)
+-- WHERE COUNT(*) > 5   ->  HAVING COUNT(*) > 5
 
--- ❌ Mistake 5: Deep LIMIT offsets instead of keyset pagination
--- ❌ LIMIT 1000000, 20   →  ✅ WHERE id > cursor LIMIT 20
+-- Mistake 5: Deep LIMIT offsets instead of keyset pagination
+-- LIMIT 1000000, 20   ->  WHERE id > cursor LIMIT 20
 
--- ❌ Mistake 6: String concatenating user input (SQL injection)
--- ❌ f"SELECT * FROM users WHERE name = '{user_input}'"  →  use parameterized queries
+-- Mistake 6: String concatenating user input (SQL injection)
+-- f"SELECT * FROM users WHERE name = '{user_input}'"  ->  use parameterized queries
 
--- ❌ Mistake 7: N+1 — querying per row in a loop instead of JOIN / IN (…)
+-- Mistake 7: N+1 — querying per row in a loop instead of JOIN / IN (...)
+
+-- Mistake 8: SELECT * in production queries
+-- Wastes bandwidth, prevents covering index usage, breaks when schema changes.
+-- Always select only the columns you need.
+
+-- Mistake 9: Not using EXPLAIN before optimizing
+-- Guessing at indexes without looking at the query plan leads to wasted effort.
+
+-- Mistake 10: Forgetting that NULL != NULL
+-- WHERE col = NULL never matches; use WHERE col IS NULL.
+-- COUNT(col) ignores NULLs; COUNT(*) counts all rows.
 ```
 
 ---
@@ -332,6 +343,270 @@ DELETE u1 FROM users u1 JOIN users u2
 -- Date-range filter that uses an index
 WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY);
 ```
+
+---
+
+## Cheat-Sheet: SQL Keywords Quick Reference
+
+| Keyword | Category | Purpose |
+|---|---|---|
+| `SELECT` | DML | Retrieve data |
+| `INSERT INTO` | DML | Add rows |
+| `UPDATE ... SET` | DML | Modify rows |
+| `DELETE FROM` | DML | Remove rows |
+| `CREATE TABLE` | DDL | Define table structure |
+| `ALTER TABLE` | DDL | Modify table structure |
+| `DROP TABLE` | DDL | Delete table entirely |
+| `TRUNCATE TABLE` | DDL | Remove all rows, reset auto-increment |
+| `CREATE INDEX` | DDL | Build an index |
+| `JOIN ... ON` | DML | Combine rows from multiple tables |
+| `WHERE` | DML | Filter rows before grouping |
+| `GROUP BY` | DML | Group rows for aggregation |
+| `HAVING` | DML | Filter groups after aggregation |
+| `ORDER BY` | DML | Sort result set |
+| `LIMIT` | DML | Cap number of returned rows |
+| `UNION` | DML | Combine results (dedup) |
+| `UNION ALL` | DML | Combine results (keep dupes) |
+| `EXISTS` | DML | Check subquery has any rows |
+| `IN` | DML | Match against a set |
+| `BETWEEN` | DML | Range filter (inclusive) |
+| `LIKE` | DML | Pattern matching (% and _) |
+| `CASE WHEN` | DML | Conditional logic in query |
+| `COALESCE` | DML | First non-NULL value |
+| `IFNULL` | DML | MySQL-specific NULL replacement |
+| `START TRANSACTION` | TCL | Begin transaction |
+| `COMMIT` | TCL | Persist transaction changes |
+| `ROLLBACK` | TCL | Undo transaction changes |
+| `SAVEPOINT` | TCL | Partial rollback marker |
+| `GRANT` | DCL | Give privileges |
+| `REVOKE` | DCL | Remove privileges |
+
+---
+
+## Cheat-Sheet: Isolation Levels Detail
+
+| Level | Dirty Read | Non-Repeatable Read | Phantom Read | Performance |
+|---|---|---|---|---|
+| READ UNCOMMITTED | YES | YES | YES | fastest |
+| READ COMMITTED | no | YES | YES | fast |
+| REPEATABLE READ | no | no | YES (MySQL gap locks prevent most) | moderate |
+| SERIALIZABLE | no | no | no | slowest |
+
+**Key terms:**
+- **Dirty read:** reading uncommitted data from another transaction.
+- **Non-repeatable read:** same query returns different results within one transaction (another committed between reads).
+- **Phantom read:** new rows appear between two reads of the same range (another transaction inserted and committed).
+
+MySQL default: `REPEATABLE READ` with InnoDB gap locks that prevent most phantom reads in practice.
+
+---
+
+## Cheat-Sheet: Index Rules (When to Index and When Not To)
+
+**Index these:**
+- Columns in WHERE clauses (equality and range).
+- Columns in JOIN conditions (foreign keys).
+- Columns in ORDER BY (avoid filesort).
+- Columns used in GROUP BY.
+- Low-cardinality columns used with equality (e.g., `status = 'active'`).
+
+**Avoid indexing:**
+- Small tables (< 1000 rows) — full scan is faster.
+- Columns rarely used in queries.
+- Frequently updated columns (index maintenance overhead).
+- Very wide columns (wastes index space).
+
+**Index best practices:**
+- Use composite index for multi-column WHERE; put the most selective column first.
+- Covering index = SELECT + WHERE columns all in the index (no table lookup).
+- Use `EXPLAIN` to verify the index is actually used.
+- Don't over-index: each index slows down writes.
+
+---
+
+## Cheat-Sheet: JOIN Visual Guide
+
+```
+INNER JOIN:          LEFT JOIN:           RIGHT JOIN:         FULL OUTER JOIN:
+  A   B                A   B                A   B                A   B
+ / \ / \             / \ / \             / \ / \             / \ / \
+|  X   |             |  X   |             |   X  |             | X X |
+ \ / \ /             \ / \ /             \ / \ /             \ / \ /
+  only both           all A + matches     all B + matches      everything
+
+-- MySQL FULL OUTER: LEFT JOIN UNION RIGHT JOIN
+
+CROSS JOIN:          SELF JOIN:
+A x B                A joined with itself
+cartesian product    (employee.manager_id = manager.id)
+every combo          (useful for hierarchies)
+```
+
+---
+
+## Cheat-Sheet: Window Functions Reference
+
+| Function | Purpose | When to use |
+|---|---|---|
+| `ROW_NUMBER()` | Sequential number per partition | Dedup (keep one row per group) |
+| `RANK()` | Rank with gaps on ties | Leaderboards (ties skip numbers) |
+| `DENSE_RANK()` | Rank without gaps on ties | Leaderboards (ties share number) |
+| `LAG(col, n)` | Value from n rows before | Compare with previous row |
+| `LEAD(col, n)` | Value from n rows after | Compare with next row |
+| `SUM() OVER` | Running or partition total | Running totals, cumulative sums |
+| `AVG() OVER` | Running or partition average | Moving averages |
+| `NTILE(n)` | Split into n buckets | Percentile calculations, data binning |
+| `FIRST_VALUE(col)` | First value in window frame | Compare with first row in group |
+| `LAST_VALUE(col)` | Last value in window frame | Compare with last row in group |
+
+**Syntax template:**
+```sql
+FUNCTION() OVER (
+    PARTITION BY group_column
+    ORDER BY sort_column
+    ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW  -- window frame
+)
+```
+
+---
+
+## Query Writing Drill: 10 Problems with Answers
+
+### Drill 1: Find the second highest salary (no LIMIT tricks)
+```sql
+SELECT MAX(salary) AS second_highest
+FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+```
+
+### Drill 2: Find employees who earn more than their department average
+```sql
+SELECT e.name, e.salary, e.department_id
+FROM employees e
+WHERE e.salary > (
+    SELECT AVG(salary) FROM employees
+    WHERE department_id = e.department_id
+);
+```
+Better with a CTE:
+```sql
+WITH dept_avg AS (
+    SELECT department_id, AVG(salary) AS avg_sal
+    FROM employees GROUP BY department_id
+)
+SELECT e.name, e.salary
+FROM employees e JOIN dept_avg d ON e.department_id = d.department_id
+WHERE e.salary > d.avg_sal;
+```
+
+### Drill 3: Delete duplicate rows keeping the one with the lowest id
+```sql
+DELETE e1 FROM employees e1
+INNER JOIN employees e2
+ON e1.email = e2.email AND e1.id > e2.id;
+```
+
+### Drill 4: Monthly revenue with running total
+```sql
+SELECT
+    DATE_FORMAT(order_date, '%Y-%m') AS month,
+    SUM(amount) AS monthly_revenue,
+    SUM(SUM(amount)) OVER (ORDER BY DATE_FORMAT(order_date, '%Y-%m')) AS running_total
+FROM orders
+GROUP BY DATE_FORMAT(order_date, '%Y-%m');
+```
+
+### Drill 5: Find departments with no employees
+```sql
+SELECT d.id, d.name
+FROM departments d
+LEFT JOIN employees e ON e.department_id = d.id
+WHERE e.id IS NULL;
+```
+Alternative with NOT EXISTS:
+```sql
+SELECT d.id, d.name
+FROM departments d
+WHERE NOT EXISTS (SELECT 1 FROM employees e WHERE e.department_id = d.id);
+```
+
+### Drill 6: Rank employees by salary, assign dense_rank, find top 3 per department
+```sql
+SELECT * FROM (
+    SELECT name, department_id, salary,
+           DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS drnk
+    FROM employees
+) ranked
+WHERE drnk <= 3;
+```
+
+### Drill 7: Percentage contribution of each employee to total salary
+```sql
+SELECT name, salary,
+       ROUND(salary * 100.0 / SUM(salary) OVER(), 2) AS pct_contribution
+FROM employees;
+```
+
+### Drill 8: Find consecutive login days (gaps and islands)
+```sql
+WITH numbered AS (
+    SELECT user_id, login_date,
+           login_date - INTERVAL ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date) DAY AS grp
+    FROM logins
+)
+SELECT user_id, MIN(login_date) AS start_date, MAX(login_date) AS end_date,
+       COUNT(*) AS consecutive_days
+FROM numbered
+GROUP BY user_id, grp
+HAVING COUNT(*) >= 3;
+```
+
+### Drill 9: Pivot rows to columns (conditional aggregation)
+```sql
+SELECT student_id,
+       MAX(CASE WHEN subject = 'Math' THEN score END) AS math,
+       MAX(CASE WHEN subject = 'Science' THEN score END) AS science,
+       MAX(CASE WHEN subject = 'English' THEN score END) AS english
+FROM scores
+GROUP BY student_id;
+```
+
+### Drill 10: Find customers who placed orders in every month of 2024
+```sql
+SELECT customer_id
+FROM orders
+WHERE YEAR(order_date) = 2024
+GROUP BY customer_id
+HAVING COUNT(DISTINCT MONTH(order_date)) = 12;
+```
+
+---
+
+## Quick-Reference Glossary
+
+| Term | Definition |
+|---|---|
+| **ACID** | Atomicity, Consistency, Isolation, Durability — transaction guarantees |
+| **B-Tree** | Balanced search tree used for MySQL indexes; O(log n) lookups |
+| **CTE** | Common Table Expression — named subquery using WITH |
+| **Clustered Index** | Determines physical row order; one per table (InnoDB: PK) |
+| **Deadlock** | Two transactions blocking each other's locks indefinitely |
+| **EXPLAIN** | Shows the query execution plan without running it |
+| **Gap Lock** | Locks a range of index values to prevent phantom reads |
+| **Isolation Level** | Trade-off between consistency and concurrency for transactions |
+| **Materialized View** | Physically stored query results (not in MySQL natively) |
+| **N+1 Problem** | 1 query for a list + N queries per item; fix with JOIN or IN |
+| **Non-Clustered Index** | Separate structure pointing to row data; many per table |
+| **Partitioning** | Splitting one table's rows across storage within one instance |
+| **Phantom Read** | New rows appear between two range reads in one transaction |
+| **Row-Level Lock** | Lock only the affected rows, not the whole table |
+| **Sargable** | Query condition can use an index (no functions on the column) |
+| **Sharding** | Distributing data across multiple DB servers for horizontal scale |
+| **Stored Procedure** | Precompiled SQL program stored in the DB |
+| **Transaction** | Group of statements that succeed or fail atomically |
+| **Trigger** | SQL code that runs automatically on INSERT/UPDATE/DELETE |
+| **Window Function** | Computation over a set of rows without collapsing them |
+| **Covering Index** | Index contains all columns needed by a query (no table lookup) |
 
 ---
 

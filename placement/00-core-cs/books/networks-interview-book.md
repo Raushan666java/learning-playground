@@ -299,27 +299,27 @@ Two edges (Mumbai = 20ms, Singapore = 120ms). DNS returns the Mumbai edge IP (ge
 ## Chapter 10 — Common Mistakes in Networking Interviews
 
 ```python
-# ❌ Confusing 401 vs 403
+# Confusing 401 vs 403
 # 401 = no/expired credentials (authenticate first)
 # 403 = creds valid but not allowed (authorization failed)
 
-# ❌ Saying "TLS encrypts the DATA with RSA" — wrong
+# Saying "TLS encrypts the DATA with RSA" — wrong
 # TLS uses asymmetric (RSA/ECDSA/ECDHE) only for handshake/key exchange,
-# then SYMMETRIC AES for the actual data. "Asymmetric ↔ handshake; symmetric ↔ data."
+# then SYMMETRIC AES for the actual data. "Asymmetric <-> handshake; symmetric <-> data."
 
-# ❌ Mixing IP TTL with DNS TTL
+# Mixing IP TTL with DNS TTL
 # IP TTL = packet hop count (decremented per router); DNS TTL = cache lifetime seconds.
 
-# ❌ "UDP can't be trusted" — it CAN do reliability at higher layers (QUIC does!)
+# "UDP can't be trusted" — it CAN do reliability at higher layers (QUIC does!)
 # QUIC = reliability + ordering built on top of UDP, with 1-RTT/0-RTT connect.
 
-# ❌ Switch vs Router — switch doesn't route IP, router doesn't learn MAC ports
+# Switch vs Router — switch doesn't route IP, router doesn't learn MAC ports
 # (link-layer forwarding vs network-layer forwarding)
 
-# ❌ CORS is enforced by the browser, not the server — server just sends headers.
+# CORS is enforced by the browser, not the server — server just sends headers.
 # curl bypasses CORS; a crawler sees nothing wrong.
 
-# ❌ Calling everything "the internet is down" when it's DNS — DNS is usually #1 culprit.
+# Calling everything "the internet is down" when it's DNS — DNS is usually #1 culprit.
 ```
 
 ---
@@ -351,16 +351,202 @@ Use **SSE** for one-way server pushes (notifications, live scores) — simpler, 
 
 ```
 PDNTSPA: Physical, Data-link, Network, Transport, Session, Presentation, Application
-TCP: SYN → SYN-ACK → ACK | FIN × 2 + ACK × 2
+TCP: SYN -> SYN-ACK -> ACK | FIN x 2 + ACK x 2
 UDP: 8-byte header, fire-and-forget | TCP: 20-byte, reliable, ordered, flow+congestion
-Congestion: slow start → additive increase → fast retransmit → fast recovery
-DNS: cache → root → TLD → authoritative (A, CNAME, MX, TXT)
+Congestion: slow start -> additive increase -> fast retransmit -> fast recovery
+DNS: cache -> root -> TLD -> authoritative (A, CNAME, MX, TXT)
 HTTP: GET safe, POST not idempotent, 301 vs 302, 401 vs 403, 429, 503
-TLS: handshake asymmetric → data symmetric (ECDHE = forward secrecy)
+TLS: handshake asymmetric -> data symmetric (ECDHE = forward secrecy)
 DORA: DHCP Discover Offer Request Ack
 L4 vs L7: IP+port vs content | forward proxy = client-side, reverse = server-side
 HTTP/3 = QUIC/UDP kills TCP HOL blocking | traceroute = ICMP TTL-expired
 ```
+
+---
+
+## Chapter 13 — Cheat-Sheet Tables
+
+These tables are the must-memorize reference. Print or screenshot them for last-minute revision.
+
+### Table 1: Well-Known Ports
+
+| Port | Protocol | Service | When asked |
+|---|---|---|---|
+| 20/21 | TCP | FTP (data/control) | legacy file transfer |
+| 22 | TCP | SSH, SCP, SFTP | secure remote access |
+| 23 | TCP | Telnet | insecure remote (never use) |
+| 25 | TCP | SMTP | sending email |
+| 53 | TCP+UDP | DNS | name resolution |
+| 80 | TCP | HTTP | web traffic |
+| 110 | TCP | POP3 | fetching email (old) |
+| 143 | TCP | IMAP | fetching email (sync) |
+| 443 | TCP | HTTPS/TLS | encrypted web |
+| 993/995 | TCP | IMAPS/POP3S | encrypted email |
+| 3306 | TCP | MySQL | relational DB |
+| 5432 | TCP | PostgreSQL | relational DB |
+| 6379 | TCP | Redis | cache/key-value |
+| 8080 | TCP | HTTP alt | dev/proxy |
+| 8443 | TCP | HTTPS alt | dev/proxy |
+| 27017 | TCP | MongoDB | document DB |
+
+### Table 2: HTTP Status Codes (grouped)
+
+| Code | Name | Meaning | When to return |
+|---|---|---|---|
+| 200 | OK | Success | GET returns resource |
+| 201 | Created | Resource created | POST success |
+| 204 | No Content | Success, no body | DELETE success |
+| 301 | Moved Permanently | New URL | domain change |
+| 302 | Found | Temporary redirect | login redirects |
+| 304 | Not Modified | Use cache | ETag match |
+| 400 | Bad Request | Malformed syntax | invalid JSON |
+| 401 | Unauthorized | Not authenticated | missing/expired token |
+| 403 | Forbidden | Authenticated but no permission | valid token, wrong role |
+| 404 | Not Found | Resource doesn't exist | wrong URL |
+| 405 | Method Not Allowed | Wrong HTTP method | POST to read-only endpoint |
+| 409 | Conflict | State conflict | duplicate creation |
+| 429 | Too Many Requests | Rate limited | throttle client |
+| 500 | Internal Server Error | Unhandled exception | bug/crash |
+| 502 | Bad Gateway | Upstream invalid response | LB got bad reply from app |
+| 503 | Service Unavailable | Server overloaded/down | maintenance window |
+| 504 | Gateway Timeout | Upstream timeout | LB got no reply in time |
+
+### Table 3: TLS 1.3 Handshake Timeline
+
+| Step | Direction | Message | Key detail |
+|---|---|---|---|
+| 1 | Client → Server | ClientHello | supported ciphers, key share, SNI |
+| 2 | Server → Client | ServerHello + EncryptedExtensions + Certificate + Finished | chosen cipher, cert, server key share |
+| 3 | Client → Server | Finished | client verifies cert, both derive session key |
+| 4 | Both | Application Data (AES-GCM) | symmetric encrypted bulk transfer |
+
+Total round trips: **1 RTT** (TLS 1.3) vs 2-3 RTTs (TLS 1.2). Session resumption: **0-RTT** with PSK (pre-shared key).
+
+### Table 4: Subnet Quick Reference
+
+| Prefix | Mask | Total addresses | Usable hosts | Typical use |
+|---|---|---|---|---|
+| /8 | 255.0.0.0 | 16,777,216 | 16,777,214 | Class A |
+| /16 | 255.255.0.0 | 65,536 | 65,534 | Class B |
+| /20 | 255.255.240.0 | 4,096 | 4,094 | subnet carving |
+| /24 | 255.255.255.0 | 256 | 254 | Class C, home LAN |
+| /25 | 255.255.255.128 | 128 | 126 | split in half |
+| /26 | 255.255.255.192 | 64 | 62 | small subnet |
+| /27 | 255.255.255.224 | 32 | 30 | smaller |
+| /28 | 255.255.255.240 | 16 | 14 | point-to-point+ |
+| /30 | 255.255.255.252 | 4 | 2 | WAN link |
+| /32 | 255.255.255.255 | 1 | 1 | host route |
+
+Formula: usable hosts = 2^(32 - prefix) - 2. Always subtract 2 (network address + broadcast).
+
+### Table 5: TCP vs UDP One-Liner Comparison
+
+| Dimension | TCP | UDP |
+|---|---|---|
+| Setup | 3-way handshake | none |
+| Delivery | guaranteed | best-effort |
+| Order | guaranteed | not guaranteed |
+| Speed | slower (headers + overhead) | faster |
+| Flow control | sliding window | none |
+| Congestion control | AIMD | none |
+| Header size | 20 bytes min | 8 bytes |
+| Use cases | HTTP, SSH, DB, email | DNS, VoIP, gaming, QUIC |
+
+---
+
+## Chapter 14 — Self-Test: 20 Rapid-Fire Questions
+
+Answer each in one line. Check against the chapters above.
+
+1. What is the unit of data at the Transport layer?
+2. Name the TCP handshake steps in order.
+3. What does a 403 status code mean?
+4. What port does HTTPS use?
+5. What is the formula for usable hosts in a /26 subnet?
+6. What protocol maps IP addresses to MAC addresses on a LAN?
+7. What is the difference between a hub and a switch?
+8. What does DNS stand for and what record type maps a domain to an IPv4 address?
+9. Which HTTP method is idempotent: POST or PUT?
+10. What is the main difference between HTTP/2 and HTTP/3?
+11. How many RTTs does a TLS 1.3 handshake take?
+12. What is the DORA process in networking?
+13. What is NAT and why is it used?
+14. What type of firewall tracks connection state?
+15. What does CORS stand for and which side enforces it?
+16. What is the difference between forward and reverse proxy?
+17. Name two dynamic routing protocols.
+18. What is the TIME_WAIT state in TCP?
+19. What is a CDN and how does it reduce latency?
+20. What is the difference between flow control and congestion control?
+
+### Answers
+
+1. Segment.
+2. SYN, SYN-ACK, ACK.
+3. Authenticated but not authorized (permission denied).
+4. 443.
+5. 2^(32-26) - 2 = 62 hosts.
+6. ARP (Address Resolution Protocol).
+7. Hub broadcasts to all ports (Layer 1); switch forwards to learned MAC port (Layer 2).
+8. Domain Name System; A record.
+9. PUT.
+10. HTTP/3 uses QUIC/UDP, eliminating TCP head-of-line blocking.
+11. 1 RTT (0 RTT on resumption).
+12. DHCP Discover, Offer, Request, Ack.
+13. Network Address Translation; maps many private IPs behind one public IP.
+14. Stateful firewall.
+15. Cross-Origin Resource Sharing; the browser enforces it.
+16. Forward proxy = client-side (hides clients); reverse proxy = server-side (load balancing, caching).
+17. OSPF and BGP (also RIP).
+18. Time the first closer waits (2x MSL) to drain delayed packets before closing the connection.
+19. Content Delivery Network; caches static content at edge servers geographically near users.
+20. Flow control = receiver tells sender how much buffer it has; congestion control = sender infers network capacity and adjusts sending rate.
+
+---
+
+## Chapter 15 — 10-Problem Drill
+
+Work through these without looking at answers first. Each tests a different networking concept.
+
+### Drill 1: Subnetting
+You are given 10.0.0.0/22. How many usable host addresses exist? What is the broadcast address?
+**Answer:** 2^(32-22) - 2 = 1022 usable hosts. Network = 10.0.0.0, broadcast = 10.0.3.255.
+
+### Drill 2: Sequence Numbers
+A TCP connection sends 500 bytes starting at seq = 1000. What ACK does the receiver send?
+**Answer:** ACK = 1000 + 500 = 1500. Meaning: "I have received through byte 1499, send byte 1500 next."
+
+### Drill 3: Status Code Diagnosis
+A client gets a 502 Bad Gateway from nginx. What does this tell you?
+**Answer:** Nginx (the reverse proxy) received an invalid response from the upstream application server. The app server may be crashing, returning malformed HTTP, or not running. Check app server logs, not nginx config.
+
+### Drill 4: DNS Troubleshooting
+`nslookup example.com` returns NXDOMAIN. Walk through what this means.
+**Answer:** The authoritative nameserver for example.com says this domain does not exist. Either the domain was never registered, was deleted, or DNS records have not propagated yet. Check registrar status.
+
+### Drill 5: TLS vs SSL
+A client can connect with TLS 1.2 but not TLS 1.3. What is the most likely cause?
+**Answer:** The server or load balancer has not been configured to support TLS 1.3 ciphers, or an intermediary (old LB, WAF) downgrades the connection. Check server cipher suite configuration.
+
+### Drill 6: TCP RST
+A client receives a TCP RST (reset) packet. What does this mean?
+**Answer:** The peer actively refused the connection or aborted an existing one. Common causes: no service listening on the port, firewall dropping and sending RST, or application crash mid-connection.
+
+### Drill 7: HTTP Caching
+An API returns `Cache-Control: no-store, no-cache` and `Pragma: no-cache`. What does this mean?
+**Answer:** The response must never be cached by any intermediary or browser. Every request must go to the origin server. Use for dynamic, sensitive, or real-time data.
+
+### Drill 8: Load Balancing Strategy
+You have a stateful application where sessions are stored in local server memory. Which load balancing algorithm should you use and why?
+**Answer:** IP-hash (or sticky sessions). Round-robin would send the same user to different servers, breaking the session. Alternatively, externalize session state to Redis (stateless app pattern).
+
+### Drill 9: ARP Poisoning
+An attacker on the same LAN sends fake ARP replies. What attack are they performing and what is the impact?
+**Answer:** ARP spoofing/poisoning. The attacker associates their MAC with the gateway's IP, so all victim traffic flows through the attacker first (man-in-the-middle). Mitigation: dynamic ARP inspection (DAI), static ARP entries, 802.1X.
+
+### Drill 10: HTTP/2 Server Push
+Explain why HTTP/2 server push is rarely used in practice.
+**Answer:** Server push requires the server to predict which resources the client needs. If wrong, it wastes bandwidth (client cannot cancel mid-push easily). Modern alternatives (103 Early Hints, preload link headers) are simpler and more cache-friendly. Most CDNs and browsers have dropped push support.
 
 ---
 

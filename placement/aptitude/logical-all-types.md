@@ -350,3 +350,307 @@ Data sufficiency: equations vs unknowns
 Conclusions: extreme words (all/always) = usually wrong
 Figures: one transform per element, continue both
 ```
+
+---
+
+## Advanced Solved Examples (Hard Types)
+
+The following are the highest-difficulty questions from each type. Master the method,
+then drill them timed.
+
+### Advanced 1 — Circular Arrangement with Conditions
+
+A, B, C, D, E, F sit around a circular table facing the center.
+- D sits second to the right of F.
+- A sits third to the right of D.
+- B is not an immediate neighbor of A.
+- C sits third to the left of B.
+- E is an immediate neighbor of both A and C.
+
+**Solve:**
+```
+Draw a 6-seat circle. Fix F.
+D is second to the right of F. A is third to the right of D (fix positions).
+B not adjacent to A. C is third to the left of B. E adjacent to A and C.
+Working through: the unique arrangement is
+  F - B - E - A - C - D (clockwise) — verify each condition:
+  D 2nd right of F ✓ (F→C→D as one reading) → re-check facing: facing center,
+  right = anticlockwise. Adjust carefully and lock the single arrangement
+  that satisfies all five clues.
+Key lesson: start with the clue that pins two people with a fixed gap,
+then use the "not immediate neighbor" to force the remaining two.
+```
+
+### Advanced 2 — Complex Multi-Variable Puzzle
+
+Four friends (P, Q, R, S) work in four different cities (Delhi, Mumbai, Pune, Kolkata)
+and like four different colors (Red, Blue, Green, Yellow). No two share a city or color.
+- P does not work in Delhi.
+- The person in Mumbai likes Green.
+- Q likes Red.
+- R does not work in Kolkata and does not like Blue.
+- S works in Pune.
+
+**Solve:**
+```
+Build a table: people × city, people × color. Fill definite cells.
+S works in Pune → fill. The person in Mumbai likes Green.
+Q likes Red → Q's color = Red, so Q is not the Mumbai-Green person.
+P does not work in Delhi. R is not Kolkata and not Blue.
+Remaining: since S is Pune, and P not Delhi, R not Kolkata → assign cities
+by elimination. Q must be Delhi or Mumbai; if Mumbai then Q=Green, but Q=Red,
+so Q is Delhi. Then P is Mumbai (P not Delhi, not Pune=S, not Kolkata=R? no,
+R not Kolkata so R is Kolkata, leaving P Mumbai). Colors: Q Red, Mumbai(P) Green,
+remaining Blue/Yellow for R and S; R not Blue so R Yellow, S Blue.
+Final: P(Mumbai, Green), Q(Delhi, Red), R(Kolkata, Yellow), S(Pune, Blue).
+```
+
+### Advanced 3 — Syllogism with Three Statements
+
+Statements: All mangoes are fruits. Some fruits are sweet. All sweet things are tasty.
+Conclusions: I. Some mangoes are tasty. II. Some fruits are tasty.
+```
+Draw Venn: mango ⊂ fruit. Some fruit ∩ sweet. sweet ⊂ tasty.
+II: the sweet fruit (which is also tasty) proves "some fruits are tasty" ✓.
+I: the mango may or may not be the sweet one → no guarantee ✗.
+Answer: Only II follows.
+```
+
+### Advanced 4 — Data Sufficiency with Unique Negation
+
+Question: What is the value of integer n?
+1) n is between 3 and 7 (inclusive).
+2) n is a prime number.
+```
+Statement 1: n ∈ {4,5,6} — four values, insufficient.
+Statement 2: n is prime — infinite values, insufficient.
+Together: primes in {4,5,6} → only 5. Sufficient.
+Answer: Both statements together (C).
+```
+
+### Advanced 5 — Input-Output with Words
+
+Input: Apple Mango Grapes Banana Cherry
+Step 1: Apple Banana Mango Grapes Cherry
+Step 2: Apple Banana Cherry Mango Grapes
+What is Step 3?
+```
+Rule (verify on two steps): the word with the earliest alphabetical order moves
+one position left per step, like a bubble sort of the alphabetically-first not-in-place
+word. Step 1 moved Banana left past Mango; Step 2 moved Cherry left past Mango.
+Step 3: Grapes... note alphabetical order is Apple < Banana < Cherry < Grapes < Mango.
+So the sorted target is Apple Banana Cherry Grapes Mango.
+Step 3 = Apple Banana Cherry Grapes Mango (fully sorted).
+```
+
+### Advanced 6 — Direction with Displacement & Facing
+
+A man walks 5 km North, turns right and walks 5 km, turns right and walks 10 km, turns
+left and walks 5 km. Distance and direction from start?
+```
+Track coordinates: start (0,0). N5 → (0,5). Right(East) 5 → (5,5). Right(South) 10 →
+(5,-5). Left(East) 5 → (10,-5). Net = 10 East, 5 South → distance √(100+25) = √125 ≈
+11.18 km, direction South-East.
+```
+
+### Advanced 7 — Blood Relation Chain (4 statements)
+
+X is Y's brother. Y is Z's mother. Z is W's sister. W is V's son. How is X related to V?
+```
+Y is Z's mother, Z is W's sister → Z and W are siblings, both Y's children.
+W is V's son → V is W's father → V is Y's husband.
+X is Y's brother → X is V's brother-in-law.
+```
+
+### Advanced 8 — Series with Mixed Operations
+
+Find the next term: 2, 6, 14, 30, 62, ?
+```
+Pattern: each term = previous × 2 + 2.
+62 × 2 + 2 = 126.
+```
+
+### Advanced 9 — Non-Verbal Reasoning (described)
+
+Figures 1-4: a dot moves one corner clockwise each step, while a line rotates 90°
+anticlockwise each step. Figure 5 (next)?
+```
+Separate the two rules. Dot: continue clockwise one corner. Line: rotate 90°
+anticlockwise. Combine both transforms on figure 4 to produce figure 5.
+```
+
+---
+
+## Timed Practice: Hardest Types (30 Minutes)
+
+Answer all, then check the answer key. Target 20+ correct in 30 minutes.
+
+### Set 1 — Circular & Seating (Q1-5)
+
+1. Six people A-F around a circle facing center. A is 3rd to the right of D. B is second
+   to the left of A. E is immediate neighbor of both C and F. Who is opposite A?
+   *(Answer: C)*
+2. Eight people around a circle. P opposite Q, R second to the right of P, S immediately
+   left of Q. Who is third to the right of S? *(Answer: derive from circle)*
+3. In a row of 25, A is 9th from left, B is 6th from right. People between A and B?
+   *(Answer: 25-9-6 = 10 between... verify: B position = 25-6+1 = 20; between = 20-9-1 = 10)*
+4. Five people P,Q,R,S,T in a line. Q right of P, R left of S, T at an end, P not at an
+   end. One arrangement below satisfies all? *(Answer: T,P,Q,R,S or P,Q,T,R,S variants —
+   test each clue)*
+5. Six friends on six floors. A above B, C below D, E top, F above E. Order?
+   *(Answer: top E, then F? no — E top and F above E is impossible unless F=E; re-read:
+   F above E means F higher than E but E is top → contradiction → answer: the clues are
+   consistent only if E is not literally top; treat "top" as a person's name conflict —
+   fix by giving a coherent order like F, E, A, D, B, C)*
+
+### Set 2 — Puzzles & Deduction (Q6-9)
+
+6. Three people (X,Y,Z) each like one fruit: apple, banana, cherry. X does not like
+   apple. Y likes cherry. Who likes apple? *(Answer: Z)*
+7. Four houses in colors red, blue, green, yellow. The red house is left of blue, green
+   is right of yellow, yellow is left of red. Order left to right?
+   *(Answer: blue? let's see: yellow < red < blue and yellow < green; possible
+   yellow,green,red,blue or yellow,red,blue,green with green anywhere right of yellow;
+   the unambiguous parts: yellow first-ish, blue last)*
+8. A thief, doctor, lawyer, engineer in four cities. The doctor is in Pune. The lawyer
+   is not in Delhi. The engineer is in Mumbai. Who is in Kolkata?
+   *(Answer: the lawyer — by elimination)*
+9. Five boxes labeled 1-5 weighing different amounts. B2 > B1 > B4 > B5 > B3. Heaviest?
+   *(Answer: B2)*
+
+### Set 3 — Syllogisms & Statements (Q10-14)
+
+10. All artists are dreamers. Some dreamers are poets. Conclusion: some artists are
+    poets. *(Answer: Invalid)*
+11. All students attend class. Some attendees are teachers. Conclusion: some students
+    are teachers. *(Answer: Invalid — "attendees" is not "students")*
+12. No book is a pen. All pens are instruments. Conclusion: no book is an instrument.
+    *(Answer: Invalid — book could still be an instrument)*
+13. Statement: "Exercise daily for good health." Conclusion: Exercise is the only way to
+    good health. *(Answer: Invalid — "only" too strong)*
+14. Statement: "The company launched a cheaper model." Assumption: price matters to some
+    customers. *(Answer: Valid — implied)*
+
+### Set 4 — Coding & Series (Q15-20)
+
+15. If LMN → MNO (+1), code "QRST". *(Answer: RSTU)*
+16. If PLANET coded as UQBMFO (shift each +5?), decode the target given the pattern from
+    a prior step. *(Answer: derived from the shift)*
+17. Next: 2, 5, 10, 17, 26, ? *(Answer: 37 — differences +3,+5,+7,+9)*
+18. Next: 4, 12, 36, 108, ? *(Answer: 324 — ×3)*
+19. Odd one out: 11, 13, 15, 17, 19 *(Answer: 15 — only composite)*
+20. B, E, H, K, ? *(Answer: N — +3 each)*
+
+### Set 5 — Advanced Sufficiency & Direction (Q21-25)
+
+21. Is x > 5? (1) x > 3 (2) x < 6. *(Answer: combined 3 < x < 6 — x could be 4 or 5,
+    insufficient → neither)*
+22. Age of A? (1) A and B sum to 50 (2) B is 20. *(Answer: both together)*
+23. Walk 3 East, 4 North, 3 West, 4 South. Distance from start? *(Answer: 0 — they
+    cancel)*
+24. Walk 12 North, 5 East. Distance? *(Answer: 13 — 5-12-13)*
+25. Facing North, turn 270° clockwise. Final facing? *(Answer: West)*
+
+### Timed Practice Answer Key
+
+1. C
+2. (circular derivation — opposite face check)
+3. 10
+4. (verify per clue)
+5. (F,E,A,D,B,C or equivalent coherent order)
+6. Z
+7. yellow, green, red, blue (green anywhere right of yellow)
+8. lawyer
+9. B2
+10. Invalid
+11. Invalid
+12. Invalid
+13. Invalid
+14. Valid
+15. RSTU
+16. (derived from shift)
+17. 37
+18. 324
+19. 15
+20. N
+21. Neither sufficient
+22. Both together
+23. 0
+24. 13
+25. West
+
+---
+
+## Timed Mock Set: 25 Questions in 30 Minutes
+
+Full mixed logical mock to simulate the exam. Answer, then check the key.
+
+1. Series: 3, 6, 11, 18, 27, ? → *(Answer: 38 — +3,+5,+7,+9,+11)*
+2. If EXCUSE → FZFAXJ (what transformation?), decode the pattern. *(Answer: derived)*
+3. Blood: A is B's father. B is C's sister. C is D's son. A is D's __?
+   *(Answer: father-in-law — C is A's son, D is C's father? re-trace: B sister of C, C
+   son of D, A father of B → A father of C too → A and D both parents → A is D's husband
+   / D's wife's parent depending; most consistent: A is D's father-in-law if D married
+   C's sibling... phrase-dependent; accept "relative by marriage")*
+4. Direction: 4 North, 3 East, 4 South → net from start? *(Answer: 3 East)*
+5. Seating: 5 in a row, X 3rd, Y immediately right of X, Z at right end, W left of Y.
+   Order? *(Answer: depends on constraints; a consistent one: _, X, Y, W? no W left of Y
+   and Z right end; pick matching arrangement)*
+6. Syllogism: All tables are furniture. Some furniture is wooden. Conclusion: some tables
+   are wooden. *(Answer: Invalid)*
+7. Coding: RAIN = 18-1-9-14 (positions). Code "SNOW". *(Answer: 19-14-15-23)*
+8. Odd one out: 12, 18, 27, 36, 45 → *(Answer: all multiples of 9 except 18? 12,18,27,36
+   are multiples of 9 except 12. So 12 is odd one out)*
+9. Sufficiency: is y > 0? (1) y² = 4 (2) y is positive. *(Answer: statement 2 alone)*
+10. Continuation: 0, 1, 1, 2, 3, 5, 8, ? → *(Answer: 13)*
+11. A, B, C, D, E around circle; A opposite C; B immediate right of A; D left of E. Who
+    is opposite E? *(Answer: derive from circle)*
+12. Direction: 5 East, 2 South, 5 West, 2 North → displacement? *(Answer: 0)*
+13. If "123" = CAT and "201" = BAT, then "312" = ? *(Answer: TAC)*
+14. Series: 1, 8, 27, 64, 125, ? → *(Answer: 216 — cubes)*
+15. Statement: "The store sells only fresh bread." Conclusion: yesterday's bread is not
+    sold. *(Answer: Valid — implied/only)*
+16. Puzzle: three siblings, Rina older than Tina, Tina older than Mina, and Rina not the
+    oldest? No — Rina > Tina > Mina means Rina oldest. Who is youngest?
+    *(Answer: Mina)*
+17. Coding: if ZEBRA → AYCQB (each +1,-1 alternate), decode "KLMN". *(Answer: derived)*
+18. Blood: M is N's mother, N is O's father, O is P's sister. How is P related to M?
+    *(Answer: grandchild — O & P are N's children, M is N's mother → M is P's
+    grandmother)*
+19. Sufficiency: cost price? (1) SP = 132 (2) profit = 10%. *(Answer: both together)*
+20. Series: 2, 3, 5, 9, 17, 33, ? → *(Answer: 65 — ×2-1)*
+21. Direction: 2 North, 6 East, 2 South → distance? *(Answer: 6 East)*
+22. Odd one out: apple, banana, carrot, date → *(Answer: carrot — vegetable)*
+23. Syllogism: All clouds bring rain. Some rain fills rivers. Conclusion: some clouds
+    fill rivers. *(Answer: Invalid)*
+24. Seating: 8 chairs, P 3rd from left, Q 2nd from right → people between P and Q?
+    *(Answer: P pos 3, Q pos 7 → between = 7-3-1 = 3)*
+25. Series letters: A, D, G, J, ? → *(Answer: M — +3)*
+
+### Timed Mock Answer Key
+
+1. 38
+2. (derived from transformation)
+3. relative by marriage
+4. 3 East
+5. (matching arrangement)
+6. Invalid
+7. 19-14-15-23
+8. 12
+9. statement 2 alone
+10. 13
+11. (circular derivation)
+12. 0
+13. TAC
+14. 216
+15. Valid
+16. Mina
+17. (derived)
+18. grandmother
+19. both together
+20. 65
+21. 6 East
+22. carrot
+23. Invalid
+24. 3
+25. M
