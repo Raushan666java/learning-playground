@@ -71,6 +71,23 @@ say "approximately" — but always include one.
 | Deployment | Deployed app | Deployed Dockerized app to AWS ECS with CI/CD pipeline, zero-downtime deployments, CloudWatch monitoring |
 | Testing | Wrote tests | Wrote 200 unit tests + 30 integration tests, achieving 92% code coverage, catching 15 bugs pre-production |
 
+### Applied AI / LLM Engineer
+
+| Category | Before (weak) | After (strong) |
+|----------|--------------|----------------|
+| Fine-tuning | Fine-tuned a model | Fine-tuned Llama-2-7B with LoRA (rank 8) on 10K domain Q&A pairs, improving domain accuracy from 68% to 82% on held-out eval set, cost under $2 on spot A100 |
+| Evaluation | Evaluated my RAG app | Built automated eval harness with 50 QA pairs scoring faithfulness 4.6/5 and recall@3 0.82 via LLM-as-judge, catching regressions within 1 hour of any change |
+| Agent | Built an agent | Built multi-step customer-support agent with ReAct loop + tool use (search, order lookup, cancellation), resolving 85% of complex tickets end-to-end, cutting human handoff 40% |
+| Serving | Deployed the model | Deployed quantized 7B model with vLLM + continuous batching serving 200 req/s at p99 1.2s on 2x A10G, autoscaling to zero at night |
+| Vector search | Added vector search | Implemented hybrid BM25+dense retrieval with HNSW index in Qdrant, improving recall@3 from 0.71 to 0.82 over dense-only baseline |
+
+### Insights from the Before/After Pairs
+
+- Every "after" has a **metric with a number**: accuracy %, latency ms, recall@k, cost, uptime.
+- Every "after" names the **technique**: LoRA, hybrid BM25+dense, cross-encoder, vLLM batching, INT8 quantization.
+- Every "after" implies **you understand the WHY**, not just the what. Interviewers probe the technique.
+- The "before" examples are what 90% of candidates submit. Being specific is your differentiator.
+
 ---
 
 ## Section-by-Section Formulas
@@ -126,6 +143,112 @@ and hackathons with the same discipline.
 
 ### Education
 Degree, college, year, CGPA (if >= 7.5), relevant coursework line (only if space).
+
+---
+
+## Metrics Extraction — Where to Find Numbers You Do Not Remember
+
+Not everyone has production metrics handy. Here is how to build credible numbers from what you did:
+
+| You actually did... | Extract a number like... |
+|---------------------|--------------------------|
+| Processed data for a project | "processed 50K sample records / 2GB dataset" |
+| API endpoints | "built 15 REST endpoints" |
+| Wrote tests | "200 unit tests, 92% coverage" |
+| Ran a hackathon team | "led a 4-person team to top-10 among 200 teams" |
+| Cleaned data | "reduced missing-value rate from 18% to 2% via imputation" |
+| Tuned hyperparameters | "improved F1 from 0.62 to 0.74 via 50-run grid search" |
+| Deployed an app | "deployed to AWS, 99.9% uptime over 30 days" |
+| Had an internship | "built 3 features shipped to X internal users weekly" |
+| Did a class project | "implemented transformer from scratch in 400 LoC, matched reference accuracy" |
+| Worked on a thesis | "analyzed N records, validated hypothesis with p < 0.05" |
+
+**Rule:** If you cannot recover a real number, estimate a conservative floor and say "approximately". Never fabricate a specific false stat that a background check could catch — but honest, defensible estimates are expected.
+
+**Where to look:** project READMEs, commit messages, Kaggle notebook logs, old chat messages, college assignment briefs, email threads. Recover the number and write it down permanently.
+
+---
+
+## Tackling Gaps and No-Experience Situations
+
+### The 3-truth approach to gap defense
+
+When asked about a gap, never lie but never make the interviewer dig. Lead with value:
+
+```
+"I spent [months] focused on self-directed AI engineering upskilling.
+I completed 300+ DSA problems across 18 patterns, built 4 production-grade
+projects including a RAG search serving 10K docs (live demo at [link]),
+and ran 8 timed mock interviews. I am fully interview-ready now."
+```
+
+### For no professional experience (fresh graduate / career switcher)
+
+Rename `Experience` to `Relevant Experience` and include:
+
+1. **Capstone / final-year projects** — same bullet formula, with numbers.
+2. **Hackathon projects** — "built X in 36 hours using Y, placed top-10".
+3. **Open source contributions** — "merged 3 PRs to Z project" (verifiable).
+4. **Teaching / tutoring** — "conducted Y sessions teaching J, rated 4.8/5".
+5. **Freelance / fiverr** — "delivered 5 client dashboards, earning [amount]" (legitimate).
+
+Each still follows: Action verb + How + Number.
+
+### Frame, do not hide
+
+| Weakness | Reframe as strength |
+|----------|--------------------|
+| No work experience | "4 self-built production projects with live deployments" |
+| Gap in employment | "focused full-time self-study, X problems, Y projects" |
+| Career switch | "combined prior [domain] knowledge with ML — rare intersection" |
+| Low CGPA | omit it, lead with projects and skills |
+| No FAANG | "startup where I owned the full lifecycle end-to-end" |
+
+---
+
+## Keyword Optimization (for ATS and the human reader)
+
+### How ATS works
+
+The Applicant Tracking System scans your resume for keywords from the job description. If missing, a human may never see it. Match the JD verbatim.
+
+### Keyword extraction process
+
+1. Read the JD, circle every concrete tech term (Python, PyTorch, RAG, Docker, Kubernetes, FastAPI, SQL, CI/CD, AWS).
+2. Rewrite your resume using the EXACT term the JD uses. If the JD says "RAG pipelines", write "RAG pipelines", not "retrieval systems".
+3. Put the most important keywords in section headers and the first bullet of each project (highest weight zones).
+
+### Common role keyword sets
+
+| Role | Priority Keywords |
+|------|-------------------|
+| ML Engineer | PyTorch, feature engineering, model serving, MLOps, evaluation, Docker, AWS |
+| AI Engineer | LLMs, RAG, prompt engineering, embeddings, vector DBs, LangChain, eval |
+| Data Scientist | SQL, A/B testing, statistical analysis, Python, pandas, visualization |
+| Applied AI | FastAPI, deployment, APIs, LLM apps, RAG, CI/CD, production |
+
+### Keyword density rules
+
+- Every one of your top 12 skills must appear in at least one bullet (not just the Skills list).
+- Do not stuff keywords — 1-2 natural uses per bullet max.
+- Spell out acronyms the first time: "Machine Learning (ML)".
+
+---
+
+## Proofreading Pass (the 10-point final check)
+
+Run this before every submission:
+
+1. Read top to bottom slowly — catch typos, inconsistent spacing, dangling bullets.
+2. Reverse read (bottom to top) — catches errors your brain skips when reading normally.
+3. Check every verb: consistent tense (past for past work, present for current).
+4. Check every number: are the metrics consistent with your story?
+5. Check alignment: one-column layout, uniform margins, no weird line breaks.
+6. Check filename: `FirstName-Role.pdf` (e.g. `Raushan-AI-Engineer.pdf`).
+7. Open the PDF in a viewer — ensure ATS-parsable layout (no text in images).
+8. Run a spell-check tool; then read aloud for flow.
+9. Verify LinkedIn URLs, GitHub URLs, and project demo links load.
+10. Save a versioned copy (resume_v2.pdf) before the next edit round.
 
 ---
 
@@ -197,3 +320,119 @@ If you cannot tell the story of a bullet, delete the bullet.
 - [ ] Application tracker sheet created (Day 20)
 - [ ] 15 applications sent (Day 30)
 - [ ] 5 referral chats requested (Day 28)
+
+---
+
+## Full Example 1 — AI Engineer (Before and After)
+
+### BEFORE (weak — common pattern)
+
+```
+SUMMARY: AI engineer with Python, ML, and LLM experience.
+
+SKILLS: Python, ML, Deep Learning, LLMs, RAG, Docker, SQL, PyTorch
+
+EXPERIENCE
+[Company] — AI Engineer
+- Built ML models for various projects
+- Worked on a RAG system
+- Deployed machine learning models to production
+- Improved model performance
+
+PROJECTS
+1. Document chat bot using RAG
+2. Customer support agent
+```
+
+**Why this fails:** No numbers. No techniques named. Vague "worked on". A recruiter
+cannot tell what you actually did or how well. ATS finds few JD keywords.
+
+### AFTER (strong — same candidate, rewritten)
+
+```
+SUMMARY: AI engineer specializing in LLM applications and production RAG.
+Built and deployed 3 production systems (RAG search, support bot, fraud
+scoring). Strong in retrieval, evaluation, and serving.
+
+SKILLS (top 12): Python, PyTorch, FastAPI, LLMs, RAG, LangChain, Qdrant,
+Docker, Kubernetes, SQL, Hugging Face, AWS
+
+EXPERIENCE
+[Company] — AI Engineer
+- Built production RAG search over 10K legal docs: sentence-window chunking,
+  bge-m3 embeddings, hybrid BM25+dense retrieval in Qdrant, cross-encoder
+  reranker — recall@3 0.82, faithfulness 4.6/5
+- Fine-tuned Llama-2-7B with LoRA (rank 8) on 10K domain Q&A pairs, raising
+  domain accuracy from 68% to 82% on held-out eval, cost under $2 (spot A100)
+- Deployed quantized 7B model with vLLM + continuous batching, serving 200
+  req/s at p99 1.2s on 2x A10G, autoscaling to zero at night
+
+PROJECTS
+1. AI Document Chat (RAG) — full spec in gap-closure/production-rag-spec.md;
+   live at [URL]; eval harness scores faithfulness 4.6/5 on 50 QA pairs
+2. AI Customer Support Agent — ReAct loop + tool use, 85% end-to-end
+   resolution, 40% reduction in human handoff
+3. Production Agentic AI System — multi-agent orchestration with LangGraph,
+   memory and planning, deployed with CI/CD + observability
+
+EDUCATION
+B.Tech Computer Science — [University] (2025), CGPA 8.2
+```
+
+**What changed:** every bullet now has a number and names the technique. The
+summary is 2 lines with concrete outcomes. Projects are specific and live-linkable.
+
+---
+
+## Full Example 2 — Fresher Data Scientist (Before and After)
+
+### BEFORE
+
+```
+SUMMARY: Recent graduate passionate about data science.
+
+EDUCATION
+B.Tech — [University] (2025), CGPA 7.8
+
+SKILLS: Python, SQL, Data Science, Machine Learning, Statistics
+
+PROJECTS
+1. Churn prediction using machine learning
+2. Sales analysis dashboard
+3. Movie recommendation system
+```
+
+### AFTER
+
+```
+SUMMARY: Recent B.Tech graduate skilled in Python, SQL, and machine learning.
+Built 3 data projects with measurable impact: shipped churn model, analytics
+dashboard used by 30 people, recommendation system improving click-through.
+
+SKILLS (top 12): Python, SQL, pandas, scikit-learn, PyTorch, Machine Learning,
+A/B testing, Statistics, Visualization, FastAPI, Docker
+
+PROJECTS
+1. Churn Prediction — built XGBoost model on 5M-user dataset (25 features),
+   recall@10% = 62%; engineered usage-decline feature improving recall 8%;
+   SHAP explanations per prediction for retention team outreach
+2. Sales Analytics Dashboard — built real-time dashboard tracking 8 KPIs,
+   used by 30 team members daily; optimized 15 slow SQL queries reducing
+   report time from 12min to 2min
+3. Movie Recommendation — collaborative filtering + content-based hybrid
+   (SVD + item embeddings), 15% lift in click-through in offline eval,
+   served as FastAPI + Docker
+
+EXPERIENCE
+[Hackathon/Internship] — Data Analyst Intern
+- Cleaned and imputed 2GB sales dataset (missing rate 18% to 2%)
+- Ran 2 A/B tests; one showed 15% CTR lift with p < 0.05
+- Presented findings to 5 stakeholders weekly
+
+EDUCATION
+B.Tech Computer Science — [University] (2025), CGPA 7.8
+Relevant coursework: ML, Statistics, Databases
+```
+
+**What changed:** the fresher now has project bullets with numbers, techniques, and
+tools. The internship (even short) is included with real deliverables. Skills map to JDs.

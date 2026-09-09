@@ -274,6 +274,156 @@ Alternative: 20x H100 80GB ($3.75/hr):
 
 ---
 
+## Worked Example 6 — Inference Serving Cost by Scenario
+
+Serving cost is driven by tokens/sec, not requests/sec. Use these three scenarios to
+confidently estimate production cost in an interview.
+
+### Scenario A: Internal RAG assistant (chatbot, grounded Q&A)
+
+```
+Volume:      100K queries/day, 300 tokens input + 500 tokens output each
+Tokens/day:  100K x (300 + 500) = 80M tokens
+GPU model:   7B INT4 (3.5 GB) on 1x T4 with vLLM continuous batching
+Throughput:  ~320 tokens/sec per T4 (batched)
+Seconds needed per day: 80M / 320 = 250,000 sec = ~69.4 hours of GPU
+GPUs needed: 69.4 / 24 (if peak-spread) ~= 3 T4 for 24x7 coverage
+Cost:        3 x T4 on-demand ($0.45) x 24h = $32.40/day = ~$972/month
+            3 x T4 spot ($0.12) x 24h     = $8.64/day = ~$260/month
+LLM API alternative (GPT-4o-mini): 80M tokens x $0.15/1M in + $0.6/1M out
+            30M in  x $0.15 = $4.50 + 50M out x $0.60 = $30 = $34.50/day
+```
+
+**Insight:** for moderate volume, calling a hosted API is often cheaper than renting GPUs —
+you avoid idle time, ops, and autoscaling. Self-hosting wins when volume is high or latency
+sensitive.
+
+### Scenario B: High-volume product (50 req/s with 500-token outputs)
+
+```
+Required throughput: 50 req/s x 500 tokens = 25,000 tokens/sec
+Option 1 — T4 batch(8): ~320 tok/s -> 78 T4 (too many, bad contention)
+Option 2 — A10G batch(16): ~1280 tok/s -> 20 A10G
+Option 3 — A100 batch(32): ~6400 tok/s -> 4 A100 80GB
+
+Cost comparison:
+  20x A10G on-demand ($0.85): 20 x 0.85 x 24 = $408/day = ~$12.2K/month
+   4x A100 on-demand ($4.50):  4 x 4.50 x 24 = $432/day = ~$13.0K/month
+   4x A100 spot     ($1.25):   4 x 1.25 x 24 = $120/day = ~$3.6K/month
+```
+
+**Insight:** larger GPUs with bigger batches give the same throughput for similar cost at
+on-demand, but MUCH better economics on spot and far lower management overhead (fewer
+instances). Always batch.
+
+### Scenario C: Low-volume internal tool (< 1 req/s)
+
+```
+A single 7B INT4 model on a shared T4 can easily handle this:
+  1x T4 spot ($0.12/hr) x cheap hours -> under $100/month
+Or use a free tier (Colab free quota) / hosted API with generous tier.
+```
+
+---
+
+## Cloud Spot Pricing Notes (use in interviews)
+
+| Note | Detail |
+|------|--------|
+| Spot = spare capacity | Cloud sells unused GPUs at 50-75% discount |
+| Risk: preemption | Spot can be reclaimed with 2-minute warning |
+| Mitigation: checkpointing | Save state every 100 steps; resume on reclaim |
+| Best for: training | Batch, resumable, fault-tolerant workloads |
+| Avoid for: online serving | Preemption breaks latency-sensitive endpoints |
+| Rebalance | Some providers auto-shift to new spot capacity |
+| Bid vs on-demand capacity | Spot availability varies by region; use multiple regions |
+
+**Rule of thumb:** training on spot with checkpointing = 60-70% savings for < 2% added
+complexity. Online inference = stay on-demand (or reserved/committed use for committed load).
+
+---
+
+## When to Rent vs Buy vs Use Free (the decision table)
+
+| Workload | Best Choice | Why |
+|----------|-------------|-----|
+| Learn / tutorial / small experiment | Free Colab or Kaggle GPU | $0, enough for 1B-7B inference, small fine-tunes |
+| Capstone fine-tune (7B, LoRA) | Spot A10G/A100 (rented) | A few hours, under $5, done in a day |
+| Long-running training (> 1 week) | Compare rent vs committed/annual | Annual reservation ~50% off on-demand for committed load |
+| Own a high-utilization server | Buy local GPU | If GPU busy > 40h/week, purchase amortizes faster |
+| High-volume serving | Cloud with committed use | Autoscaling + elasticity beat a single local GPU |
+| 30B+ models | Cloud multi-GPU | Single consumer GPU cannot fit these |
+| Experimentation at scale | Spot + preemption-tolerant | Big cost savings for resumable work |
+
+**Local GPU buy decision (rough):** a 24GB card (e.g. RTX 4090) costs ~1.2-1.6L INR.
+At ~Rs 100/hr equivalent cloud rate it breaks even around 120-160 hours/month of usage.
+If you use it less than that, renting is cheaper.
+
+---
+
+## Budget Planning for a Capstone (in Rupees)
+
+Grounded on the USD prices above at ~Rs 85/USD. This is a reasonable capstone budget
+you can defend in an interview:
+
+| Item | Workload | Cloud Cost (USD) | INR |
+|------|----------|------------------|-----|
+| Embedding (free tier) | bge-m3 on CPU/Colab | $0 | Rs 0 |
+| Fine-tune 7B with LoRA | ~2 hr spot A10G | ~$1-2 | Rs 100-200 |
+| Second fine-tune iteration | 2 more hours | ~$2-4 | Rs 200-350 |
+| Eval harness (LLM-as-judge) | ~2 hr spot | ~$1 | Rs 100 |
+| Serving demo (2 weeks) | shared T4 spot | ~$15-30 | Rs 1300-2600 |
+| Total capstone budget | | ~$20-40 | Rs 1700-3500 |
+
+**If you have NO budget (₹0), the free path:**
+- Colab free quota: enough for RAG dev, small model inference, embeddings
+- Kaggle GPU (30 hrs/week free): fine-tune a small 7B with LoRA in a few sessions
+- Hugging Face Inference Endpoints free tier / free credits (AWS/GCP starter credits)
+- GitHub Codespaces free hours for the serving app (CPU only — keep model calls to an API)
+
+**If you have a real budget (₹5-10K):**
+- Rent spot A100/A10G for 20-40 hours: fine-tune + eval + screenshot-worthy metrics
+- Keep the model served on a cheap shared T4 for the demo month
+
+---
+
+## Cost-Cutting Tricks (name these in interviews)
+
+1. **LoRA/QLoRA** — train 0.4% of parameters; 10-100x cheaper than full fine-tune. QLoRA
+   adds 4-bit base quantization on top, fitting larger models on smaller GPUs.
+2. **Quantization (INT8/INT4)** — reduce memory 2-4x, speed 2-3x, minimal quality loss.
+   Best lever for serving cost.
+3. **vLLM + continuous batching** — batch dynamically during decode, raising GPU utilization
+   from ~20% to 80%+. The single biggest serving win.
+4. **Batching** — group requests to keep utilization > 80%. Interactive latency worsens
+   slightly, cost-per-token drops 5-10x.
+5. **Prompt caching** — cache system prompts, few-shot examples, and repeated prefixes;
+   can cut input token cost 50-90%.
+6. **Distillation** — train a small model to match a large one; serve the small one at a
+   fraction of the cost.
+7. **Model routing** — route simple queries to a cheap small model, hard ones to a large
+   model; can cut costs 50%+ with little quality loss.
+8. **Right-size the GPU** — T4 for 7B INT4 inference, not H100. Match GPU to workload.
+9. **Spot + checkpointing** for any resumable training.
+10. **Committed-use/reserved** for steady online serving load.
+
+---
+
+## Common Mistakes (avoid)
+
+1. Using a huge H100 to serve a small model — waste. Match GPU to model + volume.
+2. Running 24x7 on-demand GPUs for low-variance batch work — use spot for resumable jobs.
+3. Ignoring batching — a single-stream T4 is ~10x less cost-efficient than batched.
+4. Full fine-tuning a 7B when LoRA is 10-100x cheaper with similar quality.
+5. Not checkpointing spot training — a single preemption wipes hours of progress.
+6. Forgetting prompt caching — the cheapest win and the easiest to overlook.
+7. Estimating cost by "number of GPUs" without computing tokens/sec or utilization.
+8. Thinking free Colab is unlimited — quotas reset and preempt; budget for a paid day near demo.
+9. Buying a local GPU before measuring whether rental is cheaper.
+10. Not quoting numbers in interviews — interviewers reward explicit GPU math over vibes.
+
+---
+
 ## Interview Talking Points
 
 1. "I would start with quantized inference on T4, upgrade to A10G only if quality requires it."

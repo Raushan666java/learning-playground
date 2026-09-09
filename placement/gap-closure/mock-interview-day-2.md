@@ -28,6 +28,44 @@ p99 [latency]. I handle the full stack from data pipeline to deployment."
 
 ---
 
+## Day-Before Prep (the night before the mock day)
+
+Do not cram. These make the mock representative of a real interview day:
+
+- [ ] Sleep 7+ hours (the mock is a rehearsal of performance, not a study session)
+- [ ] Lay out the schedule: block the full 6 hours, no other commitments
+- [ ] Prepare your "interview stations": clean desk, camera, quiet room, paper + pen, water
+- [ ] Open the tabs you would in a real interview (repo README, live URL, derivations workbook)
+- [ ] Skim, do not master, the 7-step system-design skeleton one last time
+- [ ] Re-read your 5 STAR stories (no new stories the night before)
+- [ ] Set 2 alarms
+- [ ] Decide your mock partner or self-grading format — note who will score what
+
+---
+
+## Full-Day Schedule (Day 30 dry run) — Hour by Hour
+
+```
+07:30  Wake, light breakfast, no heavy caffeine
+08:00  Warm-up: recite pitch twice, 2 min stretching, review weak-list top 3
+08:30  MORNING SESSION 1 — DSA Round (45 min) + 15 min scoring
+09:30  Break (walk, hydrate, no screen)
+09:45  MORNING SESSION 2 — DSA second problem block (45 min) + 15 min scoring
+10:45  Break (lunch if early; otherwise light snack)
+11:30  MIDDAY SESSION — System Design Round (45 min) + 15 min scoring
+12:30  Lunch break + rest (60-90 min; step away from the desk)
+14:00  AFTERNOON SESSION — ML + Behavioral Round (45 min) + 15 min scoring
+15:00  Break
+15:30  FEEDBACK / POST-DAY REVIEW — grade with rubrics, write action items
+16:30  End of day. Rest. Do not start new material today.
+```
+
+Total active time ~4.5 hours of sprints. This mirrors the intensity and fatigue pattern of
+a real multi-round interview day — the point is to rehearse sustained focus, not to fit
+in maximum content.
+
+---
+
 ## Verbal Fire-Drills (2-3 min each, every other day)
 
 Stand up, timer 2 minutes, answer OUT LOUD, no notes:
@@ -45,11 +83,13 @@ Stand up, timer 2 minutes, answer OUT LOUD, no notes:
 
 Time every answer. Target: complete, calm, under 60s each after 10 reps.
 
+**Fire-drill routine:** every other day do 3 fire-drills back-to-back (stand, timer, out
+loud). Record yourself weekly. Review for filler words ("um", "like", "actually"),
+pacing, and whether you stated a number.
+
 ---
 
-## Full-Day Schedule (Day 30 dry run)
-
-### Morning Session — DSA Round (45 min)
+## Morning Session — DSA Round (45 min)
 
 **Setup:** Timer, editor open, no solution tabs visible, record audio.
 
@@ -219,3 +259,146 @@ Target: >= 70 on first full mock day
 | Mock ML+Behavioral score | /30 |
 | Mock Total | /100 |
 | Weakness list from last recording | |
+
+---
+
+## Session Briefs (detailed briefs per round)
+
+### DSA Session Brief (Morning, 45 min)
+
+**Interviewer reads:** "Solve this problem. I want to see your process — paraphrasing the
+problem back, brute force, then optimization, then code, then complexity. Ask
+clarifying questions first. Talk me through everything."
+
+**Candidate task:**
+- 0-2 min: Paraphrase the problem back in your own words (shows comprehension)
+- 2-5 min: Ask clarifying questions (input size, constraints, expected output format, edge cases)
+- 5-10 min: Brute force approach explained (even if slow, show you can start)
+- 10-30 min: Optimized approach + clean code
+- 30-38 min: Test edge cases aloud, walk through the code line by line
+- 38-45 min: State time/space complexity unprompted; summarize why this approach
+
+### System Design Session Brief (Midday, 45 min)
+
+**Interviewer reads:** "Design [system]. Start with requirements, do the estimation,
+design the data model and APIs, then a high-level diagram. Go as deep as you can
+on the interesting parts."
+
+**Candidate task (7-step framework):**
+- 0-2 min: Listen, paraphrase the scope back
+- 2-5 min: Functional + non-functional requirements (p99 latency, scale, availability, cost)
+- 5-8 min: Estimation (DAU, QPS, storage, bandwidth — with real numbers)
+- 8-11 min: Data model (schema, DB choice, sharding)
+- 11-14 min: API design (3-5 endpoints, request/response)
+- 14-22 min: High-level diagram (label every box and arrow)
+- 22-32 min: Deep dive 2-3 bottlenecks with explicit tradeoffs
+- 32-38 min: Scaling discussion (10x traffic)
+- 38-42 min: Monitoring + tradeoff summary
+- 42-45 min: Wrap up, "what I'd do with more time"
+
+### ML + Behavioral Session Brief (Afternoon, 45 min)
+
+**ML part (25 min):** Pick 4 questions. Answer each with structure
+data -> model choice -> evaluation -> deployment. Show math when asked (softmax,
+cross-entropy, attention).
+
+**Behavioral part (20 min):** Pick 3 questions. Answer with STAR, keep to 2 minutes each,
+end with a self-aware reflection.
+
+---
+
+## Feedback Form Template (use for every mock, peer or self)
+
+```
+MOCK FEEDBACK — [Date] — [Focus/Company]
+==========================================
+
+MINUTE OF STAGE                   (0-5)   NOTES
+DSA: paraphraares scope            [  ]
+DSA: brute force first             [  ]
+DSA: optimal approach explained    [  ]
+DSA: code correctness              [  ]
+DSA: edge cases                    [  ]
+DSA: complexity stated             [  ]
+DSA: verbal clarity                [  ]
+SD: 7-step structure               [  ]
+SD: estimation math                [  ]
+SD: data model                     [  ]
+SD: API design                     [  ]
+SD: diagram labels                 [  ]
+SD: bottlenecks + tradeoffs        [  ]
+SD: communication                  [  ]
+ML: math correctness               [  ]
+ML: applied reasoning (numbers)    [  ]
+ML: structure (data-model-eval)    [  ]
+BEH: STAR structure                [  ]
+BEH: self-awareness                [  ]
+COMM: concise and clear            [  ]
+
+TOTAL                           /100
+
+STRENGTHS (2):
+1.
+2.
+
+WEAKNESSES (2):
+1.
+2.
+
+TOP ACTION FOR NEXT 3 DAYS:
+1.
+==========================================
+```
+
+---
+
+## Post-Day Review (immediately after grading)
+
+Do NOT start new material after the mock day. Review instead:
+
+1. Calculate the three section scores and total. Compare to last mock. Any improvement?
+2. Read every weak-notes cell. Cluster them — is the weakness DSA, SD, ML, or communication?
+3. Pick the SINGLE biggest weakness. Make it the focus of the next 3 days.
+4. Write 3 action items (specific, measurable: "solve 10 matrix problems", "recite SD skeleton daily").
+5. Schedule the next mock now (date + time) — never leave it unplanned.
+6. Log everything in `interview-tracker.md`.
+
+**Score interpretation:**
+- 85-100: interview-ready for Tier 1 (FAANG)
+- 70-84: strong, prep for Tier 2 (unicorns) while closing gaps
+- 55-69: solid foundation, keep the 72h review loop on weak patterns
+- Below 55: drop back a difficulty level in DSA and add a second weekly mock
+
+---
+
+## Weekly Repetition Plan (how often to run each piece)
+
+| Activity | Frequency | When |
+|----------|-----------|------|
+| 90-second pitch | Daily | Every morning |
+| Phone-screen concise version | Daily | Every morning |
+| 3 fire-drills | Every other day | Evening |
+| 1 recorded pitch + review | Weekly | Saturday |
+| 90-min mock loop (peer) | Weekly | From Week 24 |
+| Full mock day (3 rounds) | Bi-weekly or monthly | From Week 28 |
+| Rubric scoring + feedback form | Every mock | Post each session |
+| Weekly review of scores | Weekly | Sunday |
+| Schedule next mock | Every session | Before ending |
+
+The mock day is a milestone, not an event — the daily pitch, fire-drills, and weekly mocks
+carry the training. The full day just rehearses sustained performance under fatigue.
+
+---
+
+## Common Mistakes in Mock Practice
+
+1. Only practicing DSA mocks and skipping system design / ML / behavioral — know all rounds.
+2. Not recording — you cannot self-grade what you do not hear.
+3. Grading leniently on yourself — use a peer for honest scores.
+4. Not scheduling mocks — unplanned mocks never happen consistently.
+5. Cramming right before a mock — it helps retention but not performance rehearsal.
+6. Ignoring the 7-step framework in SD — structure is half the score.
+7. Not asking clarifying questions — interviewers notice.
+8. Rushing to code without explaining — process matters more than the final solution.
+9. Not stating complexity — a free, easy point people consistently skip.
+10. Skipping the post-day review — the review is where improvement actually happens.

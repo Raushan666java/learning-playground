@@ -16,6 +16,26 @@
 5. **Weekly repeat:** every Sunday re-solve 5 "could NOT solve" problems from the week.
 6. **Time/space complexity on EVERY submission** — interviewers ask this always.
 
+### Practice Session Structure (Per-Day Detail)
+
+Every day has TWO blocks: a **practice block** (new problems, the main content) and a
+**review block** (re-solving from your weak list — this is what actually makes problems stick).
+
+**Practice block (new problems, ~40 min):**
+- 5 min: recite the pattern template(s) for today's topic out loud from memory
+- 25 min: solve the FIRST problem cold (brute force, then optimize)
+- 10 min: study the best solution, note the gap between your approach and the optimal one
+
+**Review block (re-solves from weak list, ~30 min):**
+- Re-solve 1-2 problems from the "could NOT solve" or "solved with nudge" list
+- Aim for it to be within 72 hours of the original attempt (spaced repetition)
+- If you solve it cold now, mark it as "retired" in the log. If still struggling, schedule a 3rd attempt.
+- Every 3rd new topic, do a full review day instead of new problems
+
+**Verbal walkthrough (10 min/day):**
+- Pick one solved problem, explain it OUT LOUD as if to an interviewer (approach, complexity, edge cases)
+- Record once a week and rewatch for filler words and hesitation
+
 ---
 
 ## Week 1 — Foundations (Days 1-7) | Target: 39 problems
@@ -245,6 +265,123 @@
 - Every 2 weeks: full 90-min mock round
 - Hard problems (locked in bank): aim for 1/week
 - Keep the solved-log as lifetime evidence for "how many problems have you done?"
+
+---
+
+## Weekly Milestone Checklists
+
+Use these every week to confirm you actually retained the material, not just solved it.
+
+### Week 1 Milestones
+
+- [ ] 39 new problems logged in `solved-log.csv`
+- [ ] 2 mock rounds completed and scored
+- [ ] Sunday re-solve: 5 "could NOT solve" problems all solved cold
+- [ ] 3 pattern templates explained out loud (two-pointer, sliding window, monotonic stack)
+- [ ] 15+ problems solved under 20 min each
+
+### Week 2 Milestones
+
+- [ ] 37 new problems + 10 repeats logged
+- [ ] Mock round 3 + Mock round 4 (full 60-min) completed
+- [ ] DP state-definition template recitable from memory
+- [ ] Backtracking choose-explore-un-choose template internalized
+- [ ] "Could NOT solve" list has shrunk by half via 72h repeat
+
+### Week 3 Milestones
+
+- [ ] 35 new problems logged
+- [ ] Mock round 5 (90-min full loop) scored >= 60/100
+- [ ] Union Find with path compression implemented from scratch in < 10 min
+- [ ] Binary search on answer space (predicate) understood, 3 variants solved cold
+
+### Week 4 Milestones
+
+- [ ] 30 hard problems + 10 repeats logged
+- [ ] Mock round 6 (90-min full loop) scored >= 65/100
+- [ ] At least 1 hard DP problem solved cold under 40 min
+- [ ] Verbal walkthrough of a hard problem recorded and reviewed
+
+### Week 5 Milestones
+
+- [ ] 25 problems + 10 repeats logged
+- [ ] Mock rounds 7, 8, 9 all completed and logged
+- [ ] Bottom-5 weak patterns identified and re-drilled
+- [ ] Speed runs: 5 easies under 6 min, 3 mediums under 15 min, 2 hards attempted
+
+### Week 6 Milestones
+
+- [ ] 20 top-company problems logged
+- [ ] Mock round 10 (90-min full loop) scored >= 70/100
+- [ ] Solved-log complete with complexity for every problem
+- [ ] 200+ total problems documented — this is your interview evidence
+
+---
+
+## Mock Round Schedule (with Difficulty Ramp)
+
+| Mock | Week | Focus | Difficulty | Pass Bar |
+|------|------|-------|-----------|----------|
+| 1 | Day 3 | 2 mediums + 1 easy | Easy-Medium | 60/100 |
+| 2 | Day 7 | 1 graph + 1 medium | Medium | 60/100 |
+| 3 | Day 11 | 1 graph + 1 interval | Medium | 65/100 |
+| 4 | Day 14 | 1 easy + 2 medium + 1 hard | Medium-Hard | 65/100 |
+| 5 | Day 21 | 90-min full loop (behavioral + DSA + ML) | Full stack | 60/100 |
+| 6 | Day 28 | 90-min full loop (behavioral + DSA + system design) | Full stack | 65/100 |
+| 7 | Day 29 | Company-specific DSA | Targeted | 65/100 |
+| 8 | Day 30 | 90-min full loop | Full stack | 65/100 |
+| 9 | Day 35 | 45-min strict DSA timer | Medium-Hard | 70/100 |
+| 10 | Day 40 | 90-min full loop under pressure | Hard | 70/100 |
+
+Each mock: record audio/video, score with the rubric, name 2 strengths + 2 weaknesses,
+schedule the next mock before ending.
+
+---
+
+## Difficulty Ramp (the staircase)
+
+Do not jump to hard problems too early. Follow the staircase so confidence stays high:
+
+```
+Week 1-2:     Easy focus (60%) + Medium (40%) — build volume and speed
+Week 3-4:     Medium focus (70%) + Hard (30%) — build pattern depth
+Week 5:       Medium (40%) + Hard (60%) — build interview difficulty
+Week 6:       Company-specific mix — match your target companies' difficulty
+Beyond Week 6: Maintain with 1 hard / 2 medium per session
+```
+
+If you are below 60% solve rate at a level, drop back a level for 2-3 days rather than
+frustrating yourself. Confidence compounds.
+
+---
+
+## Revision System (the 4-layer approach)
+
+Layer 1 — **Same-day**: after solving, write a 1-line lesson in the log immediately.
+
+Layer 2 — **72-hour repeat**: re-solve every "could NOT solve" within 72 hours (crucial for encoding).
+
+Layer 3 — **Sunday re-solve**: re-solve 5 hardest from the week, mark retired if cold.
+
+Layer 4 — **Monthly blitz**: on Days 13, 27, 35 re-solve the 10 hardest from the past weeks.
+
+Track how many problems are "retired" (solved cold on repeat) vs "in rotation" (still weak).
+Your goal is to shrink the in-rotation list each month.
+
+---
+
+## Common Mistakes (avoid all)
+
+1. Moving to a new topic before mastering the old — patterns compound.
+2. Looking at solutions too early. Always try brute force + optimize before the solution.
+3. Not logging complexity analysis — interviews always ask, and you lose the habit.
+4. Skipping the review block in favor of new problems — new problems feel productive but retention comes from re-solving.
+5. Spending 3 hours on one impossible problem — cap at 45 min, study the solution, return in 72h.
+6. Solving only easy problems for confidence — you stagnate; push into medium/hard.
+7. Not talking aloud / not recording — verbal practice is a separate skill from solving.
+8. Ignoring the weak list — it is the highest-ROI material you have.
+9. Cramming the day before a mock — solve lightly, rest instead.
+10. Comparing problem counts with others — your goal is patterns mastered, not a magic number.
 
 ---
 

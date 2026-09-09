@@ -379,6 +379,202 @@ teams need help right now."
 
 ---
 
+---
+
+## Round 5 -- ML System Design (45 minutes)
+
+### Interviewer Script
+
+**(Minutes 0-3) Introduction and Prompt**
+
+Interviewer: "Hi, I am [name]. This is a 45-minute ML system design round. I will give you a
+problem and you will design the ML system end-to-end -- data, features, model, serving,
+evaluation, and monitoring. Think out loud. Ready?"
+
+Interviewer: "Design a recommendation system for an e-commerce platform like Amazon. Users
+browse products, add items to cart, and purchase. We want to recommend products on the
+homepage, product detail pages, and in email campaigns. We have 50M monthly active users
+and 10M products. Go."
+
+**(Minutes 3-10) Requirements and Scoping**
+
+Candidate: "Let me clarify the scope. I see three recommendation surfaces: homepage
+('popular picks for you'), product detail page ('similar items / frequently bought together'),
+and email campaigns ('recommended for you'). The homepage and PDP are latency-sensitive
+(p99 < 200ms), while email is offline (batch, no latency constraint).
+
+For the homepage, the primary metric is click-through rate. For PDP, it is add-to-cart rate.
+For email, it is conversion rate. The business goal is revenue lift, but those are the
+online metrics I would optimize.
+
+Data available: user browse history (page views), add-to-cart events, purchase history,
+product catalog (category, price, brand, description, images), user demographics (age,
+country, signup date). We also have implicit feedback: time spent on product page,
+scroll depth, repeat views."
+
+Interviewer: "Good. What about cold start?"
+
+Candidate: "Two types: new users (no history) and new products (no interactions). For new
+users, I would fall back to popularity-based recommendations (top-selling in their country).
+For new products, I would use content-based features (category, price, description) to find
+similar existing products and bootstrap recommendations."
+
+**(Minutes 10-18) Feature Engineering and Data Pipeline**
+
+Candidate: "I would structure features in three tiers:
+
+**User features:** embedding of user's browse/purchase history (sequence model), average
+purchase price, preferred categories (from last 90 days), account age, country. Computed
+daily in a batch pipeline.
+
+**Item features:** category embedding, price, average rating, purchase count (last 30 days),
+time since added to catalog. Some computed in batch, some real-time (purchase count
+updates continuously).
+
+**Cross features (user-item interaction):** has user viewed this item before, user's
+average price vs item price, category affinity score (how much does this user engage
+with this category). These are computed at serving time or pre-computed.
+
+For the sequence model: I would use a Transformer-based architecture (similar to SASRec)
+to encode the user's last 50 interactions as a sequence embedding. This captures
+temporal patterns like 'user was looking at laptops last week, now looking at laptop
+bags.'"
+
+Interviewer: "How do you handle the feature pipeline?"
+
+Candidate: "Batch features (user profile, item stats) are computed daily via Spark on
+the full interaction log, stored in a feature store (Feast or a Redis-backed store).
+Real-time features (current session activity) are computed via a streaming pipeline
+(Flink or Kafka Streams) and served from Redis with a short TTL (5 minutes).
+
+The key design decision is freshness vs cost. User embeddings are expensive to recompute
+(need the sequence model inference), so I recompute daily. Item purchase counts are cheap
+and high-value, so I recompute hourly."
+
+**(Minutes 18-28) Model Architecture**
+
+Candidate: "I would use a two-stage architecture:
+
+**Stage 1 -- Candidate generation (recall):** Retrieve 500 candidate items from 10M.
+Three召回 channels running in parallel:
+1. Collaborative filtering (ALS matrix factorization) -- items liked by similar users
+2. Content-based (item embedding similarity via sentence-transformers on title + description)
+3. Trending/popularity (recent top-sellers in user's country)
+
+These produce 500 candidates with some overlap. I merge and deduplicate.
+
+**Stage 2 -- Ranking:** Score all 500 candidates with a more expensive model and return
+the top 20. The ranking model is a deep neural network:
+- Input: user embedding (from sequence model), item features, cross features
+- Architecture: 3-layer MLP with batch norm, ReLU activations
+- Output: predicted P(click) * P(purchase | click) as the ranking score
+- Training: binary cross-entropy on (clicked, purchased) labels from the last 90 days
+
+The reason for the two-stage split: running the ranking model on all 10M items would be
+too slow (10M forward passes at 5ms each = 50 seconds). Candidate generation is cheap
+and approximate; ranking is expensive and precise."
+
+Interviewer: "How do you handle the negative samples for training?"
+
+Candidate: "Implicit feedback is tricky -- 'not clicked' does not mean 'not interested'
+(the item was not shown). I would use:
+1. Random negatives: sample items the user has never interacted with
+2. Hard negatives: items that were shown (appeared in the candidate set) but not clicked
+   -- these are more informative
+3. Time-based split: train on interactions before day T, validate on interactions after T
+   to avoid data leakage"
+
+**(Minutes 28-35) Serving Architecture**
+
+Candidate: "Online serving path:
+
+1. User loads homepage -> request hits the recommendation service
+2. Service fetches user features from Redis (pre-computed, refreshed daily)
+3. Runs candidate generation: 3 parallel召回 channels, each queries its index (FAISS
+   for embedding similarity, Redis for collaborative filtering scores, simple lookup for
+   trending)
+4. Merges 500 candidates, deduplicates
+5. Runs ranking model (batched inference, < 10ms for 500 items on a GPU)
+6. Returns top 20 with product details (fetched from product catalog cache)
+
+Total latency: ~50-80ms, well within the 200ms p99 budget.
+
+For email campaigns: same pipeline but offline. Run nightly, generate recommendations
+for all active users, store in a table that the email service reads from.
+
+Model updates: retrain ranking model weekly on new data. Candidate generation indexes
+rebuild daily. A/B test every model update against the current production model."
+
+Interviewer: "How do you handle the 'exploration vs exploitation' tradeoff?"
+
+Candidate: "If we always show the highest-ranked items, we create a feedback loop --
+popular items get more clicks, which makes them look more popular, which ranks them
+higher. New items never get exposure.
+
+Solutions:
+1. Epsilon-greedy: 10% of traffic gets random or diverse recommendations (exploration)
+2. Thompson sampling: sample from the posterior of each item's click rate, naturally
+   balances exploration and exploitation
+3. In practice, I would reserve 10% of recommendation slots for items that are underexposed
+   relative to their predicted quality -- this gives new items a fair chance."
+
+**(Minutes 35-42) Evaluation and Monitoring**
+
+Candidate: "Offline evaluation:
+- Metrics: NDCG@20 (ranking quality), recall@500 (candidate generation coverage),
+  catalog diversity (% of catalog recommended in top 1000)
+- Time-based split: train on months 1-5, validate on month 6
+- Compare against baseline (popularity-based) and current production model
+
+Online evaluation (A/B test):
+- Primary metric: revenue per session
+- Secondary: CTR, add-to-cart rate, bounce rate
+- Guardrails: page load time, error rate
+- Run for 2 weeks minimum, 1% holdout for long-term monitoring
+
+Monitoring in production:
+- Feature drift: daily check on feature distributions (if user purchase price distribution
+  shifts, retrain)
+- Model performance: daily tracking of CTR by recommendation surface
+- Feedback loop detection: if the top-10 items' share of impressions exceeds 50%, flag it
+- New item exposure: track what % of new items get at least 100 impressions in their
+  first week"
+
+**(Minutes 42-45) Tradeoffs and Wrap-up**
+
+Candidate: "Key tradeoffs in this system:
+1. Batch vs real-time features: batch is simpler and cheaper but less responsive to
+   recent activity. I chose daily batch for user embeddings and hourly for item stats
+   as a practical middle ground.
+2. Candidate generation accuracy vs speed: collaborative filtering is fast but misses
+   content-based signals. The multi-channel approach covers more surface area.
+3. Model complexity vs latency: a simple MLP ranking model is fast and good enough.
+   A more complex model (attention-based) might be more accurate but harder to serve
+   within latency budgets.
+4. Exploration risk: random recommendations may show irrelevant items, but without
+   exploration the system stagnates. The 10% exploration budget is a safe starting point."
+
+Interviewer: "How would you extend this to handle the email campaign use case differently?"
+
+Candidate: "Email is offline and batch, so I can use a more expensive model. I would use
+a more complex ranking model (deeper network, more features) and include email-specific
+features like optimal send time (based on when the user historically opens emails) and
+email open rate prediction. The candidate generation is the same, but I have more time
+for inference so I can score 2000 candidates instead of 500."
+
+### ML System Design Scoring Rubric
+
+| Criterion | 0-5 |
+|-----------|-----|
+| Requirements and scoping | 0: no clarification, 5: identifies 3 surfaces, metrics, cold start |
+| Feature engineering | 0: no features, 5: 3-tier features with pipeline design |
+| Model architecture | 0: "use XGBoost", 5: two-stage recall + ranking with justification |
+| Serving and latency | 0: no serving design, 5: full pipeline with latency budget |
+| Evaluation | 0: "test accuracy", 5: offline + online + monitoring with specific metrics |
+| Tradeoffs | 0: none named, 5: 3+ tradeoffs with reasoning |
+
+---
+
 ## Scoring Rubric (all rounds combined, 0-100)
 
 | Criterion | Weight | Self | Partner |
@@ -392,3 +588,61 @@ teams need help right now."
 
 Target progression: Mock 1 <= 55, Mock 7 >= 80. If any criterion scores below 60% of its
 weight, that becomes your next day's specific study target.
+
+---
+
+## Grading Your Own Mock: Self-Assessment Checklist
+
+After every mock session (solo or with a partner), run through this checklist. Be brutally
+honest -- the purpose is to find gaps before the real interview does.
+
+### Before the Mock
+
+- [ ] Timer set for the correct duration (45 min for DSA/system design, 30 min for ML/behavioral)
+- [ ] No notes, no solutions, no looking at the Q&A files during the mock
+- [ ] Recording device set up (phone voice memo, screen recording, or webcam)
+- [ ] Environment is quiet and uninterrupted
+
+### During the Mock
+
+- [ ] Asked clarifying questions before starting (for system design and ML rounds)
+- [ ] Stated the approach verbally before writing code (for DSA)
+- [ ] Mentioned brute force first, then optimized
+- [ ] Stated time/space complexity unprompted (for DSA)
+- [ ] Used the 5-phase framework in order (for system design)
+- [ ] Wrote capacity math with actual numbers (for system design)
+- [ ] Drew or described the architecture diagram (for system design)
+- [ ] Named at least 2 tradeoffs explicitly (for system design and ML)
+- [ ] Did not go silent for more than 30 seconds at any point
+- [ ] Stayed within the time budget (did not spend 20 minutes on a 5-minute warm-up question)
+
+### After the Mock
+
+- [ ] Watched/listened to the recording within 1 hour
+- [ ] Scored each criterion in the relevant rubric (DSA, system design, ML, behavioral)
+- [ ] Identified the single weakest criterion and wrote down a specific fix
+- [ ] Identified the single strongest moment (reinforce what works)
+- [ ] Listed 3 specific things to do differently next time
+- [ ] Wrote the score in the tracking sheet (mock number, date, score, target)
+- [ ] Scheduled the next mock session within 48 hours
+
+### Red Flags (If Any Are True, You Are Not Ready Yet)
+
+- You cannot explain your approach without looking at notes
+- You go silent for more than 30 seconds and cannot recover
+- You cannot name any tradeoffs for your design
+- You skip capacity math and say "it depends"
+- You code without discussing complexity before or after
+- You cannot answer "why this data structure?" or "why this DB?"
+- Your code compiles but has an obvious bug you did not catch
+- You run out of time before finishing the problem
+
+### Green Flags (If Most Are True, You Are on Track)
+
+- You naturally flow through the 5-phase framework without prompting
+- You state complexity before coding and verify after
+- You name tradeoffs proactively ("I chose X over Y because...")
+- You recover from mistakes quickly ("Let me correct that -- here is why...")
+- You ask the interviewer for feedback or direction changes mid-problem
+- You finish with 5 minutes to spare and use it for edge cases or cleanup
+- Your code is clean, handles edge cases, and you walk through a test case verbally
