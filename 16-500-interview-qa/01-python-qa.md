@@ -248,14 +248,263 @@ with open('file.txt') as f:
 
 ---
 
+## Data Structures in Depth
+
+### Q101: How is a Python list implemented internally?
+**Answer:** A list is a dynamic array: a contiguous block of pointers with amortized O(1) append
+(when space grows, it is reallocated and copied, giving amortized O(1)). Access by index is O(1),
+insert/delete in the middle is O(n) because elements shift.
+
+### Q102: How is a dict implemented and what is the lookup cost?
+**Answer:** A dict is a hash table. Lookup, insert, and delete are O(1) average and O(n) worst
+case (collisions). Python dicts preserve insertion order (since 3.7). Keys must be hashable
+(immutable). The `hash()` value and the equality check determine the bucket.
+
+### Q103: What makes an object hashable?
+**Answer:** It implements `__hash__` and `__eq__`. Immutable built-ins (int, str, tuple, frozenset)
+are hashable; lists and dicts are not. Defining `__eq__` without `__hash__` makes a class
+unhashable, because mutable objects that are equal must have equal hashes.
+
+### Q104: What is the difference between `del`, `remove()`, and `pop()` on a list?
+```python
+nums = [1, 2, 3, 4]
+nums.pop()      # removes last, returns it → 4
+nums.remove(2)  # removes first occurrence of value 2, no return
+del nums[0]     # removes by index, no return
+```
+`pop` needs an index (default -1), `remove` needs a value, `del` works on indices or slices.
+
+### Q105: How do you make a copy of a list safely?
+```python
+a = [1, 2, 3]
+b = a[:]          # shallow copy (new list)
+c = a.copy()      # same
+import copy
+d = copy.deepcopy(a)  # deep copy for nested lists
+```
+`a = b` only copies the reference, so mutating `b` changes `a`.
+
+---
+
+## OOP, Functions & Concurrency — More Q&As
+
+### Q106: What is polymorphism and where is it used in Python?
+**Answer:** Polymorphism lets objects of different classes be used through a common interface. In
+Python it is duck typing: if an object has the method, it can be used, without inheritance.
+```python
+class Dog:
+    def speak(self): return "Woof"
+class Cat:
+    def speak(self): return "Meow"
+def make_speak(animal):
+    print(animal.speak())
+make_speak(Dog()); make_speak(Cat())
+```
+
+### Q107: What is the difference between composition and inheritance?
+**Answer:** Inheritance expresses an "is-a" relationship; composition expresses "has-a". Prefer
+composition to avoid brittle, deep hierarchies.
+```python
+class Engine:
+    def start(self): ...
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()   # composition
+    def start(self):
+        self.engine.start()
+```
+
+### Q108: How does `@property` work and why use it?
+**Answer:** `@property` turns a method into an attribute-like accessor, so you can compute values
+and add validation without exposing mutable fields.
+```python
+class Temperature:
+    def __init__(self, celsius):
+        self._celsius = celsius
+    @property
+    def fahrenheit(self):
+        return self._celsius * 9 / 5 + 32
+```
+
+### Q109: What is the difference between `threading` and `asyncio`?
+**Answer:** `threading` uses OS threads with preemptive scheduling, limited by the GIL for CPU
+work. `asyncio` uses a single thread with cooperative multitasking via an event loop and `await`;
+best for high-concurrency I/O-bound tasks (network, file) without thread overhead.
+
+### Q110: What is a coroutine and how does it differ from a generator?
+**Answer:** A generator yields values iteratively. A coroutine can receive values into itself via
+`.send()` and `await` other coroutines. Async functions return coroutine objects that drive
+cooperative concurrency on an event loop.
+
+---
+
+## Common Libraries — More Q&As
+
+### Q111: What can you do with NumPy that a plain list cannot?
+**Answer:** NumPy arrays support element-wise vectorized math, are stored as compact contiguous C
+arrays (less memory, faster), and offer linear algebra, broadcasting, and fancy indexing. Loops
+over Python lists are far slower because of per-element Python overhead.
+```python
+import numpy as np
+a = np.array([1, 2, 3])
+print(a * 2)          # [2 4 6] vectorized
+print(a.mean())       # 2.0
+mat = np.array([[1,2],[3,4]])
+print(mat @ mat)      # matrix multiply
+```
+
+### Q112: What does `df.groupby("col").agg(...)` do?
+**Answer:** It groups rows by `col`, applies an aggregation such as `sum`, `mean`, `count`, or a
+dict of per-column functions, and returns a summary DataFrame — the split-apply-combine pattern.
+```python
+import pandas as pd
+df = pd.DataFrame({"dept": ["IT","IT","HR"], "salary": [10, 20, 15]})
+print(df.groupby("dept")["salary"].mean())
+# IT 15.0, HR 15.0
+```
+
+### Q113: When would you use `Decimal` instead of `float`?
+**Answer:** For money or other base-10-exact calculations, because floats are binary and cannot
+represent many decimals exactly (e.g. `0.1 + 0.2 != 0.3`). `Decimal` controls rounding and
+precision explicitly.
+
+### Q114: What is `@lru_cache` and when is it useful?
+**Answer:** `@functools.lru_cache` memoizes function results based on arguments. It speeds up
+recursive functions with overlapping subproblems, such as Fibonacci or DP. It stores results with
+a bounded size (maxsize) and thrashes out old entries.
+```python
+from functools import lru_cache
+@lru_cache(maxsize=None)
+def fib(n):
+    return n if n < 2 else fib(n-1) + fib(n-2)
+```
+
+---
+
+## Typing, Modules & Packaging
+
+### Q51: What are type hints and why use them?
+**Answer:** Type hints annotate the expected types of arguments and returns. They improve
+readability and let type checkers (mypy, pyright) and IDEs catch bugs without affecting runtime
+(they are ignored at runtime).
+```python
+from typing import Optional
+
+def greet(name: str, age: Optional[int] = None) -> str:
+    suffix = f" ({age})" if age is not None else ""
+    return f"Hello {name}{suffix}"
+```
+
+### Q52: What is the difference between `__init__.py` and `__main__.py`?
+**Answer:** `__init__.py` marks a directory as a package and runs when the package is imported
+(often empty or package init code). `__main__.py` is the entry point that runs when a package is
+executed with `python -m packagename`, so packages can be run as scripts.
+
+### Q53: What is a virtual environment and why use one?
+**Answer:** A venv is an isolated directory with its own Python interpreter and installed packages.
+It prevents dependency conflicts between projects. Create with `python -m venv .venv` and activate
+with `source .venv/bin/activate` (or `Scripts\activate` on Windows).
+
+### Q54: What is `if __name__ == "__main__":`?
+**Answer:** It lets a module run code only when executed directly, not when imported. This keeps
+imported modules from executing test/driver code and is the idiomatic way to make scripts
+import-safe.
+```python
+def main():
+    print("Running directly")
+
+if __name__ == "__main__":
+    main()
+```
+
+### Q55: What is Pydantic and how is it used?
+**Answer:** Pydantic provides runtime data validation using type hints. It parses and validates
+data (e.g. JSON) into typed objects and is widely used in FastAPI and config management.
+```python
+from pydantic import BaseModel, ValidationError
+
+class User(BaseModel):
+    id: int
+    email: str
+    active: bool = True
+
+u = User(id=1, email="a@b.com")          # valid
+try:
+    User(id="oops", email="x")            # type mismatch → ValidationError
+except ValidationError as e:
+    print(e)
+```
+
+---
+
+## Common Python Interview Mistakes
+
+- **Confusing `==` with `is`**: `==` compares values, `is` compares object identity. For small
+  integers and interned strings `is` may appear to "work", but it fails for large/new objects.
+- **Using a mutable default argument** — the classic trap:
+  ```python
+  def add(item, lst=[]):    # BAD: shared across calls
+      lst.append(item)
+      return lst
+  # Always use None sentinel:
+  def add(item, lst=None):
+      if lst is None:
+          lst = []
+      lst.append(item)
+      return lst
+  ```
+- **Ignoring the GIL** and expecting multiple threads to speed up CPU-bound work — they won't;
+  use processes.
+- **`except:` bare handler** that swallows every exception including KeyboardInterrupt.
+- **Not closing resources** — use a context manager (`with`) file/connection.
+- **Mutating a list while iterating over it**, causing skipped elements.
+- **Assuming `range` returns a list** in Python 3 — it returns a lazy range object.
+- **Using `*` on floats for money** → floating point errors; use `Decimal`.
+
+---
+
+## 5-MCQ Quiz
+
+1. Which is immutable? (a) list (b) dict (c) tuple (d) set — **c**
+2. What does `is` compare? (a) value (b) identity (c) length (d) type — **b**
+3. Which keyword creates a generator? (a) `return` (b) `yield` (c) `await` (d) `lambda` — **b**
+4. What limits CPU parallelism in threads? (a) PEP (b) GIL (c) GC (d) VM — **b**
+5. `zip(*matrix)` does what? (a) sorts (b) transposes (c) flattens (d) pads — **b**
+
+---
+
+## Skills Self-Check
+
+Rate yourself 1-5 on each; a "3+" is expected before an interview.
+
+```
+Skill                              Rating (1-5)
+──────────────────────────────────────────────
+Basics & data structures
+Functions, decorators, closures
+Generators & lazy evaluation
+OOP: inheritance, polymorphism
+Concurrency: GIL, threading vs multiprocessing
+Memory: deep/shallow copy, __slots__
+Modules, packaging, virtualenv
+Typing: hints, mypy, Pydantic
+NumPy / Pandas fundamentals
+Debugging: pdb, tracebacks
+```
+
 ## Summary
 
 ```
-Category        Questions
-──────────────────────────────
-Basics          15 questions
-Advanced        20 questions
-Data Science    15 questions
-ML/AI           10 questions
-Total           60 questions
+Category              Questions
+──────────────────────────────────
+Basics                15 questions
+Advanced              20 questions
+Data Science          15 questions
+ML/AI                 10 questions
+Data Structures       5 questions
+OOP/Functions/Async   5 questions
+Common Libraries      4 questions
+Typing/Packaging      5 questions
+Total                 79 questions
 ```

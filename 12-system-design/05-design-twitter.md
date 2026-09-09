@@ -276,6 +276,18 @@ Shard by user_id
 
 # ❌ Mistake 7: Auto-increment IDs across shards
 # Use snowflake / UUID for distributed uniqueness
+
+# ❌ Mistake 8: Ignoring read-your-writes on your own timeline
+# Async fan-out means your own tweet may lag; merge your own tweets on read
+
+# ❌ Mistake 9: Blocking push providers (APNs/FCM) in the write path
+# Put notifications behind Kafka workers with batching, throttling, DLQ
+
+# ❌ Mistake 10: Forgetting replica lag / hot partition on celebrities
+# Split hot partitions by time bucket; serve celeb feed from replicas/cache
+
+# ❌ Mistake 11: Synchronous search indexing on every tweet
+# Index via async workers — ES lag is acceptable, blocking the post is not
 ```
 
 ---
@@ -335,6 +347,309 @@ def fan_out_tweet(tweet, followers):
 
 ---
 
+## Timeline Generation Deep-Dive (fan-out on write vs read)
+
+### Fan-out on write (push)
+```
+User posts tweet
+  → Fan-out service reads the author's follower list
+  → For EVERY follower: append tweet_id to their timeline in Redis
+  → Timeline read = pure cache hit.
+Cost: O(followers) writes per tweet -> can't scale for celebrities.
+```
+
+### Fan-out on read (pull)
+```
+User posts tweet  → just store it (fast, cheap write).
+Timeline read:
+  → fetch tweet_ids from every followed user (pull)
+  → merge + sort by time  → return top N
+Cost: O(following) reads per timeline request -> slow for power users.
+```
+
+### Hybrid (real Twitter approach)
+```
+Threshold: followers <= 10,000 (normal) -> push (fan-out on write)
+           followers >  10,000 (celebrity) -> pull (fan-out on read)
+
+Normal user posts   -> push to follower timelines as usual.
+Celebrity posts     -> do NOT push. Mark tweet as "celebrity authored".
+Timeline read       -> read own pre-built Redis list
+                      + at query time pull recent celebrity tweets
+                      + merge two sorted lists, take top N.
+```
+The hybrid keeps writes bounded (no 10M fan-out) and reads fast (only merges a few celeb users per query).
+
+### Redis feed cache layout
+```
+PB : feed:home:{user_id}  -> ZSET(tweet_id, score=timestamp_ms)
+     ZADD feed:home:123 45213 1725300000123
+     ZREVRANGE feed:home:123 0 99  → top 100 tweet_ids
+
+PF : feed:celeb:{user_id} -> ZSET of that user's recent tweets (pull side)
+     ZADD feed:celeb:999  90001 1725300000123
+
+Trends: zset keyed per topic, score = tweet volume in last window.
+```
+Sorted sets make insert (push) O(log n) and top-N reads O(log n + N). The score is the tweet timestamp, so ordering is automatic and pagination is a `ZREVRANGE` with an offset.
+
+---
+
+## Tweet Storage: Why NoSQL/Column Store + Sharding
+
+### Why tweets are not primarily in a normal SQL table
+- Twitter-scale is write-heavy bursts and huge read fan-out; you want horizontal scale and flexible columns (retweet_of, reply_to, media IDs).
+- Column stores (Cassandra-style) give high write throughput, time-ordered partitions, and fast per-user scans by clustering key.
+
+### Storage model
+```
+tweets table (Cassandra-style columnar):
+  partition key : user_id
+  clustering key: tweet_id (or created_at)
+  columns       : content, created_at, retweet_of, reply_to, media_ids, ...
+
+Why partition by user_id:
+  - The dominant query is "all tweets by user X, newest first"
+    -> one partition, sequential scan, fast.
+```
+
+### Sharding by user_id
+- Hash `user_id` to one of N shards; a shard holds all of a user's tweets.
+- All user-scoped writes (post, like) and reads (their tweets, their replies) are single-shard operations - no cross-shard scatter.
+- Global timelines / trending must be built at a higher layer since data is spread across shards.
+
+### Hot partitions
+```
+Celebrity user_id contains millions of tweets -> one partition is huge and
+replicated everywhere -> the shard holding it saturates while others idle.
+
+Mitigations:
+  - Split the celebrity's partition by time buckets
+    (user_id + month) -> partition (user_id, "2026-09").
+  - Cache the celebrity's recent tweets aggressively (pull on read).
+  - Read the celebrity feed from replicas, not the primary shard.
+```
+
+---
+
+## Unique ID Generation: Snowflake-Style
+
+Tweets need globally unique, roughly time-ordered, sortable IDs — not auto-increment (leaks volume, collides across shards) and not random UUID (not sortable by time).
+
+### Snowflake layout (64-bit)
+```
+ 41 bits  : timestamp (ms since epoch)   -> ~69 years
+ 10 bits  : machine / shard id           -> 1024 workers
+ 12 bits  : sequence                     -> 4096 ids per ms per worker
+  1 bit   : sign (unused / 0)
+```
+
+```python
+import time
+
+class Snowflake:
+    def __init__(self, worker_id, epoch_ms=1609459200000):
+        self.worker_id = worker_id
+        self.epoch_ms = epoch_ms
+        self.sequence = 0
+        self.last_ms = -1
+
+    def next_id(self):
+        now = int(time.time() * 1000)
+        if now == self.last_ms:
+            self.sequence = (self.sequence + 1) & 4095
+            if self.sequence == 0:      # rolled over in same ms
+                while now <= self.last_ms:
+                    now = int(time.time() * 1000)
+        else:
+            self.sequence = 0
+        self.last_ms = now
+        return ((now - self.epoch_ms) << 22) | (self.worker_id << 12) | self.sequence
+```
+
+```python
+# Usage: one Snowflake instance per API server (worker_id = server index)
+gen = Snowflake(worker_id=7)
+tweet_id = gen.next_id()
+print(tweet_id)          # e.g. 7171694932072038400
+```
+The timestamp prefix makes IDs sortable; the worker bits make it decentralized (no single ID service bottleneck); the sequence handles same-ms collisions.
+
+---
+
+## Elasticsearch for Search + Timeline
+
+### When to add it
+Add a search index when full-text search becomes a real requirement (search users, hashtags, tweet text). Do NOT force the primary store to handle substring queries — it cannot scale.
+
+### How it fits
+```
+Tweet write path:
+  API -> Kafka -> Indexer worker -> Elasticsearch (inverted index)
+Timeline search request:
+  Client -> Search API -> ES query (text + hashtags + user filter)
+                         -> PostFilter: check permissions / blocked authors
+                         -> sort by recency -> return ids -> hydrate from store
+```
+
+### Reasons and limits
+- ES gives relevance ranking, fuzzy match, typo tolerance (`fuzzy`, `match_phrase`), geo filters, and aggregations for trending.
+- It does NOT replace the source of truth; store tweets in the columnar cache first, index asynchronously (index lag is acceptable for search).
+- Chatty writes are fanned out: every tweet = one index operation; batch via workers, not synchronously in the API path.
+
+---
+
+## Notifications: Push (APNs/FCM) + Queue Fan-out
+
+```
+Tweet posted -> Fan-out service
+              -> if followers are "notification-subscribed"
+              -> enqueue notification event into Kafka (topic: notifications)
+Notification worker:
+  -> reads batch of follower device tokens
+  -> groups by platform (APNs for iOS, FCM for Android)
+  -> sends provider notification (throttled per provider limits)
+  -> deduplicate by event_id (idempotent consumer)
+  -> in-app timeline of notifications in a DB per user
+```
+- Never send APNs/FCM synchronously in the tweet API path: provider latency and rate limits would block posting.
+- Batch + throttle: APNs accepts thousands/sec, but respect per-device rate limits; use exponential backoff and a dead-letter queue for failures.
+- Unsubscribe implications: build the recipient list from the follow graph AND a notification-preference table.
+
+---
+
+## Analytics Pipeline (Kafka -> stream processing)
+
+```
+Events everywhere (tweets, likes, views, follows)
+  -> append to Kafka topics (events: {event_type, user_id, tweet_id, ts})
+  -> Stream processing (Flink / Spark / Kafka Streams):
+       - rolling counts per minute  -> trending topics
+       - per-tweet engagement       -> feed ranking signals
+       - per-user activity          -> recommendations
+  -> Aggregate store (ClickHouse / time-series DB / Redis) for dashboards
+  -> Batch job nightly -> warehouse (S3 + Spark) for deep analysis
+```
+- Statistics live in the pipeline, not in the tweet write path, so metrics never slow down posting.
+- Use windowed aggregations (e.g., 5-min tumbling windows) for near-real-time trends; separate cold/batch from hot/stream.
+
+---
+
+## Failure Modes
+
+### 1. Follower storm (celebrity tweets at 3 AM)
+```
+Celebrity with 10M followers posts.
+Push fan-out would enqueue 10M timeline writes instantly
+-> Kafka lag spikes, Redis write saturation, workers backlog.
+
+Mitigation:
+  - Hybrid model: celebrity tweets go to pull path (no fan-out).
+  - Priority queues: high-priority celebs bypass the batch queue.
+  - Backpressure: consumer lag monitoring + auto-scale workers;
+    if lag grows, shed non-critical fan-out (notifications before... no,
+    timeline first, notifications can lag seconds).
+```
+
+### 2. Read-your-writes on your own timeline
+```
+User posts a tweet, then opens their own timeline.
+Fan-out is async -> their own tweet may not have been pushed yet
+-> user "loses" their own tweet for a moment (bad UX).
+
+Mitigation:
+  - Merge the author's own latest tweets into the timeline read path.
+  - Route the author's own timeline read to a replica that just wrote
+    (monotonic reads / session pinning to leader).
+  - The author's timeline is always "pull + push" so their own post
+    is visible immediately.
+```
+
+### 3. Replica lag on followers (old data after refresh)
+```
+A follower refreshing right after a popular tweet may not see it
+(seconds of eventual consistency).
+
+Mitigation:
+  - This is accepted (eventual consistency); keep lag < 2s via
+    replication config; harden for VIP users with session-pinned reads.
+```
+
+---
+
+## Interview Questions (final set)
+
+### Q17: Explain fan-out on write vs read with a real threshold.
+**Answer:** Write = push to each follower's timeline at post time (fast reads, O(followers) writes) — good under ~10k followers. Read = pull + merge at timeline request (cheap writes, O(following) reads). Twitter hybrid: push normal users, pull for celebrities > 10k followers.
+
+### Q18: How do you store the timeline in Redis?
+**Answer:** One ZSET per user: `feed:home:{user_id}` scoring `tweet_id -> timestamp`. Push appends via `ZADD`; reading is `ZREVRANGE 0 99`. TTL ~300s, rebuild on miss by pull-merging. ZSET gives sorted insert + O(log n) top-N reads.
+
+### Q19: Why do tweets go to a columnar/NoSQL store instead of plain SQL?
+**Answer:** High write throughput, per-user partition locality (primary query = one user's tweets by recency), flexible columns, and horizontal scaling. A single relational table cannot absorb 500M tweets/day with reads and indexing on text.
+
+### Q20: How do you generate unique IDs that are also sortable by time?
+**Answer:** Snowflake: `[timestamp_ms | worker_id | sequence]` in 64 bits. Time prefix = sortable; worker bits = decentralized (no single ID service); sequence handles same-ms collisions. Better than auto-increment (leaks volume, collides across shards) or UUID (not time-orderable).
+
+### Q21: When would you actually introduce Elasticsearch?
+**Answer:** When full-text search (tweet text, hashtags, users) becomes a first-class feature. Add an async indexer (Kafka -> worker -> ES) so the write path is not blocked. ES handles relevance/typo ranking; the primary store stays the source of truth.
+
+### Q22: How do you design push notifications at Twitter scale?
+**Answer:** On tweet, enqueue a notification event (user_id, tweet_id, kind) to Kafka; workers batch followers' device tokens by platform and call APNs/FCM with throttling, idempotency, retries, and a DLQ. Never call push providers from the posting path.
+
+### Q23: What failure do you design for when a celebrity posts at 3 AM?
+**Answer:** A follower storm: 10M fan-out writes spike. Hybrid pull path for celebrities, priority queues, worker auto-scaling, and backpressure so timeline stays acceptable while notifications may lag.
+
+### Q24: How do you keep read-your-writes on someone's own timeline?
+**Answer:** Fan-out is async, so merge the author's own recent tweets at read time and/or pin their reads to the leader for monotonic reads. Guarantee: a user always sees their own tweet immediately.
+
+### Q25: How would you build the analytics/trending backend?
+**Answer:** Emit provider-agnostic events to Kafka; stream-process rolling windows (Flink/Spark) for counts, then store aggregates. Trends = tweet volume/time bins; engagement = per-tweet counters feeding feed ranking. Batch to warehouse nightly.
+
+## End-to-End Flow Recap
+
+```mermaid
+flowchart LR
+    A[Client: post tweet] --> B[LB + Write API]
+    B --> C[Snowflake ID service]
+    B --> D[Kafka: tweets topic]
+    D --> E[Fan-out worker]
+    E -->|<=10k followers| F[Redis: follower home ZSETs]
+    D --> G[Indexer worker]
+    G --> H[(Elasticsearch)]
+    D --> I[Analytics worker]
+    I --> J[(ClickHouse aggregates)]
+    D --> K[Notification worker]
+    K --> L[APNs / FCM]
+    M[Client: read timeline] --> N[LB + Timeline API]
+    N --> O{Redis cache hit?}
+    O -->|yes| P[Return top 100 tweet_ids]
+    O -->|no| Q[Pull-merge: own tweets + celebrity feeds]
+    Q --> F
+```
+
+### Walk-through
+```
+Write: post -> snowflake id -> store in tweet store -> Kafka.
+Fan-out: worker pushes to follower ZSETs (or marks pull for celebrities).
+Read: cache hit returns instantly; cache miss pulls own + celeb feeds.
+Background: indexer -> ES; analytics -> aggregates; notifier -> APNs/FCM.
+Result: writes never block on search/push/analytics; reads are cache-first.
+```
+
+---
+
+## Exercises
+
+1. **Run the Snowflake code** and generate 100 ids from two worker instances; verify no duplicates and that ids are monotonic within a worker.
+2. **Redis ZSET drill:** write pseudocode for `ZADD` a new tweet into 1000 follower timelines in one pipeline, and for a paginated `ZREVRANGE` read.
+3. **Hybrid threshold tuning:** pick three thresholds (2k, 10k, 100k followers) and argue the fan-out cost for each at 500M tweets/day.
+4. **Design a hot-celebrity fix:** explain partition splitting and reactive caching for a user with 50M followers whose shard saturates; write the mitigation as a decision list.
+5. **Notification budget:** compute QPS of notification events for 500M tweets/day if 30% of followers subscribe; size the Kafka topic and worker count.
+6. **Failure walkthrough:** simulate the 3 AM follower storm, then the read-your-writes gap; for each, write the design change that fixes it.
+
+---
+
 ## Summary
 
 ```
@@ -342,16 +657,24 @@ Component           Purpose
 ──────────────────────────────
 Load Balancer       Distribute traffic
 API Servers         Handle requests
-Cache (Redis)       Fast timeline access
-Database (SQL)      Store tweets, users, follows
-Queue (Kafka)       Fan-out tweets / async work
-Search              Elasticsearch for tweets
+Cache (Redis)       Fast timeline access (ZSET per user)
+Database (NoSQL)    Tweet store sharded by user_id
+Queue (Kafka)       Fan-out, notifications, analytics events
+Search              Elasticsearch for tweets (async index)
 Object Storage      Media files
 CDN                 Serve static + media content
 
 Key patterns:
-- Hybrid fan-out (push for normal, pull for celebrity)
-- Read-heavy → cache timelines aggressively
-- Shard by user_id; snowflake IDs for tweets
-- Use the right store per workload
+- Hybrid fan-out: push normal users, pull celebrities (threshold ~10k)
+- Timeline = Redis ZSET(tweet_id -> timestamp); TTL 300s
+- Tweets in a columnar store partitioned by user_id; hot partitions split by time
+- Snowflake IDs: [ts | worker | seq] for globally unique, time-sortable ids
+- ES only for search (async indexer), source of truth stays the store
+- Notifications and analytics go through Kafka; never block the write path
+- Design for failure: 3 AM follower storm, read-your-writes on your own feed
 ```
+
+---
+
+## Next
+Proceed to `06-design-whatsapp.md` to design a real-time chat system: WebSocket gateways, message ordering, presence, fan-out for groups, and multi-device sync.

@@ -327,6 +327,232 @@
 
 ---
 
+## Core Pattern Cheat-Sheet (with code, complexity, when-to-use)
+
+### Big-O Reference
+```
+O(1)       Hash lookup, array index
+O(log n)   Binary search, balanced BST/ heap ops
+O(n)       Linear scan
+O(n log n) Sorting (merge/quick/heap), good divide-and-conquer
+O(n²)      Nested loops, most brute force
+O(2^n)     Subset enumeration
+O(n!)      Permutations
+```
+Rule of thumb: n up to ~10^5 needs O(n) or O(n log n); O(n²) only to ~10^3.
+
+### Two Pointers
+**When to use**: sorted arrays, subarray/string constraints with a monotonic condition.
+```python
+def two_sum_sorted(nums, target):
+    i, j = 0, len(nums) - 1
+    while i < j:
+        s = nums[i] + nums[j]
+        if s == target: return [i, j]
+        if s < target: i += 1
+        else: j -= 1
+    return None
+# Time O(n), Space O(1)
+```
+
+### Sliding Window
+**When to use**: contiguous subarrays/substrings with a fixed or growing window; "longest
+substring with at most k distinct".
+```python
+def longest_no_repeat(s):
+    seen = set(); l = 0; best = 0
+    for r, ch in enumerate(s):
+        while ch in seen:
+            seen.remove(s[l]); l += 1
+        seen.add(ch)
+        best = max(best, r - l + 1)
+    return best
+# Time O(n), Space O(min(n, alphabet))
+```
+
+### Hash Map
+**When to use**: fast lookup, counting, grouping; "find pair", "most frequent", "anagram groups".
+```python
+def first_unique(s):
+    from collections import Counter
+    c = Counter(s)
+    for i, ch in enumerate(s):
+        if c[ch] == 1: return i
+    return -1
+# Time O(n), Space O(1) for lowercase
+```
+
+### Linked List
+**When to use**: efficient head insert/delete, no random access; detection of cycles/reversal.
+```python
+def reverse_list(head):
+    prev = None
+    while head:
+        nxt = head.next
+        head.next = prev
+        prev, head = head, nxt
+    return prev
+# Time O(n), Space O(1)
+```
+
+### Stack / Queue with monotonic stack
+**When to use**: matching brackets, next greater element, sliding window maximum.
+```python
+def next_greater(nums):
+    res, st = [-1]*len(nums), []
+    for i in range(len(nums)-1, -1, -1):
+        while st and nums[st[-1]] <= nums[i]:
+            st.pop()
+        if st: res[i] = nums[st[-1]]
+        st.append(i)
+    return res
+# Time O(n), Space O(n)
+```
+
+### Trees / BST / Trie
+**When to use**: hierarchical data, ordered operations, prefix matching.
+```python
+def inorder(root):                     # BST → sorted order
+    return inorder(root.left) + [root.val] + inorder(root.right) if root else []
+```
+Trie for autocomplete / prefix queries:
+```python
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.is_end = False
+# insert/search each char: O(length)
+```
+
+### Heaps
+**When to use**: k-largest/smallest, merge k lists, running median.
+```python
+import heapq
+def kth_largest(nums, k):
+    return heapq.nlargest(k, nums)[-1]
+# heapify O(n), each op O(log k)
+```
+
+### Graphs — BFS / DFS / Topological / Shortest Path
+**When to use**: connectivity, level order (BFS), all-paths/backtracking on grid (DFS),
+dependency ordering (topological), weighted routes (Dijkstra).
+```python
+from collections import deque
+def bfs(adj, start):
+    q = deque([start]); seen = {start}
+    while q:
+        u = q.popleft()
+        for v in adj[u]:
+            if v not in seen:
+                seen.add(v); q.append(v)
+# Time O(V + E), Space O(V)
+```
+Dijkstra for non-negative weights: O((V+E) log V) with a min-heap.
+Topological sort (Kahn's): count in-degrees, process zero-in-degree nodes, detect cycles via
+processed-count < V.
+
+### Dynamic Programming — Memoization vs Tabulation
+**When to use**: overlapping subproblems + optimal substructure.
+```python
+# Memoization (top-down)
+from functools import lru_cache
+@lru_cache(None)
+def fib(n):
+    return n if n < 2 else fib(n-1) + fib(n-2)
+
+# Tabulation (bottom-up)
+def fib_tab(n):
+    dp = [0]*(n+1); dp[1] = 1
+    for i in range(2, n+1):
+        dp[i] = dp[i-1] + dp[i-2]
+    return dp[n]
+```
+Both O(n) time; memo uses recursion stack, tabulation avoids it and allows space optimization.
+
+### Greedy
+**When to use**: a locally optimal choice leads to a globally optimal solution; e.g. activity
+selection, coin change with canonical denominations, interval scheduling.
+```python
+def max_activities(start, end):
+    acts = sorted(zip(start, end), key=lambda x: x[1])
+    count, last = 0, -1
+    for s, e in acts:
+        if s >= last:
+            count += 1; last = e
+    return count
+# Time O(n log n) due to sort
+```
+
+### Backtracking
+**When to use**: constraint satisfaction, all permutations/combinations/subsets, N-Queens,
+word search.
+```python
+def subsets(nums):
+    res = []
+    def dfs(i, path):
+        res.append(path[:])
+        for j in range(i, len(nums)):
+            path.append(nums[j])
+            dfs(j+1, path)
+            path.pop()
+    dfs(0, [])
+    return res
+# Time O(2^n), Space O(n) recursion depth
+```
+
+---
+
+## Common DSA Mistakes
+
+- **Choosing a data structure without thinking about lookups**: brute force is O(n²) when a hash
+  map gives O(n).
+- **Forgetting immutability of Python strings**: string concatenation in a loop is O(n²); join a
+  list instead.
+- **Not handling the empty input / single-element cases.**
+- **Off-by-one in binary search** (`while low <= high` vs `<`; mid update).
+- **In DP, forgetting the base case or initializing `dp` wrongly** (e.g. using 0 for a min
+  problem that needs +inf).
+- **BFS vs DFS choice**: using DFS for shortest path on an unweighted graph gives wrong/longer
+  path; use BFS.
+- **Ignoring recursion depth** — Python's recursion limit is ~1000; use iteration for deep trees
+  or large graphs or raise the limit.
+- **Not converting to 0-based vs 1-based consistently** in interval problems.
+
+---
+
+## 5-MCQ Quiz
+
+1. Best time for searching an unsorted array? (a) O(1) (b) O(log n) (c) O(n) (d) O(n log n) — **c**
+2. Which algorithm finds a cycle in a linked list? (a) two pointers (b) binary search (c) DP
+   (d) greedy — **a**
+3. Shortest path on an unweighted graph uses? (a) BFS (b) DFS (c) greedy (d) backtracking — **a**
+4. The overlapping-subproblems property is key to? (a) recursion (b) DP (c) sorting (d) hashing — **b**
+5. k-th largest element is best found with? (a) heap (b) binary search (c) sliding window
+   (d) trie — **a**
+
+---
+
+## Skills Self-Check
+
+Rate 1-5 on each; "3+" before an interview.
+
+```
+Skill                            Rating (1-5)
+──────────────────────────────────────────────
+Complexity analysis (big-O)
+Arrays & two pointers
+Strings & sliding window
+Hash maps
+Linked lists
+Stacks & queues
+Trees / BST / trie
+Heaps
+Graphs: BFS/DFS/topological/shortest path
+Dynamic programming (memo + tabulation)
+Greedy
+Backtracking
+```
+
 ## Summary
 
 ```
