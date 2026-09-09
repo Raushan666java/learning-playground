@@ -10,7 +10,7 @@
 **A**: Dense embeddings (from neural models like text-embedding-3, BGE, E5) produce fixed-size vectors (384-4096 dim) capturing semantic meaning through learned representations. Sparse embeddings (BM25, TF-IDF, SPLADE) use high-dimensional vectors where non-zero values correspond to specific terms, excelling at exact keyword matching. Dense excels at semantic similarity ("car" ~= "automobile"); sparse excels at lexical matching (exact product codes, proper nouns). Neither alone is optimal — hybrid search combines both.
 
 ## Q4: How does hybrid search work?
-**A**: Hybrid search runs dense vector search (semantic) and sparse/lexical search (BM25) in parallel, then fuses results using Reciprocal Rank Fusion (RRF) or weighted combination. RRF scores: `score(d) = sum(1 / (k + rank_i(d)))` across all retrieval methods, where k is typically 60. This balances semantic understanding with exact-match precision. Example: searching "Python error handling" finds both semantically related docs about exception patterns and docs containing exact keywords like "try-except". Implementation: Vespa, Weaviate, Qdrant, or pgvector with custom fusion.
+**A**: Hybrid search runs dense vector search (semantic) and sparse/lexical search (BM25) in parallel, then fuses results using Reciprocal Rank Fusion (RRF) or weighted combination. RRF scores: `score(d) = sum(1 / (k + rank_i(d)))` across all retrieval methods, where k is typically 60. This balances semantic understanding with exact-match precision. Example: searching "Python error handling" finds both semantically related docs about exception patterns and docs containing exact keywords like "try-except". Implementation: Weaviate, Qdrant, Vespa, or pgvector with custom fusion.
 
 ## Q5: What is an embedding model and how do you pick one?
 **A**: An embedding model converts text into dense vectors for similarity search. Selection criteria: 1) Dimension — 384 (fast, cheap) vs 4096 (accurate, expensive storage). 2) Max tokens — 512 vs 8192 (affects max chunk size). 3) Benchmark performance — MTEB leaderboard scores for your task type. 4) Domain — BAAI/bge-large for general, E5-Mistral for retrieval, PubMedBERT for biomedical. 5) Latency and cost — API-based (OpenAI) vs self-hosted (BGE, GTE). Always benchmark on your specific data before choosing.
@@ -45,8 +45,6 @@
 ## Q15: How do agents and RAG work together?
 **A**: An agent can dynamically decide when and what to retrieve rather than always retrieving. The agent: 1) Analyzes the query. 2) Decides which knowledge source to query (vector DB, API, SQL, web search). 3) Reformulates the query for optimal retrieval. 4) Evaluates retrieved information for relevance and completeness. 5) Decides if more retrieval is needed (multi-hop). 6) Synthesizes the final answer. This "agentic RAG" avoids wasting context on irrelevant retrievals and enables adaptive, multi-step research patterns.
 
----
-
 ## Q16: How do you handle multi-hop reasoning in RAG?
 **A**: Multi-hop reasoning requires retrieving information from multiple documents to answer a single question. Example: "Who was the CEO of the company that acquired X?" requires finding what company acquired X, then finding its CEO. Strategies: 1) Iterative retrieval — the agent retrieves, reasons, then formulates a new query based on intermediate results. 2) Graph RAG — build a knowledge graph from documents and traverse relationships. 3) Query decomposition — break the question into sub-questions, retrieve for each, then synthesize. 4) Map-reduce — retrieve chunks for each entity, then combine.
 
@@ -66,10 +64,37 @@
 **A**: Users often ask questions using different vocabulary than the documents use. "How do I fix my car not starting?" may need to match docs titled "Battery troubleshooting." Solutions: 1) Query expansion — add synonyms, related terms via thesaurus or LLM. 2) HyDE — generate a hypothetical answer and embed it (semantic alignment). 3) Dense embeddings — capture semantic similarity beyond surface form, partially solving this. 4) Term-boosting — boost BM25 weights on critical terms from the query. 5) Index-time expansion — add aliases/synonyms to stored chunks. 6) Query rewriting — convert informal queries to formal document-style language.
 
 ## Q22: How do you measure and control RAG latency?
-**A**: RAG pipeline latency is additive: embedding query (~10-50ms) + vector search (~5-50ms) + reranking (~50-200ms for 50 chunks) + LLM generation (dominant, 1-10s depending on output length). Strategies to reduce latency: 1) Cache embeddings of frequent queries. 2) Reduce retrieved chunk count (top-10 instead of top-50). 3) Use a faster reranker (ColBERT-notebook) or skip reranking. 4) Stream LLM output to mask generation latency. 5) Use a smaller/faster LLM for simple answers. Quantize retrieval indexes (PQ) for faster search. 6) Precompute document embeddings at index time — never embed documents at query time.
+**A**: RAG pipeline latency is additive: embedding query (~10-50ms) + vector search (~5-50ms) + reranking (~50-200ms for 50 chunks) + LLM generation (dominant, 1-10s depending on output length). Strategies to reduce latency: 1) Cache embeddings of frequent queries. 2) Reduce retrieved chunk count (top-10 instead of top-50). 3) Use a faster reranker (ColBERT-notebook) or skip reranking. 4) Stream LLM output to mask generation latency. 5) Use a smaller/faster LLM for simple answers. 6) Quantize retrieval indexes (PQ) for faster search. Precompute document embeddings at index time — never embed documents at query time.
 
 ## Q23: What is a "chunking quality" problem and how do you diagnose it?
 **A**: Poor chunking degrades both retrieval and generation. Symptoms: split entities across boundaries, inconsistent chunk lengths, loss of document context, and irrelevant chunks retrieved for queries. Diagnosis: 1) Examine chunk boundaries — do sentences get split mid-statement? 2) Test retrieval with known queries — check recall@k. 3) Inspect retrieved chunks — are they self-contained and meaningful? 4) Compare fixed-size chunking vs semantic vs hierarchical chunking on your data. Fixes: use sentence-aware boundaries, add 10-20% overlap, use structure-aware chunking (section headings), or use parent-child chunking (store small chunks for retrieval but retrieve their larger parent section for context).
+
+## Q24: How do you measure retrieval quality — hit-rate, recall@k, precision@k, MRR, NDCG?
+**A**: Hit-rate is the fraction of queries where at least one relevant chunk appears in the top-k (equivalent to recall@k when there is exactly one relevant item). recall@k = relevant chunks found in top-k / total relevant chunks. precision@k = relevant chunks in top-k / k. MRR = mean reciprocal rank of the first relevant hit. NDCG accounts for graded relevance with position discounting. Measuring these requires labeled query-to-relevant-chunk pairs; RAGAS can synthesize candidates, but hand-validate a 50-100 query golden set before trusting automated labels. Report recall@5 and @10 as the standard pair.
+
+## Q25: What is contextual retrieval and why does it help?
+**A**: Contextual retrieval (Anthropic, 2024) prepends a short LLM-generated context block to each chunk before embedding and BM25 indexing — for example: "This chunk is from the security policy, which discusses password rules; the surrounding sections cover account lockout and MFA." This disambiguates chunks whose meaning depends on document context, which is a common cause of failed retrieval. The same context is added for the lexical (BM25) index so both retrievers benefit. Anthropic reports it reduces top-20 retrieval failures by 35-49% vs plain chunking, at roughly a 20x one-time chunking cost.
+
+## Q26: How do you choose between HNSW, IVF, and PQ indexes at scale?
+**A**: HNSW (graph-based) gives the best recall-latency tradeoff but keeps full vectors in memory — the default for under ~10M vectors on a RAM-loaded machine. IVF partitions the space into clusters and searches only the nearest — lower memory, slightly lower recall, faster build. Product Quantization compresses vectors (sometimes 16-32x) for huge corpora at a recall cost; IVF-PQ is the standard large-scale combination. Beyond a single node, use distributed stores (Milvus, Qdrant cluster) with sharding. Always benchmark recall@10 vs p95 latency on your own corpus rather than trusting vendor numbers.
+
+## Q27: What are Corrective RAG (CRAG) and Self-RAG, and what problem do they solve?
+**A**: Naive RAG always trusts whatever it retrieves. Corrective RAG (CRAG) first evaluates whether the retrieved context is relevant — via retrieval consistency signals or query decomposition — and if not, falls back to web search or a corrected query, then refines/extracts the docs before generation. Self-RAG trains the model to emit reflection tokens: deciding whether retrieval is needed and flagging whether its answer is grounded in evidence. Both address the "noisy retrieval" failure mode where barely-relevant chunks drag down the answer.
+
+## Q28: How do you handle conflicting information across retrieved documents?
+**A**: Decide a policy up front: prefer the most authoritative source (rank by domain trust, recency, or metadata) or explicitly surface the conflict. Techniques: 1) Deduplicate and cluster near-duplicate chunks before indexing. 2) Ask the LLM to synthesize while listing disagreements and their attributed sources. 3) Keep per-chunk metadata (document ID, version, timestamp) so each claim is attributable. 4) For versioned data, filter to the latest version at retrieval time. Never silently merge contradictory claims — for high-stakes domains, present the disagreement to the user.
+
+## Q29: How do you keep source attribution/citations intact through chunking?
+**A**: Attack it at indexing and at generation. Indexing: store per-chunk metadata (document ID, section path, page) and use parent-child chunking where the small retrieval chunk points to its larger parent section, so you cite the section rather than a fragment. Generation: embed reference IDs in the context and prompt the model to cite them, then run a citation checker that verifies every cited ID actually exists in the retrieved chunks — models hallucinate plausible-sounding sources. Reject or flag unsupported citations before the response ships.
+
+## Q30: What are hierarchical (document/section-level) indexes and when do you use them?
+**A**: Instead of one flat list of chunks, hierarchical indexes (tree/document indexes, parent-child chunking) preserve structure: coarse-level summaries of documents/sections plus fine-grained chunks inside. Retrieval can query summaries first (cheap and selective), then fetch the leaf chunks of the most relevant sections. This helps with long reports where flat top-k returns many fragments of the same section, whole-section queries ("summarize the appendix"), and context-window control because parent sections are pulled on demand. Cost: more complex ingestion and two-stage retrieval.
+
+## Q31: When do embeddings fail and what do you do about it?
+**A**: Embeddings are weak for exact-match requirements — product codes, SKUs, error codes, URLs — where strings must match byte-for-byte but vector similarity barely distinguishes them; also for very short queries (noisy vectors) and numeric ranges ("orders between $500 and $1000"). Use hybrid search (BM25 for tokens and numbers), pull structured attributes into metadata filters (price, date, status), and add a keyword-first branch for short high-precision queries. Evaluate these paths separately instead of assuming one embedding handles the whole domain.
+
+## Q32: How do you operationalize RAG evaluation in production?
+**A**: Make evaluation continuous, not one-time. Build a golden set (50-100 hand-labeled query->chunk pairs) plus RAGAS-style faithfulness and answer-relevancy scores with an LLM judge, and run them on every change to prompt, chunker, embedder, retriever, or reranker. Log production queries, retrieved chunk IDs, and user feedback to detect drift, and sample low-confidence queries for human review. Monitor retrieval recall@k against the held-out set as the corpus grows, alongside latency and cache hit-rate SLOs. Wire these as nightly CI eval runs so regressions are caught before users see them.
 
 ## Common Mistakes
 
@@ -81,6 +106,8 @@
 - **Building RAG when SQL would suffice**: If data is structured and queries are precise ("show orders > $500"), use SQL, not vector search. RAG is for unstructured knowledge.
 - **Not evaluating retrieval quality separately from generation**: Bad answers can come from good retrieval (LLM problem) or bad retrieval (retriever problem). Measure recall@k independently from faithfulness.
 - **Forgetting to update the knowledge base**: Stale documents produce outdated answers. Implement incremental indexing and monitor document freshness.
+- **Not separating retrieval failure from generation failure**: When answers are wrong, bisect first — evaluate retrieval in isolation (recall@k on a labeled set) before blaming the LLM prompt. Many teams discover the retriever was returning irrelevant chunks all along.
+- **Relying on a single retrieval method for heterogeneous content**: A corpus mixing prose, tables, and numbers needs metadata filters plus hybrid search; one dense index alone under-serves tabular and quoted content.
 
 ---
 
@@ -138,4 +165,7 @@
 - `11-llms/interview/qa.md` — LLM prompt engineering and application design
 - `13-agents/interview/qa.md` — AI agent architecture and tool orchestration
 - `10-nlp/interview/qa.md` — NLP and Transformer fundamentals
+- `15-eval/interview/qa.md` — Evaluation frameworks and retrieval/faithfulness metrics
+- `16-mlops/interview/qa.md` — Serving, scaling, and monitoring retrieval systems
+- `gap-closure/production-rag-spec.md` — Full production RAG design specification
 - `placement/12-rag/practice/` — Hands-on RAG pipeline practice files

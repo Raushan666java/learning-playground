@@ -1,349 +1,222 @@
 ﻿# Capstone Projects Interview Questions
 
 ## Q1: How should you structure a capstone AI project?
-**A**: Follow the ML lifecycle:
-1. Problem definition with clear success criteria
-2. Data collection and cleaning with profiling
-3. EDA with visualizations and insights
-4. Modeling with baseline then advanced approaches
-5. Evaluation against baselines and edge cases
-6. Deployment with Docker and API
+**A**: Follow the ML lifecycle so the project reads like production work, not a
+notebook:
+1. Problem definition with clear, measurable success criteria
+2. Data collection, cleaning, and profiling
+3. EDA with visualizations and documented insights
+4. Modeling: baseline first, then advanced approaches
+5. Evaluation against baselines, ablations, and edge cases
+6. Deployment with Docker and an API
 7. Monitoring with drift detection
 
-Document each phase with timestamps. Use project management tools
-(GitHub Projects, Notion) and maintain a README with clear goals,
-results, and reproducibility instructions. Treat it like a production
-system from day one, not a notebook experiment.
+Document each phase with timestamps and decisions. Treat it like a production
+system from day one, and maintain a README with goals, results, and reproducibility.
+Structure is what lets an interviewer follow your reasoning in minutes.
 
 ## Q2: What makes a capstone project stand out?
-**A**: The differentiators are:
-- Real-world (not synthetic) data
-- Measurable impact metrics beyond accuracy
-- End-to-end deployment (not just a notebook)
-- Clean code with tests and CI
-- Thoughtful failure analysis
-- Clear documentation with diagrams
-- User feedback or A/B test results
-- A live demo that actually works
-
-Hiring managers see hundreds of "built a model" projects. The ones
-that stand out ship to production and measure real impact.
+**A**: The differentiators are real data, measurable impact beyond accuracy,
+end-to-end deployment, clean code with tests and CI, thoughtful failure analysis,
+clear diagrams, live users or A/B results, and a working demo. Hiring managers see
+hundreds of "I built a model" projects; the ones that stand out ship to production
+and quantify real outcomes. A deployed system with a live endpoint and a metric like
+"2 hours saved per day" outranks an untested high-accuracy notebook.
 
 ## Q3: How do you choose a capstone topic?
-**A**: Pick a problem you care about with available data. Ensure it is
-complex enough to demonstrate multiple skills but scoped to finish in
-2-4 weeks. Validate feasibility: can you get the data, measure success,
-and establish a reasonable baseline?
-
-Ask yourself: would a recruiter or interviewer care about this problem?
-Avoid overly niche topics that require domain expertise you do not have.
-The best topics sit at the intersection of your interests and market demand.
+**A**: Pick a problem you care about with available data, complex enough to show
+multiple skills but scoped to finish in 2-4 weeks. Validate feasibility early: can
+you get the data, define success, and establish a reasonable baseline? Ask whether a
+recruiter or interviewer would care about the problem. The best topics sit at the
+intersection of your interests, market demand, and data availability, and they are
+narrow enough to execute exceptionally well.
 
 ## Q4: How do you deploy a capstone project for demo?
-**A**: Use Streamlit or Gradio for quick UI, deploy on Hugging Face
-Spaces or Render. Add a FastAPI backend for the inference endpoint.
-Include a Dockerfile, usage examples, and a demo video.
-
-Key deployment checklist:
-- Environment variables for API keys (never hardcode)
-- Health check endpoint
-- Graceful error handling on bad input
-- Loading states for slow inference
-- Test with real users before the interview
+**A**: Use Streamlit or Gradio for a fast UI and deploy on Hugging Face Spaces or
+Render, with a FastAPI backend for the inference endpoint. Include a Dockerfile,
+usage examples, and a short demo video. Key checklist: environment variables for
+keys (never hardcode), a health-check endpoint, graceful error handling on bad input,
+loading states for slow inference, and testing with real users before interview day.
 
 ## Q5: What should be in a capstone project README?
-**A**: Structure your README with these sections:
-1. One-line project description
-2. Problem statement and motivation
-3. Dataset description with size and source
-4. Methodology overview
-5. Results with metrics table
-6. Architecture diagram (Mermaid)
-7. Deployment link with screenshot
-8. How to run locally (3 commands max)
-9. Tech stack and versions
-10. Challenges faced and solutions
-11. Future work and known limitations
-
-Keep it concise but comprehensive so a recruiter can scan it in 2
-minutes and understand the project's value proposition.
+**A**: Structure it so a recruiter can scan value in two minutes: one-line description,
+problem statement and motivation, dataset description, methodology, results table, a
+Mermaid architecture diagram, a deployment link with a screenshot, how to run locally
+in three commands, tech stack and versions, challenges and solutions, and future work.
+Keep it concise but complete. The README is often the first thing read, so lead with
+the impact and make reproduction trivial.
 
 ## Q6: How do you handle limited data for a capstone?
-**A**: Strategies in order of preference:
-1. Find public datasets (Kaggle, Hugging Face Datasets, UCI)
-2. Apply data augmentation (rotation, noise, paraphrasing)
-3. Use transfer learning from pre-trained models
-4. Generate synthetic data with LLMs or GANs
-5. Try few-shot learning approaches
-
-Clearly state data limitations and how they affect results. Use
-baselines to benchmark improvement. Transparency about limitations
-is a strength, not a weakness.
+**A**: In order of preference: find public datasets (Kaggle, Hugging Face Datasets,
+UCI), apply augmentation (rotation, noise, paraphrasing), use transfer learning from
+pre-trained models, generate synthetic data with LLMs or GANs, and try few-shot
+approaches. Be explicit about data limitations and how they affect results, and
+benchmark against a baseline so improvement is measurable. Transparency about
+constraints is a strength, not a weakness.
 
 ## Q7: How do you present a capstone in an interview?
-**A**: Use the "Why, What, How, So What" structure:
-- Why (30s): Problem and motivation
-- What (1min): Your approach and key decisions
-- How (2min): Technical implementation, EDA insights, results
-- So What (30s): Impact, lessons, what you would do differently
-
-Practice to stay under 5 minutes. Have a backup plan if the demo
-fails: screenshots and a recorded video. Always end with a reflection
-on tradeoffs and future improvements.
+**A**: Use the "Why, What, How, So What" arc: Why (30s, problem and motivation), What
+(1 min, approach and key decisions), How (2 min, technical implementation, EDA
+insights, results), So What (30s, impact, lessons, and changes you would make).
+Practice to stay under five minutes and keep a recorded video and screenshots as a
+fallback if the live demo fails. Always close on tradeoffs and reflection, which
+signals maturity.
 
 ## Q8: What evaluation strategy should a capstone include?
-**A**: A rigorous evaluation includes:
-- Multiple metrics relevant to the problem (not just accuracy)
-- Stratified k-fold cross-validation
-- Baseline comparisons (simple model vs your approach)
-- Ablation studies (what happens if you remove feature X?)
-- Error analysis by category
-- Testing on edge cases and adversarial inputs
-- Statistical significance tests between models
-
-Include both quantitative metrics and qualitative examples showing
-where the model succeeds and where it fails. Always explain why
-you chose each metric.
+**A**: Use multiple relevant metrics, stratified k-fold cross-validation, baseline
+comparisons, ablation studies, error analysis by category, edge-case and adversarial
+testing, and statistical significance tests between models. Pair quantitative metrics
+with qualitative examples showing where the model succeeds and fails, and justify why
+you chose each metric. Rigor here is the clearest signal that you understand
+evaluation beyond a single accuracy number.
 
 ## Q9: How do you make a capstone reproducible?
-**A**: Reproducibility checklist:
-- Pin dependency versions in requirements.txt or poetry.lock
-- Set random seeds (Python, NumPy, PyTorch, CUDA)
-- Include a setup.sh or Makefile for one-command setup
-- Version data with DVC or include a sample dataset
-- Provide a Dockerfile that builds the full environment
-- Add a CI pipeline that validates results on push
-- Document expected runtime and hardware requirements
-
-Running one command should reproduce your results from scratch.
-Test this on a fresh machine or CI before demo day.
+**A**: Pin dependency versions in requirements.txt or a lock file, set random seeds
+across Python, NumPy, PyTorch, and CUDA, provide a one-command setup (setup.sh or
+Makefile), version data with DVC or include a sample, ship a Dockerfile that builds
+the full environment, and add a CI pipeline that validates results on push. One
+command should reproduce your results from scratch; test it on a fresh machine or in
+CI before demo day.
 
 ## Q10: What common mistakes do capstone projects make?
-**A**: The top 10 mistakes:
-1. Overfitting to a single metric
-2. No error analysis or failure discussion
-3. Data leakage between train and test splits
-4. No baseline comparison
-5. Deploying without testing in production-like environment
-6. Poor or missing documentation
-7. Topic too broad to complete well
-8. No version control or experiment tracking
-9. Claiming credit for tutorial code
-10. Forgetting to track hyperparameter experiments
-
-Avoid these and you already stand above most candidates.
+**A**: The top mistakes are overfitting to a single metric, no error analysis, data
+leakage, no baseline comparison, deploying without production-like testing, poor
+documentation, a topic too broad to complete, no version control or experiment
+tracking, claiming tutorial code as your own, and forgetting to log hyperparameters.
+Avoiding these puts you above most candidates, and being able to name them in an
+interview also demonstrates self-awareness.
 
 ## Q11: How do you frame a capstone problem statement effectively?
-**A**: Use the format:
-"Given [input], predict/decide [output] to achieve [business impact]."
-
-Example: "Given customer transaction history, predict churn within
-30 days to enable targeted retention campaigns, reducing churn by 15%."
-
-Be specific about inputs, outputs, and success criteria. A strong
-problem statement is measurable, time-bound, and connects to a real
-user need rather than a purely academic exercise.
+**A**: Use the format "Given [input], predict/decide [output] to achieve [business
+impact]." Example: "Given customer transaction history, predict churn within 30 days
+to enable retention campaigns that reduce churn by 15%." Be specific about inputs,
+outputs, and success criteria, and make it measurable, time-bound, and tied to a real
+user need rather than a pure academic exercise.
 
 ## Q12: What is the end-to-end ML project lifecycle for a capstone?
-**A**: The full lifecycle has 10 stages:
-1. Requirements gathering and problem scoping
-2. Data acquisition and profiling
-3. Preprocessing pipeline design
-4. Feature engineering with documentation
-5. Model training with experiment tracking
-6. Model selection with justification
-7. Evaluation against baselines
-8. Deployment (API plus UI plus Docker)
-9. Monitoring with drift detection
-10. Iteration based on user feedback
-
-Most capstones stop at stage 7. Adding stages 8-10 differentiates
-you from 90% of candidates.
+**A**: The ten stages are problem scoping, data acquisition and profiling,
+preprocessing design, feature engineering with documentation, model training with
+experiment tracking, model selection with justification, evaluation against baselines,
+deployment (API + UI + Docker), monitoring with drift detection, and iteration from
+user feedback. Most capstones stop at stage seven; adding the last three differentiates
+you from roughly 90% of candidates.
 
 ## Q13: How should you select a model for a capstone project?
-**A**: Follow the "baseline-first" approach:
-1. Start with logistic regression or XGBoost as baseline
-2. Try a more complex model only if baseline is insufficient
-3. Run ablation studies to understand what helps
-4. Justify your final choice with experiments
-
-Document why you chose the final model: accuracy, latency,
-interpretability, or deployment constraints. A well-justified
-XGBoost beats an unexplained transformer every time.
+**A**: Start baseline-first: a logistic regression or XGBoost baseline, then add
+complexity only if it beats the baseline on your metrics. Run ablations to learn what
+actually helps, and justify the final choice with experiments covering accuracy,
+latency, interpretability, and deployment constraints. A well-justified XGBoost beats
+an unexplained transformer every time; always document why you chose what you chose.
 
 ## Q14: How do you incorporate MLOps into a capstone?
-**A**: Start with these basics:
-- DVC for data versioning (tracks large files in git)
-- MLflow or Weights & Biases for experiment tracking
-- GitHub Actions for CI/CD on the model pipeline
-- Docker for reproducible environments
-- A simple model registry (MLflow Model Registry)
-
-Even basic MLOps puts you ahead of most capstone projects. You do
-not need Kubernetes or SageMaker; a Dockerized FastAPI app on
-Render with W&B tracking is more than enough.
+**A**: Start with basics that already set you apart: DVC for data versioning, MLflow
+or Weights & Biases for experiment tracking, GitHub Actions for CI/CD, Docker for
+reproducible environments, and a simple model registry. You do not need Kubernetes or
+SageMaker; a Dockerized FastAPI app on Render with W&B tracking is more than enough
+and far more typical of real teams.
 
 ## Q15: How do you document a capstone for maximum interview impact?
-**A**: Document as you go, not after. Include:
-- Architecture diagrams (Mermaid or draw.io)
-- Decision logs: why you chose X over Y
-- Failure cases with root cause analysis
-- A timeline of iterations and what changed
-- Tradeoff analysis for key decisions
-- Performance budget: latency vs accuracy targets
-
-A well-documented failure is often more impressive than an
-undocumented success because it shows analytical thinking and
-self-awareness.
+**A**: Document as you go, not after. Include architecture diagrams, decision logs
+explaining why you chose X over Y, failure cases with root-cause analysis, an
+iteration timeline, tradeoff analysis, and a performance budget (latency versus
+accuracy targets). A well-documented failure often impresses more than an undocumented
+success, because it shows analytical thinking and self-awareness.
 
 ## Q16: How do you tell the story of a capstone project?
-**A**: Use a narrative arc with five beats:
-1. Problem motivation (why this matters)
-2. Approach and tradeoffs (what you considered)
-3. Key turning points (when you changed direction)
-4. Results (quantified impact)
-5. Reflection (lessons and what you would change)
-
-Interviewers want to see your reasoning process, not just the
-final result. Quantify everything: "reduced inference time from
-2s to 200ms" is more compelling than "improved performance."
+**A**: Use a narrative arc with five beats: problem motivation, approach and tradeoffs,
+key turning points where you changed direction, results with quantified impact, and
+reflection on lessons. Interviewers want your reasoning, not just the final number, so
+quantify everything: "reduced inference time from 2s to 200ms" lands harder than
+"improved performance."
 
 ## Q17: What metrics demonstrate capstone project impact?
-**A**: Layer your metrics in three tiers:
-- Model metrics: accuracy, F1, AUC, precision/recall
-- System metrics: latency p50/p95, throughput, memory usage
-- Business metrics: cost savings, time saved, user satisfaction
-
-Business metrics beat model metrics in interviews. If you can say
-"this system saves 2 hours of manual work per day," that resonates
-more than "achieved 94% F1 score." Collect all three tiers.
+**A**: Layer them in three tiers: model metrics (accuracy, F1, AUC,
+precision/recall), system metrics (latency p50/p95, throughput, memory), and business
+metrics (cost saved, time saved, user satisfaction). Business metrics resonate most in
+interviews: "this saves two hours of manual work a day" beats "94% F1." Collecting
+all three tiers shows you connect ML to outcomes.
 
 ## Q18: How do you manage scope in a capstone project?
-**A**: Use the MoSCoW framework:
-- Must-have: core model, basic API, README
-- Should-have: tests, CI pipeline, monitoring
-- Could-have: A/B testing, advanced UI features
-- Won't-have: multi-model ensemble, mobile app
-
-Set hard deadlines for each phase. If scope creeps, cut features
-rather than quality. A completed narrow project beats an incomplete
-broad one every time. Time-box research to 20% of total effort.
+**A**: Use the MoSCoW framework: Must-have (core model, basic API, README),
+Should-have (tests, CI, monitoring), Could-have (A/B testing, advanced UI), Won't-have
+(multi-model ensemble, mobile app). Set hard deadlines per phase and cut features
+rather than quality if scope creeps. A completed narrow project beats an incomplete
+broad one, so time-box research to about 20% of total effort.
 
 ## Q19: How do you handle deployment challenges in a capstone?
-**A**: Common issues and solutions:
-- Model too large: quantize to INT8 or use ONNX runtime
-- Slow cold starts: keep a warm instance or use serverless
-- Missing dependencies: pin versions in Docker
-- Environment mismatch: test in Docker locally first
-- Memory issues: batch requests or reduce context window
-
-Test the deployment pipeline at least three times before demo day.
-Have a rollback plan. Keep a recorded video as backup if the live
-demo fails.
+**A**: Typical fixes: quantize to INT8 or use ONNX runtime for a too-large model, keep
+a warm instance or use serverless for slow cold starts, pin dependency versions in
+Docker, test locally in Docker to catch environment mismatch, and batch requests or
+shrink the context for memory issues. Test the deployment at least three times before
+demo day, keep a rollback plan, and maintain a recorded video as backup.
 
 ## Q20: How do you write a resume bullet for a capstone?
-**A**: Use the format: "Built [what] using [tech] that [impact]."
-
-Examples:
-- "Built fraud detection system using XGBoost that reduced false
-  positives by 35% on 100K transaction dataset"
-- "Deployed real-time sentiment analyzer on Hugging Face Spaces
-  serving 500+ daily predictions with 94% accuracy"
-- "Designed end-to-end ML pipeline with DVC and MLflow tracking
-  50+ experiments across 3 model architectures"
-
-Quantify scope, tech stack, and results. Avoid vague bullets.
+**A**: Use the pattern "Built [what] using [tech] that [impact]." Examples: "Built a
+fraud detection system using XGBoost that reduced false positives by 35% on a
+100K-transaction dataset"; "Deployed a real-time sentiment analyzer on Hugging Face
+Spaces serving 500+ daily predictions at 94% accuracy"; "Designed an end-to-end ML
+pipeline with DVC and MLflow tracking 50+ experiments across 3 architectures."
+Quantify scope, stack, and results; avoid vague verbs.
 
 ## Q21: How do you avoid building a toy capstone project?
-**A**: The "toy vs real" checklist:
-- Real (not synthetic) data from a meaningful source
-- Deployed to production (not just local notebook)
-- Handles edge cases and bad input gracefully
-- Includes monitoring or logging
-- Measured against a meaningful baseline
-- Has tests (unit and integration)
-- Documentation that a stranger can follow
-
-A toy project trains a model. A real project ships it, measures
-impact, and plans for iteration.
+**A**: Run the "toy vs real" checklist: real data from a meaningful source, deployed
+to a reachable endpoint, graceful handling of edge cases and bad input, monitoring or
+logging, measurement against a meaningful baseline, unit and integration tests, and
+documentation a stranger can follow. A toy project trains a model; a real project
+ships it, measures impact, and plans for iteration.
 
 ## Q22: How do you conduct rigorous evaluation in a capstone?
-**A**: Build an evaluation report with these sections:
-1. Metrics chosen and why (justification for each)
-2. Cross-validation results with confidence intervals
-3. Baseline comparison table
-4. Ablation study results
-5. Failure mode analysis with examples
-6. Edge case testing results
-7. Statistical significance tests
-
-This report doubles as documentation and interview prep material.
-When an interviewer asks "how did you evaluate?", you hand them
-a comprehensive analysis.
+**A**: Build an evaluation report with: metric choices and justification,
+cross-validation results with confidence intervals, a baseline comparison table,
+ablation results, failure-mode analysis with examples, edge-case testing, and
+statistical significance tests. This report doubles as documentation and interview
+prep: when asked "how did you evaluate?", you hand over a complete analytical story.
 
 ## Q23: How do you incorporate real users into a capstone?
-**A**: Three approaches to get real users:
-1. Deploy on Hugging Face Spaces and share in communities
-2. Build a simple landing page with a waitlist
-3. Share with classmates or colleagues for beta feedback
-
-Collect feedback through a Google Form or in-app survey. Track
-analytics: usage frequency, feature adoption, error rates. Even
-10-20 beta users provide signal. Show qualitative feedback alongside
-quantitative metrics to demonstrate product thinking.
+**A**: Deploy on Hugging Face Spaces and share in communities, build a simple landing
+page with a waitlist, or hand the demo to classmates and colleagues for beta feedback.
+Collect feedback through a Google Form or in-app survey and track usage frequency,
+feature adoption, and error rates. Even 10-20 users provide signal, and pairing
+qualitative feedback with quantitative metrics demonstrates product thinking.
 
 ## Q24: What questions should you ask about a capstone in an interview?
-**A**: These questions reveal depth of thought:
-- "What was the hardest technical decision you made?"
-- "How did you validate your data quality?"
-- "What would you do differently with more time?"
-- "How did you choose your evaluation metrics?"
-- "What happens when the model sees out-of-distribution input?"
-- "How did you decide between model architectures?"
-- "What surprised you during EDA?"
-
-Prepare answers to these before the interview. They are guaranteed
-to come up.
+**A**: Expect depth-checking questions like: "What was the hardest technical
+decision?", "How did you validate data quality?", "What would you do with more time?",
+"How did you choose metrics?", "What happens on out-of-distribution input?",
+"How did you choose between architectures?", and "What surprised you during EDA?"
+Prepare crisp, honest answers to these before the interview, because they are nearly
+guaranteed to come up.
 
 ## Q25: How do you iterate on a capstone after initial deployment?
-**A**: Post-deployment iteration plan:
-- Week 1-2: Monitor prediction quality and latency
-- Week 3-4: Collect user feedback and analyze patterns
-- Month 2: Retrain with any new data, A/B test changes
-- Month 3: Add features based on user requests
-- Ongoing: Review edge cases weekly, update documentation
-
-Show interviewers you understand that deployment is the start, not
-the end, of the ML lifecycle. A project that iterates is far more
-impressive than one that ships and forgets.
+**A**: Plan an iteration cadence: weeks 1-2 monitor quality and latency, weeks 3-4
+collect user feedback and analyze patterns, month 2 retrain on new data and A/B test
+changes, month 3 add features from requests, and ongoing weekly edge-case review and
+doc updates. Show you understand that deployment is the start, not the end. A project
+that iterates impresses far more than one that ships and forgets.
 
 ## Common Mistakes
-- **Choosing scope too large**: "I will build a full self-driving
-  car stack" instead of "lane detection on a fixed route." Narrow
-  scope, deep execution wins every time.
-- **Skipping the baseline**: Jumping straight to transformers without
-  showing what a simple model achieves. Baselines prove your
-  complexity is justified and give context for results.
-- **No error analysis**: Reporting accuracy without showing where and
-  why the model fails. Interviewers always ask "where does it break?"
-- **Data leakage**: Accidentally including test data in training through
-  feature engineering or time-series splits. Always split before
-  any preprocessing and document your split strategy.
-- **Ignoring deployment**: A notebook demo is not a capstone. Deploy
-  with Docker and a real endpoint that someone else can hit.
-- **Poor README**: A project without documentation is invisible to
-  recruiters. Spend at least 20% of project time on documentation.
-- **Overfitting to competition metrics**: Optimizing for leaderboard
-  score instead of real-world performance. Think about production
-  constraints like latency and cost.
-- **No version control**: Using a single `model_final_v2_real.ipynb`.
-  Use git branches, meaningful commit messages, and tag releases.
-- **Claiming credit for tutorials**: Copying a Kaggle kernel and
-  calling it a capstone. Add original analysis, custom deployment,
-  and novel evaluation that no tutorial covers.
-- **Forgetting to track experiments**: Running 50 experiments in
-  notebooks without logging which hyperparameters produced which
-  results. Use W&B or MLflow from day one.
+- **Choosing scope too large**: "I will build a full self-driving car stack" instead
+  of "lane detection on a fixed route." Narrow scope with deep execution wins every time.
+- **Skipping the baseline**: Jumping straight to transformers without showing what a
+  simple model achieves. Baselines prove your added complexity is justified and provide
+  context for results.
+- **No error analysis**: Reporting accuracy without showing where and why the model
+  fails. Interviewers always ask "where does it break?"
+- **Data leakage**: Accidentally including test data in training through feature
+  engineering or time-series splits. Always split before any preprocessing and document
+  the strategy.
+- **Ignoring deployment**: A notebook demo is not a capstone. Ship a Dockerized
+  endpoint that someone else can actually hit.
+- **Poor README**: An undocumented project is invisible to recruiters. Spend at least
+  20% of project time on documentation.
+- **Overfitting to competition metrics**: Optimizing the leaderboard instead of
+  real-world performance. Consider production constraints like latency and cost.
+- **No version control**: Working from a single `model_final_v2_real.ipynb`. Use
+  branches, meaningful commits, and tagged releases.
+- **Claiming credit for tutorials**: Copying a Kaggle kernel and calling it a capstone.
+  Add original analysis, custom deployment, and novel evaluation no tutorial covers.
+- **Forgetting to track experiments**: Running 50 experiments without logging which
+  hyperparameters produced which results. Use W&B or MLflow from day one.
 
 ## Chapter Quiz (5 MCQ)
 
@@ -364,7 +237,7 @@ impressive than one that ships and forgets.
 **Answer: B**
 
 **Q3**: What is the most common reason capstone projects feel like "toy projects"?
-- A) Using Python instead of production languages
+- A) Using Python instead of a production language
 - B) No real-world data or deployment
 - C) Having too few features
 - D) Training too many epochs

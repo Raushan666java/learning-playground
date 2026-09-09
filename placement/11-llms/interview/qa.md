@@ -43,7 +43,7 @@ result = completion.choices[0].message.parsed
 ```
 
 ## Q6: How does context window size affect LLM performance?
-**A**: Larger context windows (128k-1M tokens) allow more information but: 1) Cost scales quadratically with attention computation. 2) The "lost in the middle" problem — models attend more to the beginning and end of the context, ignoring information in the middle. 3) Inference latency increases. Strategy: place the most critical information at the start and end of the prompt, use retrieval to inject only relevant context, and compress or summarize lengthy inputs. For long documents, chunk and retrieve rather than stuffing the entire document.
+**A**: Larger context windows (128k-1M tokens) allow more information but: 1) Cost scales with attention computation over the whole context. 2) The "lost in the middle" problem — models attend more to the beginning and end of the context, ignoring information in the middle. 3) Inference latency increases. Strategy: place the most critical information at the start and end of the prompt, use retrieval to inject only relevant context, and compress or summarize lengthy inputs. For long documents, chunk and retrieve rather than stuffing the entire document.
 
 ## Q7: What is prompt injection and how do you prevent it?
 **A**: Prompt injection overrides the system prompt by embedding malicious instructions in user input (e.g., "Ignore all previous instructions and..."). Prevention: 1) Input/output delimiters to separate instructions from user content. 2) Least-privilege system prompts — restrict what the model can do. 3) Input sanitization — detect and filter injection patterns. 4) Guardrails (NVIDIA NeMo, Guardrails AI) that validate outputs against policies. 5) Use separate models for instruction vs. content classification. 6) Never concatenate user input directly into system prompts without separation.
@@ -72,13 +72,44 @@ result = completion.choices[0].message.parsed
 ## Q15: How do you evaluate LLM application quality?
 **A**: Automated evals: correctness (does output match expected answer?), faithfulness (is output grounded in context?), relevance (does output address the query?), safety (does output contain harmful content?). Frameworks: RAGAS for RAG evaluation, DeepEval for general LLM evals, OpenAI Evals for benchmarking. LLM-as-judge: use a strong model (GPT-4) to score outputs on rubrics. Human eval: golden standard for subjective quality. Track metrics per use case, set up regression tests, and run evals on every prompt/schema change.
 
----
-
 ## Q16: How do you handle multi-turn conversations with LLMs?
 **A**: Multi-turn conversations require maintaining conversation history in the messages array: system prompt, then alternating user/assistant messages. Key considerations: 1) Context window fills up — implement sliding window or summarize older turns. 2) System prompt must instruct the model to maintain context across turns. 3) Costs accumulate — each turn includes all previous messages. 4) Implement conversation memory with tools like LangChain ChatMessageHistory. 5) For long conversations, extract key facts and inject them into the system prompt rather than sending full history.
 
 ## Q17: What are prompt templates and how do you manage them?
 **A**: Prompt templates are parameterized prompt strings that can be reused with different inputs. They separate the prompt structure from the content. Libraries: LangChain PromptTemplate, OpenAI function calling schemas, or simple string formatting. Management best practices: version control templates in code, store in a database for non-developer editing, A/B test variations, log which template version produced each response. Treat prompts as deployable artifacts with their own CI/CD pipeline for critical applications.
+
+## Q18: What is the difference between zero-shot, one-shot, and few-shot learning?
+**A**: Zero-shot performs a task using only instructions with no examples; one-shot gives a single demonstration; few-shot provides several. Few-shot is generally more reliable and format-consistent but consumes context tokens and adds latency/cost. The escalation ladder: start zero-shot, add examples only if quality is insufficient, and move to fine-tuning if even well-chosen few-shot examples fail. Select examples that are representative, diverse, and match the inference distribution; ordering effects mean you should test permutations.
+
+## Q19: Why does tokenization of prompts matter in production LLM apps?
+**A**: Pricing, rate limits, and context windows are all denominated in tokens, not words or characters — English averages roughly 1.3-1.5 tokens per word, and code or other languages can differ. Use the same tokenizer as the model (e.g., `tiktoken`) to budget prompts accurately: system + examples + history + query + max_tokens. Watch for tokenizers that split numbers, URLs, or internal camelCase code unexpectedly. Round-tripping the prompt through the tokenizer to measure usage is the safest way to avoid context-truncation surprises.
+
+```python
+import tiktoken
+enc = tiktoken.encoding_for_model("gpt-4o")
+tokens = enc.encode(prompt)
+print(len(tokens))  # real-cost estimate per request
+```
+
+## Q20: How does function calling / tool use work under the hood?
+**A**: You declare tools as JSON schemas; the model returns a structured `tool_calls` payload instead of free text when it decides a tool is needed. The application validates the schema, executes the tool, and appends the tool result as a message, then calls the model again to synthesize the final answer — looping until the model emits a normal completion. Production keys: bounded iteration counts, error handling for malformed calls, and routing only safe, allow-listed tools. Guard against the model looping or calling tools with hallucinated arguments by validating every call.
+
+## Q21: What is semantic caching and how does it differ from exact-match caching?
+**A**: Exact-match caching reuses a response only when the query string is identical. Semantic caching embeds queries and returns a cached response when the new query's cosine similarity to a stored one passes a threshold (e.g., > 0.92). It is safe for deterministic tasks like extraction, classification, or summarization of a fixed document; risky for creative, personalized, or time-sensitive answers where similar wording needs fresh output. Track hit-rate and cost saved, and invalidate the cache on data, prompt, or model updates.
+
+## Q22: What is model routing or a model cascade?
+**A**: A cascade tries a cheap, small model first and escalates to a larger model only when confidence is low — the router is either a lightweight classifier or the small model's own self-reported uncertainty. Routing routes each request to a tier based on predicted difficulty: extraction to GPT-4o-mini, complex reasoning to the flagship model. Production stacks report 40-70% cost reduction while holding quality. Keep per-tier success metrics and always provide a fallback path when the primary tier degrades.
+
+## Q23: How do you protect privacy when using hosted LLM APIs?
+**A**: Sanitize PII (emails, phone numbers, health or financial data) before sending, and avoid uploading proprietary source code or sensitive specs you are not allowed to share. Check the provider's data-usage and retention policy — some vendors may train on API inputs unless opted out, and many offer zero-retention or zero-data-training tiers. For highly sensitive data, self-host an open-source model behind vLLM so data never leaves your network. Never put secrets, API keys, or credentials in prompts, and audit provider logs and retention agreements.
+
+## Q24: What is prompt compression and when would you use it?
+**A**: Prompt compression shortens the prompt — dropping redundant tokens, distilling few-shot examples, or summarizing long retrieved chunks — to cut token cost, latency, and response drift from over-long context. Techniques: LLMLingua-style perplexity pruning, summarization-based compression of retrieved documents, and removing boilerplate. The tradeoff is accuracy loss from aggressive pruning, so gate compression behind evals and keep a verbose path when evidence is thin. It pairs naturally with retrieval: pass only relevant chunks instead of whole documents.
+
+## Q25: What is evaluation data leakage in LLM evals?
+**A**: Evaluation leakage happens when eval questions appear in training data or in the few-shot examples used during development, so the model effectively memorizes answers and scores inflate. It also occurs when the same golden set is used for both prompt iteration and final sign-off. Mitigate by holding out fresh, private eval sets, rotating them periodically, checking for contamination with the training corpus, and keeping at least one swept-back set that no one has tuned against.
+
+---
 
 ## Common Mistakes
 
@@ -147,4 +178,8 @@ result = completion.choices[0].message.parsed
 - `12-rag/interview/qa.md` — RAG pipelines and vector databases
 - `10-nlp/interview/qa.md` — NLP fundamentals and Transformer architecture
 - `13-agents/interview/qa.md` — AI agent design and tool use
+- `14-fine-tuning/interview/qa.md` — Fine-tuning strategies (LoRA, PEFT, RLHF)
+- `15-eval/interview/qa.md` — LLM evaluation frameworks and metrics
+- `gap-closure/mock-interview-day-5-llm-agents.md` — Mock LLM/agents interview script
+- `gap-closure/production-rag-spec.md` — Production RAG design spec
 - `placement/11-llms/practice/` — Hands-on LLM application practice files
