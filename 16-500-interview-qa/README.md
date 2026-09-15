@@ -5,14 +5,14 @@
 ## What's Here?
 
 ```
-01-python-qa.md             ← 50 Python questions
+01-python-qa.md             ← 60 Python questions
 02-dsa-qa.md                ← 100 DSA questions
 03-system-design-qa.md      ← 50 System Design questions
-04-ml-qa.md                 ← 50 ML questions
+04-ml-qa.md                 ← 52 ML questions
 05-dl-qa.md                 ← 30 Deep Learning questions
 06-llm-qa.md                ← 50 LLM/GenAI questions
-07-backend-qa.md            ← 30 Backend questions
-08-devops-qa.md             ← 30 DevOps questions
+07-backend-qa.md            ← 36 Backend questions
+08-devops-qa.md             ← 36 DevOps questions
 09-behavioral-qa.md         ← 50 Behavioral questions
 10-coding-qa.md             ← 60 Coding questions
 ```
