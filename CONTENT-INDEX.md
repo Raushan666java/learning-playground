@@ -263,14 +263,21 @@
 
 ---
 
-## 16 — 500+ Interview Q&A (3 files)
+## 16 — 500+ Interview Q&A (10 files)
 
 ```
 16-500-interview-qa/
 ├── README.md
-├── 01-python-qa.md       (60 questions)
-├── 02-dsa-qa.md          (100 questions)
-└── 03-system-design-qa.md (50 questions)
+├── 01-python-qa.md         (60 questions)
+├── 02-dsa-qa.md            (100 questions)
+├── 03-system-design-qa.md  (50 questions)
+├── 04-ml-qa.md             (52 questions)
+├── 05-dl-qa.md             (30 questions)
+├── 06-llm-qa.md            (50 questions)
+├── 07-backend-qa.md        (36 questions)
+├── 08-devops-qa.md         (36 questions)
+├── 09-behavioral-qa.md     (50 questions)
+└── 10-coding-qa.md         (60 questions)
 ```
 
 ---
