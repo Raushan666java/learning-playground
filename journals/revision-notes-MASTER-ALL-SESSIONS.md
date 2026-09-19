@@ -1,0 +1,542 @@
+# MASTER Revision Notes — ALL Sessions (Complete Learning Database)
+# Day 01 + Day 02 — Interview English + Python + DSA Fundamentals
+
+**Level:** Complete beginner → interview-ready basics
+**Master file:** consolidates ALL revision notes + practice banks + DB data into one.
+
+---
+
+## CONTENTS (Jump to section)
+
+- PART A: Interview English & Confidence (Day 01)
+- PART B: Python Basics — strings, comprehensions, dicts (Day 01)
+- PART C: DSA Day 01 — Two Sum + Two-Pointer
+- PART D: DSA Day 01 — Anagrams
+- PART E: Fundamentals Rebuild — operators & precedence (Day 02)
+- PART F: Loops & range() (Day 02)
+- PART G: Numeric Palindrome (Day 02)
+- PART H: Time/Space Complexity (Day 02)
+- PART I: Binary Search (Day 02)
+- PART J: SQLite Study Tracker (Day 02)
+- PART K: MASTER PRACTICE BANK (all questions + answers)
+- PART L: Daily Routine & Golden Rules
+- PART M: Dashboard snapshot (live data)
+
+---
+
+# PART A — INTERVIEW ENGLISH & CONFIDENCE
+
+## A1. The 3-Line Formula (use for EVERY answer)
+
+```
+Line 1: What   -> one sentence naming the thing
+Line 2: How    -> 2-3 bullets, how it works
+Line 3: Result -> one sentence why it matters
+```
+
+You don't need fancy English. You need structure. Structure = confidence = no freezing.
+
+## A2. Memory Answers (say out loud, 3x daily)
+
+**Tell me about yourself:**
+> "I'm a full-stack developer, currently transitioning into AI/ML. I've built many projects, but my most recent one is an AI telecalling agent using FastAPI, Laravel, and Smartflo's streaming API. I'm looking for new challenges and learning opportunities."
+
+*Pattern:* `I'm a [role], currently [now]` → `I've worked on [project + stack]` → `I'm looking for [want]`
+
+**Why should we hire you:**
+> "I'm a full-stack developer with hands-on AI/ML experience. I've shipped production projects like an AI telecalling agent. And in the age of AI, I adapt fast — I taught myself FastAPI, Laravel streaming, and agent frameworks in months, not years."
+
+*Rule: proof > claims. Never say "smart worker" without a project name.*
+
+**What is RAG:**
+> "RAG is like an open-book exam for AI. The model first reads your documents, then answers using that data. It gives real-time info, reduces hallucination, and is cheaper than fine-tuning."
+
+**What is an AI Agent:**
+> "An agent works on a problem in a loop — plans, acts, checks, retries until it succeeds. It's useful because it works 24/7 without supervision. Example: a support agent resolving queries overnight."
+
+## A3. The Graceful "I Don't Know" (CRITICAL skill)
+
+```
+"I haven't worked with this deeply, but here's what I understand.
+ [say what you DO know]
+ I'd like to learn more about it."
+```
+
+**Proven:** asked about "kv-cache" without knowing it → reasoned "memory optimization, saves previous attention keys/values" → was technically CORRECT. The form turns freezing into thinking.
+
+---
+
+# PART B — PYTHON BASICS
+
+## B1. Strings + Numbers → f-strings (the first error)
+
+```python
+name = "Raushan"; age = 26
+print(name + " is " + age + " years old")     # ❌ TypeError
+print(f"{name} is {age} years old")           # ✅ always f-strings
+print(f"Total payable: {price - discount}")   # ✅ expression in braces
+```
+
+## B2. List Comprehensions — the full formula
+
+```python
+[expr  for item in list]                # transform only
+[expr  for item in list  if cond]       # transform + filter (if at END)
+
+prices = [200, 450, 300]
+[p * 0.9 for p in prices]                       # [180.0, 405.0, 270.0]
+[s for s in [85,40,92,61,33,78] if s >= 60]     # [85, 92, 61, 78]
+[a + 5 for a in [17,22,15,30,19] if a >= 18]    # [27, 35, 24]
+```
+
+PHP mapping: comprehension = `array_map` + `array_filter` in one line.
+
+## B3. Dictionaries — 3 traps + iteration
+
+```python
+# Trap 1: missing key CRASHES
+user["age"]            # ❌ KeyError
+user.get("age")        # ✅ None
+user.get("age", 0)     # ✅ 0 default
+
+# Trap 2: keys MUST be quoted, else NameError
+{"name": "Raushan"}    # ✅
+{name: "Raushan"}      # ❌ NameError
+
+# Trap 3: no dot-access
+user["name"]           # ✅
+user.name              # ❌ that's for classes
+
+# Iteration: keys by default
+for k in d: ...                # keys
+for k, v in d.items(): ...     # key + value
+```
+
+## B4. The Word-Count Pattern (used in anagram, RAG tokens)
+
+```python
+counts = {}
+for word in sentence.split():
+    counts[word] = counts.get(word, 0) + 1
+most_common = max(counts, key=counts.get)
+```
+
+## B5. Functions + default parameters
+
+```python
+def calc(a, b=10):      # default AFTER non-default
+    return a + b
+calc(5)      # 15
+calc(5, 20)  # 25 overrides default
+```
+
+---
+
+# PART C — DSA DAY 01: TWO SUM + TWO-POINTER
+
+## C1. Two Sum — O(n) with dict
+
+```python
+def two_sum_indices(arr, target):
+    seen = {}
+    for i, num in enumerate(arr):
+        need = target - num
+        if need in seen:
+            return seen[need], i
+        seen[num] = i
+    return None
+```
+
+- `seen` = numbers already passed (value → index)
+- "who completes me" = `need = target - num`
+- earlier-seen index returns FIRST
+- **O(n) time, O(n) space.** Naive nested loop = O(n²) = rejected.
+
+**Traces:** `[1,4,6,3,9] T=10 → (4,6)`; `[5,9] T=14 → indices (2,3)`; `[6,3,8] T=14 → (0,2)`; `[2,7,11,15] T=9 → (0,1)`; `[3,2,4] T=6 → (1,2)`
+
+## C2. Two-Pointer (follow-up: no extra memory)
+
+**Only works on SORTED arrays.** Guarantee: left = smallest remaining, right = biggest remaining.
+
+**Three rules:**
+```
+too small → move LEFT  finger RIGHT  (bigger sum)
+too big   → move RIGHT finger LEFT   (smaller sum)
+equal     → WIN
+```
+
+**Trace (target 16):**
+```
+[3, 6, 10, 15, 21]
+3+21=24 too big → R left
+3+15=18 too big → R left
+3+10=13 too small → L right
+6+10=16 ✅  pair (6,10)
+```
+
+**Why sorted:** sorted ⇒ every move has a KNOWN effect. Unsorted ⇒ fingers jump anywhere (e.g. `[7,1,5,9,2]` hides 5+9).
+
+**O(n) time, O(1) space.**
+
+## C3. Interview templates — DSA Day 01
+
+| Question | Answer |
+|---|---|
+| "Solve Two Sum" | dict, "who completes me", O(n)/O(n) |
+| "No extra memory?" | two-pointer if sorted; else sort first (O(n log n)) |
+| "Why two-pointer needs sorted?" | guarantee — each move changes sum in a KNOWN direction |
+| "Two-pointer time/space?" | O(n) time, O(1) space |
+
+---
+
+# PART D — DSA DAY 01: ANAGRAMS
+
+## D1. The counter()
+
+```python
+def counter(s):
+    d = {}
+    for ch in s:
+        d[ch] = d.get(ch, 0) + 1
+    return d
+```
+
+**Trace `"aba"`:** `{'a':1}` → `{'a':1,'b':1}` → `{'a':2,'b':1}` — second 'a' bumps, never resets.
+
+## D2. Case trap: `s.lower()`
+
+```python
+is_anagram("Cat", "cat")   # False without fix — 'C' ≠ 'c'
+# fix: for ch in s.lower():
+```
+
+## D3. Space trap: `.replace(" ", "")`
+
+```python
+is_anagram("  listen", "silent")   # False — space becomes a character
+# fix: a.replace(" ", "") before counter
+```
+
+## D4. Anagram grouping (GROUP BY sorted key)
+
+**The trick:** every anagram, when sorted, becomes the same "signature":
+```
+"listen" → "eilnst"   "silent" → "eilnst"   (same!)
+"cat"    → "act"      "tac"    → "act"      (same!)
+"hello"  → "ehllo"
+```
+
+```python
+def group_anagrams(words):
+    groups = {}
+    for word in words:
+        key = "".join(sorted(word.lower()))
+        groups.setdefault(key, []).append(word)
+    return list(groups.values())
+
+print(group_anagrams(["listen","silent","cat","tac","hello","enlist"]))
+# [['listen','silent','enlist'], ['cat','tac'], ['hello']]
+```
+
+**`defaultdict` alternative (trace `["eat","tea","bat","tab","ate"]`):**
+```
+families["aet"] → [] auto-created → append eat → tea → ate
+families["abt"] → [] → append bat → tab
+result: [['eat','tea','ate'], ['bat','tab']]
+```
+
+**Complexity:** O(n·k log k) — sort each word's letters.
+
+---
+
+# PART E — FUNDAMENTALS REBUILD: OPERATORS (DAY 02)
+
+## E1. The 4 families
+
+```
+Arithmetic:   + - *  /   //   %    **
+Comparison:   ==  !=  >  <  >=  <=        → True/False
+Logical:      and  or  not                 (PHP: && || !)
+Assignment:   =  +=  -=  *=               (x += 2 → x = x + 2)
+```
+
+## E2. The Crocodile Rule (< >)
+
+**The open side faces the BIG number.**
+
+```
+7 > 2    mouth opens toward 7 (bigger)
+2 < 7    mouth opens toward 7
+```
+
+- `>` points right → big on LEFT:  `4 > 2`
+- `<` points left → big on RIGHT: `4 < 9`
+
+## E3. Arithmetic traps
+
+```
+17 / 5  = 3.4    float division (ALWAYS float in Python)
+17 // 5 = 3      floor division — drops fraction
+17 % 5  = 2      remainder
+17 ** 2 = 289    power
+```
+
+---
+
+# PART F — PRECEDENCE + LOOPS (DAY 02)
+
+## F1. Precedence — the 2 rules
+
+```
+Rule 1: ( ) brackets ALWAYS run FIRST
+Rule 2: same-level operators run LEFT → RIGHT
+```
+
+**Priority:**
+```
+( )  →  **  →  * / // %  →  + -  →  comparisons  →  not  →  and  →  or
+```
+
+**Worked traps:**
+```
+2 + 3 * 4  = 14    (NOT 20)
+(2 + 3) * 4 = 20
+10 - 4 + 2 = 8     (left→right: 6 + 2)  NOT 4
+2 * 5 % 3  = 1     (10 % 3)
+2 + 3 * 4 / 2 = 8  (2 + 6)
+```
+
+## F2. Loops
+
+```
+for   → "I know how many times"   → iterate range/list
+while → "I keep going until"      → MUST update var or INFINITE
+```
+
+## F3. range() — the #1 trap: STOP NEVER INCLUDED
+
+```
+range(3)              → 0,1,2
+range(4, 8)           → 4,5,6,7   (8 NOT included)
+range(1, 10, 2)       → 1,3,5,7,9 (ODD, starts at 1)
+range(2, 10, 2)       → 2,4,6,8   (even)
+range(10, 0, -3)      → 10,7,4,1  (negative step)
+```
+
+## F4. Counter pattern
+
+```python
+count = 0
+for i in range(1, 21):
+    if i % 2 == 0:
+        count += 1
+print(count)   # 10
+```
+
+---
+
+# PART G — NUMERIC PALINDROME (DAY 02)
+
+**Problem:** check number is palindrome WITHOUT str().
+
+```python
+def is_palindrome_num(n):
+    original = n
+    rev = 0
+    while n > 0:
+        rev = rev * 10 + (n % 10)   # peel last digit → push to front
+        n //= 10                    # drop last digit
+    return original == rev
+```
+
+**Trace 12321:**
+```
+rev: 0 → 1 → 12 → 123 → 1232 → 12321
+n:   12321 → 1232 → 123 → 12 → 1 → 0
+True
+```
+
+**O(digits) time, O(1) space.**
+
+---
+
+# PART H — TIME/SPACE COMPLEXITY (DAY 02)
+
+**Complexity = how work grows when input grows.**
+
+```
+O(1)     same work always                 "instant"
+O(n)     10x input = 10x work             one loop
+O(n²)    10x input = 100x work            nested loops
+O(log n) halving — 1M items ≈ 20 checks   binary search
+```
+
+**Interview phrase:**
+> "I look at the number of loops. One loop is O(n), two nested loops is O(n squared). A dict lookup is O(1), so I trade memory for speed."
+
+**All algorithms labeled:**
+| Algorithm | Time | Space |
+|---|---|---|
+| Two Sum dict | O(n) | O(n) |
+| Two Sum naive | O(n²) | O(1) |
+| Two-Pointer | O(n) | O(1) |
+| Anagram sorted-key | O(n·k log k) | O(n) |
+| Numeric palindrome | O(digits) | O(1) |
+| Binary search | O(log n) | O(1) |
+
+**log = halvings.** `log₂(16)=4` = halve 16 four times to reach 1. 8 items → 4 checks max. 1M → ~20 checks.
+
+---
+
+# PART I — BINARY SEARCH (DAY 02)
+
+```python
+def binary_search(arr, target):
+    low, high = 0, len(arr) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1       # go right (bigger)
+        else:
+            high = mid - 1      # go left (smaller)
+    return -1
+```
+
+Two-pointer logic, halving instead of stepping.
+
+---
+
+# PART J — SQLITE STUDY TRACKER (DAY 02)
+
+## J1. What's stored
+
+```
+tracker/study_tracker.py  →  creates/updates  tracker/study.db
+python tracker/study_tracker.py                  → dashboard
+python tracker/study_tracker.py answers          → answer history
+python tracker/study_tracker.py log <qid> "<ans>" 0|1  → log answer
+python tracker/study_tracker.py skill "<name>" mastered  → update skill
+```
+
+## J2. Tables
+
+| Table | Purpose |
+|---|---|
+| subjects | 3 rows: Interview English, Python Basics, DSA |
+| lessons | 11 completed sessions |
+| skills | 11 mastered (per subject) |
+| practice_questions | 10 questions + answers |
+| answer_logs | every answer × correct/wrong |
+| drill_log | daily English + code drill |
+
+## J3. DB values you see in dashboard
+
+```
+Subjects: 3 | Lessons completed: 11 | Skills mastered: 11
+Practice Qs: 10 | Answers logged: 8
+Remaining learning skill: fluent speaking
+```
+
+---
+
+# PART K — MASTER PRACTICE BANK (all questions + FULL answers)
+
+## K1. Interview English drills (SPEAK OUT LOUD)
+
+1. "Tell me about yourself" — from memory, 3×, no looking.
+2. "Why should we hire you?" — from memory, 3×.
+3. Explain your AI telecalling agent project. *What / How / Result*
+4. Difference between a normal API and an AI Agent? 
+5. Don't-know drill on an unfamiliar topic ("LoRA fine-tuning") — use the 3-step form.
+
+## K2. Python from memory (write, don't look — 15 min)
+
+```python
+# 1. f-string with expression → "Raushan is 26"
+print(f"{name} is {age} years old")
+
+# 2. comprehension: evens 1..10
+evens = [n for n in range(1, 11) if n % 2 == 0]
+# [2,4,6,8,10]
+
+# 3. counter words for "a b a c a"
+counts = {}
+for w in "a b a c a".split():
+    counts[w] = counts.get(w, 0) + 1
+# {'a':3,'b':1,'c':1}
+
+# 4. power(base, exp=2)
+def power(base, exp=2):
+    return base ** exp
+# power(3)=9  power(3,3)=27
+```
+
+## K3. DSA — trace on paper FIRST, then code
+
+**1. Two Sum indices `[2,7,11,15]` target=9** → `(0,1)` — QA logged ✅
+**2. Two Sum indices `[3,2,4]` target=6** → `(1,2)` — QA logged ✅
+**3. Two-pointer pair `[3,6,10,15,21]` target=16** → `(6,10)` — QA logged ✅
+**4. Anagram group keys `[eat, tea, bat, tab, ate]`** → `[['eat','tea','ate'],['bat','tab']]` — QA logged ✅
+**5. Object pair `[dog, god, cat]` families** → `[['dog','god'],['cat']]` ✅
+
+## K4. Operators quick-fire (answers given)
+
+```python
+2 + 3 * 4 = 14      (2+3)*4 = 20      10-4+2 = 8      2*5%3 = 1
+2 + 3*4/2 = 8      17/5=3.4           17//5=3         17%5=2    17**2=289
+range(1,10,2) → 1 3 5 7 9   range(10,0,-3) → 10 7 4 1
+```
+
+---
+
+# PART L — DAILY ROUTINE & GOLDEN RULES
+
+## L1. Daily routine (locked)
+
+```
+Morning   (10 min): English drill — A2 answers, 3× each, out loud
+Coding    (15 min): K2 — the golden Python lines from memory
+Algorithm (15 min): K3 — one DSA trace on paper, then code it
+Evening   (10 min): Read a section + log today's wins in study.db
+```
+
+## L2. Golden rules
+
+1. Messy English is fine — structure is the goal. Every answer = What/How/Result.
+2. Speak out loud. Thinking is not practice; rehearsal is.
+3. Proof beats claims. Project names > adjectives.
+4. "I don't know" is a skill — use the 3-step form, always.
+5. Reps beat content. 15 min daily > a 4-hour cram.
+6. When stuck, shrink the problem. Two numbers, two fingers, verify every step.
+7. Errors are lessons. Read the traceback, fix, move on.
+
+---
+
+# PART M — DASHBOARD SNAPSHOT (live from study.db)
+
+```
+================== STUDY DASHBOARD ==================
+Subjects        : 3
+Completed lessons: 11
+Mastered skills : 11
+Practice Qs     : 10
+Answers logged  : 8
+
+DSA: 3 lessons done, 4 skills mastered
+Interview English: 4 lessons done, 3 skills mastered
+Python Basics: 4 lessons done, 4 skills mastered
+
+Remaining: fluent speaking [learning]
+=====================================================
+```
+
+---
+
+# NEXT SESSION PREVIEW — Day 03
+
+1. Conditionals & FizzBuzz (10-min warm-up — 3rd day of `%` reuse)
+2. Sliding window (reads from Two-Pointer)
+3. String reversal & `[::]` slicing — powers already seen in palindrome
+4. Log the session to study.db — dashboard target: 12+ skills mastered
