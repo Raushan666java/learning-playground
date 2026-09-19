@@ -143,10 +143,13 @@ def seed(conn):
         (py_id, "list comprehensions", "mastered"),
         (py_id, "dict .get + traps", "mastered"),
         (py_id, "functions + defaults", "mastered"),
+        (py_id, "operators & precedence", "mastered"),
+        (py_id, "loops & range()", "mastered"),
+        (py_id, "palindromes", "mastered"),
         (dsa_id, "Two Sum (dict)", "mastered"),
         (dsa_id, "Two-Pointer", "mastered"),
         (dsa_id, "Anagram grouping", "mastered"),
-        (dsa_id, "time/space complexity talk", "learning"),
+        (dsa_id, "time/space complexity talk", "mastered"),
     ]
     cur.executemany(
         "INSERT INTO skills (subject_id, name, status) VALUES (?, ?, ?)",
