@@ -1,5 +1,5 @@
 # MASTER Revision Notes — ALL Sessions (Complete Learning Database)
-# Day 01 + Day 02 + Day 03 — Interview English + Python + DSA Fundamentals
+# Day 01 + Day 02 + Day 03 + Day 04 — Interview English + Python + DSA Fundamentals
 
 **Level:** Complete beginner → interview-ready basics
 **Master file:** consolidates ALL revision notes + practice banks + DB data into one.
@@ -468,6 +468,61 @@ for i in range(5):
     print(i)                     # → 0 1 3
 ```
 
+---
+
+# PART I3 — SLIDING WINDOW + KADANE (DAY 04)
+
+## I3.1. Sliding Window — fixed window size, O(n)
+
+**Problem:** max sum of any k consecutive numbers.
+
+**Naive O(n·k):** re-add k numbers per starting position.
+**Slide O(n):** don't re-add — trade one element per step:
+
+```
+new_sum = old_sum − leftmost_exiting + rightmost_entering
+```
+
+**Trace `[2,1,5,1,3,2]`, k=3:**
+```
+[2,1,5] = 8
+[1,5,1] = 8−2+1 = 7
+[5,1,3] = 7−1+3 = 9   ← max
+[1,3,2] = 9−5+2 = 6
+```
+
+**User's own trace (k=2):**
+```
+arr=[4,1,9,3]   [4,1]=5  [1,9]=5−4+9=10  [9,3]=10−1+3=12  → max 12, pair [9,3] ✅
+```
+
+**Interview sentence:**
+> "I keep a running window — subtract the left element, add the right element. O(n) instead of O(n·k)."
+
+## I3.2. Kadane's Algorithm — max subarray of ANY length
+
+**The rule (each step):**
+> running = max(running + current, current)  — i.e. keep the sum if it helps, or start fresh.
+
+If running goes negative → it's hurting → reset to current number.
+
+```python
+def max_subarray(nums):
+    running = nums[0]
+    best = nums[0]
+    for n in nums[1:]:
+        running = max(n, running + n)   # fresh OR continue
+        best = max(best, running)
+    return best
+```
+
+**Trace `[-2,1,-3,4,-1,2,1,-5,4]` → best = 6,** subarray `[4,-1,2,1]`.
+**Rule to remember:** negative running sum = reset. A fresh start is always an option.
+
+**O(n) time, O(1) space.**
+
+---
+
 # PART J — SQLITE STUDY TRACKER (DAY 02)
 
 ## J1. What's stored
@@ -581,7 +636,7 @@ Evening   (10 min): Read a section + log today's wins in study.db
 Subjects        : 3
 Completed lessons: 11
 Mastered skills : 12
-Practice Qs     : 10
+Practice Qs     : 13 (10 + sliding/kadane added)
 Answers logged  : 10
 
 DSA: 3 lessons done, 4 skills mastered
@@ -594,9 +649,9 @@ Remaining: none — all skills mastered
 
 ---
 
-# NEXT SESSION PREVIEW — Day 04
+# NEXT SESSION PREVIEW — Day 05
 
-1. **Sliding Window** (reads directly from Two-Pointer) — max subarray sum, longest substring
-2. **String slicing `[start:stop:step]`** — powers behind palindrome `[::-1]`
-3. **Build something real:** a word-frequency + top-3 function (reuses dict counter)
-4. Add new practice questions to study.db (Q11+) — bank is now fully answered
+1. **Finish Kadane** — you were mid-question on `[3,-2,5]`; verify answer = 6
+2. **String slicing `[start:stop:step]`** — the `[::-1]` behind palindrome
+3. **Build a real function:** top-3 most frequent words (dict counter + sort) — a small project
+4. Add answer logs Q11–13 to study.db

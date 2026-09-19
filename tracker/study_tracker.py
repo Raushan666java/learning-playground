@@ -180,6 +180,12 @@ def seed(conn):
         (eng_id, "What is RAG (open-book exam analogy)",
          "reads your documents first then answers; less hallucination, cheaper",
          "easy", "2026-09-15"),
+        (dsa_id, "Sliding window (k=2) max sum in [4,1,9,3]",
+         "12, pair [9,3] — slide: 5-4+9=10 then 10-1+3=12", "medium", "2026-09-15"),
+        (dsa_id, "Kadane max subarray of [3,-2,5]",
+         "6 — whole array; running 3→1→6", "medium", "2026-09-15"),
+        (dsa_id, "Kadane max subarray of [-2,1,-3,4,-1,2,1,-5,4]",
+         "6 — subarray [4,-1,2,1]", "hard", "2026-09-15"),
     ]
     cur.executemany(
         "INSERT INTO practice_questions "
