@@ -1,5 +1,5 @@
 # MASTER Revision Notes — ALL Sessions (Complete Learning Database)
-# Day 01 + Day 02 — Interview English + Python + DSA Fundamentals
+# Day 01 + Day 02 + Day 03 — Interview English + Python + DSA Fundamentals
 
 **Level:** Complete beginner → interview-ready basics
 **Master file:** consolidates ALL revision notes + practice banks + DB data into one.
@@ -408,6 +408,66 @@ Two-pointer logic, halving instead of stepping.
 
 ---
 
+# PART I2 — CONDITIONALS + FIZZBUZZ + CONTINUE/BREAK (DAY 03)
+
+## I2.1. The 3 shapes of conditionals
+
+```python
+if age >= 18:                  # single
+    print("adult")
+if age >= 18:                  # if/else
+    print("adult")
+else:
+    print("minor")
+if score >= 90:                # chain — PHP: elseif → elif
+    print("A")
+elif score >= 75:
+    print("B")
+else:
+    print("C")
+```
+
+**PHP traps:** no `switch`, no `elseif` — only `elif`.
+**Chain rule:** top-to-bottom, FIRST True wins, everything after skipped.
+**Separate-if rule:** two plain `if`s are independent — both evaluate (prints A AND B). While `elif` never runs if the `if` before it wins (prints A only).
+
+## I2.2. FizzBuzz — the #1 10-minute warm-up
+
+> 1..N: divisible by 3*5 → FizzBuzz; by 3 → Fizz; by 5 → Buzz; else number.
+
+```python
+for i in range(1, 16):                     # include the 15!
+    if i % 3 == 0 and i % 5 == 0:          # BOTH first!
+        print("FizzBuzz")
+    elif i % 3 == 0:
+        print("Fizz")
+    elif i % 5 == 0:
+        print("Buzz")
+    else:
+        print(i)
+```
+
+**Three traps (all hit today):**
+1. `range(1,15)` misses 15 — stop never included → use `range(1,16)`.
+2. `i % 3 and i % 5` is backwards — `%` returns 0 when divisible (falsy!); must test `% == 0`.
+3. Must check BOTH before either one — else 15 prints Fizz forever.
+**Insight to say in interview:** `% X == 0` is the divisibility test.
+
+## I2.3. continue vs break
+
+```python
+continue → skip THIS iteration only, keep going   (0 1 _ 3 4 -> 0,1,3,4)
+break    → exit the ENTIRE loop now               (0 1 _ break -> 0,1)
+```
+
+**Combined trap (`range(5)` = 0..4):**
+```python
+for i in range(5):
+    if i == 2: continue          # eats the 2 (print skipped)
+    if i == 4: break             # eats everything after (4 never prints)
+    print(i)                     # → 0 1 3
+```
+
 # PART J — SQLITE STUDY TRACKER (DAY 02)
 
 ## J1. What's stored
@@ -434,9 +494,9 @@ python tracker/study_tracker.py skill "<name>" mastered  → update skill
 ## J3. DB values you see in dashboard
 
 ```
-Subjects: 3 | Lessons completed: 11 | Skills mastered: 11
-Practice Qs: 10 | Answers logged: 8
-Remaining learning skill: fluent speaking
+Subjects: 3 | Lessons completed: 11 | Skills mastered: 12
+Practice Qs: 10 | Answers logged: 10
+All skills mastered — no remaining learning rows
 ```
 
 ---
@@ -520,23 +580,23 @@ Evening   (10 min): Read a section + log today's wins in study.db
 ================== STUDY DASHBOARD ==================
 Subjects        : 3
 Completed lessons: 11
-Mastered skills : 11
+Mastered skills : 12
 Practice Qs     : 10
-Answers logged  : 8
+Answers logged  : 10
 
 DSA: 3 lessons done, 4 skills mastered
-Interview English: 4 lessons done, 3 skills mastered
+Interview English: 4 lessons done, 4 skills mastered
 Python Basics: 4 lessons done, 4 skills mastered
 
-Remaining: fluent speaking [learning]
+Remaining: none — all skills mastered
 =====================================================
 ```
 
 ---
 
-# NEXT SESSION PREVIEW — Day 03
+# NEXT SESSION PREVIEW — Day 04
 
-1. Conditionals & FizzBuzz (10-min warm-up — 3rd day of `%` reuse)
-2. Sliding window (reads from Two-Pointer)
-3. String reversal & `[::]` slicing — powers already seen in palindrome
-4. Log the session to study.db — dashboard target: 12+ skills mastered
+1. **Sliding Window** (reads directly from Two-Pointer) — max subarray sum, longest substring
+2. **String slicing `[start:stop:step]`** — powers behind palindrome `[::-1]`
+3. **Build something real:** a word-frequency + top-3 function (reuses dict counter)
+4. Add new practice questions to study.db (Q11+) — bank is now fully answered
