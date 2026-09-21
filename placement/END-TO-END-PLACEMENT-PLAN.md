@@ -1,6 +1,7 @@
 # Full End-to-End AI Engineering Placement Plan
 
 **Target:** Off-campus AI Engineering role (Goal: ₹60 LPA range)
+**TARGET JOB MODEL:** Junior AI Engineer @ Tata Tele Business Services (AI CoE), Mumbai
 **Sources mapped:**
 - GfG Python Tutorial — https://www.geeksforgeeks.org/python/python-programming-language-tutorial/
 - GfG DSA Tutorial — https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/
@@ -10,6 +11,33 @@
 - ai-engineering-journey (own 24-module course, live site + learning-playground companion)
 
 **Progress tracking:** `tracker/study.db` — every concept mastered is logged there.
+
+---
+
+## TARGET JD — REQUIREMENT × CURRENT STATUS MAP (TTBS Junior AI Engineer)
+
+| JD Requirement | Status | Evidence / Action |
+|---|---|---|
+| Strong Python (must-have) | 🟡 In progress | Phase 1 now = GfG Python full track |
+| Prompt engineering (few-shot, CoT, hallucination control, output structure) | 🟠 Gap | 3-line answer = output structuring! Formalize: prompt patterns in Phase 4 |
+| LLMs: OpenAI / Azure OpenAI | 🟡 Partial | Telecalling agent stacked LLMs; formalize eval + cost in Phase 4 |
+| RAG + embeddings + vector DBs (FAISS/Pinecone/Chroma) | 🟠 Gap → Phase 4 | basic-rag.py exists; needs vector-DB depth |
+| Integrate models into APIs | 🟢 STRONG | FastAPI + Laravel + streaming = own project |
+| Lightweight ML: recsys, Random Forest/XGBoost, regression | 🟠 Gap → Phase 3 | learn RF/XGBoost hands-on wk 10-11 |
+| Model training/validation/overfitting | 🟠 Gap → Phase 3 | GfG AI-ML-DS track |
+| LangChain / LlamaIndex / Semantic Kernel / n8n | 🟡 Partial | journey module 22 has LangChain/n8n theory; build in Phase 4 |
+| Optimize latency/cost/quality | 🟠 Gap → Phase 4 | LLMOps content |
+| POCs in 2–4 weeks | 🟢 PROVEN | telecalling agent shipped |
+| Vector DBs knowledge | 🟠 Gap → Phase 4 | FAISS/Chroma hands-on |
+| Cloud (Azure preferred) | 🟠 Gap → Phase 5 | pick Azure path |
+| Docker / API deployment | 🟠 Partial | know Docker from journey; deploy one service in Phase 5 |
+| Soft: fast learner, ownership, ambiguous→solution | 🟢 PROVEN | the whole study system = ownership; story it in interviews |
+
+**Gap summary:** the plan already covers every gap. Biggest wins to target first:
+1. Named RAG project (Phase 4) with a real vector DB
+2. One production-tuned prompt suite (eval + cost)
+3. RF/XGBoost hands-on (Phase 3)
+4. Docker deployment of the telecalling agent service
 
 ---
 
