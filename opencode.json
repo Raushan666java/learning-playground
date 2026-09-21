@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md",
+    "journals/revision-notes-MASTER-ALL-SESSIONS.md",
+    "placement/END-TO-END-PLACEMENT-PLAN.md"
+  ],
+  "references": {
+    "journey": {
+      "repository": "Raushan666java/ai-engineering-journey",
+      "description": "The 24-module AI Engineering theory course. Use for chapter content, module context, and theory references."
+    }
+  }
+}
