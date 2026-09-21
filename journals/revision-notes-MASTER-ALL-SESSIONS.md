@@ -1,5 +1,5 @@
 # MASTER Revision Notes — ALL Sessions (Complete Learning Database)
-# Day 01 + Day 02 + Day 03 + Day 04 — Interview English + Python + DSA Fundamentals
+# Day 01 + Day 02 + Day 03 + Day 04 + Day 05 — Full Python Data Structures (6 types)
 
 **Level:** Complete beginner → interview-ready basics
 **Master file:** consolidates ALL revision notes + practice banks + DB data into one.
@@ -523,7 +523,82 @@ def max_subarray(nums):
 
 ---
 
-# PART J — SQLITE STUDY TRACKER (DAY 02)
+# PART J — THE SIX DATA STRUCTURES DEEP DIVE (DAY 05)
+
+## J1. The six at one glance
+
+| DS | Syntax | Ordered | Changeable | Dups | Lookup |
+|---|---|---|---|---|---|
+| list | `[1,2,3]` | ✅ | ✅ | ✅ | O(n) |
+| tuple | `(1,2,3)` | ✅ | ❌ | ✅ | O(n) |
+| str | `"abc"` | ✅ | ❌ | ✅ | O(n) |
+| dict | `{"a":1}` | ✅ | ✅ | keys unique | **O(1)** |
+| set | `{1,2,3}` | ❌ | ✅ | ❌ unique | **O(1)** |
+| array | `array('i',...)` | ✅ | ✅ | ✅ | O(n) compact |
+
+## J2. Strings (7/7 in drill)
+
+```python
+s = "programming"
+s[0:4] → 'prog'   s[-3:] → 'ing'   s[::-1] → 'gnimmargorp'
+s[::2] → every 2nd     immutable: s[0]='H' ❌ TypeError
+```
+**Split/join (PHP explode/implode):** `"a,b".split(",")`, `"-".join(lst)`.
+**ASCII:** `ord('a')=97`, `chr(97)='a'`.
+
+## J3. Lists — the TWO traps that hurt
+
+**Trap A — reference, not copy:**
+```python
+b = a          # same list! b.append mutates a too
+b = a.copy()   # ✅ real copy — or list(a), a[:]
+```
+**`==` = same content; `is` = same object.**
+
+**Trap B — `[x]*n` on nested lists:**
+```python
+grid = [[0]*3]*3        # 3 refs to ONE row
+grid[0][0] = 7          # all rows change!
+grid = [[0]*3 for _ in range(3)]   # ✅ independent rows
+```
+
+**sort()** returns **None** (silent bug). Use `sorted()` for a copy. **stack** = append/pop.
+
+## J4. Dicts — merge & sort-by-value (user drills 3/5, 4/5, then fixed)
+
+```python
+d.get("k")          # None, no crash
+"k" in d            # O(1)
+{**a, **b}          # merge; CONFLICT → RIGHT wins: {"x":1}|{"x":9} = {"x":9}
+sorted(d, key=d.get, reverse=True)   # KEYS ordered by VALUES (not values!)
+```
+**Top-3 words:** `Counter(words).most_common(3)`.
+
+## J5. Sets (5/6 in drill)
+
+```python
+{1,2,3}             # set;  {}  ← EMPTY DICT!  empty set = set()
+a & b = {2,3}       intersection       a | b = union
+a - b               difference         a ^ b = symmetric
+s.discard(x)        # no error if missing (prefer over remove)
+list(set(nums))     # dedupe one-liner
+```
+**Order-preserving dedupe:** seen-set + result-list pattern.
+**O(1) membership** = why Two Sum's dict made it O(n).
+
+## J6. Golden one-liners to recite
+
+```
+"list requirement = [expr for x in data if cond]"
+"dict safe read = .get(key, default)"
+"merge conflict = right side wins"
+"sorted(dict, key=get) = keys ordered by values"
+"[] is dict, empty set is set()"
+"b = a points; b = a.copy() copies"
+"list vs tuple = mutable vs immutable"
+```
+
+# PART K — SQLITE STUDY TRACKER (DAY 02)
 
 ## J1. What's stored
 
