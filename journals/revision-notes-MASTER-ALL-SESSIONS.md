@@ -624,6 +624,28 @@ list(set(nums))     # dedupe one-liner
 PROVEN METHOD: wrong concept → visual hook + recite one-liner → re-drill same hour.
 This took 1 missed round → 8/9 locked. Repeat this loop every revision.
 
+# PART N — PYTHON PHASE 1 COMPLETE (2026-09-22)
+
+## Certifications locked this session
+- Collections: Counter (missing→0), defaultdict (auto value), deque (O(1) ends, maxlen drops oldest), namedtuple (dot access, locked)
+- OOP: self = the object; x.info() = Laptop.info(x); inheritance = (Parent); super() = parent::; __str__ = __toString
+- Exceptions: raise ValueError; finally ALWAYS runs; str(e) = message; 10/0 = ZeroDivisionError
+- Recursion: base case + smaller self-call; factorial(4)=24; no base = RecursionError; countdown(3) = 4 calls (base counts!)
+
+## OCPD one-liners
+- "self is the object handed to the method"
+- "Catch the expected, let the unexpected be loud"
+- "The base case is still a call"
+- "str() translates number to text first"
+- "Merge: right side wins"
+
+## Status today
+- Phase 1 Python foundation: ✅ COMPLETE
+- Revision cycle 1: 8/9 gaps locked
+- Practice Qs logged: Q14-Q18
+- Skills mastered this session: collections, OOP, recursion
+- NEXT: DSA core grind (hashmap → stack/queue → two-pointer family → trees)
+
 # PART K — SQLITE STUDY TRACKER (DAY 02)
 
 ## J1. What's stored
