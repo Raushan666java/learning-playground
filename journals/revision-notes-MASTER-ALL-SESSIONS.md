@@ -646,6 +646,41 @@ This took 1 missed round → 8/9 locked. Repeat this loop every revision.
 - Skills mastered this session: collections, OOP, recursion
 - NEXT: DSA core grind (hashmap → stack/queue → two-pointer family → trees)
 
+# PART P — END-TO-END REVISION WAVE 1 (2026-09-22, 5-wave full sweep)
+
+Wave 1 scope: types, strings, control flow, functions, comprehensions. Score 8/10.
+
+## P1. Top revision targets found
+1. range starts at 0 — MISSED TWICE. range(4)=0,1,2,3. [x*2 for x in range(4)]=[0,2,4,6]
+2. Slicing stop is EXCLUSIVE: "hello"[1:3]="el" (positions 1,2 only)
+3. Defaults go LAST: def f(a, b=10) not def f(a=1, b)
+
+## P2. The type words that decide everything
+- mutable (change in place): list, dict, set
+- ordered (indexable): list, tuple, str, dict
+- unique (no dups): set, dict keys
+
+## P3. String must-know set
+len, [start:stop:step], [::-1] reverse, split/join (explode/implode), strip (trim),
+replace, count, find, upper/lower, replace, ord/chr (lowercase BIGGER: a=97>A=65),
+str(5)+"!"="5!" (no error), immutability (build NEW strings).
+
+## P4. Data-type перевод conversions
+int("42")	str→int 		int(3.9)=3 truncates
+str(42)		int→str		float("3.5")
+
+## P5. Control flow + functions quick refs
+- FizzBuzz: check BOTH-divisible FIRST (if n%3==0 and n%5==0)
+- range(5)=0,1,2,3,4 | range(2,6) | range(0,10,2)
+- break=STOP loop, continue=SKIP this iteration
+- f(x, y=10): defaults last. *args=extra positional, **kwargs=extra named
+- lambda x: x*x — one-line function
+
+## P6. Comprehensions
+[x for x in range(10)]  [x*2 for x in range(5)]  [x for x in range(10) if x%2==0]
+{x: x**2 for x in range(4)}  {ch for ch in "abracadabra"}
+= PHP array_map + array_filter combined.
+
 # PART O — TREES (2026-09-22, DSA CORE GRIND)
 
 ## Vocabulary: root, node, parent/child, leaf, binary tree (≤2 children)
