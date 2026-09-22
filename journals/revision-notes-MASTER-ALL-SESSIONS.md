@@ -646,6 +646,40 @@ This took 1 missed round → 8/9 locked. Repeat this loop every revision.
 - Skills mastered this session: collections, OOP, recursion
 - NEXT: DSA core grind (hashmap → stack/queue → two-pointer family → trees)
 
+# PART O — TREES (2026-09-22, DSA CORE GRIND)
+
+## Vocabulary: root, node, parent/child, leaf, binary tree (≤2 children)
+Node = value + left + right pointers (linked objects, like PHP nested categories).
+
+## The whole pattern (memorize this skeleton)
+```
+BASE CASE: if not node: return neutral   # 0 / False
+OPERATION: combine node.value + left + right   # 3 lines
+```
+Works for: height, search, tree_sum, all DFS.
+
+## DFS (depth-first, use STACK/recursion)
+- inorder:  left → node → right    → prints in SORTED order on a BST!
+- preorder: node → left → right
+- postorder: left → right → node
+- BFSt on BST = ascending
+
+## BFS (level-by-level, use QUEUE/deque)
+```
+q=deque([root]); while q: node=q.popleft(); print; q.append(node.left); q.append(node.right)
+```
+
+## Classic answers
+- height(root): 1 + max(left,right). Root counts as 1. height(None)=0
+- search(root,target): return search(left) or search(right)
+- tree_sum: node.value + left + right
+
+## Interview one-liner
+"Trees = recursion for depth (DFS), queue for levels (BFS). Inorder on BST = sorted output."
+
+## Drill result (Day 09-22)
+inorder first 3 = 3,5,7 ✅ | BFS output = 10,5,20,3,7,25 ✅ | height = 3 (corrected from 2 — node convention) | tree_sum = 70 ✅ | inorder on BST = ascending ✅
+
 # PART K — SQLITE STUDY TRACKER (DAY 02)
 
 ## J1. What's stored

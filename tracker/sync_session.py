@@ -11,6 +11,9 @@ py = 2
 dsa = 3
 
 lessons = [
+    (py, "trees - DFS/BFS",
+     "Node=value+left+right; DFS recursion (inorder on BST = sorted); BFS deque; height=1+max(children)",
+     1, today),
     (py, "collections module",
      "Counter(missing=0), defaultdict(auto-value), deque(O(1)/maxlen), namedtuple",
      1, today),
