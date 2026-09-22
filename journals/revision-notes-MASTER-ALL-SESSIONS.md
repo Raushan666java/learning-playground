@@ -600,9 +600,7 @@ list(set(nums))     # dedupe one-liner
 
 # PART M — REVISION CYCLE 1 (2026-09-22, 3-MONTH SPRINT KICKOFF)
 
-First full-pass revision of ALL sessions. Current standing: 24/30 answered right.
-These 6 one-liners are the gap-fixers — recite until automatic:
-
+## M1. First pass (24/30) → 6 gap one-liners
 1. "Set and dict membership = O(1) hash jump. Lists/strings = O(n)."
 2. "Lowercase letters > uppercase in ASCII (a=97 > A=65)."
 3. "str() converts BEFORE concatenating: str(10)+"!"="10!""— no crash."
@@ -610,15 +608,21 @@ These 6 one-liners are the gap-fixers — recite until automatic:
 5. "The COMMA makes a tuple, not parens: (5)=int, (5,)=tuple."
 6. "range(3) starts at 0 → [0,2,4]."
 
-Closed gaps (skipped questions):
-- (1,2,3)[0]+(1,2,3)[2] = 4
-- {1,2,3} & {2,3,4} = {2,3}
-- empty set = set(); {} = dict
-- binary search = O(log n)
-- sliding [4,1,9,3] k=2 = 12 ([9,3])
-- Kadane [3,-2,5] = 6
-- deque.popleft() = O(1)
-- Counter("aabbc")["z"] = 0 (never None)
+## M2. Gap-fill re-drill (7/9 → 8/9 same hour) — hooks that worked
+| Gap | Memory hook | Locked |
+|---|---|---|
+| dict "x" in d = O(1) | direct hash jump | ✅ |
+| ord: a=97 > A=65 | "a climbs higher than A" | ✅ |
+| str(5)+"!" = "5!" (string) | "str() translates number to text first" | ✅ |
+| merge right wins: x=9 | "right paper covers left. 9 covers 1" | ✅ |
+| (5) = int, (5,) = tuple | "comma is the tuple's belt" | ✅ |
+| range(4) → 0,1,2,3 → [0,2,4,6] | "range starts at 0, zero-lead" | ✅ |
+| Counter missing → 0 (never None) | "counter counts → missing = 0" | ✅ |
+| a & b → returns a SET {3} | "set in, set out, wears braces" | 🟡 braces |
+| empty set = set() | "set with empty hands" | ✅ |
+
+PROVEN METHOD: wrong concept → visual hook + recite one-liner → re-drill same hour.
+This took 1 missed round → 8/9 locked. Repeat this loop every revision.
 
 # PART K — SQLITE STUDY TRACKER (DAY 02)
 
