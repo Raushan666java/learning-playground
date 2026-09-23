@@ -646,6 +646,24 @@ This took 1 missed round → 8/9 locked. Repeat this loop every revision.
 - Skills mastered this session: collections, OOP, recursion
 - NEXT: DSA core grind (hashmap → stack/queue → two-pointer family → trees)
 
+# PART Q — END-TO-END REVISION WAVE 2 (2026-09-22)
+
+## Wave 2 result: 10/10 PERFECT — all data-structure traps swept clean
+1. b=a → a changes (reference)  ✅
+2. grid [[0]*2]*2 → [[9,0],[9,0]]  ✅
+3. {"x":1}|{"x":9} → {'x':9}  ✅
+4. sort by value top-first → ['c','a','b']  ✅
+5. (7) = int  ✅
+6. {1,2,3} & {3,4,5} → {3} (braces!)  ✅
+7. {} = empty dict  ✅
+8. Counter("abc")["z"] = 0  ✅
+9. deque([1,2,3]).popleft() = 1  ✅
+10. (1,2) is the valid dict key  ✅
+
+## Key confidence boost
+Wave 1 misses (range-0 was only one left; slice-exclusive, defaults-last) now all locked.
+The wave-1→wave-2 progression proved the system: mistakes → fix → verify → permanently locked.
+
 # PART P — END-TO-END REVISION WAVE 1 (2026-09-22, 5-wave full sweep)
 
 Wave 1 scope: types, strings, control flow, functions, comprehensions. Score 8/10.
