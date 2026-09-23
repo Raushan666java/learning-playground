@@ -646,6 +646,24 @@ This took 1 missed round → 8/9 locked. Repeat this loop every revision.
 - Skills mastered this session: collections, OOP, recursion
 - NEXT: DSA core grind (hashmap → stack/queue → two-pointer family → trees)
 
+# PART S — END-TO-END REVISION WAVE 4 (2026-09-22)
+
+## Wave 4 result: 10/10 PERFECT (DSA core — the money wave)
+1. two_sum([3,5,2],8) → [0,1] ✅
+2. two_pointer([1,3,5,7],8) → [0,3] (1+7) ✅
+3. two-pointer needs sorted input (dict does NOT) ✅
+4. max_sum_k([2,5,1,8],2) → 9 (window [1,8]) ✅
+5. max_subarray([5,-3,4]) → 6 (whole array) ✅
+6. binary_search([1,3,5,7,9],5) → index 2 ✅
+7. binary search = O(log n) ✅
+8. inorder of BST = sorted ✅
+9. level-order = BFS + deque queue ✅
+10. Kadane: current = max(n, current+n) ✅
+
+## cumulative revision sweep: 38/40 (W1=8, W2=10, W3=10, W4=10)
+Three consecutive clean sweeps. All core DSA patterns certified:
+Two Sum(hash) / two-pointer(sorted) / sliding window / Kadane / binary search / DFS+BFS trees.
+
 # PART R — END-TO-END REVISION WAVE 3 (2026-09-22)
 
 ## Wave 3 result: 10/10 PERFECT (OOP + exceptions + lambda + args/kwargs)
