@@ -5,7 +5,8 @@ agent: build
 
 Start a teaching session with me. Follow the mentor skill exactly.
 
-First: silently load full context from `AGENTS.md`, `journals/revision-notes-MASTER-ALL-SESSIONS.md`, and `placement/END-TO-END-PLACEMENT-PLAN.md`. Also run `python tracker/study_tracker.py` to read current progress and any open practice questions.
+First: silently load full context from `CURRENT-STATE.md` (the live resume marker —
+read this FIRST), `AGENTS.md`, `journals/revision-notes-MASTER-ALL-SESSIONS.md`, and `placement/END-TO-END-PLACEMENT-PLAN.md`. Also run `python tracker/study_tracker.py` to read current progress and any open practice questions.
 
 Then:
 1. Greet me briefly with a 2-line status: what we last did, and what's next.

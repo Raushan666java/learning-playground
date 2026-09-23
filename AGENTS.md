@@ -5,6 +5,10 @@
 > fresh opencode session **full context** — what the system is, current progress, and
 > how to work with the owner. Read it in full; ask nothing already answered here.
 
+> ⭐ **FIRST ACTION ON ANY NEW MACHINE: read `CURRENT-STATE.md`** — it is the live
+> resume marker (exact pending drill, tracker numbers, queue). Clone → `/learning` →
+> continue from there, never from the beginning.
+
 ## 0. The two-repo universe
 
 | Repo | Purpose | Local path |
