@@ -646,6 +646,37 @@ This took 1 missed round → 8/9 locked. Repeat this loop every revision.
 - Skills mastered this session: collections, OOP, recursion
 - NEXT: DSA core grind (hashmap → stack/queue → two-pointer family → trees)
 
+# PART T — END-TO-END REVISION WAVE 5 — FINALE (2026-09-22)
+
+## Wave 5 result: 10/10 PERFECT
+1. Counter("mississippi")["s"] = 4 ✅
+2. defaultdict(int)["x"] = 0 ✅
+3. deque(maxlen=2), extend+append → deque([2,3],maxlen=2), oldest dropped ✅
+4. namedtuple Point(4,6).y = 6 ✅
+5. factorial(4) = 24 ✅
+6. countdown(2) = 3 calls (2,1,0-base counts) ✅
+7. sorting = O(n log n) ✅
+8. no base case = RecursionError ✅
+9. "x" in dict = O(1) hash jump ✅
+10. recited 3+ one-liners ✅
+
+## FINAL SWEEP STATS: 48/50 (W1=8/10, W2=10/10, W3=10/10, W4=10/10, W5=10/10)
+Four straight clean sweeps. The only 2 misses in entire sweep = Wave 1 range(0) + slice
+stop-exclusive + defaults-last (all since re-drilled and verified locked).
+
+## The complete certified skill set (say confidently in interview)
+- Types/strings/control flow/functions/comprehensions
+- Lists (copy traps), dicts (O(1), merge), tuples (comma), sets (braces, algebra)
+- collections: Counter/defaultdict/deque/namedtuple
+- OOP (self=object), exceptions, lambda, *args/**kwargs
+- DSA: Two Sum(hash), two-pointer, sliding window, Kadane, binary search, DFS/BFS trees
+- Complexity: O(1)/O(n)/O(log n)/O(n log n)/O(n²)
+
+## Interview credibility answer (proven today)
+"How do you learn?" → "Interleaved learning: teach, drill, then spaced-repetition
+revisions with a tracker. Just ran a 5-wave sweep at 48/50. I catch misses and
+re-drill until automatic."  — TRUE, verifiable, system-backed.
+
 # PART S — END-TO-END REVISION WAVE 4 (2026-09-22)
 
 ## Wave 4 result: 10/10 PERFECT (DSA core — the money wave)
