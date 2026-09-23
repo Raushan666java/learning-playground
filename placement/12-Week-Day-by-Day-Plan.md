@@ -227,6 +227,77 @@ Do not stop applying until you have 2+ competing offers (that's your 25-35+ leve
 
 ---
 
+---
+
+## DAILY HOUR-BY-HOUR TEMPLATES (mapped to your 3 situations)
+
+### Working from office (typical weekday) — 4h squeezed + full weekend
+| Time | Block | Task |
+|---|---|---|
+| 07:00-07:30 | Wakeup warmup | 1 slice of revision notes reading |
+| 07:30-09:30 | DEEP FOCUS (2h) | Week's tracked topic (Pomodoro 25/5 ×4) |
+| 09:30-10:00 | Breakfast + commute | Recruiter connect #1-3 on phone |
+| Lunch | Rapid-fire (15-20 min) | 2-3 quick MCQ/py snippets from revision bank |
+| 18:30-20:30 | EVENING BLOCK (2h) | ML/AI/system-design track + 1 reminder app |
+| 21:00-21:30 | Daily close | tracker log + 10-line revision note + push |
+
+### Working from home (WFH day) — 5-6h + more connects
+| Time | Block | Task |
+|---|---|---|
+| 07:00-09:00 | DEEP FOCUS (2h) | tracked topic |
+| 09:00-13:00 | JOB | (breaks: 3 recruiter connects) |
+| 13:00-15:00 | Lunch + jump | 3-5 applications + 2 connects |
+| 18:00-20:30 | EVENING (2.5h) | ML track + 1 application |
+| 20:30-21:00 | Daily close | log + note + push |
+
+### Weekends (the make-or-break) — 8h each day
+| Time | Block | Task |
+|---|---|---|
+| 08:00-10:00 | DEEP PROJECT (2h) | builds (RAG, Docker, Azure) |
+| 10:00-12:00 | APPLY + NETWORK (2h) | 15-20 apps + 10 connects |
+| 12:00-14:00 | lunch + break | |
+| 14:00-16:00 | MOCKS + REVIEW (2h) | mock / self-test + weekly review |
+| 16:00-18:00 | PROJECT CONTINUES (2h) | finish builds + README |
+| 18:00*. | Daily close | log + push (commit the weekend haul) |
+
+---
+
+## WEEK-BY-WEEK DETAILED SCHEDULES (the "what exactly" per day)
+
+### WEEK 1 DEEP-DIVE (Python + DSA maintenance)
+**6 Python topics in 6 days (2h each):**
+- Day 1: list/dict/set/tuple traps — write 1-page each with the 1-liners
+  («= points, .copy() copies» etc.)
+- Day 2: nested/conditional/dict comprehensions — 20 reps
+- Day 3: str interview patterns — split/join/count/replace/find — 15 reps
+- Day 4: OOP + dataclass — build one class + one dataclass from scratch
+- Day 5: *args/**kwargs + decorators — write `timer` decorator
+- Day 6: collections complete — Counter/defaultdict/deque/namedtuple drills
+**Week-1 daily closing revision line:** "Today's topic: <x>. What I can't say yet: <y>."
+
+### WEEK 3 DEEP-DIVE (ML week watch-outs)
+**Blackboard-feature every day — rehearse the mental script:**
+- "Regression: learns the line that minimizes error; cost = MSE; gradient steps down."
+- "Bias-variance: underfit=high bias, overfit=high variance; k-fold gives honest estimate."
+- "Precision = of what I predicted positive, how many were right. Recall = of all real
+  positives, how many I caught."
+**Saturday: record yourself teaching it aloud — 10 min audio per model.**
+
+### WEEK 5-6 DEEP-DIVE (System Design daily pattern)
+**Every day: ONE whiteboard + one tradeoff sentence from your own projects:**
+- Mon: scaling → "my agent API at 100k/day scales horizontally behind LB + Redis cache"
+- Tue: caching → "read hot user data via Redis; invalidate on chat create"
+- Wed: queues → "Smartflo webhook → queue → retry w/ dead-letter"
+- Thu: DB → "SQL for records, Redis for sessions, vector DB for retrieval"
+- Fri: rate-limit → "token bucket per key, 429 + backoff for LLM calls"
+- Sat: full design mock (timed) + Sun weekly design review
+
+### WEEK 7-8 DEEP-DIVE (RAG/agent build with FAST iteration schema)
+- Every build day: 45-min code, 15-min question log ("why did I chunk by 512?"), 
+  so the repo is self-explainable for interviews.
+
+---
+
 ## THE DAILY CLOSE (5 min, non-negotiable — do it EVERY day)
 
 1. `python tracker/study_tracker.py` — check dashboard
