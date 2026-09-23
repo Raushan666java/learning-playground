@@ -646,6 +646,23 @@ This took 1 missed round → 8/9 locked. Repeat this loop every revision.
 - Skills mastered this session: collections, OOP, recursion
 - NEXT: DSA core grind (hashmap → stack/queue → two-pointer family → trees)
 
+# PART R — END-TO-END REVISION WAVE 3 (2026-09-22)
+
+## Wave 3 result: 10/10 PERFECT (OOP + exceptions + lambda + args/kwargs)
+1. x.info() secretly passes x as self ✅
+2. class Dog(Animal) = inherits ✅
+3. finally ALWAYS runs ✅
+4. int where str expected = TypeError ✅
+5. 10/0 = ZeroDivisionError ✅
+6. __str__ = __toString ✅
+7. lambda x: x*2 (5) = 10 ✅
+8. f(1,2,3,x=4): args=(2,3), kwargs={'x':4} ✅
+9. super().__init__ = parent::__construct ✅
+10. no base case = RecursionError ✅
+
+## cumulative: WAVE1=8/10, WAVE2=10/10, WAVE3=10/10
+Two clean sweeps in a row — ranges, slices and defaults (Wave 1) fully recovered.
+
 # PART Q — END-TO-END REVISION WAVE 2 (2026-09-22)
 
 ## Wave 2 result: 10/10 PERFECT — all data-structure traps swept clean
