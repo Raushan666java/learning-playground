@@ -925,9 +925,92 @@ Remaining: none — all skills mastered
 
 ---
 
-# NEXT SESSION PREVIEW — Day 05
+# PART U — DAY 06: THE TURNING POINT — INDEPENDENT SOLVING + EXPERIENCED-HIRE SPRINT (2026-09-23)
 
-1. **Finish Kadane** — you were mid-question on `[3,-2,5]`; verify answer = 6
-2. **String slicing `[start:stop:step]`** — the `[::-1]` behind palindrome
-3. **Build a real function:** top-3 most frequent words (dict counter + sort) — a small project
-4. Add answer logs Q11–13 to study.db
+## Context flip (READ FIRST on any machine)
+- Decision made: **leaving Givni** (₹13,800/m, ₹2,90,620 total over 27 months).
+  Full proof + exit scripts in `placement/Salary-Verdict-Proof.md` + `MASTER-EXIT-RUNBOOK.md`.
+- Mode: **Experienced AI/ML Engineer hiring sprint** (3yr exp) — apply from Day 1,
+  full-time prep ~2 months. See `CURRENT-STATE.md` for the exact resume pointer (🚩 READ FIRST).
+- The big thing learned this session: **"solving" comes from building solutions brick-by-brick,
+  not copying them.** Binary search was built, not copied → it stuck.
+
+## Mini-Test #1 (first independent timed solving) — 3/5 done so far
+| # | Problem | Result | Skill logged |
+|---|---------|--------|--------------|
+| 1 | Two Sum (`[2,7,11,15]` t=9 → `[0,1]`) | ✓ solved from memory, O(n) dict | two-sum - hash map |
+| 2 | Valid Anagram (`anagram/nagaram` T, `rat/car` F) | ✓ Counter(s)==Counter(t); caught length-only trap | anagram - letter counts |
+| 3 | Binary Search (`[2,3,4,10,40]`, 10 → 3) | ✓ **built brick-by-brick independently** — ran, works | binary-search - halving |
+| 4 | Max Subarray (Kadane) | IN PROGRESS — was confused, re-explain in words before code | — |
+| 5 | BST Inorder | — | — |
+
+## Types cheat sheet (re-certified, all 8 core types)
+```
+int "no dot" · float "has dot" · str "'quotes'" · list [] ordered+changeable
+tuple () locked · dict {k:v} · set {} commas-no-colons, unique · bool True/False · None "nothing"
+Trap: {} empty = DICT (not set); set() for empty set. "colon = dict, commas without colon = set."
+Check with type() or isinstance(x, str).
+```
+
+## Two Sum — the dict machine (goes with it)
+```python
+def two_sum(nums, target):
+    seen = {}                       # value → index
+    for i, n in enumerate(nums):
+        need = target - n           # "who completes me?"
+        if need in seen:
+            return [seen[need], i]
+        seen[n] = i
+    return []
+```
+> One-liners: "enumerate = foreach with index." "Dict = phone book: look up by value, get index."
+> "For each: compute partner, check if seen, else remember yourself." — O(n).
+
+## Binary Search — the pruner, built from gut instinct
+```python
+def binary_search(nums, target):
+    left, right = 0, len(nums) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] > target:
+            right = mid - 1
+        else:
+            left = mid + 1
+    return -1
+```
+> The machine: 3 numbers (left/right/mid). Check mid, throw away half, repeat. O(log n).
+> Mistakes made & fixed live: **missing colons, `return right = x` (assignment not return),
+> comparing `mid` vs `nums[mid]`**, inconsistent param names — ALL fixed, learned.
+
+## Kadane teaching (kickback: "didn't understand" after reading formula)
+- Teaching fix: strip the formula, use a PHYSICAL rule — "is my CARRIED sum negative? Then DROP
+  it, start fresh with the current number. Otherwise keep adding."
+- `carry = max(num, carry + num)` is just that question in math.
+- Tiny drills given (words only): `[4,-1,2]` and `[3,-5,6]` — **pending answer** (see CURRENT-STATE).
+
+## The 4 machines mental model (owner's request: "I want the system behind it")
+```
+MACHINE 1  Phone book / hash map   "have I seen X before?"  → Two Sum, Anagram
+MACHINE 2  Two pointers / sliding  two hands on one array    → anagram windows, pairs
+MACHINE 2b Kadane / running best    carry-or-drop per number → Max Subarray
+MACHINE 3  Pruner / binary search  sorted → halve each step  → O(log n)
+MACHINE 4  Tree walker (recursion) small → smaller → combine → Problem 5
+```
+> Owner's insight connected: real production systems use the same machines (telecalling
+> agent = hash map of caller sessions + pruner on sorted logs).
+
+## Tracker state snapshot after this session (Q24–27 logged, 3 new skills mastered)
+
+---
+
+# NEXT SESSION PREVIEW — from CURRENT-STATE.md (Day 06 continuation)
+
+1. **Finish Mini-Test #1 Problem 4 (Kadane)** — re-present in words-first style:
+   walk `[4,-1,2]` and `[3,-5,6]` verbally, THEN code `carry`+`best`. Awaiting owner's walk.
+2. Problem 5 — BST Inorder (Machine 4 intro). Then close Mini-Test #1 with the baseline score.
+3. Start Tier A of the 150: `placement/150-PROBLEMS-PYTHON-MASTER.md` (#1 Two Sum first —
+   but solve independent variants, e.g. two sum II sorted, to build genuine reps).
+4. Python depth Track 2 Phase 1 topics in evening blocks (comprehensions next).
+5. Daily parallel: 5-10 apps + 10 recruiter connects (FAST-LANE). Ledger/settlement per RUNBOOK.

@@ -17,14 +17,24 @@
 | Curated problem queue | 150 problems, Tier A → start at #1 Two Sum |
 
 ### THE PENDING ITEM (answer this first on next session)
-**Mini-Test #1, Problem 1 given, NOT YET ANSWERED:**
-```python
-nums = [2, 7, 11, 15]; target = 9
-# Two Sum — return indices. Solve independently, state your code + time complexity.
-```
-→ Owner said "one at a time". Problem 1 was posed. **Next move: await his Two Sum answer
-(code + result + complexity), grade it, log to tracker, then continue to Problem 2
-(Valid Anagram) → 3 (Binary Search) → 4 (Max Subarray/Kadane) → 5 (BST inorder).**
+**Mini-Test #1, Problem 4 (Kadane) IN PROGRESS — owner said "didn't understand" the
+formula approach, so the lesson is re-presented WORDS-FIRST (no code yet):**
+- Rule: "Is my carried sum negative? Then DROP it, start fresh with the current number.
+  Otherwise keep adding. `carry = max(num, carry + num)` is just that in math."
+- Two pending walk-throughs (words/numbers only, await answers):
+  - A) `[4,-1,2]` → carry after 4? after -1? after 2? final best?
+  - B) `[3,-5,6]` → same, plus "did you drop somewhere?"
+- Then code `def max_subarray(nums): carry, best` loop.
+- After Problem 4 → Problem 5 (BST inorder, Machine 4) → log Mini-Test baseline.
+
+### Completed since last sync (Mini-Test 1: 3/5 solved INDEPENDENTLY)
+- P1 Two Sum → `[0,1]`, O(n) dict, solved from memory
+- P2 Valid Anagram → Counter(s)==Counter(t); caught length-only trap
+- P3 Binary Search → built brick-by-brick by owner, ran, returned 3 (skills logged)
+- Types cheat sheet re-certified (Q24, 3/3)
+- Logs: Q24-Q27 correct · skills: two-sum - hash map, anagram - letter counts,
+  binary-search - halving = mastered
+- Full session saved as **Part U** in the master revision notes
 
 ### What happens AFTER Mini-Test #1
 1. Grade + log baseline → set the Day-1 "real solving experience" number
