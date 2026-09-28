@@ -6,7 +6,7 @@
 
 ---
 
-## 📍 EXACT RESUME POINT (updated 2026-09-23)
+## 📍 EXACT RESUME POINT (updated 2026-09-28)
 
 **MODE: Experienced AI/ML Engineer hiring sprint (3yr exp, leaving Givni, full-time prep ~2 months)**
 
@@ -26,6 +26,27 @@ formula approach, so the lesson is re-presented WORDS-FIRST (no code yet):**
   - B) `[3,-5,6]` → same, plus "did you drop somewhere?"
 - Then code `def max_subarray(nums): carry, best` loop.
 - After Problem 4 → Problem 5 (BST inorder, Machine 4) → log Mini-Test baseline.
+- NOTE 2026-09-28: owner asked for Kadane fresh-start explanation AGAIN; three new
+  verification walks were posted (unanswered): `[5,-3,5]`→7, `[-2,-3,-1]`→-1,
+  `[1,-2,3,-1,2]`→4. Answer these first, then code.
+
+### MARKET ANALYSIS (saved 2026-09-28)
+**`placement/MARKET-ANALYSIS-LIVE-2026.md`** — sourced live data (Naukri JobSpeak, LinkedIn
+AI Labour Report, foundit, Xpheno). Key numbers to quote:
+- 2.9L AI jobs 2025 → ~3.8L in 2026 (+32%); 1.17L tech openings live; AI/ML hiring +33% YoY
+- AI engineering postings +59.5% YoY (fastest of any major market)
+- ~91K open agentic-AI roles India vs ~7K engineers with shipped-agent experience
+- 3-6 yr AI engineer median: ₹22 LPA; LLM/GenAI +40-60% over generalist; production AI +30-50%
+- Own realistic bands: floor 10-12, core 15-25, stretch 25-45 LPA. NEVER quote the old ₹13.8k.
+- Funnel: services 3-5 wks, startup/agentic 4-6 wks, off-campus typical 6-14 wks.
+- 28% of entry ROI roles fill before job boards → connects/referrals mandatory.
+
+### WHAT TO DO NOW (top of list, Week 1)
+1. Resign clean from Givni (collect MASTER-EXIT-RUNBOOK Part A docs first; ~15-day exit)
+2. Flip on application engine: 5-10 apps + 10 recruiter connects/day, DAILY
+3. Finish Mini-Test #1 → enter Tier A of the 150
+4. Follow `placement/1-MONTH-HYPER-SPRINT.md` rhythm; mock #1 by end of Week 1
+5. Build proof arcs: A = telecalling agent (LEAD story), B = RAG + Docker + Azure (weeks 7-8)
 
 ### Completed since last sync (Mini-Test 1: 3/5 solved INDEPENDENTLY)
 - P1 Two Sum → `[0,1]`, O(n) dict, solved from memory
@@ -76,6 +97,7 @@ Command: `python tracker/study_tracker.py` — verify on the new machine.
 | `placement/Salary-Verdict-Proof.md` | The ₹2.9L proof + resignation scripts |
 | `placement/MASTER-EXIT-RUNBOOK.md` | Documents→exit→apply→interview→negotiate |
 | `placement/150-PROBLEMS-PYTHON-MASTER.md` | **Curated 150 + full Python depth curriculum** |
+| `placement/MARKET-ANALYSIS-LIVE-2026.md` | **Sourced market data + salary bands + action list** |
 | `placement/END-TO-END-PLACEMENT-PLAN.md` | Original 24-week plan + TTBS JD matrix |
 
 ### Learning core
