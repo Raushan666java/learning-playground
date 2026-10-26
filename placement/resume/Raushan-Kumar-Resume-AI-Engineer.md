@@ -6,14 +6,13 @@ raushan919962@gmail.com | +91-8789283403 | linkedin.com/in/raushan-kumar-4774652
 
 PROFESSIONAL SUMMARY
 
-AI Engineer with 3+ years of production software delivery, combining Laravel/PHP backend
-depth (9 client applications across Laravel 10-13) with Large Language Model (LLM)
-application engineering in Python. Owns systems end to end: FastAPI services,
-Retrieval-Augmented Generation (RAG) over vector databases, agent workflows with tool
-calling, and Docker deployments on Linux. Shipped an AI telecalling platform with a
-9-state conversation machine, cost instrumentation and provider-agnostic telephony.
-Author of a 1,900+ lesson open-source AI engineering curriculum. Seeking an AI Engineer
-role where production reliability and LLM delivery both matter.
+AI Engineer with 3+ years of production delivery, pairing Laravel/PHP backend depth (9 client
+applications across Laravel 10-13, PHP 8.1-8.3) with Large Language Model (LLM) application
+engineering in Python. Builds and operates end-to-end systems: FastAPI services,
+Retrieval-Augmented Generation (RAG) over vector databases, tool-calling agent workflows, and
+Docker deployments on Linux. Shipped an AI telecalling platform with a 9-state conversation
+machine, cost instrumentation and provider-agnostic telephony. Targeting AI Engineer roles
+where production reliability decides whether an LLM feature reaches users.
 
 CORE SKILLS
 
