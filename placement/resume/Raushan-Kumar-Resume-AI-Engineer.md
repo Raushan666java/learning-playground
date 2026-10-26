@@ -2,7 +2,7 @@ RAUSHAN KUMAR
 AI Engineer | Python, LLMs, RAG, Agents | Laravel/PHP Backend
 
 Patna, Bihar, India (open to relocation: Mumbai, Bengaluru, Hyderabad, or remote)
-hello@apexpillar.tech | +91-XXXXXXXXXX | linkedin.com/in/raushan-kumar-477465250 | github.com/Raushan666java | apexpillar.tech
+raushan919962@gmail.com | +91-XXXXXXXXXX | linkedin.com/in/raushan-kumar-477465250 | github.com/Raushan666java | apexpillar.tech
 
 PROFESSIONAL SUMMARY
 
@@ -132,7 +132,7 @@ OPEN SOURCE AND TECHNICAL WRITING
 EDUCATION
 
 Bachelor of Technology (B.Tech), Computer Science and Engineering
-[College Name], [University], Bihar, India | 2023
+Maharshi Dayanand University (MDU), Rohtak, Haryana | 2023
 
 CERTIFICATIONS
 
@@ -140,5 +140,5 @@ CERTIFICATIONS
 DeepLearning.AI specialisation, or similar. Delete this section if empty.]
 
 ---
-INTERNAL NOTE - delete before sending: replace [College Name] and [University], add the
-phone number, and confirm every metric in RESUME-PLAYBOOK.md section 6.
+INTERNAL NOTE - delete before sending: add the phone number, the affiliated college name
+if it differs from MDU, and confirm every metric in RESUME-PLAYBOOK.md section 6.
