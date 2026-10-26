@@ -1,6 +1,6 @@
 # RAUSHAN KUMAR
 
-**AI Engineer** · Python · LLMs · RAG · Agents · 3+ yrs production backend
+**AI Engineer** · Python · LLMs · RAG · Agents · Laravel/PHP backend · 3+ yrs production
 
 Patna, India — open to relocation (Mumbai / Bengaluru / Hyderabad) and remote
 hello@apexpillar.tech · +91-XXXXXXXXXX · linkedin.com/in/raushan-kumar-477465250 · github.com/Raushan666java · apexpillar.tech
@@ -10,11 +10,12 @@ hello@apexpillar.tech · +91-XXXXXXXXXX · linkedin.com/in/raushan-kumar-4774652
 ## SUMMARY
 
 AI Engineer with 3+ years of production software experience, now specialising in LLM
-applications built on a backend foundation. Shipped an **AI telecalling platform**
-(FastAPI, LLM-driven conversation, provider-agnostic telephony) and builds end-to-end
-systems: Python services, RAG retrieval over vector databases, agent workflows, and Docker
-deployments on Linux. Author of a 1,900+ lesson open-source AI engineering curriculum.
-Looking for an AI Engineer role where backend reliability and LLM delivery both matter.
+applications built on a backend foundation. Ships production Laravel systems (9 applications
+across Laravel 10–13) as well as an **AI telecalling platform** — FastAPI, LLM-driven
+conversation, provider-agnostic telephony. Also builds RAG retrieval over vector databases,
+agent workflows and Docker deployments on Linux. Author of a 1,900+ lesson open-source AI
+engineering curriculum. Looking for an AI Engineer role where backend reliability and LLM
+delivery both matter.
 
 ---
 
@@ -24,9 +25,11 @@ Looking for an AI Engineer role where backend reliability and LLM delivery both 
 |---|---|
 | **Languages** | Python, PHP, TypeScript, JavaScript, SQL, Java, Bash |
 | **AI / LLM** | RAG, prompt engineering, tool & function calling, LangGraph, LangChain, MCP, OpenAI API, Anthropic API, embeddings, vector search, Whisper |
-| **Backend** | FastAPI, Laravel, REST APIs, Spring Boot, n8n, webhooks, third-party integrations |
-| **Data** | PostgreSQL, MySQL, ChromaDB (vector database), Redis, SQL query optimisation |
+| **Laravel / PHP** | Laravel 10–13 (PHP 8.1–8.3), Eloquent, queues & jobs, Sanctum, Spatie permission / activity-log / media-library, Yajra DataTables, Maatwebsite Excel, DomPDF + spatie-pdf + FPDI, Laravel AI SDK, laravel/mcp |
+| **Backend** | FastAPI, REST APIs, Spring Boot, n8n, webhooks, third-party integrations |
+| **Data** | PostgreSQL, MySQL, ChromaDB (vector database), Redis (predis), SQL query optimisation |
 | **DevOps** | Docker, Git / GitHub, GitHub Actions, Linux VPS, Nginx, Cloudflare Tunnels |
+| **Integrations** | Razorpay, Cashfree, Twilio (SMS + voice), Pusher broadcasting, WhatsApp Business API |
 | **Practices** | System design, OOP, data structures & algorithms (Python), API security, multi-tenant SaaS |
 
 ---
@@ -38,13 +41,14 @@ Looking for an AI Engineer role where backend reliability and LLM delivery both 
 
 - Built and shipped **RP Fitness Gym ERP** (Laravel, MySQL, Vue) now running daily operations for hundreds of active members, including UPI payment processing and automated membership lifecycle.
 - Designed a **WhatsApp AI support pipeline** (n8n + LLM prompts) handling 24/7 customer inquiries and trainer scheduling, removing manual first-line support.
-- Owned production deployment, scaling and maintenance of multi-tenant Laravel SaaS on Linux VPS with Docker, Nginx and Cloudflare Tunnels.
+- Owned production deployment, scaling and maintenance of multi-tenant Laravel SaaS (Laravel 13, PHP 8.3) on Linux VPS with Docker, Nginx and Cloudflare Tunnels.
 - Improved API response times through query optimisation, indexing and caching on high-read endpoints.
 
 ### Founder & Lead Developer — ApexPillar Technologies
 **2022 – Present · Remote**
 
 - Grew a solo freelance practice into a studio shipping AI-powered SaaS: ERPs, automation pipelines and LLM-backed tools.
+- Delivered **9 production Laravel applications** (Laravel 10–13, PHP 8.1–8.3) for construction, insurance, matrimony, energy and CRM clients — role-based access (Spatie Permission), audit trails, PDF/Excel document pipelines (DomPDF, spatie-pdf, FPDI, Maatwebsite) and Razorpay / Cashfree / Twilio integrations.
 - Delivered **Pragati Construction ERP**, digitising legacy resource and finance tracking for a construction business.
 - Built **Purvanchal Flow Studio**, an automated media pipeline (ACE-Step, YuE, MoneyPrinterTurbo) covering script → audio → captions → render → publish.
 - Launched **Biodata AI Generator** (Laravel + DOMPDF + LLM) producing personalised documents instantly.

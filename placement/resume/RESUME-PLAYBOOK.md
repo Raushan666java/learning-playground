@@ -58,6 +58,7 @@ uses must appear **verbatim** somewhere in your resume (skills, bullets or proje
 | Data | PostgreSQL, MySQL, Redis, ChromaDB, indexing, query optimisation, schema design |
 | Ops | Docker, GitHub Actions, CI/CD, Linux, Nginx, Cloudflare, VPS, deployment, monitoring |
 | Practice | system design, OOP, DSA, code review, agile, multi-tenant, scalability |
+| Laravel / PHP | Laravel, PHP, Eloquent, Blade, queues, jobs, Sanctum, Composer, PHPUnit, Artisan, multi-tenancy, RBAC |
 | Soft | cross-functional collaboration, documentation, mentoring, ownership |
 
 **Do not add** Kubernetes, Terraform, Kafka, Spark, SageMaker, Databricks or "5 years ML
@@ -161,3 +162,62 @@ Every claim on the resume maps to a story you must be able to tell in 60 seconds
 | Laravel → AI transition | the honest arc: production discipline carried over, what you had to unlearn |
 
 If a claim has no story, remove the claim. Empty bullets are cheaper than blown interviews.
+
+---
+
+## 11. Positioning Laravel (your strongest asset, not a weakness)
+
+Most "how to break into AI" advice says delete PHP. **That advice is wrong for you.**
+
+Your 3 years of Laravel is not a gap to hide - it is the thing most AI bootcamp
+graduates cannot offer: you have shipped software that handles money, roles, PDFs,
+notifications and support tickets for real businesses. AI teams are drowning in
+prototypes that never reach production. You are the opposite.
+
+### The three-sentence script (say it out loud until it is automatic)
+
+> "I spent three years building production Laravel systems - ERPs, CRMs, payments,
+> multi-tenant SaaS. That gave me the part AI projects usually fail at: shipping and
+> operating software. Then I moved the same discipline into Python and LLM systems -
+> FastAPI services, RAG, agent workflows - and shipped an AI telecalling platform with
+> a state machine, cost tracking and webhook reliability. So I am not a PHP dev learning
+> AI, I am an engineer who can take an AI feature from demo to production."
+
+### Rules
+
+- **Never apologise for PHP.** If asked "why not Python from the start", answer:
+  "Because Laravel is where I learned production - queues, migrations, RBAC, billing,
+  deployment. I brought that to Python, not the other way round."
+- **Lead with the overlap, not the switch.** Multi-tenant SaaS, queues, webhooks,
+  idempotency, RBAC and audit logs are the same problems in an AI product.
+- **Show the bridge.** `laravel/mcp` and the Laravel AI SDK mean your existing Laravel
+  systems can expose tools to agents. That is a live, hireable skill: "make our internal
+  systems agent-accessible."
+- **Do not claim PHP roles are behind you.** If the market pays for Laravel while you
+  land an AI role, taking Laravel contract work is a legitimate bridge, not a retreat.
+- **Keep version specifics honest.** You have shipped Laravel 10, 12 and 13 on PHP 8.1-8.3.
+  Saying "Laravel 13" signals currency - interviewers do check.
+
+### What to say if they ask "can you work in a Python-only team?"
+
+> "Yes - the telecalling platform is Python: FastAPI, async webhooks, MySQL, a React
+> dashboard. Laravel was my training ground for architecture and operations; Python is
+> where I now build. I have been writing Python daily for the last year across DSA, the
+> FastAPI services and the agent work."
+
+### Bullet bank (pick 2-3 for a Laravel-heavy JD)
+
+- "Migrated a legacy Laravel 10 codebase to Laravel 12 / PHP 8.2, removing deprecated
+  dependencies and cutting upgrade risk before an audit."
+- "Cut N+1 query load across 12 admin screens by replacing lazy relations with eager
+  loading and indexed filters."
+- "Built a PDF and Excel document pipeline (DomPDF, FPDI, Maatwebsite) generating
+  signed, multi-page invoices and statements."
+- "Implemented role-based access and audit trails across 9 client applications using
+  Spatie Permission and Activity Log."
+- "Integrated Razorpay, Cashfree and Twilio with idempotent webhook handling and retry
+  safety, so payment events never double-post."
+
+Only use a bullet if you actually did it - but every one of these matches code that
+exists in your projects, so check the repo, then claim it confidently.
+
