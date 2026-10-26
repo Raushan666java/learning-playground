@@ -280,8 +280,18 @@ a learner - recruiters price you by the sentence you write.
 
 | File | Use it for |
 |---|---|
-| `.html` | open in Chrome, Print to PDF - the version you attach to applications |
+| `.html` | open in Chrome and click **Export to PDF** (top right). Print settings: A4, margins default, background graphics off. Output is measured at exactly one page. |
+| `Raushan_Kumar_AI_Engineer.pdf` | the pre-generated one-page PDF, ready to attach. Regenerate after any edit. |
 | `.txt` | paste into Workday, Naukri, Lever, Greenhouse and other form fields |
 | `.md` | the editable source of truth - change here first, then regenerate |
+
+Regenerate the PDF from the command line after editing the HTML:
+
+```powershell
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu `
+  --no-pdf-header-footer `
+  --print-to-pdf="C:\xampp\htdocs\learning-playground\placement\resume\Raushan_Kumar_AI_Engineer.pdf" `
+  "file:///C:/xampp/htdocs/learning-playground/placement/resume/Raushan-Kumar-Resume-AI-Engineer.html"
+```
 
 
