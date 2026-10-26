@@ -97,7 +97,7 @@ Strong ones: built, shipped, designed, cut, reduced, automated, migrated, owned,
 
 | Where | Placeholder | What to do |
 |---|---|---|
-| Header | `+91-XXXXXXXXXX` | add your real number with country code |
+| Header | phone | done: +91-8789283403 (verify it is the number you answer for recruiter calls) |
 | Education | college name | MDU is the university; add the affiliated college name if it differs, e.g. "XYZ Institute of Technology (affiliated to MDU)" |
 | Education | no CGPA shown | add `CGPA: X.X/10` only if 8.0 or above; otherwise leave it out |
 | Certifications | section removed | add only real, completed certifications with the year |
