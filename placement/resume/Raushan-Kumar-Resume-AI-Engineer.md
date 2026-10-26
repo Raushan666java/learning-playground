@@ -118,16 +118,10 @@ GitHub Pages
 - Generated the full diagram set programmatically and deployed the documentation site
   through GitHub Pages.
 
-OPEN SOURCE AND TECHNICAL WRITING
+TECHNICAL WRITING
 
 - AI engineering and LLM systems: RAG architectures, LangGraph state machines, MCP
-  integrations and agent control loops.
-- Java and Spring Boot: 20,000+ lines covering object-oriented design, concurrency, JVM
-  internals, Spring dependency injection and microservices.
-- Laravel ecosystem: 54 chapters from framework fundamentals to AI SDK and MCP server
-  integration.
-- Computer science fundamentals: 125+ DSA problems and a 75+ problem advanced SQL
-  tuning guide.
+  integrations and agent control loops, published as an open-source curriculum.
 
 EDUCATION
 
