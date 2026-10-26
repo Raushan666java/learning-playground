@@ -66,15 +66,6 @@ Distributed AI Memory Server | FastAPI, ChromaDB, Cloudflare Tunnels, Hetzner VP
 - Built a self-hosted persistent memory service for multi-agent systems, exposing embedding writes and semantic retrieval over HTTP with session-scoped namespaces.
 - Removed managed vector database cost and vendor lock-in while keeping retrieval latency low across sessions.
 
-ApexERP - AI-First Business Suite | Laravel, n8n, OpenAI, WhatsApp Business API
-- Delivered a WhatsApp-driven ERP for small businesses, in production at a fitness facility.
-- Automated membership lifecycle, UPI payment reconciliation and tier-1 customer support through a context-aware assistant.
-
-1,900+ Lesson AI Engineering Knowledge Base | Python, TypeScript, MkDocs, Docusaurus, GitHub Pages
-- Wrote and maintains an open-source curriculum covering Python, data structures and algorithms, machine learning, LLMs, RAG, agent systems, MLOps and system design.
-- Generated the full diagram set programmatically and deployed the documentation site through GitHub Pages.
-
-
 TECHNICAL WRITING
 
 - AI engineering and LLM systems: RAG architectures, LangGraph state machines, MCP integrations and agent control loops, published as an open-source curriculum.
