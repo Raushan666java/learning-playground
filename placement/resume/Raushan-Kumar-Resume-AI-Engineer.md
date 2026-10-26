@@ -140,5 +140,5 @@ CERTIFICATIONS
 DeepLearning.AI specialisation, or similar. Delete this section if empty.]
 
 ---
-INTERNAL NOTE - delete before sending: add the phone number, the affiliated college name
-if it differs from MDU, and confirm every metric in RESUME-PLAYBOOK.md section 6.
+INTERNAL NOTE - delete before sending: add the affiliated college name if it differs from
+MDU, and confirm every metric in RESUME-PLAYBOOK.md section 6.
