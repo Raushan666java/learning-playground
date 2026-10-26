@@ -1,128 +1,144 @@
-# RAUSHAN KUMAR
+RAUSHAN KUMAR
+AI Engineer | Python, LLMs, RAG, Agents | Laravel/PHP Backend
 
-**AI Engineer** · Python · LLMs · RAG · Agents · Laravel/PHP backend · 3+ yrs production
+Patna, Bihar, India (open to relocation: Mumbai, Bengaluru, Hyderabad, or remote)
+hello@apexpillar.tech | +91-XXXXXXXXXX | linkedin.com/in/raushan-kumar-477465250 | github.com/Raushan666java | apexpillar.tech
 
-Patna, India — open to relocation (Mumbai / Bengaluru / Hyderabad) and remote
-hello@apexpillar.tech · +91-XXXXXXXXXX · linkedin.com/in/raushan-kumar-477465250 · github.com/Raushan666java · apexpillar.tech
+PROFESSIONAL SUMMARY
 
----
+AI Engineer with 3+ years of production software delivery, combining Laravel/PHP backend
+depth (9 client applications across Laravel 10-13) with Large Language Model (LLM)
+application engineering in Python. Owns systems end to end: FastAPI services,
+Retrieval-Augmented Generation (RAG) over vector databases, agent workflows with tool
+calling, and Docker deployments on Linux. Shipped an AI telecalling platform with a
+9-state conversation machine, cost instrumentation and provider-agnostic telephony.
+Author of a 1,900+ lesson open-source AI engineering curriculum. Seeking an AI Engineer
+role where production reliability and LLM delivery both matter.
 
-## SUMMARY
+CORE SKILLS
 
-AI Engineer with 3+ years of production software experience, now specialising in LLM
-applications built on a backend foundation. Ships production Laravel systems (9 applications
-across Laravel 10–13) as well as an **AI telecalling platform** — FastAPI, LLM-driven
-conversation, provider-agnostic telephony. Also builds RAG retrieval over vector databases,
-agent workflows and Docker deployments on Linux. Author of a 1,900+ lesson open-source AI
-engineering curriculum. Looking for an AI Engineer role where backend reliability and LLM
-delivery both matter.
+Languages: Python, PHP, TypeScript, JavaScript, SQL, Java, Bash
 
----
+AI and LLM: Large Language Model (LLM) applications, Retrieval-Augmented Generation (RAG),
+prompt engineering, tool and function calling, LangGraph, LangChain, Model Context
+Protocol (MCP), OpenAI API, Anthropic API, embeddings, vector search, Whisper
 
-## TECHNICAL SKILLS
+Laravel and PHP: Laravel 10-13, PHP 8.1-8.3, Eloquent ORM, queues and jobs, Sanctum,
+Spatie Permission, Activity Log, Media Library, Yajra DataTables, Maatwebsite Excel,
+DomPDF, FPDI, Laravel AI SDK
 
-| | |
-|---|---|
-| **Languages** | Python, PHP, TypeScript, JavaScript, SQL, Java, Bash |
-| **AI / LLM** | RAG, prompt engineering, tool & function calling, LangGraph, LangChain, MCP, OpenAI API, Anthropic API, embeddings, vector search, Whisper |
-| **Laravel / PHP** | Laravel 10–13 (PHP 8.1–8.3), Eloquent, queues & jobs, Sanctum, Spatie permission / activity-log / media-library, Yajra DataTables, Maatwebsite Excel, DomPDF + spatie-pdf + FPDI, Laravel AI SDK, laravel/mcp |
-| **Backend** | FastAPI, REST APIs, Spring Boot, n8n, webhooks, third-party integrations |
-| **Data** | PostgreSQL, MySQL, ChromaDB (vector database), Redis (predis), SQL query optimisation |
-| **DevOps** | Docker, Git / GitHub, GitHub Actions, Linux VPS, Nginx, Cloudflare Tunnels |
-| **Integrations** | Razorpay, Cashfree, Twilio (SMS + voice), Pusher broadcasting, WhatsApp Business API |
-| **Practices** | System design, OOP, data structures & algorithms (Python), API security, multi-tenant SaaS |
+Backend: FastAPI, REST APIs, Spring Boot, n8n, webhooks, third-party integrations,
+multi-tenant architecture
 
----
+Data: PostgreSQL, MySQL, ChromaDB (vector database), Redis, SQL query optimisation,
+indexing, schema design
 
-## EXPERIENCE
+DevOps: Docker, Git, GitHub Actions, Linux VPS, Nginx, Cloudflare Tunnels
 
-### Full-Stack Developer — Givni Private Limited
-**2024 – Present · Patna, India**
+Integrations: Razorpay, Cashfree, Twilio (SMS and voice), Pusher, WhatsApp Business API
 
-- Built and shipped **RP Fitness Gym ERP** (Laravel, MySQL, Vue) now running daily operations for hundreds of active members, including UPI payment processing and automated membership lifecycle.
-- Designed a **WhatsApp AI support pipeline** (n8n + LLM prompts) handling 24/7 customer inquiries and trainer scheduling, removing manual first-line support.
-- Owned production deployment, scaling and maintenance of multi-tenant Laravel SaaS (Laravel 13, PHP 8.3) on Linux VPS with Docker, Nginx and Cloudflare Tunnels.
-- Improved API response times through query optimisation, indexing and caching on high-read endpoints.
+Engineering practice: system design, object-oriented design, data structures and
+algorithms (Python), API security, code review, release management
 
-### Founder & Lead Developer — ApexPillar Technologies
-**2022 – Present · Remote**
+PROFESSIONAL EXPERIENCE
 
-- Grew a solo freelance practice into a studio shipping AI-powered SaaS: ERPs, automation pipelines and LLM-backed tools.
-- Delivered **9 production Laravel applications** (Laravel 10–13, PHP 8.1–8.3) for construction, insurance, matrimony, energy and CRM clients — role-based access (Spatie Permission), audit trails, PDF/Excel document pipelines (DomPDF, spatie-pdf, FPDI, Maatwebsite) and Razorpay / Cashfree / Twilio integrations.
-- Delivered **Pragati Construction ERP**, digitising legacy resource and finance tracking for a construction business.
-- Built **Purvanchal Flow Studio**, an automated media pipeline (ACE-Step, YuE, MoneyPrinterTurbo) covering script → audio → captions → render → publish.
-- Launched **Biodata AI Generator** (Laravel + DOMPDF + LLM) producing personalised documents instantly.
+Full-Stack Developer | Givni Private Limited | 2024 - Present | Patna, India
+Scope: delivery engineer on a multi-tenant Laravel SaaS (Laravel 13, PHP 8.3) serving
+fitness and gym businesses.
+- Shipped RP Fitness Gym ERP (Laravel, MySQL, Vue) into daily production use by hundreds
+  of active members, covering UPI payment processing, membership lifecycle automation
+  and recurring billing.
+- Designed and deployed a WhatsApp AI support pipeline (n8n plus LLM prompts) that
+  handles 24/7 customer enquiries and trainer scheduling, removing manual first-line
+  support from staff.
+- Owned production operations: deployment, scaling, release rollouts and incident
+  response on Linux VPS with Docker, Nginx and Cloudflare Tunnels.
+- Reduced API response times on high-read endpoints through query optimisation,
+  composite indexing and Redis caching.
 
-### Intern, Full-Stack Developer — Digital Innovations
-**2023 – 2024 · Gurugram, India**
+Founder and Lead Developer | ApexPillar Technologies | 2022 - Present | Remote
+Scope: founder and delivery engineer for 9 client applications across construction,
+insurance, matrimony, energy and CRM domains.
+- Delivered 9 production Laravel applications (Laravel 10-13, PHP 8.1-8.3) with
+  role-based access control (Spatie Permission), audit trails, and PDF and Excel
+  document pipelines (DomPDF, spatie-pdf, FPDI, Maatwebsite).
+- Built Pragati Construction ERP, replacing spreadsheet-based tracking with one system
+  for resource allocation, procurement and finance reporting.
+- Integrated Razorpay, Cashfree and Twilio with idempotent webhook handling, so payment
+  and messaging events never double-processed.
+- Built Purvanchal Flow Studio, an automated media pipeline (ACE-Step, YuE,
+  MoneyPrinterTurbo) covering scripting, audio, captions, rendering and publishing.
+- Launched Biodata AI Generator (Laravel, DomPDF, LLM) to produce personalised documents
+  from structured input.
 
-- Maintained and optimised high-traffic Laravel applications, improving API response times via database query design.
-- Developed secure REST APIs and integrated payment and messaging gateways.
+Intern, Full-Stack Developer | Digital Innovations | 2023 - 2024 | Gurugram, India
+- Maintained and optimised high-traffic Laravel applications, improving API response
+  times through database query redesign and index tuning.
+- Developed secure REST APIs and integrated payment and messaging gateways for client
+  projects.
+- Contributed to release planning, code review and production debugging alongside senior
+  engineers.
 
----
+PROJECTS
 
-## PROJECTS
-
-### AI Telecalling Platform — TeleCall AI
-*FastAPI · MySQL · React + TypeScript · Bland.ai · OpenAI · Docker*
-
-Outbound AI calling platform that runs scripted sales conversations end to end: lead
-import, per-campaign agent configuration, scheduling, call execution, transcript analysis
-and lead scoring, with an operations dashboard.
-
-- Abstracted telephony behind a `TelephonyProvider` interface (Bland.ai implemented;
-  Twilio, Exotel and Tata SIP pluggable), so the campaign engine switches carrier without
-  touching call logic.
-- Enforced conversation correctness with a **9-state machine** and an explicit
-  allowed-transition matrix (introduction → identify → discover → qualify → handle
-  objection → book demo or transfer to human), blocking illegal jumps mid-call.
-- Built the webhook pipeline that ingests completed calls, stores recordings, and uses an
-  LLM to extract structured outcomes — interest level, sentiment, demo booked, callback —
-  back onto the lead record.
+AI Telecalling Platform (TeleCall AI) | FastAPI, MySQL, React, TypeScript, Bland.ai,
+OpenAI, Docker
+- Architected an outbound AI calling platform covering lead import, per-campaign agent
+  configuration, scheduling, call execution, transcript analysis and lead scoring.
+- Abstracted telephony behind a TelephonyProvider interface (Bland.ai implemented;
+  Twilio, Exotel and Tata SIP pluggable), so the campaign engine can change carrier
+  without touching call logic.
+- Enforced conversation correctness with a 9-state machine and an explicit
+  allowed-transition matrix, preventing illegal jumps between qualification stages.
+- Built the webhook pipeline that ingests completed calls, stores recordings and uses an
+  LLM to extract structured outcomes (interest level, sentiment, demo booked, callback)
+  onto each lead record.
 - Added operational guardrails that auto-pause campaigns: DND suppression, per-lead
-  frequency caps, calling-hour windows, retry delays and daily/monthly budget limits.
-- Instrumented per-call token and cost tracking, and modelled the stack down from
-  ~₹6.75/call on a managed provider to ~₹0.18/call with self-hosted Whisper + Ollama + Piper.
+  frequency caps, calling-hour windows, retry delays and daily and monthly budget limits.
+- Instrumented token and cost tracking per call, and modelled the stack from INR 6.75 per
+  call on a managed provider to INR 0.18 per call with self-hosted Whisper, Ollama and
+  Piper.
 
-### Distributed AI Memory Server
-*FastAPI · ChromaDB · Cloudflare Tunnels · Hetzner VPS*
+Distributed AI Memory Server | FastAPI, ChromaDB, Cloudflare Tunnels, Hetzner VPS
+- Built a self-hosted persistent memory service for multi-agent systems, exposing
+  embedding writes and semantic retrieval over HTTP with session-scoped namespaces.
+- Removed managed vector database cost and vendor lock-in while keeping retrieval
+  latency low across sessions.
 
-Self-hosted persistent memory layer for multi-agent systems. Exposes embedding write and
-semantic retrieval over HTTP with session-scoped namespaces, giving agents long-term recall
-across sessions without managed vector-DB cost or vendor lock-in.
+ApexERP - AI-First Business Suite | Laravel, n8n, OpenAI, WhatsApp Business API
+- Delivered a WhatsApp-driven ERP for small businesses, in production at a fitness
+  facility.
+- Automated membership lifecycle, UPI payment reconciliation and tier-1 customer support
+  through a context-aware assistant.
 
-### ApexERP — AI-First Business Suite
-*Laravel · n8n · OpenAI · WhatsApp Business API*
+1,900+ Lesson AI Engineering Knowledge Base | Python, TypeScript, MkDocs, Docusaurus,
+GitHub Pages
+- Wrote and maintains an open-source curriculum covering Python, data structures and
+  algorithms, machine learning, LLMs, RAG, agent systems, MLOps and system design.
+- Generated the full diagram set programmatically and deployed the documentation site
+  through GitHub Pages.
 
-WhatsApp-driven ERP for small businesses in emerging markets, running in production at a
-fitness facility. Handles UPI payments, membership automation and a context-aware support
-bot that resolves tier-1 customer questions without staff involvement.
+OPEN SOURCE AND TECHNICAL WRITING
 
-### 1,900+ Lesson AI Engineering Knowledge Base
-*Python · TypeScript · MkDocs · Docusaurus · GitHub Pages*
+- AI engineering and LLM systems: RAG architectures, LangGraph state machines, MCP
+  integrations and agent control loops.
+- Java and Spring Boot: 20,000+ lines covering object-oriented design, concurrency, JVM
+  internals, Spring dependency injection and microservices.
+- Laravel ecosystem: 54 chapters from framework fundamentals to AI SDK and MCP server
+  integration.
+- Computer science fundamentals: 125+ DSA problems and a 75+ problem advanced SQL
+  tuning guide.
 
-Open-source curriculum spanning Python, DSA, ML/DL, LLMs, RAG, agent systems, MLOps and
-system design, with programmatic diagram generation and a deployed documentation site.
-Built to make a self-taught transition auditable and reusable by other engineers.
+EDUCATION
+
+Bachelor of Technology (B.Tech), Computer Science and Engineering
+[College Name], [University], Bihar, India | 2023
+
+CERTIFICATIONS
+
+[Add only if completed: AWS Certified AI Practitioner, Azure AI Engineer Associate,
+DeepLearning.AI specialisation, or similar. Delete this section if empty.]
 
 ---
-
-## EDUCATION
-
-**B.Tech, Computer Science** — Bihar, India — 2023
-
----
-
-## WRITING & OPEN SOURCE
-
-| Domain | Scope |
-|---|---|
-| AI engineering & LLM systems | RAG architectures, LangGraph state machines, MCP integrations, agent loops |
-| Java & Spring Boot | 20,000+ lines: OOP, concurrency, JVM internals, Spring DI, microservices |
-| Laravel ecosystem | 54 chapters, from framework basics to AI SDK and MCP server integration |
-| CS fundamentals | DSA bank (125+ problems), advanced SQL tuning guide (75+ problems) |
-
----
-
-> **Fill before sending:** phone number, and any metric marked in `RESUME-PLAYBOOK.md`
-> §6 (the "numbers to confirm" list). Never ship an invented number — interviewers verify.
+INTERNAL NOTE - delete before sending: replace [College Name] and [University], add the
+phone number, and confirm every metric in RESUME-PLAYBOOK.md section 6.

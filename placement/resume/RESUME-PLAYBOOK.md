@@ -98,6 +98,9 @@ Strong ones: built, shipped, designed, cut, reduced, automated, migrated, owned,
 | Where | Placeholder | What to do |
 |---|---|---|
 | Header | `+91-XXXXXXXXXX` | add your real number with country code |
+| Education | `[College Name]`, `[University]` | add the exact college and university/board as printed on your degree |
+| Education | no CGPA shown | add `CGPA: X.X/10` only if 8.0 or above; otherwise leave it out |
+| Certifications | section removed | add only real, completed certifications with the year |
 | Givni bullets | "hundreds of active members" | replace with the real member count if you know it |
 | Givni bullets | WhatsApp bot coverage | e.g. "handles ~70% of inbound inquiries" — only if you can defend the tally |
 | ApexPillar | number of clients delivered | real count, e.g. "6 client projects" |
@@ -220,4 +223,65 @@ prototypes that never reach production. You are the opposite.
 
 Only use a bullet if you actually did it - but every one of these matches code that
 exists in your projects, so check the repo, then claim it confidently.
+
+---
+
+## 12. Working-professional tone (the difference that gets shortlisted)
+
+A fresher resume says what you *know*. A working professional's resume says what you
+*own*. Same facts, different frame. With 3+ years you are no longer allowed to sound like
+a learner - recruiters price you by the sentence you write.
+
+### Rewrite rules
+
+| Fresher framing (avoid) | Professional framing (use) |
+|---|---|
+| "Worked on a Laravel ERP project" | "Shipped an ERP into daily production use by hundreds of members" |
+| "Used Python and FastAPI" | "Owned the FastAPI service that ingests call webhooks" |
+| "Helped with deployment" | "Owned deployment, scaling and incident response on Linux VPS" |
+| "Learned AI/ML concepts" | "Designed retrieval and evaluation for a RAG pipeline" |
+| "Built CRUD APIs" | "Delivered 9 client applications with RBAC, audit trails and payment integrations" |
+| "Familiar with Docker" | "Containerised services and deployed them on Linux VPS" |
+
+### Three rules
+
+1. **Every role gets a scope line.** One italic sentence under the title that states the
+   size of what you own: team, users, applications, systems. That line alone signals
+   seniority more than any adjective.
+2. **Lead each bullet with a shipped noun, not a verb of effort.** "Shipped",
+   "Delivered", "Owned", "Architected", "Reduced" - never "worked", "helped", "assisted",
+   "participated".
+3. **No aspiration language.** Delete "seeking to learn", "eager to grow", "passionate
+   about AI". Keep the one target line in the summary and nothing else.
+
+### ATS parse test (do this before every send)
+
+1. Export the HTML to PDF (Chrome, Print, Save as PDF, A4, margins default).
+2. Open the PDF, press Ctrl+A, Ctrl+C, paste into Notepad.
+3. If the paste reads in the same order as the page - name, skills, roles, dates,
+   education - the ATS will read it too.
+4. If you see one long run-on line with no line breaks, or missing dates, the layout
+   broke: usually columns, tables or a text box crept in.
+5. Paste the same text into a free ATS checker (Jobscan, Resumeworded) once for the
+   target job description and fix only the missing hard keywords.
+
+### Format rules the new files already follow
+
+- Single column, no tables, no text boxes, no images, no header/footer.
+- Skills as `Category: item, item, item` lines - parsers read these reliably.
+- ASCII punctuation only (no dashes, arrows or rupee symbols that break encoding).
+- Standard headings: Professional Summary, Core Skills, Professional Experience,
+  Projects, Education.
+- Dates as `2024 - Present`, placed right after the company on the same line.
+- Abbreviations spelled out on first use: Large Language Model (LLM),
+  Retrieval-Augmented Generation (RAG), Model Context Protocol (MCP).
+
+### Three files, three jobs
+
+| File | Use it for |
+|---|---|
+| `.html` | open in Chrome, Print to PDF - the version you attach to applications |
+| `.txt` | paste into Workday, Naukri, Lever, Greenhouse and other form fields |
+| `.md` | the editable source of truth - change here first, then regenerate |
+
 
