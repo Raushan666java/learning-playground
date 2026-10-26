@@ -10,8 +10,9 @@ hello@apexpillar.tech · +91-XXXXXXXXXX · linkedin.com/in/raushan-kumar-4774652
 ## SUMMARY
 
 AI Engineer with 3+ years of production software experience, now specialising in LLM
-applications built on a backend foundation. Ships end-to-end systems: Python + FastAPI
-services, RAG retrieval over vector databases, LangGraph agent workflows, and Docker
+applications built on a backend foundation. Shipped an **AI telecalling platform**
+(FastAPI, LLM-driven conversation, provider-agnostic telephony) and builds end-to-end
+systems: Python services, RAG retrieval over vector databases, agent workflows, and Docker
 deployments on Linux. Author of a 1,900+ lesson open-source AI engineering curriculum.
 Looking for an AI Engineer role where backend reliability and LLM delivery both matter.
 
@@ -57,6 +58,27 @@ Looking for an AI Engineer role where backend reliability and LLM delivery both 
 ---
 
 ## PROJECTS
+
+### AI Telecalling Platform — TeleCall AI
+*FastAPI · MySQL · React + TypeScript · Bland.ai · OpenAI · Docker*
+
+Outbound AI calling platform that runs scripted sales conversations end to end: lead
+import, per-campaign agent configuration, scheduling, call execution, transcript analysis
+and lead scoring, with an operations dashboard.
+
+- Abstracted telephony behind a `TelephonyProvider` interface (Bland.ai implemented;
+  Twilio, Exotel and Tata SIP pluggable), so the campaign engine switches carrier without
+  touching call logic.
+- Enforced conversation correctness with a **9-state machine** and an explicit
+  allowed-transition matrix (introduction → identify → discover → qualify → handle
+  objection → book demo or transfer to human), blocking illegal jumps mid-call.
+- Built the webhook pipeline that ingests completed calls, stores recordings, and uses an
+  LLM to extract structured outcomes — interest level, sentiment, demo booked, callback —
+  back onto the lead record.
+- Added operational guardrails that auto-pause campaigns: DND suppression, per-lead
+  frequency caps, calling-hour windows, retry delays and daily/monthly budget limits.
+- Instrumented per-call token and cost tracking, and modelled the stack down from
+  ~₹6.75/call on a managed provider to ~₹0.18/call with self-hosted Whisper + Ollama + Piper.
 
 ### Distributed AI Memory Server
 *FastAPI · ChromaDB · Cloudflare Tunnels · Hetzner VPS*

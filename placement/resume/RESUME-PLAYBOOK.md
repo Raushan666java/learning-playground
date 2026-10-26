@@ -100,6 +100,8 @@ Strong ones: built, shipped, designed, cut, reduced, automated, migrated, owned,
 | Givni bullets | "hundreds of active members" | replace with the real member count if you know it |
 | Givni bullets | WhatsApp bot coverage | e.g. "handles ~70% of inbound inquiries" — only if you can defend the tally |
 | ApexPillar | number of clients delivered | real count, e.g. "6 client projects" |
+| Telecalling platform | "~₹6.75 → ~₹0.18 per call" | say **modelled** out loud; add the measured figure once a real campaign bill exists |
+| Telecalling platform | call volume / leads processed | add if you have a real campaign total, e.g. "1,200 calls across 3 campaigns" |
 | Knowledge base | "1,900+ lessons" | confirm from `ai-engineering-journey` README before sending |
 
 Anything you cannot confirm: delete the number, keep the sentence.
@@ -151,6 +153,7 @@ Every claim on the resume maps to a story you must be able to tell in 60 seconds
 
 | Resume claim | Story to prepare |
 |---|---|
+| AI telecalling platform (flagship) | the 60-second arc: problem (SMB sales calls don't scale) → design (provider-agnostic telephony + state machine) → hardest bug (illegal state jump / failed webhook retry / recording not landing) → result (campaign ran, leads scored, cost per call down). Then have answers ready for: latency budget, barge-in, DND compliance, idempotent webhooks, why a state machine instead of free-form prompting |
 | WhatsApp AI support pipeline | the failure modes you hit (hallucinated answer, loop, bad intent routing) and the guardrail you added |
 | Distributed AI Memory Server | why self-hosted instead of Pinecone; chunking and retrieval choices; latency numbers |
 | RP Fitness Gym ERP | the money path: UPI webhook → idempotency → ledger consistency |
