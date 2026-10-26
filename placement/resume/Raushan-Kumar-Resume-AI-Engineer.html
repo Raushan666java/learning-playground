@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Raushan Kumar — AI Engineer</title>
+<style>
+  :root{
+    --ink:#1a1b23; --soft:#4a4b52; --muted:#6a6b78; --line:#d7d8e0; --accent:#2f3a8f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#eceded;color:var(--ink);
+    font-family:"Calibri","Segoe UI",Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.42}
+  .page{width:210mm;min-height:297mm;margin:14px auto;background:#fff;padding:14mm 15mm 12mm;
+    box-shadow:0 2px 18px rgba(0,0,0,.14)}
+  h1{font-size:20pt;letter-spacing:.4px;margin:0 0 2px;font-weight:700}
+  .role{font-size:10.5pt;color:var(--accent);font-weight:600;letter-spacing:.2px;margin-bottom:6px}
+  .contact{font-size:9.3pt;color:var(--soft);margin-bottom:2px}
+  .contact a{color:var(--soft);text-decoration:none}
+  .loc{font-size:9.3pt;color:var(--muted);margin-bottom:10px}
+  h2{font-size:10pt;text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);
+    margin:14px 0 6px;padding-bottom:3px;border-bottom:1px solid var(--line);font-weight:700}
+  p{margin:0 0 6px}
+  .summary{text-align:justify;color:var(--ink)}
+  table.skills{width:100%;border-collapse:collapse;font-size:9.6pt}
+  table.skills td{padding:1.6px 0;vertical-align:top}
+  table.skills td.k{width:108px;color:var(--muted);font-weight:600}
+  .job{margin-bottom:9px}
+  .job-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .job-title{font-weight:700;font-size:10.6pt}
+  .job-title span{font-weight:400;color:var(--soft)}
+  .job-date{font-size:9.2pt;color:var(--muted);white-space:nowrap}
+  ul{margin:3px 0 0;padding-left:16px}
+  li{margin-bottom:2.5px}
+  .proj{margin-bottom:8px}
+  .proj-name{font-weight:700}
+  .proj-stack{font-size:9.1pt;color:var(--muted);font-style:italic;margin:0 0 2px}
+  table.writing{width:100%;border-collapse:collapse;font-size:9.4pt}
+  table.writing td{padding:2px 0;vertical-align:top;border-bottom:1px solid #f0f0f4}
+  table.writing td:first-child{width:190px;color:var(--soft);font-weight:600}
+  .note{font-size:8.6pt;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:6px}
+  @media print{
+    body{background:#fff}
+    .page{margin:0;box-shadow:none;width:auto;min-height:0;padding:11mm 13mm}
+    .note{display:none}
+    @page{size:A4;margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>RAUSHAN KUMAR</h1>
+  <div class="role">AI Engineer &nbsp;·&nbsp; Python · LLMs · RAG · Agents &nbsp;·&nbsp; 3+ yrs production backend</div>
+  <div class="contact">
+    <a href="mailto:hello@apexpillar.tech">hello@apexpillar.tech</a> &nbsp;·&nbsp; +91-XXXXXXXXXX &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/raushan-kumar-477465250">linkedin.com/in/raushan-kumar-477465250</a> &nbsp;·&nbsp;
+    <a href="https://github.com/Raushan666java">github.com/Raushan666java</a> &nbsp;·&nbsp;
+    <a href="https://apexpillar.tech">apexpillar.tech</a>
+  </div>
+  <div class="loc">Patna, India — open to relocation (Mumbai / Bengaluru / Hyderabad) and remote</div>
+
+  <h2>Summary</h2>
+  <p class="summary">
+    AI Engineer with 3+ years of production software experience, now specialising in LLM
+    applications built on a backend foundation. Ships end-to-end systems: Python + FastAPI
+    services, RAG retrieval over vector databases, LangGraph agent workflows, and Docker
+    deployments on Linux. Author of a 1,900+ lesson open-source AI engineering curriculum.
+    Looking for an AI Engineer role where backend reliability and LLM delivery both matter.
+  </p>
+
+  <h2>Technical Skills</h2>
+  <table class="skills">
+    <tr><td class="k">Languages</td><td>Python, PHP, TypeScript, JavaScript, SQL, Java, Bash</td></tr>
+    <tr><td class="k">AI / LLM</td><td>RAG, prompt engineering, tool &amp; function calling, LangGraph, LangChain, MCP, OpenAI API, Anthropic API, embeddings, vector search, Whisper</td></tr>
+    <tr><td class="k">Backend</td><td>FastAPI, Laravel, REST APIs, Spring Boot, n8n, webhooks, third-party integrations</td></tr>
+    <tr><td class="k">Data</td><td>PostgreSQL, MySQL, ChromaDB (vector database), Redis, SQL query optimisation</td></tr>
+    <tr><td class="k">DevOps</td><td>Docker, Git / GitHub, GitHub Actions, Linux VPS, Nginx, Cloudflare Tunnels</td></tr>
+    <tr><td class="k">Practices</td><td>System design, OOP, data structures &amp; algorithms (Python), API security, multi-tenant SaaS</td></tr>
+  </table>
+
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Full-Stack Developer <span>— Givni Private Limited</span></div>
+      <div class="job-date">2024 – Present · Patna</div>
+    </div>
+    <ul>
+      <li>Built and shipped <b>RP Fitness Gym ERP</b> (Laravel, MySQL, Vue), now running daily operations for hundreds of active members including UPI payment processing and automated membership lifecycle.</li>
+      <li>Designed a <b>WhatsApp AI support pipeline</b> (n8n + LLM prompts) handling 24/7 customer inquiries and trainer scheduling, removing manual first-line support.</li>
+      <li>Owned production deployment, scaling and maintenance of multi-tenant Laravel SaaS on Linux VPS with Docker, Nginx and Cloudflare Tunnels.</li>
+      <li>Improved API response times through query optimisation, indexing and caching on high-read endpoints.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Founder &amp; Lead Developer <span>— ApexPillar Technologies</span></div>
+      <div class="job-date">2022 – Present · Remote</div>
+    </div>
+    <ul>
+      <li>Grew a solo freelance practice into a studio shipping AI-powered SaaS: ERPs, automation pipelines and LLM-backed tools.</li>
+      <li>Delivered <b>Pragati Construction ERP</b>, digitising legacy resource and finance tracking for a construction business.</li>
+      <li>Built <b>Purvanchal Flow Studio</b>, an automated media pipeline (ACE-Step, YuE, MoneyPrinterTurbo) covering script → audio → captions → render → publish.</li>
+      <li>Launched <b>Biodata AI Generator</b> (Laravel + DOMPDF + LLM) producing personalised documents instantly.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-head">
+      <div class="job-title">Intern, Full-Stack Developer <span>— Digital Innovations</span></div>
+      <div class="job-date">2023 – 2024 · Gurugram</div>
+    </div>
+    <ul>
+      <li>Maintained and optimised high-traffic Laravel applications, improving API response times via database query design.</li>
+      <li>Developed secure REST APIs and integrated payment and messaging gateways.</li>
+    </ul>
+  </div>
+
+  <h2>Projects</h2>
+
+  <div class="proj">
+    <div class="proj-name">Distributed AI Memory Server</div>
+    <div class="proj-stack">FastAPI · ChromaDB · Cloudflare Tunnels · Hetzner VPS</div>
+    <p>Self-hosted persistent memory layer for multi-agent systems. Exposes embedding write and
+    semantic retrieval over HTTP with session-scoped namespaces, giving agents long-term recall
+    across sessions without managed vector-DB cost or vendor lock-in.</p>
+  </div>
+
+  <div class="proj">
+    <div class="proj-name">ApexERP — AI-First Business Suite</div>
+    <div class="proj-stack">Laravel · n8n · OpenAI · WhatsApp Business API</div>
+    <p>WhatsApp-driven ERP for small businesses in emerging markets, running in production at a
+    fitness facility. Handles UPI payments, membership automation and a context-aware support bot
+    that resolves tier-1 customer questions without staff involvement.</p>
+  </div>
+
+  <div class="proj">
+    <div class="proj-name">1,900+ Lesson AI Engineering Knowledge Base</div>
+    <div class="proj-stack">Python · TypeScript · MkDocs · Docusaurus · GitHub Pages</div>
+    <p>Open-source curriculum spanning Python, DSA, ML/DL, LLMs, RAG, agent systems, MLOps and
+    system design, with programmatic diagram generation and a deployed documentation site. Built
+    to make a self-taught transition auditable and reusable by other engineers.</p>
+  </div>
+
+  <h2>Education</h2>
+  <p><b>B.Tech, Computer Science</b> — Bihar, India — 2023</p>
+
+  <h2>Writing &amp; Open Source</h2>
+  <table class="writing">
+    <tr><td>AI engineering &amp; LLM systems</td><td>RAG architectures, LangGraph state machines, MCP integrations, agent loops</td></tr>
+    <tr><td>Java &amp; Spring Boot</td><td>20,000+ lines: OOP, concurrency, JVM internals, Spring DI, microservices</td></tr>
+    <tr><td>Laravel ecosystem</td><td>54 chapters, from framework basics to AI SDK and MCP server integration</td></tr>
+    <tr><td>CS fundamentals</td><td>DSA bank (125+ problems), advanced SQL tuning guide (75+ problems)</td></tr>
+  </table>
+
+  <div class="note">Internal note — not printed. Fill phone number and confirm every metric in
+  RESUME-PLAYBOOK.md §6 before sending.</div>
+
+</div>
+</body>
+</html>
