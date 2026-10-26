@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1420">
+<title>Shabd - guess the Hindi word</title>
+<style>
+  :root{
+    --bg:#0f1420; --card:#171e2e; --line:#2a3244;
+    --ink:#e8ecf5; --muted:#8b95ab;
+    --correct:#3aa675; --present:#d9a441; --absent:#232b3c;
+    --accent:#f2b544; --danger:#d76b6b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;background:radial-gradient(120% 80% at 50% 0%,#1a2335 0%,var(--bg) 60%);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    display:flex;justify-content:center;min-height:100dvh;overscroll-behavior:none;
+  }
+  .app{width:100%;max-width:460px;display:flex;flex-direction:column;padding:10px 12px 14px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .brand{display:flex;flex-direction:column;line-height:1}
+  .brand b{font-size:22px;letter-spacing:3px;font-weight:800}
+  .brand span{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-top:4px;text-transform:uppercase}
+  .meta{display:flex;gap:6px;align-items:center}
+  .chip{display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);
+        border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600}
+  .chip small{color:var(--muted);font-weight:500}
+  .hintbar{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 2px;min-height:16px}
+  .hintbar b{color:var(--accent)}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:6px 0}
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;justify-content:center}
+  .row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;justify-content:center}
+  .tile{
+    width:clamp(46px,13.5vw,58px);height:clamp(46px,13.5vw,58px);
+    display:grid;place-items:center;border-radius:8px;
+    border:2px solid var(--line);background:#121828;
+    font-size:clamp(20px,6vw,26px);font-weight:800;letter-spacing:1px;text-transform:uppercase;
+    transition:border-color .12s ease,transform .12s ease;
+  }
+  .tile.filled{border-color:#5c6a86}
+  .tile.pop{transform:scale(1.06)}
+  .tile.correct{background:var(--correct);border-color:var(--correct);color:#fff}
+  .tile.present{background:var(--present);border-color:var(--present);color:#1c1405}
+  .tile.absent{background:var(--absent);border-color:var(--absent);color:#7c869c}
+  .tile.flip{animation:flip .42s ease forwards}
+  @keyframes flip{0%{transform:rotateX(0)}49%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+  /* ---------- keyboard ---------- */
+  .kb{display:flex;flex-direction:column;gap:6px}
+  .kb-row{display:flex;gap:4px;justify-content:center}
+  .key{
+    flex:1 1 0;min-width:0;height:46px;border-radius:7px;border:0;
+    background:#2a3346;color:var(--ink);font-size:13px;font-weight:700;
+    text-transform:uppercase;cursor:pointer;transition:background .1s,transform .06s;
+    display:grid;place-items:center;
+  }
+  .key:active{transform:translateY(1px)}
+  .key.wide{flex:1.5 1 0;font-size:11px;letter-spacing:.4px}
+  .key.correct{background:var(--correct);color:#fff}
+  .key.present{background:var(--present);color:#1c1405}
+  .key.absent{background:#1b2231;color:#5b6478}
+  /* ---------- buttons ---------- */
+  .actions{display:flex;gap:8px}
+  .btn{
+    flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:9px;padding:11px 10px;font-size:13px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;transition:background .12s;
+  }
+  .btn:hover{background:#1e2739}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#241a04}
+  .btn.primary:hover{background:#ffc65c}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(6,9,15,.78);display:none;
+    align-items:center;justify-content:center;padding:18px;z-index:50;backdrop-filter:blur(3px);
+  }
+  .overlay.show{display:flex}
+  .sheet{
+    width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);
+  }
+  .sheet h2{margin:0 0 6px;font-size:17px;letter-spacing:.5px}
+  .sheet p{margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--muted)}
+  .sheet .big{font-size:26px;font-weight:800;letter-spacing:2px;margin:2px 0 10px;color:var(--accent)}
+  .sheet .btn{margin-top:8px;width:100%}
+  .gridEmoji{font-size:17px;line-height:1.25;letter-spacing:2px;margin:0 0 14px;font-family:ui-monospace,monospace}
+  .fineprint{font-size:10.5px;color:#6f7a91;margin-top:10px;line-height:1.5}
+  .shake{animation:shake .3s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .toast{
+    position:fixed;left:50%;top:16px;transform:translate(-50%,-20px);
+    background:#0b1018;border:1px solid var(--line);color:var(--ink);
+    padding:9px 14px;border-radius:8px;font-size:12.5px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  footer{text-align:center;font-size:10.5px;color:#5d6779;padding-top:10px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="brand">
+      <b>SHABD</b>
+      <span>Hindi word in 6 tries</span>
+    </div>
+    <div class="meta">
+      <div class="chip" title="Daily streak"><span id="streak">0</span><small>streak</small></div>
+      <div class="chip" title="Coins"><span id="coins">15</span><small>coins</small></div>
+    </div>
+  </header>
+
+  <div class="hintbar" id="hintbar">Guess today's 5-letter Hindi word</div>
+
+  <main>
+    <div class="grid" id="grid"></div>
+
+    <div class="kb" id="kb"></div>
+
+    <div class="actions">
+      <button class="btn" id="hintBtn">Hint <span style="opacity:.6">-5</span></button>
+      <button class="btn" id="shareBtn">Share</button>
+      <button class="btn primary" id="buyBtn">+20 coins</button>
+    </div>
+  </main>
+
+  <footer>
+    Type a word, press ENTER. Yellow = wrong spot, green = right spot.<br>
+    Demo build: no real payments are processed.
+  </footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ------------------------------------------------------------------
+   WORD BANK
+   Hinglish spellings of common Hindi words. 5 letters each.
+   Replace / extend this list - the game picks one per day by date.
+   ------------------------------------------------------------------ */
+const WORDS = [
+  // feelings / abstract
+  "PYAAR","DOSTI","KHUSH","GUSSA","SACHA","JHUTA","MAAFI","SHUBH","SAPNA","ZINDA",
+  // everyday nouns
+  "KITAB","KALAM","DUKAN","RASTA","NAGAR","KAMRA","CHHAT","KAPDA","JHOLA","SABUN",
+  "PAISA","KHANA","PAANI","DOODH","SABZI","ANAAJ","MIRCH","HALDI","JEERA","MILAN",
+  // people
+  "AURAT","BACHA","MAUSI","DEVAR","SASUR","MAALI","DHOBI","SONAR","BANIA","BINDI",
+  // time / weather / nature
+  "SHAAM","SUBAH","DHOOP","BADAL","HAWAA","THAND","GARAM","SURAJ","PATTA","TARAH",
+  // animals
+  "HATHI","BHALU","KUTTA","BILLI","CHUHA","MAKHI","KAUWA","MURGI","BAKRA","NAKAL",
+  // qualities / misc
+  "ACCHA","BAHUT","JALDI","MITHA","GALTI","SAFED","CHOTI","BIMAR","BHALA","KAMAL",
+  // places / culture
+  "DILLI","HINDI","SAARI","KURTA","PAYAL"
+].filter(w => w.length === 5);   // guard: never ship a wrong-length answer
+
+const MAX_GUESSES = 6;
+const WORD_LEN = 5;
+const COINS_START = 15;
+const HINT_COST = 5;
+const KEY_ROWS = [
+  "QWERTYUIOP".split(""),
+  "ASDFGHJKL".split(""),
+  ["ENTER", ..."ZXCVBNM".split(""), "BACK"]
+];
+
+/* ---------------- storage ---------------- */
+const STORE = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+/* Local date, not UTC. toISOString() would roll the puzzle over at 05:30 IST,
+   which is mid-morning for the audience this is for. */
+function todayKey() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/* The daily rotation steps by a stride that must be coprime with the bank size.
+   If it is not, the rotation only ever visits bankSize/gcd words and most of
+   the bank is unreachable - a silent bug the moment someone adds two words.
+   Deriving it keeps the guarantee for any bank size. */
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+const STRIDE = (() => {
+  let s = 7;
+  while (gcd(s, WORDS.length) !== 1) s++;
+  return s;
+})();
+
+/* Walk the bank on that rotation instead of hashing the date string.
+   A hash can serve the same word twice in one week; a rotation guarantees
+   every word runs once before any repeat. */
+function answerForToday() {
+  const d = new Date();
+  const days = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  return WORDS[((days * STRIDE) % WORDS.length + WORDS.length) % WORDS.length];
+}
+
+/* ---------------- state ---------------- */
+const state = {
+  answer: answerForToday(),
+  guesses: [],          // [{word, result}]
+  current: "",
+  status: "playing",    // playing | won | lost
+  coins: STORE.get("shabd.coins", COINS_START),
+  streak: STORE.get("shabd.streak", 0),
+  revealed: STORE.get("shabd.revealed", []),   // positions bought with coins
+  day: STORE.get("shabd.day", null)
+};
+
+/* new day: reset progress, keep coins + streak */
+if (state.day !== todayKey()) {
+  STORE.set("shabd.day", todayKey());
+  STORE.set("shabd.progress", []);
+  STORE.set("shabd.revealed", []);
+  state.revealed = [];
+}
+state.guesses = STORE.get("shabd.progress", []);
+if (state.guesses.length) {
+  const won = state.guesses.some(g => g.word === state.answer);
+  state.status = won ? "won" : (state.guesses.length >= MAX_GUESSES ? "lost" : "playing");
+}
+
+/* ---------------- scoring ---------------- */
+function scoreGuess(guess, answer) {
+  const result = new Array(WORD_LEN).fill("absent");
+  const counts = {};
+  for (let i = 0; i < WORD_LEN; i++) {
+    if (guess[i] !== answer[i]) counts[answer[i]] = (counts[answer[i]] || 0) + 1;
+  }
+  for (let i = 0; i < WORD_LEN; i++) {
+    if (guess[i] === answer[i]) result[i] = "correct";
+  }
+  for (let i = 0; i < WORD_LEN; i++) {
+    if (result[i] === "correct") continue;
+    if (counts[guess[i]] > 0) { result[i] = "present"; counts[guess[i]]--; }
+  }
+  return result;
+}
+
+/* ---------------- render ---------------- */
+const el = {
+  grid: document.getElementById("grid"),
+  kb: document.getElementById("kb"),
+  coins: document.getElementById("coins"),
+  streak: document.getElementById("streak"),
+  hintbar: document.getElementById("hintbar"),
+  overlay: document.getElementById("overlay"),
+  sheet: document.getElementById("sheet"),
+  toast: document.getElementById("toast"),
+  hintBtn: document.getElementById("hintBtn"),
+  shareBtn: document.getElementById("shareBtn"),
+  buyBtn: document.getElementById("buyBtn")
+};
+
+function buildGrid() {
+  el.grid.innerHTML = "";
+  for (let r = 0; r < MAX_GUESSES; r++) {
+    const row = document.createElement("div");
+    row.className = "row";
+    for (let c = 0; c < WORD_LEN; c++) {
+      const t = document.createElement("div");
+      t.className = "tile";
+      t.id = `t-${r}-${c}`;
+      row.appendChild(t);
+    }
+    el.grid.appendChild(row);
+  }
+}
+
+function buildKeyboard() {
+  el.kb.innerHTML = "";
+  KEY_ROWS.forEach(keys => {
+    const row = document.createElement("div");
+    row.className = "kb-row";
+    keys.forEach(k => {
+      const b = document.createElement("button");
+      b.className = "key" + (k.length > 1 ? " wide" : "");
+      b.textContent = k === "BACK" ? "DEL" : k;
+      b.dataset.key = k;
+      b.addEventListener("click", () => onKey(k));
+      row.appendChild(b);
+    });
+    el.kb.appendChild(row);
+  });
+}
+
+function paintKeyboard() {
+  const rank = { absent: 1, present: 2, correct: 3 };
+  const best = {};
+  state.guesses.forEach(g => {
+    g.word.split("").forEach((ch, i) => {
+      const r = g.result[i];
+      if (!best[ch] || rank[r] > rank[best[ch]]) best[ch] = r;
+    });
+  });
+  document.querySelectorAll(".key").forEach(b => {
+    const k = b.dataset.key;
+    b.className = "key" + (k.length > 1 ? " wide" : "");
+    if (best[k]) b.classList.add(best[k]);
+  });
+}
+
+function paintGrid(animateRow = -1) {
+  for (let r = 0; r < MAX_GUESSES; r++) {
+    const g = state.guesses[r];
+    for (let c = 0; c < WORD_LEN; c++) {
+      const t = document.getElementById(`t-${r}-${c}`);
+      t.className = "tile";
+      if (g) {
+        t.textContent = g.word[c];
+        t.classList.add(g.result[c]);
+      } else if (r === state.guesses.length) {
+        const ch = state.current[c];
+        t.textContent = ch || "";
+        if (ch) t.classList.add("filled");
+      } else {
+        t.textContent = "";
+      }
+      if (r === animateRow) {
+        t.classList.add("flip");
+        t.style.animationDelay = (c * 90) + "ms";
+        setTimeout(() => t.classList.remove("flip"), 600 + c * 90);
+      }
+    }
+  }
+}
+
+function paintMeta() {
+  el.coins.textContent = state.coins;
+  el.streak.textContent = state.streak;
+  // Deliberately NOT disabling when coins run out: the click handler opens the
+  // buy sheet, which is the whole point of the upsell. A disabled button is a
+  // dead end at exactly the moment a player is most engaged.
+  el.hintBtn.disabled = state.status !== "playing";
+}
+
+function setHint(text, isAlert = false) {
+  el.hintbar.innerHTML = text;
+  el.hintbar.style.color = isAlert ? "var(--danger)" : "";
+}
+
+let toastTimer;
+function toast(msg) {
+  el.toast.textContent = msg;
+  el.toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.remove("show"), 1600);
+}
+
+/* ---------------- game play ---------------- */
+function onKey(k) {
+  if (state.status !== "playing") return;
+  if (k === "ENTER") return submit();
+  if (k === "BACK") {
+    state.current = state.current.slice(0, -1);
+    return paintGrid();
+  }
+  if (state.current.length >= WORD_LEN) return;
+  state.current += k;
+  paintGrid();
+  const t = document.getElementById(`t-${state.guesses.length}-${state.current.length - 1}`);
+  if (t) { t.classList.add("pop"); setTimeout(() => t.classList.remove("pop"), 130); }
+}
+
+function submit() {
+  const guess = state.current;
+  if (guess.length < WORD_LEN) {
+    toast("Not enough letters");
+    el.grid.classList.add("shake");
+    setTimeout(() => el.grid.classList.remove("shake"), 320);
+    return;
+  }
+  const result = scoreGuess(guess, state.answer);
+  state.guesses.push({ word: guess, result });
+  state.current = "";
+  STORE.set("shabd.progress", state.guesses);
+
+  const rowIndex = state.guesses.length - 1;
+  paintGrid(rowIndex);
+  paintKeyboard();
+  paintMeta();
+
+  if (guess === state.answer) {
+    state.status = "won";
+    state.streak = state.streak + 1;
+    STORE.set("shabd.streak", state.streak);
+    setHint(`<b>${guess}</b> - sahi jawab!`);
+    paintMeta();
+    setTimeout(() => showResult(true), 900);
+    return;
+  }
+  if (state.guesses.length >= MAX_GUESSES) {
+    state.status = "lost";
+    state.streak = 0;
+    STORE.set("shabd.streak", state.streak);
+    paintMeta();
+    setTimeout(() => showResult(false), 900);
+    return;
+  }
+  const left = MAX_GUESSES - state.guesses.length;
+  setHint(`${left} ${left === 1 ? "try" : "tries"} left`);
+}
+
+/* ---------------- hints ---------------- */
+el.hintBtn.addEventListener("click", () => {
+  if (state.coins < HINT_COST) { openBuy(); return; }
+  const known = new Set(state.guesses.flatMap(g =>
+    g.word.split("").filter((_, i) => g.result[i] === "correct")));
+  const options = [];
+  for (let i = 0; i < WORD_LEN; i++) {
+    if (!state.revealed.includes(i) && !known.has(state.answer[i])) options.push(i);
+  }
+  if (!options.length) { toast("All letters already known"); return; }
+
+  const pos = options[Math.floor(Math.random() * options.length)];
+  state.revealed.push(pos);
+  state.coins -= HINT_COST;
+  STORE.set("shabd.coins", state.coins);
+  STORE.set("shabd.revealed", state.revealed);
+  paintMeta();
+  const masked = state.answer.split("").map((ch, i) =>
+    state.revealed.includes(i) ? ch.toUpperCase() : "_").join(" ");
+  setHint(`Hint: <b>${masked}</b>`);
+});
+
+/* Clipboard: `navigator.clipboard` only exists in a secure context, so opening
+   index.html straight from disk (file://) or over plain http leaves it
+   undefined - and `navigator.clipboard?.writeText()` then throws on `.then`.
+   Fall back to the legacy execCommand path, which works everywhere. */
+async function copyText(text) {
+  try {
+    if (window.isSecureContext && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch { /* fall through to the textarea path */ }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:-1000px;left:0;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch { return false; }
+}
+
+function manualCopySheet(text) {
+  openSheet(`
+    <h2>Share</h2>
+    <p>Copy this and paste it in your group:</p>
+    <textarea readonly rows="6" style="width:100%;box-sizing:border-box;background:#0f1420;color:#e8ecf5;border:1px solid #2a3244;border-radius:8px;padding:10px;font-family:ui-monospace,monospace;font-size:12px;resize:none">${text}</textarea>
+    <button class="btn" onclick="closeSheet()">Close</button>
+  `);
+  const ta = el.sheet.querySelector("textarea");
+  if (ta) { ta.focus(); ta.select(); }
+}
+
+async function shareText(text) {
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; } catch { /* user cancelled */ }
+  }
+  if (await copyText(text)) { toast("Result copied"); return; }
+  manualCopySheet(text);
+}
+
+el.shareBtn.addEventListener("click", () => {
+  if (!state.guesses.length) { toast("Play a guess first"); return; }
+  const emoji = { correct: "\u{1F7E9}", present: "\u{1F7E8}", absent: "\u2B1C" };
+  const gridText = state.guesses.map(g => g.result.map(r => emoji[r]).join("")).join("\n");
+  const score = state.status === "won" ? `${state.guesses.length}/${MAX_GUESSES}` : "X";
+  shareText(`SHABD ${todayKey()} ${score}\n\n${gridText}\n\nshabd.game`);
+});
+
+/* ---------------- payment ---------------- */
+function openBuy() {
+  openSheet(`
+    <h2>Get 20 coins</h2>
+    <div class="big">&#8377;10</div>
+    <p>Coins unlock hints. 5 coins per hint.</p>
+    <button class="btn primary" id="payDemo">Pay &#8377;10 (demo)</button>
+    <button class="btn" onclick="closeSheet()">Not now</button>
+    <div class="fineprint">
+      Demo mode - no money is charged. Wire Razorpay or Telegram Stars here:
+      see <code>payForCoins()</code> in the source.
+    </div>
+  `);
+  document.getElementById("payDemo").addEventListener("click", payForCoins);
+}
+
+/* Replace this function with a real payment call.
+   1. Create an order on your server (Laravel): POST /api/order -> { order_id }
+   2. Open Razorpay Checkout on the client with that order_id
+   3. On success, POST /api/verify (server checks the signature)
+   4. Only then credit the coins on the server and return the new balance */
+function payForCoins() {
+  state.coins += 20;
+  STORE.set("shabd.coins", state.coins);
+  paintMeta();
+  closeSheet();
+  toast("+20 coins added (demo)");
+}
+
+el.buyBtn.addEventListener("click", openBuy);
+
+/* ---------------- result sheet ---------------- */
+function showResult(won) {
+  const emoji = { correct: "\u{1F7E9}", present: "\u{1F7E8}", absent: "\u2B1C" };
+  const gridText = state.guesses.map(g => g.result.map(r => emoji[r]).join("")).join("<br>");
+  openSheet(`
+    <h2>${won ? "Shabaash!" : "Agli baar"}</h2>
+    <p>${won ? "You got it in " + state.guesses.length + " tries." : "The word was <b style='color:#e8ecf5'>" + state.answer + "</b>."}</p>
+    <div class="gridEmoji">${gridText}</div>
+    <p style="margin-bottom:6px">Streak: <b style="color:#e8ecf5">${state.streak}</b></p>
+    <button class="btn primary" onclick="shareResult()">Share result</button>
+    <button class="btn" onclick="closeSheet()">Close</button>
+  `);
+}
+
+function shareResult() {
+  const emoji = { correct: "\u{1F7E9}", present: "\u{1F7E8}", absent: "\u2B1C" };
+  const gridText = state.guesses.map(g => g.result.map(r => emoji[r]).join("")).join("\n");
+  const score = state.status === "won" ? `${state.guesses.length}/${MAX_GUESSES}` : "X";
+  shareText(`SHABD ${todayKey()} ${score}\n\n${gridText}`);
+}
+
+/* ---------------- sheet helpers ---------------- */
+function openSheet(html) {
+  el.sheet.innerHTML = html;
+  el.overlay.classList.add("show");
+}
+function closeSheet() { el.overlay.classList.remove("show"); }
+el.overlay.addEventListener("click", e => { if (e.target === el.overlay) closeSheet(); });
+window.closeSheet = closeSheet;
+window.shareResult = shareResult;
+
+/* ---------------- input ---------------- */
+document.addEventListener("keydown", e => {
+  // A modal is open: Enter should not silently submit a guess behind it.
+  if (el.overlay.classList.contains("show")) return;
+  if (e.key === "Enter") { e.preventDefault(); onKey("ENTER"); }
+  else if (e.key === "Backspace") { e.preventDefault(); onKey("BACK"); }
+  else if (/^[a-zA-Z]$/.test(e.key)) onKey(e.key.toUpperCase());
+});
+
+/* ---------------- boot ---------------- */
+buildGrid();
+buildKeyboard();
+paintGrid();
+paintKeyboard();
+paintMeta();
+if (state.status === "won") setHint(`<b>${state.answer}</b> - solved today`);
+else if (state.status === "lost") setHint(`Word was <b>${state.answer}</b> - new word tomorrow`);
+else if (state.guesses.length) setHint(`${MAX_GUESSES - state.guesses.length} tries left`);
+</script>
+</body>
+</html>

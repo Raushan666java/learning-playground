@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shabd - browser tests</title>
+<style>
+  body{margin:0;background:#101010;font:13px/1.5 ui-monospace,Consolas,monospace;color:#ddd;display:flex;gap:16px;padding:12px}
+  #log{width:620px;white-space:pre-wrap}
+  .ok{color:#7ddc8a}.bad{color:#ff7b72}.step{color:#8ab4f8;font-weight:700}.note{color:#d9a441}
+  iframe{border:1px solid #444;background:#0f1420;flex:0 0 auto}
+</style>
+</head>
+<body>
+<!--
+  End-to-end tests. The page drives the real game in an iframe: it clicks the
+  on-screen keyboard, dispatches hardware keydowns, opens the buy sheet and
+  reloads the page to check persistence.
+
+  Serve the folder over http so the iframe is same-origin (file:// blocks
+  access to contentDocument):
+
+      python -m http.server 8000
+      # then open http://localhost:8000/test.browser.html
+
+  Title becomes ALLPASS-<n> or FAIL-<n> so a headless run can be checked.
+  The unit tests in test.mjs cover scoring and the daily rotation.
+-->
+<div id="log">booting...</div>
+<iframe id="f" src="index.html" width="390" height="820"></iframe>
+<script>
+const log = document.getElementById("log");
+const out = [];
+const say = (cls, s) => { out.push(`<span class="${cls}">${s}</span>`); log.innerHTML = out.join("\n"); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let pass = 0, fail = 0;
+
+function check(name, cond, detail) {
+  if (cond) { pass++; say("ok", `  PASS  ${name}`); }
+  else { fail++; say("bad", `  FAIL  ${name}${detail !== undefined ? "  -> " + detail : ""}`); }
+}
+
+/* Derive today's answer the same way the game does. Reading the bank out of
+   index.html means this test does not go stale as the date changes. */
+async function todayAnswer() {
+  const html = await (await fetch("index.html")).text();
+  const m = html.match(/const WORDS = \[([\s\S]*?)\]\.filter\(w => w\.length === 5\)/);
+  const words = new Function(`return [${m[1]}].filter(w => w.length === 5)`)();
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  let stride = 7;
+  while (gcd(stride, words.length) !== 1) stride++;
+  const d = new Date();
+  const days = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  return words[((days * stride) % words.length + words.length) % words.length];
+}
+
+const f = document.getElementById("f");
+let booted = false;
+f.addEventListener("load", () => {
+  if (booted) return;
+  booted = true;
+  run().catch(e => say("bad", "HARNESS ERROR: " + e.message + "\n" + e.stack));
+});
+
+async function run() {
+  // The document is replaced on reload, so read it fresh every time.
+  const doc = () => f.contentDocument;
+  const win = () => f.contentWindow;
+  const $ = id => doc().getElementById(id);
+  const coins = () => +$("coins").textContent;
+  const streak = () => +$("streak").textContent;
+  const hintText = () => $("hintbar").textContent.trim();
+  const overlayOpen = () => $("overlay").classList.contains("show");
+  const classesOf = (r, c) => $("t-" + r + "-" + c).className.split(" ")
+    .filter(x => x !== "tile" && x !== "flip").join(" ");
+  const rowText = r => [0,1,2,3,4].map(c => $("t-" + r + "-" + c).textContent).join("");
+  const isScored = r => /correct|present|absent/.test([0,1,2,3,4].map(c => classesOf(r, c)).join(""));
+  const submitted = () => [0,1,2,3,4,5].filter(isScored).length;
+  const lastRow = () => submitted() - 1;
+  const clickKey = k => {
+    const b = doc().querySelector(`.key[data-key="${k}"]`);
+    if (!b) throw new Error("no key " + k);
+    b.click();
+  };
+  const press = k => doc().dispatchEvent(
+    new (win().KeyboardEvent)("keydown", { key: k, bubbles: true, cancelable: true })
+  );
+  const typeByClick = async w => {
+    for (const ch of w) { clickKey(ch); await sleep(15); }
+    await sleep(50); clickKey("ENTER"); await sleep(650);
+  };
+  const typeByKeys = async w => {
+    for (const ch of w) { press(ch); await sleep(15); }
+    await sleep(50); press("Enter"); await sleep(650);
+  };
+  const revealed = () => {
+    const body = hintText().replace(/^Hint:\s*/i, "");
+    return { letters: (body.match(/[A-Za-z]/g) || []).length, blanks: (body.match(/_/g) || []).length };
+  };
+
+  const errors = [];
+  win().addEventListener("error", e => errors.push(e.message));
+  win().addEventListener("unhandledrejection",
+    e => errors.push("unhandled: " + ((e.reason && e.reason.message) || e.reason)));
+
+  await sleep(400);
+
+  say("step", "== 1. boot ==");
+  check("30 tiles", doc().querySelectorAll(".tile").length === 30, doc().querySelectorAll(".tile").length);
+  check("28 keys", doc().querySelectorAll(".key").length === 28, doc().querySelectorAll(".key").length);
+  check("coins start at 15", coins() === 15, coins());
+  check("no modal on load", !overlayOpen());
+  check("prompt mentions 5-letter", /5-letter/i.test(hintText()), hintText());
+  check("hint button enabled", !$("hintBtn").disabled);
+
+  say("step", "== 2. a guess is scored ==");
+  await typeByClick("KITAB");
+  check("exactly one guess submitted", submitted() === 1, submitted());
+  check("every tile coloured", [0,1,2,3,4].every(c => classesOf(0, c) !== ""),
+        [0,1,2,3,4].map(c => classesOf(0, c)).join(" | "));
+  check("the guess is visible", rowText(0) === "KITAB", rowText(0));
+  check("still playing", !overlayOpen());
+  check("counter reads 5 tries left", /5 tries left/.test(hintText()), hintText());
+  check("keyboard mirrors the tile", classesOf(0, 0) !== "" &&
+        doc().querySelector('.key[data-key="K"]').className.includes(classesOf(0, 0)),
+        doc().querySelector('.key[data-key="K"]').className);
+
+  say("step", "== 3. row overflow and backspace ==");
+  for (let i = 0; i < 8; i++) clickKey("Z");
+  check("row caps at five", rowText(1) === "ZZZZZ", `"${rowText(1)}"`);
+  clickKey("BACK"); clickKey("BACK");
+  check("backspace deletes", rowText(1) === "ZZZ", `"${rowText(1)}"`);
+  for (let i = 0; i < 5; i++) clickKey("BACK");
+  check("fully cleared", rowText(1) === "", `"${rowText(1)}"`);
+
+  say("step", "== 4. short word is rejected ==");
+  clickKey("A"); await sleep(30); clickKey("ENTER"); await sleep(250);
+  check("one letter does not submit", submitted() === 1, submitted());
+  check("the letter stays in the row", rowText(1) === "A", `"${rowText(1)}"`);
+  check("toast warns", $("toast").classList.contains("show"), $("toast").textContent);
+  clickKey("BACK");
+
+  say("step", "== 5. hardware keyboard ==");
+  await typeByKeys("KITAB");
+  check("keydown submits a guess", submitted() === 2, submitted());
+  check("submitted word is KITAB", rowText(lastRow()) === "KITAB", `"${rowText(lastRow())}"`);
+  check("counter reads 4 tries left", /4 tries left/.test(hintText()), hintText());
+  for (let i = 0; i < 2; i++) press("Q");
+  check("next row accepts letters", rowText(2) === "QQ", `"${rowText(2)}"`);
+  for (let i = 0; i < 2; i++) press("Backspace");
+
+  say("step", "== 6. hint costs five coins ==");
+  const before = coins();
+  $("hintBtn").click(); await sleep(150);
+  check("hint deducts exactly five", coins() === before - 5, `${before} -> ${coins()}`);
+  check("hint reveals one letter", revealed().letters === 1, hintText());
+  check("hint masks the other four", revealed().blanks === 4, hintText());
+
+  say("step", "== 7. buy flow ==");
+  $("buyBtn").click(); await sleep(150);
+  check("buy sheet opens", overlayOpen());
+  check("price is INR 10", $("sheet").textContent.includes("\u20B910"));
+  check("fine print says demo", /demo/i.test($("sheet").textContent));
+  const paid = coins();
+  $("payDemo").click(); await sleep(200);
+  check("demo payment credits 20", coins() === paid + 20, `${paid} -> ${coins()}`);
+  check("sheet closes", !overlayOpen());
+
+  say("step", "== 8. modal blocks hardware keys ==");
+  $("buyBtn").click(); await sleep(150);
+  press("A"); press("B"); press("Enter"); await sleep(150);
+  check("no letters leak behind the modal", rowText(2) === "", `"${rowText(2)}"`);
+  check("no guess submitted behind the modal", submitted() === 2, submitted());
+  $("overlay").click(); await sleep(150);
+  check("backdrop closes the sheet", !overlayOpen());
+  press("C"); await sleep(80);
+  check("typing resumes after closing", rowText(2) === "C", `"${rowText(2)}"`);
+  press("Backspace");
+
+  say("step", "== 9. reload keeps the day's progress ==");
+  const coinsBefore = coins(), streakBefore = streak(), guessesBefore = submitted();
+  await new Promise(res => { f.addEventListener("load", res, { once: true }); win().location.reload(); });
+  await sleep(600);
+  check("guesses restored", submitted() === guessesBefore, `${guessesBefore} -> ${submitted()}`);
+  check("first row still coloured", isScored(0), classesOf(0, 0));
+  check("coins persisted", coins() === coinsBefore, `${coinsBefore} -> ${coins()}`);
+  check("streak persisted", streak() === streakBefore, `${streakBefore} -> ${streak()}`);
+  check("counter restored", /4 tries left/.test(hintText()), hintText());
+  check("active row is empty", rowText(2) === "", `"${rowText(2)}"`);
+
+  say("step", "== 10. winning the day ==");
+  const answer = await todayAnswer();
+  say("note", "  today's answer: " + answer);
+  await typeByClick(answer);
+  check("answer accepted as a win", [0,1,2,3,4].every(c => classesOf(lastRow(), c) === "correct"),
+        [0,1,2,3,4].map(c => classesOf(lastRow(), c)).join(","));
+  check("streak increments to 1", streak() === 1, streak());
+  await sleep(900);
+  check("result sheet appears", overlayOpen());
+  check("sheet congratulates", /Shabaash/i.test($("sheet").textContent), $("sheet").textContent.slice(0, 40));
+  check("sheet shows the streak", /Streak/i.test($("sheet").textContent));
+  $("overlay").click(); await sleep(150);
+  clickKey("A");
+  check("input locked after a win", submitted() === 3 && rowText(3) === "",
+        `submitted=${submitted()} row3="${rowText(3)}"`);
+  check("hint disabled after a win", $("hintBtn").disabled);
+
+  say("step", "== 11. share does not crash ==");
+  $("shareBtn").click(); await sleep(700);
+  check("share shows a toast or the copy sheet",
+        $("toast").classList.contains("show") || overlayOpen(),
+        "toast=" + $("toast").classList.contains("show") + " sheet=" + overlayOpen());
+  if (overlayOpen()) {
+    check("copy sheet contains the grid", /SHABD/.test($("sheet").textContent),
+          $("sheet").textContent.slice(0, 30));
+    $("overlay").click(); await sleep(100);
+  }
+
+  const real = errors.filter(e => !/ResizeObserver|favicon/i.test(e));
+  check("no uncaught JS errors", real.length === 0, real.join(" ; "));
+
+  say("", `\nRESULT: ${pass} passed, ${fail} failed`);
+  document.title = fail ? "FAIL-" + fail : "ALLPASS-" + pass;
+}
+</script>
+</body>
+</html>
