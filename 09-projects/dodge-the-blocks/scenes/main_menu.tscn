@@ -1,0 +1,239 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/background.gd" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/ui/fade.gd" id="3_fade"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_modes"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("2_bg")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = 36.0
+offset_right = -44.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.933, 0.953, 1, 1)
+theme_override_font_sizes/font_size = 78
+text = "DODGE"
+horizontal_alignment = 1
+
+[node name="TitleAccent" type="Label" parent="Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.208, 0.878, 0.816, 1)
+theme_override_font_sizes/font_size = 40
+text = "THE BLOCKS"
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.576, 0.627, 0.749, 1)
+theme_override_font_sizes/font_size = 20
+text = "dodge, graze, survive"
+horizontal_alignment = 1
+
+[node name="SpacerTop" type="Control" parent="Content"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+
+[node name="BestLabel" type="Label" parent="Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Best 0"
+horizontal_alignment = 1
+
+[node name="ModeBlurb" type="Label" parent="Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.576, 0.627, 0.749, 1)
+theme_override_font_sizes/font_size = 19
+text = "Survive as long as you can"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PrimaryButton"
+text = "PLAY"
+
+[node name="ModeRow" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ModeClassic" type="Button" parent="Content/ModeRow"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_modes")
+theme_type_variation = &"ModeButton"
+text = "Classic"
+
+[node name="ModeChallenge" type="Button" parent="Content/ModeRow"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_modes")
+theme_type_variation = &"ModeButton"
+text = "Challenge"
+
+[node name="ModePractice" type="Button" parent="Content/ModeRow"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("ButtonGroup_modes")
+theme_type_variation = &"ModeButton"
+text = "Practice"
+
+[node name="SpacerMid" type="Control" parent="Content"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="SecondaryRow" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HowToButton" type="Button" parent="Content/SecondaryRow"]
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+text = "How to play"
+
+[node name="SettingsButton" type="Button" parent="Content/SecondaryRow"]
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+text = "Settings"
+
+[node name="ToggleRow" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="MusicButton" type="Button" parent="Content/ToggleRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ModeButton"
+text = "Music on"
+
+[node name="SfxButton" type="Button" parent="Content/ToggleRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ModeButton"
+text = "Sound on"
+
+[node name="VibrateButton" type="Button" parent="Content/ToggleRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ModeButton"
+text = "Vibrate on"
+
+[node name="VersionLabel" type="Label" parent="Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.353, 0.396, 0.502, 1)
+theme_override_font_sizes/font_size = 15
+text = "v1.0.0"
+horizontal_alignment = 1
+
+[node name="HowToOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="HowToOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.82)
+
+[node name="Panel" type="PanelContainer" parent="HowToOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 90.0
+offset_right = -40.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="HowToOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="HowToOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.208, 0.878, 0.816, 1)
+theme_override_font_sizes/font_size = 30
+text = "How to play"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="HowToOverlay/Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.85, 0.88, 0.95, 1)
+theme_override_font_sizes/font_size = 19
+text = "Blocks fall from the top. Move left and right to stay out of their way.
+
+Keyboard: A / D or the arrow keys, Space for the shield.
+Touch: the two arrow buttons at the bottom, round button for the shield.
+
+The shield blocks one hit, then recharges on a timer.
+
+Slipping past a block without touching it scores a small bonus. The longer you last, the faster they fall."
+autowrap_mode = 3
+
+[node name="CloseButton" type="Button" parent="HowToOverlay/Panel/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Got it"
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 100
+process_mode = 3
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.027, 0.039, 0.078, 1)
+script = ExtResource("3_fade")

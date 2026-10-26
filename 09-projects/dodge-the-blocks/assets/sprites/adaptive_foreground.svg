@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
+  <defs>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5ff2e0"/>
+      <stop offset="1" stop-color="#22b8c9"/>
+    </linearGradient>
+    <linearGradient id="block" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7aa8"/>
+      <stop offset="1" stop-color="#ff4d8d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Adaptive icon foreground. The outer 66% is the guaranteed safe zone. -->
+  <g transform="translate(48 32)">
+    <rect x="30" y="20" width="82" height="82" rx="19" fill="url(#block)"/>
+    <rect x="206" y="66" width="64" height="64" rx="16" fill="#ffc24b"/>
+    <rect x="120" y="132" width="54" height="54" rx="13" fill="#ff4d8d" opacity="0.75"/>
+
+    <rect x="112" y="234" width="96" height="92" rx="36" fill="url(#hero)"/>
+    <circle cx="142" cy="272" r="10" fill="#0b1020"/>
+    <circle cx="178" cy="272" r="10" fill="#0b1020"/>
+    <rect x="134" y="296" width="52" height="10" rx="5" fill="#0b1020" opacity="0.55"/>
+  </g>
+</svg>
