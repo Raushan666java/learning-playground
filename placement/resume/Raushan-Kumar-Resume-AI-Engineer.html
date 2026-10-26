@@ -71,8 +71,7 @@
   /* ---------- projects ---------- */
   .proj{margin-bottom:4px}
   .proj-head{font-weight:700;font-size:9.3pt}
-  .proj-head span{font-weight:400;color:var(--muted);font-size:8.6pt}
-  .proj ul{margin-top:1px}
+  .proj-head span{font-weight:400;color:var(--muted);font-size:8.4pt}
   /* ---------- education ---------- */
   .edu{font-size:9.2pt;margin:0}
   /* ---------- print ---------- */
@@ -94,7 +93,7 @@
 <div class="page">
 
   <h1>Raushan Kumar</h1>
-  <div class="role">AI Engineer &nbsp;|&nbsp; Python, LLMs, RAG, Agents &nbsp;|&nbsp; Laravel/PHP Backend</div>
+  <div class="role">AI Engineer &nbsp;|&nbsp; Python, LLM Applications, RAG, FastAPI &nbsp;|&nbsp; Production Backend</div>
   <div class="contact">
     Patna, Bihar, India (open to relocation: Mumbai, Bengaluru, Hyderabad, or remote)<br>
     <a href="mailto:raushan919962@gmail.com">raushan919962@gmail.com</a> &nbsp;|&nbsp; +91-8789283403 &nbsp;|&nbsp;
@@ -105,22 +104,22 @@
 
   <h2>Professional Summary</h2>
   <p>
-    AI Engineer with 3+ years of production delivery, pairing Laravel/PHP backend depth (9 client
-    applications across Laravel 10-13, PHP 8.1-8.3) with Large Language Model (LLM) application
-    engineering in Python. Builds and operates end-to-end systems: FastAPI services,
-    Retrieval-Augmented Generation (RAG) over vector databases, tool-calling agent workflows, and
-    Docker deployments on Linux. Shipped an AI telecalling platform with a 9-state conversation
-    machine, cost instrumentation and provider-agnostic telephony. Targeting AI Engineer
-    roles where production reliability decides what ships.
+    AI Engineer with 3+ years of production software delivery, focused on LLM applications in
+    Python. Built a FastAPI retrieval-augmented generation (RAG) service on LangChain and
+    ChromaDB with page-level citations, and an AI telecalling platform with provider-agnostic
+    LLM and telephony layers, a 9-state conversation machine and per-call cost instrumentation.
+    Backs that AI work with 9 production business applications shipped on Laravel 10-13 and
+    PHP 8.1-8.3. Looking for AI engineering work where retrieval accuracy, latency and cost
+    per request are measured rather than assumed.
   </p>
 
   <h2>Core Skills</h2>
   <div class="skills">
-    <div><b>Languages:</b> Python, PHP, TypeScript, JavaScript, SQL, Java, Bash</div>
-    <div><b>AI / LLM:</b> LLM applications, Retrieval-Augmented Generation (RAG), prompt engineering, tool and function calling, LangGraph, LangChain, Model Context Protocol (MCP), OpenAI API, Anthropic API, embeddings, vector search, Whisper</div>
-    <div><b>Laravel / PHP:</b> Laravel 10-13, PHP 8.1-8.3, Eloquent ORM, queues and jobs, Sanctum, Spatie Permission, Activity Log, Yajra DataTables, Maatwebsite Excel, DomPDF, FPDI, Laravel AI SDK</div>
-    <div><b>Backend / Data:</b> FastAPI, REST APIs, Spring Boot, n8n, webhooks, multi-tenant architecture, PostgreSQL, MySQL, ChromaDB (vector database), Redis, SQL optimisation</div>
-    <div><b>DevOps / Integrations:</b> Docker, Git, GitHub Actions, Linux VPS, Nginx, Cloudflare Tunnels, Razorpay, Cashfree, Twilio (SMS and voice), Pusher, WhatsApp Business API</div>
+    <div><b>Languages:</b> Python, SQL, PHP, JavaScript, Bash</div>
+    <div><b>AI / LLM:</b> LLM application design, prompt engineering (templated system prompts, structured JSON output), tool and function calling, RAG (chunking, embeddings, top-k retrieval, citations), LangChain, OpenAI API, Ollama (self-hosted), embeddings, vector search</div>
+    <div><b>Vector / Data:</b> ChromaDB, Redis, MySQL, PostgreSQL, schema design, indexing, SQL query optimisation</div>
+    <div><b>APIs / Backend:</b> FastAPI, Pydantic validation, JWT auth, REST API design, webhooks, n8n, multi-tenant architecture</div>
+    <div><b>Platform / DevOps:</b> Docker, docker-compose, Linux VPS, Nginx, Cloudflare Tunnels, Git, GitHub Actions, Laravel 10-13, PHP 8.1-8.3</div>
   </div>
 
   <h2>Professional Experience</h2>
@@ -132,9 +131,9 @@
     </div>
     <div class="scope">Multi-tenant Laravel SaaS (Laravel 13, PHP 8.3) serving fitness and gym businesses.</div>
     <ul>
-      <li>Shipped <b>RP Fitness Gym ERP</b> (Laravel, MySQL, Vue) into daily production use by hundreds of active members: UPI payments, membership lifecycle, recurring billing.</li>
-      <li>Designed a <b>WhatsApp AI support pipeline</b> (n8n plus LLM prompts) handling 24/7 enquiries and trainer scheduling, removing manual first-line support.</li>
-      <li>Owned production operations: deployment, scaling, release rollouts and incident response on Linux VPS with Docker, Nginx and Cloudflare Tunnels.</li>
+      <li>Built a <b>WhatsApp AI support pipeline</b> (n8n workflows plus LLM prompts) handling 24/7 enquiries and trainer scheduling, removing manual first-line support.</li>
+      <li>Shipped <b>RP Fitness Gym ERP</b> into daily production: UPI payments, membership lifecycle and recurring billing.</li>
+      <li>Own production operations: Docker deployments, Nginx and Cloudflare Tunnels on Linux VPS, release rollouts and incident response.</li>
     </ul>
   </div>
 
@@ -145,9 +144,9 @@
     </div>
     <div class="scope">9 client applications across construction, outdoor advertising, insurance, matrimony and CRM domains.</div>
     <ul>
-      <li>Delivered <b>9 production Laravel applications</b> (Laravel 10-13, PHP 8.1-8.3) with role-based access control, audit trails, GST invoicing and PDF/Excel document pipelines.</li>
-      <li>Integrated <b>Razorpay, Cashfree and Twilio</b> with idempotent webhook handling, so payment and messaging events never double-processed.</li>
-      <li>Cut N+1 query load across admin screens through eager loading, composite indexes and Redis caching.</li>
+      <li>Delivered <b>9 production applications</b> on Laravel 10-13 and PHP 8.1-8.3 with role-based access control, audit trails, GST invoicing and PDF/Excel document pipelines.</li>
+      <li>Integrated <b>Razorpay, Cashfree and Twilio</b> with idempotent webhook handling, so payment and messaging events are never double-processed.</li>
+      <li>Cut N+1 query load on admin screens with eager loading, composite indexes and Redis caching.</li>
     </ul>
   </div>
 
@@ -157,34 +156,27 @@
       <div class="job-date">2023 - 2024 | Gurugram</div>
     </div>
     <ul>
-    <li>Maintained high-traffic Laravel applications, cut API response times through query redesign and index tuning, and built secure REST APIs with payment and messaging gateway integrations.</li>
+      <li>Maintained production Laravel applications, cut API response times through query redesign and index tuning, and built secure REST APIs with payment and messaging integrations.</li>
     </ul>
   </div>
 
   <h2>Selected Projects</h2>
 
   <div class="proj">
-    <div class="proj-head">AI Telecalling Platform (TeleCall AI) <span>| FastAPI, MySQL, React, Bland.ai, OpenAI, Docker</span></div>
+    <div class="proj-head">RAG Document Assistant <span>| FastAPI, LangChain, ChromaDB, OpenAI Embeddings, Redis, Docker</span></div>
+    <ul>
+      <li>Indexed uploaded PDFs into a Chroma vector store using 1,000-character chunks with 200-character overlap and page-level metadata, so every answer returns its source file and page number.</li>
+      <li>Built the retrieval chain (top-4 similarity search plus a stuff-documents prompt) with an explicit cannot-answer instruction to suppress hallucination, and Redis-backed session history with TTL.</li>
+      <li>Exposed it as JWT-protected FastAPI upload and chat endpoints, containerised with a Dockerfile and docker-compose.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">AI Telecalling Platform (TeleCall AI) <span>| FastAPI, OpenAI, Ollama, MySQL, React, Docker</span></div>
     <ul>
       <li>Outbound AI calling platform: lead import, per-campaign agent configuration, scheduling, transcript analysis and lead scoring.</li>
-      <li>Provider-agnostic telephony behind a <b>TelephonyProvider</b> interface (Bland.ai, Twilio, Exotel, Tata SIP); a <b>9-state conversation machine</b> blocks illegal transitions.</li>
-      <li>Webhook pipeline extracts structured outcomes by LLM; DND, frequency caps, calling hours and budget guards auto-pause campaigns at <b>INR 0.18 per call</b> self-hosted.</li>
-    </ul>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">OnRoute ERP - Outdoor Advertising Operations <span>| Laravel 12, MySQL, PHP 8.2</span></div>
-    <ul>
-      <li>Job card to invoice workflow for hoarding sites: client confirmation forms (CCF), site and location bookings, printing and mounting costs, GST invoicing.</li>
-      <li>Review and approval workflow with role-based permissions, budget and used-amount tracking, and printable job cards and invoices.</li>
-    </ul>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">Construction ERP - Projects, Finance and Payroll <span>| Laravel 10, MySQL, PHP 8.1</span></div>
-    <ul>
-      <li>Single system for projects, contractors, GST, invoices and proforma invoices across 90+ models, with contract letters, TDS returns and retention tracking.</li>
-      <li>Payroll and attendance for permanent and contract manpower, tool allocation ledger, bank loans and EMIs, investor and partner capital, company profit and loss.</li>
+      <li>Kept the model and carrier replaceable behind two interfaces: a <b>TelephonyProvider</b> abstraction (Bland.ai implemented, Twilio and Exotel pluggable) and an LLM layer that falls back from OpenAI to self-hosted Ollama.</li>
+      <li>A <b>9-state conversation machine</b> blocks illegal transitions; a post-call prompt at low temperature extracts structured outcomes; DND, frequency caps, calling hours and budget guards auto-pause campaigns. Cost model: <b>INR 6.75 per call managed versus INR 0.18 self-hosted</b>.</li>
     </ul>
   </div>
 
@@ -192,6 +184,14 @@
     <div class="proj-head">Distributed AI Memory Server <span>| FastAPI, ChromaDB, Cloudflare Tunnels, Hetzner VPS</span></div>
     <ul>
       <li>Self-hosted persistent memory for multi-agent systems: embedding writes and semantic retrieval over HTTP with session-scoped namespaces, removing managed vector database cost.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">Enterprise ERP Systems - Construction and Outdoor Advertising <span>| Laravel 10-12, PHP 8.1-8.3, MySQL</span></div>
+    <ul>
+      <li>Construction ERP across <b>90+ models</b>: projects, contractors, GST, TDS, retention, payroll and attendance, tool allocation ledger, bank loans and EMIs.</li>
+      <li>Outdoor advertising ERP: job card to invoice workflow with client confirmation forms, site and location bookings, printing and mounting costs, review approvals and GST invoicing.</li>
     </ul>
   </div>
 
