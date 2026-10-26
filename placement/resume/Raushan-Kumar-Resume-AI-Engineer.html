@@ -5,61 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raushan Kumar - AI Engineer</title>
 <style>
-  :root{
-    --ink:#15171f;
-    --ink-soft:#3c404b;
-    --muted:#5f6470;
-    --line:#c7cad4;
-    --accent:#1b2a41;
-  }
+  :root{--ink:#15171f;--ink-soft:#3c404b;--muted:#5f6470;--line:#c7cad4;--accent:#1b2a41;}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:#e7e8ec}
-  body{
-    font-family:"Calibri","Segoe UI",Arial,Helvetica,sans-serif;
-    font-size:9.05pt;line-height:1.3;color:var(--ink);
-    font-variant-ligatures:none;
-    font-feature-settings:"liga" 0,"clig" 0,"dlig" 0;
-  }
-  .page{
-    width:210mm;min-height:297mm;margin:26px auto 40px;background:#fff;
-    padding:9mm 12mm 8mm;box-shadow:0 3px 22px rgba(0,0,0,.16);
-  }
-  /* ---------- print button ---------- */
-  .print-btn{
-    position:fixed;top:18px;right:20px;z-index:99;
-    background:var(--accent);color:#fff;border:0;border-radius:5px;
-    padding:11px 18px;font:600 13px/1 "Calibri",Arial,sans-serif;
-    letter-spacing:.3px;cursor:pointer;box-shadow:0 4px 14px rgba(27,42,65,.35);
-    transition:background .15s,transform .1s;
-  }
+  body{font-family:"Calibri","Segoe UI",Arial,Helvetica,sans-serif;font-size:9.4pt;line-height:1.33;color:var(--ink);
+       font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0;}
+  .page{width:210mm;min-height:297mm;margin:26px auto 40px;background:#fff;padding:9mm 12mm 8mm;box-shadow:0 3px 22px rgba(0,0,0,.16);}
+  .print-btn{position:fixed;top:18px;right:20px;z-index:99;background:var(--accent);color:#fff;border:0;border-radius:5px;
+    padding:11px 18px;font:600 13px/1 "Calibri",Arial,sans-serif;letter-spacing:.3px;cursor:pointer;
+    box-shadow:0 4px 14px rgba(27,42,65,.35);transition:background .15s,transform .1s;}
   .print-btn:hover{background:#24395a}
   .print-btn:active{transform:translateY(1px)}
-  .print-hint{
-    position:fixed;top:58px;right:20px;z-index:99;
-    font:11px "Calibri",Arial,sans-serif;color:#6a6f7c;text-align:right;
-  }
-  /* ---------- header ---------- */
-  h1{
-    font-size:19.5pt;font-weight:700;letter-spacing:2px;margin:0 0 1px;
-    color:var(--accent);text-transform:uppercase;
-  }
-  .role{
-    font-size:9.2pt;font-weight:600;letter-spacing:.3px;color:var(--ink-soft);
-    padding-bottom:3px;border-bottom:2px solid var(--accent);margin-bottom:3px;
-  }
+  .print-hint{position:fixed;top:58px;right:20px;z-index:99;font:11px "Calibri",Arial,sans-serif;color:#6a6f7c;text-align:right;}
+  h1{font-size:19.5pt;font-weight:700;letter-spacing:2px;margin:0 0 1px;color:var(--accent);text-transform:uppercase;}
+  .role{font-size:9.2pt;font-weight:600;letter-spacing:.3px;color:var(--ink-soft);
+    padding-bottom:3px;border-bottom:2px solid var(--accent);margin-bottom:3px;}
   .contact{font-size:8.4pt;color:var(--muted);line-height:1.4}
   .contact a{color:var(--muted);text-decoration:none}
-  /* ---------- sections ---------- */
-  h2{
-    font-size:8.6pt;font-weight:700;text-transform:uppercase;letter-spacing:.3px;
-    color:var(--accent);margin:6px 0 2px;padding-bottom:1px;
-    border-bottom:1px solid var(--line);
-  }
+  h2{font-size:8.6pt;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--accent);
+    margin:7px 0 3px;padding-bottom:1px;border-bottom:1px solid var(--line);}
   p{margin:0 0 3px;text-align:justify}
-  .skills{font-size:8.5pt;line-height:1.28}
+  .skills{font-size:8.85pt;line-height:1.3}
   .skills div{margin-bottom:1px}
   .skills b{color:var(--ink);font-weight:700}
-  /* ---------- experience ---------- */
   .job{margin-bottom:5px}
   .job-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .job-title{font-weight:700;font-size:9.5pt}
@@ -68,13 +36,10 @@
   .scope{font-size:8.4pt;color:var(--muted);font-style:italic;margin:0 0 1px}
   ul{margin:0;padding-left:14px}
   li{margin-bottom:0}
-  /* ---------- projects ---------- */
   .proj{margin-bottom:4px}
   .proj-head{font-weight:700;font-size:9.3pt}
   .proj-head span{font-weight:400;color:var(--muted);font-size:8.4pt}
-  /* ---------- education ---------- */
   .edu{font-size:9.2pt;margin:0}
-  /* ---------- print ---------- */
   @media print{
     html,body{background:#fff}
     .print-btn,.print-hint{display:none!important}
@@ -93,33 +58,32 @@
 <div class="page">
 
   <h1>Raushan Kumar</h1>
-  <div class="role">AI Engineer &nbsp;|&nbsp; Python, LLM Applications, RAG, FastAPI &nbsp;|&nbsp; Production Backend</div>
+  <div class="role">AI Engineer &nbsp;|&nbsp; Python, LLM Applications, RAG, FastAPI</div>
   <div class="contact">
     Patna, Bihar, India (open to relocation: Mumbai, Bengaluru, Hyderabad, or remote)<br>
     <a href="mailto:raushan919962@gmail.com">raushan919962@gmail.com</a> &nbsp;|&nbsp; +91-8789283403 &nbsp;|&nbsp;
     <a href="https://linkedin.com/in/raushan-kumar-477465250">linkedin.com/in/raushan-kumar-477465250</a> &nbsp;|&nbsp;
-    <a href="https://github.com/Raushan666java">github.com/Raushan666java</a> &nbsp;|&nbsp;
-    <a href="https://apexpillar.tech">apexpillar.tech</a>
+    <a href="https://github.com/Raushan666java">github.com/Raushan666java</a>
   </div>
 
   <h2>Professional Summary</h2>
   <p>
-    AI Engineer with 3+ years of production software delivery, focused on LLM applications in
+    AI Engineer with 3+ years of professional software delivery, focused on LLM applications in
     Python. Built a FastAPI retrieval-augmented generation (RAG) service on LangChain and
-    ChromaDB with page-level citations, and an AI telecalling platform with provider-agnostic
-    LLM and telephony layers, a 9-state conversation machine and per-call cost instrumentation.
-    Backs that AI work with 9 production business applications shipped on Laravel 10-13 and
-    PHP 8.1-8.3. Looking for AI engineering work where retrieval accuracy, latency and cost
-    per request are measured rather than assumed.
+    ChromaDB that answers with page-level citations, a speech-to-notes pipeline that turns
+    recordings into validated JSON action items, and an AI telecalling platform with
+    provider-agnostic LLM and telephony layers. Backs that with a production Laravel 13
+    multi-tenant SaaS and Docker-deployed services on Linux. Looking for AI engineering work
+    where retrieval accuracy, latency and cost per request are measured rather than assumed.
   </p>
 
   <h2>Core Skills</h2>
   <div class="skills">
     <div><b>Languages:</b> Python, SQL, PHP, JavaScript, Bash</div>
-    <div><b>AI / LLM:</b> LLM application design, prompt engineering (templated system prompts, structured JSON output), tool and function calling, RAG (chunking, embeddings, top-k retrieval, citations), LangChain, OpenAI API, Ollama (self-hosted), embeddings, vector search</div>
+    <div><b>AI / LLM:</b> LLM application design, prompt engineering (system prompt templating, structured JSON output, temperature control), tool and function calling, RAG (chunking, embeddings, top-k retrieval, citations), LangChain, OpenAI API, Ollama (self-hosted), embeddings, vector search</div>
     <div><b>Vector / Data:</b> ChromaDB, Redis, MySQL, PostgreSQL, schema design, indexing, SQL query optimisation</div>
     <div><b>APIs / Backend:</b> FastAPI, Pydantic validation, JWT auth, REST API design, webhooks, n8n, multi-tenant architecture</div>
-    <div><b>Platform / DevOps:</b> Docker, docker-compose, Linux VPS, Nginx, Cloudflare Tunnels, Git, GitHub Actions, Laravel 10-13, PHP 8.1-8.3</div>
+    <div><b>Platform / DevOps:</b> Docker, docker-compose, Linux VPS, Nginx, Cloudflare Tunnels, Git, GitHub Actions, Laravel 13, PHP 8.3</div>
   </div>
 
   <h2>Professional Experience</h2>
@@ -139,19 +103,6 @@
 
   <div class="job">
     <div class="job-head">
-      <div class="job-title">Founder and Lead Developer <span>| ApexPillar Technologies</span></div>
-      <div class="job-date">2022 - Present | Remote</div>
-    </div>
-    <div class="scope">9 client applications across construction, outdoor advertising, insurance, matrimony and CRM domains.</div>
-    <ul>
-      <li>Delivered <b>9 production applications</b> on Laravel 10-13 and PHP 8.1-8.3 with role-based access control, audit trails, GST invoicing and PDF/Excel document pipelines.</li>
-      <li>Integrated <b>Razorpay, Cashfree and Twilio</b> with idempotent webhook handling, so payment and messaging events are never double-processed.</li>
-      <li>Cut N+1 query load on admin screens with eager loading, composite indexes and Redis caching.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="job-head">
       <div class="job-title">Intern, Full-Stack Developer <span>| Digital Innovations</span></div>
       <div class="job-date">2023 - 2024 | Gurugram</div>
     </div>
@@ -165,9 +116,18 @@
   <div class="proj">
     <div class="proj-head">RAG Document Assistant <span>| FastAPI, LangChain, ChromaDB, OpenAI Embeddings, Redis, Docker</span></div>
     <ul>
-      <li>Indexed uploaded PDFs into a Chroma vector store using 1,000-character chunks with 200-character overlap and page-level metadata, so every answer returns its source file and page number.</li>
-      <li>Built the retrieval chain (top-4 similarity search plus a stuff-documents prompt) with an explicit cannot-answer instruction to suppress hallucination, and Redis-backed session history with TTL.</li>
-      <li>Exposed it as JWT-protected FastAPI upload and chat endpoints, containerised with a Dockerfile and docker-compose.</li>
+      <li>Indexed PDFs into a Chroma vector store using 1,000-character chunks with 200-character overlap and page-level metadata, so every answer returns its source file and page.</li>
+      <li>Built the retrieval chain (top-4 similarity search plus a stuff-documents prompt) with an explicit cannot-answer rule to suppress hallucination, and Redis session history with TTL.</li>
+      <li>Shipped as JWT-protected FastAPI upload and chat endpoints, containerised with Docker and docker-compose.</li>
+    </ul>
+  </div>
+
+  <div class="proj">
+    <div class="proj-head">Speech-to-Notes Assistant <span>| FastAPI, OpenAI, faster-whisper, Pydantic, Docker</span></div>
+    <ul>
+      <li>Built a transcription, summarisation and email-draft pipeline over <b>7 REST endpoints</b> with Pydantic request and response contracts.</li>
+      <li>Two speech-to-text paths (hosted API plus local faster-whisper fallback) and upload validation, so a provider outage degrades instead of failing.</li>
+      <li>Forced JSON output via <b>response_format json_object at temperature 0.3</b>, with a parser fallback so malformed model output still returns a usable summary; extracts action items with assignee, priority and deadline.</li>
     </ul>
   </div>
 
@@ -175,7 +135,7 @@
     <div class="proj-head">AI Telecalling Platform (TeleCall AI) <span>| FastAPI, OpenAI, Ollama, MySQL, React, Docker</span></div>
     <ul>
       <li>Outbound AI calling platform: lead import, per-campaign agent configuration, scheduling, transcript analysis and lead scoring.</li>
-      <li>Kept the model and carrier replaceable behind two interfaces: a <b>TelephonyProvider</b> abstraction (Bland.ai implemented, Twilio and Exotel pluggable) and an LLM layer that falls back from OpenAI to self-hosted Ollama.</li>
+      <li>Kept model and carrier replaceable behind two interfaces: a <b>TelephonyProvider</b> abstraction (Bland.ai implemented, Twilio and Exotel pluggable) and an LLM layer that falls back from OpenAI to self-hosted Ollama.</li>
       <li>A <b>9-state conversation machine</b> blocks illegal transitions; a post-call prompt at low temperature extracts structured outcomes; DND, frequency caps, calling hours and budget guards auto-pause campaigns. Cost model: <b>INR 6.75 per call managed versus INR 0.18 self-hosted</b>.</li>
     </ul>
   </div>
@@ -184,14 +144,6 @@
     <div class="proj-head">Distributed AI Memory Server <span>| FastAPI, ChromaDB, Cloudflare Tunnels, Hetzner VPS</span></div>
     <ul>
       <li>Self-hosted persistent memory for multi-agent systems: embedding writes and semantic retrieval over HTTP with session-scoped namespaces, removing managed vector database cost.</li>
-    </ul>
-  </div>
-
-  <div class="proj">
-    <div class="proj-head">Enterprise ERP Systems - Construction and Outdoor Advertising <span>| Laravel 10-12, PHP 8.1-8.3, MySQL</span></div>
-    <ul>
-      <li>Construction ERP across <b>90+ models</b>: projects, contractors, GST, TDS, retention, payroll and attendance, tool allocation ledger, bank loans and EMIs.</li>
-      <li>Outdoor advertising ERP: job card to invoice workflow with client confirmation forms, site and location bookings, printing and mounting costs, review approvals and GST invoicing.</li>
     </ul>
   </div>
 
