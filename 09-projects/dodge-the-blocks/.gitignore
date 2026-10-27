@@ -1,0 +1,14 @@
+# Godot editor cache and imported binaries
+.godot/
+android/
+build/
+
+# Android output and signing material must never be committed
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+
+# Local tooling output
+*.log

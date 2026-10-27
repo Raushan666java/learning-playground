@@ -13,6 +13,8 @@ const JOBS := [
 		"out": "res://assets/sprites/adaptive_foreground_432.png", "target": 432.0, "base": 432.0},
 	{"src": "res://assets/sprites/adaptive_background.svg",
 		"out": "res://assets/sprites/adaptive_background_432.png", "target": 432.0, "base": 432.0},
+	{"src": "res://assets/sprites/adaptive_monochrome.svg",
+		"out": "res://assets/sprites/adaptive_monochrome_432.png", "target": 432.0, "base": 432.0},
 ]
 
 

@@ -404,6 +404,17 @@ func _test_audio_assets() -> void:
 		_check(ResourceLoader.exists(path), "sfx exists: %s" % key)
 		var stream := load(path)
 		_check(stream is AudioStream, "sfx loads: %s" % key)
+
+	# Music must loop; a one-shot SFX must not, or a pooled voice would repeat
+	# the same sound forever.
+	var music := Audio._load_stream(Audio.MUSIC_PATH, true) as AudioStreamWAV
+	_check(music != null, "music stream loads")
+	_check(music != null and music.loop_mode == AudioStreamWAV.LOOP_FORWARD,
+		"music loops")
+	var click := Audio._load_stream(Audio.SFX_PATHS["click"], false) as AudioStreamWAV
+	_check(click != null, "click stream loads")
+	_check(click != null and click.loop_mode == AudioStreamWAV.LOOP_DISABLED,
+		"one-shot sfx does not loop")
 	_finish("audio assets")
 
 

@@ -88,7 +88,7 @@ func play_music(path: String = MUSIC_PATH) -> void:
 		return
 	if path == _wanted_music and _music_player.playing:
 		return
-	var stream := _load_stream(path)
+	var stream := _load_stream(path, true)
 	if stream == null:
 		return
 	_wanted_music = path
@@ -133,9 +133,9 @@ func play_sfx(name: String) -> void:
 	player.play()
 
 
-## Loads a stream, sets WAV files to loop and caches the result. Returns null on
-## a missing or broken file so callers never have to care.
-func _load_stream(path: String) -> AudioStream:
+## Loads a stream, optionally sets WAV files to loop and caches nothing here.
+## Returns null on a missing or broken file so callers never have to care.
+func _load_stream(path: String, loop: bool = false) -> AudioStream:
 	if not ResourceLoader.exists(path):
 		push_warning("Audio asset missing: %s" % path)
 		return null
@@ -144,7 +144,7 @@ func _load_stream(path: String) -> AudioStream:
 		push_warning("Audio asset is not a stream: %s" % path)
 		return null
 	var stream := (loaded as AudioStream).duplicate() as AudioStream
-	if stream is AudioStreamWAV:
+	if loop and stream is AudioStreamWAV:
 		var wav := stream as AudioStreamWAV
 		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		wav.loop_begin = 0
