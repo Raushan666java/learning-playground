@@ -1,5 +1,7 @@
 # RAG Service — hybrid retrieval with measured evaluation
 
+[![CI](https://github.com/Raushan666java/rag-service/actions/workflows/ci.yml/badge.svg)](https://github.com/Raushan666java/rag-service/actions/workflows/ci.yml)
+
 A small, complete retrieval-augmented generation service: sentence-aware chunking,
 hybrid retrieval (dense + BM25 fused with Reciprocal Rank Fusion), reranking,
 answer generation with citations, per-stage latency, and an evaluation harness that
@@ -11,6 +13,10 @@ download — so the test suite and the eval are reproducible on any machine.
 ```
 40 tests passing · 18-query eval · MRR 0.866 → 1.000 from hybrid retrieval
 ```
+
+CI runs the test suite on Python 3.11 and 3.12 and then applies a **quality gate**:
+if MRR, nDCG or citation accuracy falls below the committed baseline, the build
+fails. A retrieval project without that gate will regress quietly.
 
 ---
 
@@ -175,6 +181,7 @@ MRR and nDCG@k (binary relevance), plus latency percentiles for the hybrid path.
 python eval/run_eval.py
 python eval/run_eval.py --json      # machine-readable
 python eval/run_eval.py --top-k 3
+python eval/check_quality.py        # the CI gate, runnable locally
 ```
 
 Adding a labelled question is one JSON line. The metrics are computed from
