@@ -36,3 +36,5 @@ eval-report.json
 shortener.db
 shortener.db-journal
 *.jsonl
+# ...but a labelled eval dataset is source, not an artifact
+!09-projects/rag-service/eval/dataset.jsonl

@@ -1,0 +1,18 @@
+{"id": "q01", "question": "How long do I have to ask for a refund?", "expected_doc": "refund-policy.md"}
+{"id": "q02", "question": "What happens to the unused months if I cancel an annual plan early?", "expected_doc": "refund-policy.md"}
+{"id": "q03", "question": "Can I still get a refund after 90 days?", "expected_doc": "refund-policy.md"}
+{"id": "q04", "question": "How much does storage overage cost per GB?", "expected_doc": "billing-and-plans.md"}
+{"id": "q05", "question": "What GST rate applies to Indian customers?", "expected_doc": "billing-and-plans.md"}
+{"id": "q06", "question": "How many payment retries happen before the account becomes read-only?", "expected_doc": "billing-and-plans.md"}
+{"id": "q07", "question": "What HTTP status code is returned when I hit the rate limit?", "expected_doc": "api-rate-limits.md"}
+{"id": "q08", "question": "What is the default requests per second limit for Growth keys?", "expected_doc": "api-rate-limits.md"}
+{"id": "q09", "question": "How should a client retry a 429 response?", "expected_doc": "api-rate-limits.md"}
+{"id": "q10", "question": "Does Acme Cloud support SCIM provisioning?", "expected_doc": "sso-and-security.md"}
+{"id": "q11", "question": "How long are audit logs retained on the Enterprise plan?", "expected_doc": "sso-and-security.md"}
+{"id": "q12", "question": "What is the break-glass administrator rule when SSO is enforced?", "expected_doc": "sso-and-security.md"}
+{"id": "q13", "question": "How long is workspace data recoverable after cancellation?", "expected_doc": "data-retention.md"}
+{"id": "q14", "question": "Can I change the data residency region after creating a workspace?", "expected_doc": "data-retention.md"}
+{"id": "q15", "question": "What service credits do I get if uptime drops below 99 percent?", "expected_doc": "incident-response.md"}
+{"id": "q16", "question": "When is the scheduled monthly maintenance window?", "expected_doc": "incident-response.md"}
+{"id": "q17", "question": "How quickly is the status page updated during a SEV1 incident?", "expected_doc": "incident-response.md"}
+{"id": "q18", "question": "Do I need a second factor to delete a workspace?", "expected_doc": "data-retention.md"}
