@@ -257,11 +257,15 @@ def resume_units(
             current.append(stripped)
     flush()
 
-    # Drop project title lines ("RAG Document Assistant | FastAPI, ChromaDB").
+    # Drop project and role header lines, which are not evidence:
+    #   "RAG Document Assistant | FastAPI, ChromaDB, ..."
+    #   "Full-Stack Developer | Givni | 2024 - Present | Patna"
     return [
         u
         for u in units
-        if len(u) > 40 and not (u.count(" | ") >= 1 and "." not in u)
+        if len(u) > 40
+        and u.count(" | ") < 2
+        and not (u.count(" | ") == 1 and "." not in u)
     ]
 
 

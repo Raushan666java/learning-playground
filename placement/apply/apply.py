@@ -150,6 +150,15 @@ def ranked_evidence(info: dict, limit: int = 3) -> list[tuple[str, str]]:
     return items[:limit]
 
 
+def display_name(slug: str) -> str:
+    """'gitlab' -> 'GitLab'. Falls back to a title-cased slug."""
+    config = json.loads((RADAR / "boards.json").read_text(encoding="utf-8"))
+    for board in config["boards"]:
+        if board["slug"] == slug:
+            return board.get("name", slug.capitalize())
+    return slug.capitalize()
+
+
 def cover_note(job, info: dict, prof: dict) -> str:
     points = "\n".join(f"- {bulletise(line)}" for _, line in ranked_evidence(info))
 
@@ -162,14 +171,14 @@ def cover_note(job, info: dict, prof: dict) -> str:
         else f"I am in {prof['location'].split(',')[0]} and open to relocating to {location}."
     )
 
-    return f"""Hi {job.company.capitalize()} team,
+    return f"""Hi {display_name(job.company)} team,
 
 I am applying for the {job.title} role. I have {prof['years_experience']}+ years
 shipping production software, and for the last year that has been LLM
 applications in Python where retrieval quality and latency are measured rather
 than assumed.
 
-Three things from my work that map to what you listed:
+From my work, the parts that map to what you listed:
 
 {points}
 
@@ -194,7 +203,7 @@ def answers(job, info: dict, prof: dict) -> dict:
     note = cover_note(job, info, prof)
 
     # A short version for the 500-character box most ATS forms actually give you.
-    short = re.sub(r"\s+", " ", note.split("Three things")[0]).strip()
+    short = re.sub(r"\s+", " ", note.split("From my work")[0]).strip()
     short = f"{short} Three shipped LLM systems: a cited RAG service, a speech-to-notes pipeline, and an AI telecalling platform with provider fallbacks."
 
     return {
@@ -236,9 +245,21 @@ def render_md(job, info: dict, prof: dict, ans: dict, js_name: str) -> str:
         f"Coverage **{info['coverage']:.0%}** of the skills this JD names "
         f"({len(info['matched'])} of {len(info['jd_skills'])}).",
         "",
-        "## Lead with these three",
-        "",
     ]
+
+    if len(lead) < 2:
+        lines += [
+            f"> **Weak match.** This description overlaps only "
+            f"{len(info['matched'])} thing{'s' if len(info['matched']) != 1 else ''} "
+            f"you can prove, and a cover note built on "
+            f"{len(lead)} point{'s' if len(lead) != 1 else ''} reads as padding.",
+            "> Either skip it, or apply without a cover note and let the resume "
+            "stand. Do not paste the note below.",
+            "",
+        ]
+
+    lines.append("## Lead with these")
+    lines.append("")
     for skill, line in lead:
         lines.append(f"- **{skill}** — {bulletise(line)}")
 
@@ -385,6 +406,12 @@ def cmd_prepare(args) -> None:
             "\n NOTE: profile.json still has no value for: "
             + ", ".join(missing)
             + "\n Those fields will be left blank in the form."
+        )
+    if len(ranked_evidence(info)) < 2:
+        print(
+            "\n WARNING: weak match - only "
+            f"{len(ranked_evidence(info))} provable point(s). "
+            "Read the note in the .md before sending; consider skipping this one."
         )
     print(f"\n next: open {job.url}, paste {js_name} into the console.")
 
