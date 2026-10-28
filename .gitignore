@@ -38,3 +38,8 @@ shortener.db-journal
 *.jsonl
 # ...but a labelled eval dataset is source, not an artifact
 !09-projects/rag-service/eval/dataset.jsonl
+# ...and the application log is the tracker's source of truth, not scratch data
+!placement/apply/applications.jsonl
+# generated per-role filler scripts and notes are rebuilt from profile.json
+placement/apply/out/
+*.bak
