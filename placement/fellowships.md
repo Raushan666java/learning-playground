@@ -66,6 +66,49 @@ Confirm each on the official site before relying on it.
 None of these pays anything in the next 30 days. That matters: a plan that only
 depends on a cohort opening in February is a plan with no income until June.
 
+## Programs built for experienced people switching into AI — all closed to India
+
+These are the ones that exist precisely for "3 years in software, now moving into
+AI". They pay well. They are also gated on work authorization, and every one of
+them says so in the posting.
+
+Checked 2026-10-29 against the employer's own ATS.
+
+| program | length | pay | eligible from Patna? |
+|---|---|---|---|
+| **Anthropic Fellows Program** (AI Safety & Security, ML Systems & RL) | 4 months, full-time | **$3,850/week USD** (~$61.6k for the term) | **No** |
+| **Anthropic STEM Fellow** | 4 months | **$100,000–$167,000 USD** for the term | **No** |
+| **Anthropic Research Resident** | — | — | No — London / SF-NY |
+| **OpenAI Residency** | 6 months | paid | 2026 applications closed |
+| **MATS** (Machine Alignment, Transparency & Security) | 12 weeks, 40 h/week | stipend | In-person Berkeley or London; Winter 2027 closed 2026-09-06 |
+
+The blocking text, verbatim, from the Anthropic Fellows posting:
+
+> "To participate in the Fellows program, you must have **work authorization in
+> the US, UK, or Canada** and be located in that country during the program…
+> **Visa Sponsorship: We are not currently able to sponsor visas for fellows.**
+> To participate… you need to have or independently obtain full-time work
+> authorization in the UK, the US, or Canada."
+
+And from the STEM Fellow posting:
+
+> "We will consider remote engagements **within the United States** in certain
+> circumstances. We are not currently able to sponsor visas for fellows."
+
+This is not a preference that a strong application can move. The fellowship is
+administered through an employer of record and the authorization is a condition
+of the contract. There is no version of this application that succeeds from
+Patna.
+
+MATS is the same shape: "The Winter 2027 Program… takes place **in-person in
+Berkeley, CA and London, UK**. Remote or part-time participation is a
+possibility depending on your circumstances and mentor" — a possibility, decided
+after selection, not an eligibility route.
+
+**Conclusion: of every program designed for experienced engineers entering AI,
+zero are open to someone who needs a visa.** That leaves the open-source
+fellowships above, which are eligible but aimed at beginners.
+
 ## What actually pays within a month
 
 | route | pay | reality |
