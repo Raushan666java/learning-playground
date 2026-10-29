@@ -1,4 +1,4 @@
-# Agency outreach — 24 verified Indian dev agencies
+# Agency outreach — 31 verified Indian dev agencies
 
 Checked 2026-10-29. Every agency below was fetched live: homepage or contact page
 returned **HTTP 200**, and the email address shown was scraped from that page, not
@@ -101,6 +101,34 @@ Also live and verified, kept out of the main 24 because they are the wrong shape
 `webideasole.com` (Kolkata, Laravel/Django), `zenkins.com` (Pune, Laravel/Python),
 `appsierra.com` (Noida, QA/testing pods — different service line),
 `somskilltech.in`, `smartxsolutions.in`, `ofinit.com`.
+
+---
+
+## Batch 2 — seven more Patna agencies, found by `leadgen.py`
+
+Generated 2026-10-29 by `placement/leadgen/`. Each site returned HTTP 200, the
+email was scraped from that site, and **the city was confirmed in the page's own
+text** rather than assumed from the search query. Score is the tool's 0–100.
+
+| score | agency | email | phone | verified stack |
+|---|---|---|---|---|
+| 95 | **Digital Infinity (DDIS)** | digitalinfinityddis@digitalinfinityddis.com | +91 74884 82052 | Laravel, PHP, Python, Flutter |
+| 80 | **Yourskart Technologies** | info@yourskart.in | +91 88045 59405 | Laravel, PHP |
+| 65 | **Nectra Digital** | contact@nectradigital.com | +91 76783 87759 | Laravel, Node, React, Shopify |
+| 65 | **WebHouse India** | info@webhouseindia.com | +91 74315 52635 | Laravel, Node, React |
+| 55 | **Inxus Labs** | contact@inxuslabs.com | +91 60264 58635 | Python, Node, React, Flutter |
+| 40 | **Arcdex** | info@arcdextech.com | +91 82629 30361 | web development, Patna |
+| 40 | **NexaCore Consultancy** | contact@nexacoreconsultancy.com | +91 98359 32960 | software development, Patna |
+
+Two more were found but scored below the drafting threshold, which is the tool
+working correctly rather than failing:
+
+- `webaccuracy.com` (25) — WordPress and Shopify only, no backend stack. Email
+  `contact@webaccuracy.com`, phone +91 85399 23343, if you want to try anyway.
+- `intellisoft.in` (25) — no email in the HTML. Contact form only.
+
+That makes **14 reachable Patna agencies** in total. Fourteen local firms is a
+week of phone calls, and Patna's agency owners know each other.
 
 ---
 

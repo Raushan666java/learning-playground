@@ -1,0 +1,5 @@
+# Intermediates from a discovery run. leads.json and drafts/REVIEW.md are the
+# kept snapshots because they are the actual output worth reviewing later.
+raw.json
+*.csv
+drafts/*.eml
