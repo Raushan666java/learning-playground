@@ -95,7 +95,46 @@ agree than ₹800/hour, and it protects you when you are fast.
 
 For platform work, take the posted rate; there is no negotiation.
 
+## Where clients actually come from
+
+Ranked by how fast the first rupee arrives, not by how good it looks.
+
+| # | channel | how it works | honest odds |
+|---|---|---|---|
+| 1 | **Agency subcontracting** | Indian dev agencies sell projects and are always short of hands. They care about your code, not your brand. | best pay-to-effort ratio; 1 in 5–10 approaches |
+| 2 | **Past employer** | They already know you ship. | ~1 in 2 |
+| 3 | **Past colleagues / B.Tech batch** | Fifty graduates, fifty companies, some with backlogs. | ~1 in 3 per referral |
+| 4 | **Local SMB walk-in (Patna)** | Gyms, clinics, coaching centres, salons. Sell a named package, not "development". | 1 client per 15–30 visits |
+| 5 | **Truelancer** | India-focused marketplace, less saturated than Upwork. | ~1 per 20–30 proposals |
+| 6 | **Contra** | No-fee, portfolio-led network. | ~1 per 25 |
+| 7 | **Braintrust** | Vetted talent network, enterprise rates, real screening. | slow to enter, higher rate |
+| 8 | **Upwork** | Volume game at 0 reviews. | ~1 per 60–100 proposals |
+| 9 | **Toptal / Arc / Lemon.io** | Heavy screening, high rates. | weeks of process, worth it later |
+| 10 | **Supersourcing / Uplers** | Indian staffing firms placing engineers into contract roles. | one conversation, recurring work |
+| 11 | **n8n community** | Discourse forum where businesses ask for automation help. You have n8n in production. | answers turn into DMs |
+| 12 | **Laravel / FastAPI Discord + r/forhire** | People post "need help this week". | 1 per 20 replies |
+| 13 | **Build-in-public on LinkedIn** | One post a week, each with a real number from a real system. | 4–8 weeks to first inbound |
+| 14 | **Pair with a designer** | They sell, you build, you split. | halves the sales work |
+| 15 | **White-label for an agency** | They brand it, you deliver it. | recurring, low visibility |
+| 16 | **GeM portal** | Government e-marketplace, software service categories. | slow, paperwork, real money |
+
+### Channels that are a waste of your time
+
+| trap | why |
+|---|---|
+| Fiverr at 0 reviews | ranked invisible; buyers there want ₹500 work |
+| Bidding lowest on Upwork | a ₹5,000 win teaches nothing and pays less than a day of contract work |
+| Mass cold email | spam folder, and your domain gets burned |
+| "Guaranteed clients" courses | selling the dream of the thing you're trying to do |
+| WorkNHire | checked 2026-10-29: the site does not respond. Most "top freelance site" lists are stale. |
+
+### The unit of work is a conversation, not an application
+
+Roughly: **30 real conversations → 3 calls → 1 paying client.** Not 300 emails.
+Not 50 proposals. Thirty conversations with people who could plausibly say yes.
+
 ## The one thing that makes this faster
+
 
 `rag-service` is still not public. Every freelance message above wants to link
 something runnable. A private repo cannot be opened by a client, so the strongest
