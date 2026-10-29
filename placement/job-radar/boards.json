@@ -24,6 +24,7 @@
     { "ats": "ashby", "slug": "modal", "name": "Modal" },
     { "ats": "ashby", "slug": "linear", "name": "Linear" },
     { "ats": "ashby", "slug": "replit", "name": "Replit" },
-    { "ats": "ashby", "slug": "synthesia", "name": "Synthesia" }
+    { "ats": "ashby", "slug": "synthesia", "name": "Synthesia" },
+    { "ats": "ashby", "slug": "zed", "name": "Zed" }
   ]
 }
