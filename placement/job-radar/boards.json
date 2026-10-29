@@ -1,6 +1,7 @@
 {
   "_comment": "Public ATS job boards. Add a company by finding its board slug in the careers page URL: boards.greenhouse.io/<slug>, jobs.lever.co/<slug>, jobs.ashbyhq.com/<slug>. Only slugs that return HTTP 200 belong here. 'name' is the display form used in generated cover notes - the slug stays the key.",
   "boards": [
+    { "ats": "greenhouse", "slug": "canonical", "name": "Canonical" },
     { "ats": "greenhouse", "slug": "cloudflare", "name": "Cloudflare" },
     { "ats": "greenhouse", "slug": "datadog", "name": "Datadog" },
     { "ats": "greenhouse", "slug": "elastic", "name": "Elastic" },
