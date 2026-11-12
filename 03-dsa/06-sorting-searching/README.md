@@ -10,6 +10,42 @@
 
 ---
 
+## Run the code, do not just read it
+
+This folder now has runnable implementations, not snippets. From the repo root:
+
+```powershell
+cd 03-dsa/06-sorting-searching
+
+python sorting.py                          # every algorithm on one small list
+python -m pytest test_sorting.py -q        # 93 tests, should be all green
+python benchmark.py                        # the numbers below, on your machine
+```
+
+| File | What it is |
+|---|---|
+| `sorting.py` | insertion, selection, bubble, merge, quick (3-way), heap, counting |
+| `test_sorting.py` | correctness vs `sorted()`, stability, in-place contracts |
+| `benchmark.py` | timing on 1,000 / 200,000 elements |
+
+Measured on this machine, Python 3.12:
+
+| Algorithm | n = 1,000 | n = 200,000 |
+|---|---:|---:|
+| insertion | 29 ms | — |
+| selection | 36 ms | — |
+| bubble | 69 ms | — |
+| merge | 2.4 ms | 771 ms |
+| quick | 2.5 ms | 748 ms |
+| heap | 2.3 ms | 823 ms |
+| **builtin `sorted`** | **0.11 ms** | **38 ms** |
+
+Read that last row twice. Python's own sort is **20x faster** than a hand-written merge sort at 200,000 elements. It is O(n log n) too, but implemented in C, and it is Timsort: it detects already-sorted runs, which is why real data sorts faster than random data.
+
+The lesson is not "write your own sort." It is: **know what `sorted()` does, because interviewers ask, and use it at work.**
+
+---
+
 ## 1. Sorting Algorithms
 
 ### Bubble Sort
@@ -110,7 +146,9 @@ def merge(left, right):
     i = j = 0
     
     while i < len(left) and j < len(right):
-        if left[i] < right[j]:
+        # `<=` not `<`: on a tie, take from the left run. That one character
+        # is the difference between stable and unstable.
+        if left[i] <= right[j]:
             result.append(left[i])
             i += 1
         else:
@@ -162,12 +200,21 @@ print(quick_sort([5, 3, 8, 1, 2]))  # [1, 2, 3, 5, 8]
 
 ## 2. Sorting Comparison
 
-| Algorithm | Best | Average | Worst | Space |
-|-----------|------|---------|-------|-------|
-| Bubble | O(n) | O(n²) | O(n²) | O(1) |
-| Selection | O(n²) | O(n²) | O(n²) | O(1) |
-| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) |
-| Quick | O(n log n) | O(n log n) | O(n²) | O(log n) |
+| Algorithm | Best | Average | Worst | Space | Stable |
+|-----------|------|---------|-------|-------|--------|
+| Insertion | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Bubble | O(n) | O(n²) | O(n²) | O(1) | Yes |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) | No |
+| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) | Yes |
+| Quick (in place) | O(n log n) | O(n log n) | O(n²) | O(log n) | No |
+| Heap | O(n log n) | O(n log n) | O(n log n) | O(1) | No |
+| Counting | O(n + k) | O(n + k) | O(n + k) | O(k) | Yes |
+
+Three corrections worth memorising:
+
+1. **The quick sort in the snippet below is not in place.** It builds three new lists per call, so it costs O(n) extra memory per level. The in-place version in `sorting.py` is O(log n) stack. Quote the algorithm, but know which implementation you wrote.
+2. **`O(log n)` space for quick sort is stack depth, not copies.** Recursing into the smaller side first is what keeps it logarithmic.
+3. **Counting sort is not O(n).** It is O(n + k) where k is the value range. Sorting `[1, 10**9]` would allocate a billion counters.
 
 ---
 
@@ -391,13 +438,49 @@ print(find_kth_largest([3, 2, 1, 5, 6, 4], 2))  # 5
 
 ## 7. Summary
 
-| Algorithm | Time | Space | Stable |
-|-----------|------|-------|--------|
-| Bubble | O(n²) | O(1) | Yes |
-| Selection | O(n²) | O(1) | No |
-| Merge | O(n log n) | O(n) | Yes |
-| Quick | O(n log n) | O(log n) | No |
-| Binary Search | O(log n) | O(1) | - |
+| Algorithm | Time (worst) | Space | Stable | Use it when |
+|-----------|--------------|-------|--------|-------------|
+| Insertion | O(n²) | O(1) | Yes | n < 32, or data is nearly sorted |
+| Bubble | O(n²) | O(1) | Yes | never, except to explain a swap |
+| Selection | O(n²) | O(1) | No | never; it cannot early-exit |
+| Merge | O(n log n) | O(n) | Yes | you need stability or linked lists |
+| Quick | O(n²) | O(log n) | No | default in-memory sort, random pivot |
+| Heap | O(n log n) | O(1) | No | O(1) space required, or a priority queue |
+| Counting | O(n + k) | O(k) | Yes | small bounded integers |
+| Binary Search | O(log n) | O(1) | - | sorted data, repeated lookups |
+
+---
+
+## 8. Two bugs this lesson used to have
+
+Both were real, both are fixed in `sorting.py`, and both are standard interview traps.
+
+**Bug 1 — unstable merge sort.** The merge compared with `left[i] < right[j]`. On equal keys it took from the right run, reversing the original order. Fix: `<=`. One character.
+
+How to catch it: sort `[(2,"a"), (2,"b")]`. Stability means `a` stays before `b`.
+
+**Bug 2 — quick sort degrading to O(n²) on duplicates.** A 2-way (Lomuto) partition puts every element equal to the pivot on one side. With all values identical, each call removes exactly one element, so 200,000 equal elements needed about 2×10¹⁰ operations. It looked fine on random data and hung on real data.
+
+Fix: 3-way partition (Dutch national flag). Equal elements are collected in the middle and never recursed into.
+
+How to catch it: test `[1] * 50_000`, not just random lists. Random data hides duplicates, and duplicates are everywhere in real tables.
+
+There is a third issue worth knowing: `pop(0)` in many published merge sort implementations is O(n), which turns an "O(n log n)" merge into O(n²). `sorting.py` merges with index pointers for that reason.
+
+---
+
+## 9. Reference and licence
+
+The algorithms here are standard and the code is written for this repo. The
+reference used while writing it is
+[TheAlgorithms/Python](https://github.com/TheAlgorithms/Python), MIT licensed.
+
+If you copy code from it into your own repo, keep the MIT notice with it. The
+licence permits reuse, not the removal of attribution. A local read-only clone
+lives at `C:\xampp\htdocs\_refs\TheAlgorithms-Python` so it does not bloat this
+repository.
+
+---
 
 ---
 
