@@ -208,20 +208,19 @@ AI = {
          "  |  ", ("github.com/Raushan666java", "https://github.com/Raushan666java")],
     ],
     "summary": (
-        "AI Engineer with 3+ years of professional software delivery, focused on LLM applications in "
-        "Python. Built a FastAPI retrieval-augmented generation (RAG) service on LangChain and ChromaDB "
-        "that answers with page-level citations, a speech-to-notes pipeline that turns recordings into "
-        "validated JSON action items, and an AI telecalling platform with provider-agnostic LLM and "
-        "telephony layers. Backs that with a production Laravel 13 multi-tenant SaaS and Docker-deployed "
-        "services on Linux. Looking for AI engineering work where retrieval accuracy, latency and cost "
-        "per request are measured rather than assumed."
+        "AI Engineer with 3+ years of production software delivery, now building LLM applications in "
+        "Python. Shipped a FastAPI retrieval-augmented generation (RAG) service over ChromaDB with "
+        "page-level citations, a speech-to-notes pipeline with validated JSON output, and an AI "
+        "telecalling platform with provider-agnostic telephony and a 9-state conversation machine. "
+        "Backed by a production Laravel 13 multi-tenant SaaS and Docker deployments on Linux. Targets "
+        "enterprise AI delivery where retrieval accuracy, latency and cost per request are measured."
     ),
     "skills": [
         ("Languages", "Python, SQL, PHP, JavaScript, Bash"),
-        ("AI / LLM", "LLM application design, prompt engineering (system prompt templating, structured "
-                     "JSON output, temperature control), tool and function calling, RAG (chunking, "
-                     "embeddings, top-k retrieval, citations), LangChain, OpenAI API, Ollama "
-                     "(self-hosted), embeddings, vector search"),
+        ("AI / LLM", "Generative AI (GenAI), LLM application design, prompt engineering (system prompt "
+                     "templating, structured JSON output, temperature control), tool and function "
+                     "calling, RAG (chunking, embeddings, top-k retrieval, citations), LangChain, "
+                     "OpenAI API, Ollama (self-hosted), vector search"),
         ("Vector / Data", "ChromaDB, Redis, MySQL, PostgreSQL, schema design, indexing, SQL query "
                           "optimisation"),
         ("APIs / Backend", "FastAPI, Pydantic validation, JWT auth, REST API design, webhooks, n8n, "
@@ -236,12 +235,12 @@ AI = {
             "scope": "Multi-tenant Laravel SaaS (Laravel 13, PHP 8.3) serving fitness and gym businesses.",
             "bullets": [
                 [("WhatsApp AI support pipeline", "WhatsApp AI support pipeline"),
-                 " (n8n workflows plus LLM prompts) handling 24/7 enquiries and trainer scheduling, "
-                 "removing manual first-line support."],
+                 " (n8n workflows plus LLM prompts) that handles 24/7 enquiries and trainer scheduling, "
+                 "replacing manual first-line support."],
                 [("RP Fitness Gym ERP", "RP Fitness Gym ERP"),
                  " into daily production: UPI payments, membership lifecycle and recurring billing."],
-                "Own production operations: Docker deployments, Nginx and Cloudflare Tunnels on Linux "
-                "VPS, release rollouts and incident response.",
+                "Own production operations for the platform: Docker deployments, Nginx and Cloudflare "
+                "Tunnels on a Linux VPS, release rollouts and incident response.",
             ],
         },
         {
@@ -259,14 +258,13 @@ AI = {
             "title": "RAG Document Assistant",
             "stack": "FastAPI, LangChain, ChromaDB, OpenAI Embeddings, Redis, Docker",
             "bullets": [
-                "Indexed PDFs into a Chroma vector store using 1,000-character chunks with "
-                "200-character overlap and page-level metadata, so every answer returns its source "
-                "file and page.",
-                "Built the retrieval chain (top-4 similarity search plus a stuff-documents prompt) with "
-                "an explicit cannot-answer rule to suppress hallucination, and Redis session history "
-                "with TTL.",
-                "Shipped as JWT-protected FastAPI upload and chat endpoints, containerised with Docker "
-                "and docker-compose.",
+                "Indexed PDFs into a ChromaDB vector store with 1,000-character chunks, 200-character "
+                "overlap and page-level metadata, so every answer returns its source file and page.",
+                "Built the retrieval chain: top-4 similarity search, a stuff-documents prompt and an "
+                "explicit cannot-answer rule to suppress hallucination, with Redis session history and "
+                "TTL.",
+                "Served through JWT-protected FastAPI upload and chat endpoints, containerised with "
+                "Docker and docker-compose.",
             ],
         },
         {
@@ -276,8 +274,8 @@ AI = {
                 [("7 REST endpoints", "7 REST endpoints"),
                  " with Pydantic request and response contracts covering transcription, "
                  "summarisation and email drafting."],
-                "Two speech-to-text paths (hosted API plus local faster-whisper fallback) and upload "
-                "validation, so a provider outage degrades instead of failing.",
+                "Ran two speech-to-text paths (hosted API plus local faster-whisper fallback) with "
+                "upload validation, so a provider outage degrades instead of failing.",
                 [("Forced JSON output via response_format json_object at temperature 0.3",
                   "Forced JSON output via response_format json_object at temperature 0.3"),
                  ", with a parser fallback so malformed model output still returns a usable summary; "
@@ -288,17 +286,17 @@ AI = {
             "title": "AI Telecalling Platform (TeleCall AI)",
             "stack": "FastAPI, OpenAI, Ollama, MySQL, React, Docker",
             "bullets": [
-                "Outbound AI calling platform: lead import, per-campaign agent configuration, "
+                "Built an outbound AI calling platform: lead import, per-campaign agent configuration, "
                 "scheduling, transcript analysis and lead scoring.",
                 [("TelephonyProvider", "TelephonyProvider"),
-                 " abstraction (Bland.ai implemented, Twilio and Exotel pluggable) plus an LLM layer "
+                 " abstraction (Bland.ai implemented; Twilio and Exotel pluggable) plus an LLM layer "
                  "that falls back from OpenAI to self-hosted Ollama, so model and carrier are "
                  "replaceable without touching call logic."],
                 [("9-state conversation machine", "9-state conversation machine"),
                  " blocks illegal transitions; a post-call prompt at low temperature extracts "
                  "structured outcomes; DND, frequency caps, calling hours and budget guards auto-pause "
-                 "campaigns. Cost model: ", ("INR 6.75 per call managed versus INR 0.18 self-hosted",
-                                             "INR 6.75 per call managed versus INR 0.18 self-hosted"), "."],
+                 "campaigns. Modelled cost: ", ("INR 6.75 per call managed versus INR 0.18 self-hosted",
+                                                "INR 6.75 per call managed versus INR 0.18 self-hosted"), "."],
             ],
         },
         {
