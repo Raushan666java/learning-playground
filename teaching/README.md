@@ -8,6 +8,24 @@ Every exercise ends with a diff I can read and a test run I can verify.
 
 ---
 
+## Lesson files (read in order)
+
+| File | Module |
+|---|---|
+| `m01-python.md` | Python production-grade, Laravel translation |
+| `m02-retrieval.md` | RAG retrieval: chunking, BM25, vectors, RRF, eval |
+| `m03-llm-apis.md` | chat, streaming, tool calling, structured output, cost |
+| `m04-agents.md` | state machines, guardrails, idempotency, termination, MCP |
+| `m05-evaluation.md` | golden sets, LLM-as-judge, tracing, regression |
+| `m06-system-design.md` | multi-tenant RAG at 50k PDFs / 500 users |
+| `m07-dsa.md` | the 40-problem ticket, no AI |
+| `m08-ship.md` | Docker, CI, deploy, monitor |
+
+Each module ends in an exercise that is **yours**. The track is not read —
+it is diffed.
+
+---
+
 ## Modules (map to skill-roadmap items)
 
 | # | Module | Lessons | Status |
