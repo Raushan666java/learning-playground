@@ -33,6 +33,30 @@ it is the 6-12 month ML-fundamentals path, not this month's path.
 
 ---
 
+## Tier 0 — Local (Patna) update, 2026-11-17
+
+### 0. AI Engineer — agenticity, Patna (on-site)
+
+**₹50k–1L/month (₹6–12 LPA), 3+ years.** Python, LLM apps, agents, voice AI,
+retrieval, workflow automation, end-to-end ownership. The only Patna posting
+found that matches the stack AND the seniority — and voice AI is the
+telecalling-agent niche. Highest local priority; apply before Aptlogica ranking
+changes (it is remote and remains #1 overall).
+
+Source: saralrojgar.com posting, Aug 2026. Verify the company and salary in the
+interview before committing — the range is wide.
+
+### Also seen, weaker fits (do not lead with these)
+
+- Netopsys AI Pvt Ltd, Patna — GenAI/agentic engineer; right stack, band says
+  0–2 yrs. Verify flex.
+- HDFC Life AI Engineer (LLM), Patna — ₹61k/month; 0–2 yrs band; real brand,
+  likely below his 3-yr band.
+- Quantela, Patna — backend 3–8 yrs, but Node/e-governance stack.
+- Local Laravel roles at ₹15–25k/month exist and are pay cuts; never apply.
+
+---
+
 ## Tier 1 — Apply this week
 
 ### 1. RAG / AI Engineer — Aptlogica Technologies (Remote)
