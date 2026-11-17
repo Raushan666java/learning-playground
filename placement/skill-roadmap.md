@@ -5,9 +5,30 @@
 Nothing outside this list. No new courses. Priority order below — learn top to
 bottom, do not jump.
 
+**Evidence base:** 196 live postings scraped 2026-11-12 (LinkedIn + FreeHire,
+India + UAE) plus 2026 market trend sources. See `09-projects/ai-job-search/job_scraper/SHORTLIST.md`.
+
+---
+
+## What the market actually pays for (2026, India)
+
+| Evidence | Source |
+|---|---|
+| Agentic AI engineer demand **+260% YoY** | CIEL HR 2026 analysis |
+| RAG named in essentially every GenAI JD | Naukri/LinkedIn/Glassdoor scans |
+| LangChain/LangGraph named in most agentic JDs | Neurealm, Enterprise Minds, Infosys, PwC, Xceedance postings |
+| Typical agentic AI engineer pay: **₹12–15.4 LPA** (1–9 yrs) | AmbitionBox, 100+ employers |
+| **₹25 LPA+ JDs explicitly require production observability** (LangSmith/Langfuse, guardrails) | SCDL 2026 salary analysis |
+| Salary drivers: agent frameworks, RAG, vector DBs, cloud deploy, system design | IIT-KGP 2026 guide |
+
+The salary ladder has a mechanism, not just numbers: **₹12 LPA is "built a
+demo"; ₹25+ LPA is "runs it in production with traces, evals and cost
+control."** Items 4 and 5 below are the ₹12 → ₹25 lever.
+
 ---
 
 ## The 8 things
+
 
 | # | Skill | Exact scope | Proof it's learned | Time |
 |---|---|---|---|---|
@@ -20,9 +41,30 @@ bottom, do not jump.
 | 7 | **DSA ticket** | 40 problems. **No AI, no autocomplete.** Arrays, strings, hashmaps, two pointers, sliding window, trees, BFS/DFS, DP basics | pass a 45-min mock screen cold | 4 wks, parallel |
 | 8 | **Enough DevOps to ship** | Docker, one CI pipeline (GitHub Actions), deploy one service to one cloud (Render/Fly.io), env config, structured logging, an uptime check | telecalling agent deployed and monitored | 1–2 wks |
 
+## Market-verified additions (small, cheap, named in the JDs)
+
+These are tokens that get you past the JD keyword screen. Depth stays in the
+8 items above; these are days, not weeks.
+
+| Addition | Why | Size |
+|---|---|---|
+| **LangGraph** | Named in nearly every agentic JD; you already built the same state machine by hand — learn the graph runtime's mapping (state, conditional edges, checkpointing) | 2–3 days |
+| **Langfuse (or LangSmith)** | Named explicitly in Deloitte JD and ₹25 LPA+ bands; wire traces into the telecalling agent | 1–2 days |
+| **pgvector or Pinecone** | JDs name PGVector/Pinecone/FAISS alongside your ChromaDB; embed one more in a project | 1 day |
+| **Azure OpenAI** | The Indian-MNC default cloud LLM; add it as a provider in the rag-service alongside OpenAI/Ollama | 1 day |
+| **MCP** | Named in the Deloitte JD; wrap one existing tool as an MCP server — it is a thin layer over function calling you already have | 1 day |
+| **2-agent pattern** | PwC names AutoGen/LangGraph multi-agent; one supervisor + one worker is enough to claim it honestly | 2 days |
+
+Framework policy, corrected: **not "ignore frameworks" — one framework,
+deliberately.** Primitives remain the depth (you can rebuild LangGraph's core
+by hand, which is exactly what tool-loop is); LangGraph is the keyword the
+screen filters on. You learn it fast precisely because you built the thing it
+wraps.
+
 ---
 
 ## The do-NOT-learn list
+
 
 - PyTorch, training/fine-tuning, ML theory — different career, PhD-shaped door
 - Every agent framework — pick the primitives, ignore the churn
