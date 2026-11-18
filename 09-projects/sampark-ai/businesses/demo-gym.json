@@ -1,0 +1,16 @@
+{
+  "business_id": "demo-gym",
+  "name": "RP Fitness Gym",
+  "greeting": "Hello! RP Fitness me aapka swagat hai. Membership, timing ya trial ke bare me poochhiye.",
+  "services": {
+    "Monthly membership": "Rs 1500/month - gym + cardio, 6 AM to 10 PM",
+    "Quarterly membership": "Rs 4000 for 3 months (save Rs 500)",
+    "Personal training": "Rs 6000/month, 12 sessions with certified trainer"
+  },
+  "faqs": {
+    "timing": "Gym 6 AM se 10 PM tak khula hai, saare 7 din.",
+    "trial": "3-day free trial for new members - walk-in anytime.",
+    "trainer": "Certified trainers available 7 AM-11 AM and 5 PM-9 PM."
+  },
+  "booking_note": "Free trial ke liye directly walk-in kijiye, ya number chhod dijiye - membership team call karegi."
+}

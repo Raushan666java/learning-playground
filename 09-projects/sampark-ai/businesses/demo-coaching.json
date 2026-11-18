@@ -1,0 +1,16 @@
+{
+  "business_id": "demo-coaching",
+  "name": "Gyan Classes Patna",
+  "greeting": "Namaste! Gyan Classes me swagat hai. Fees, batch timing ya trial ke bare me poochhiye.",
+  "services": {
+    "Class 10 foundation": "Rs 2500/month, 6 din/week",
+    "Class 11-12 Maths": "Rs 3500/month, Monday to Saturday",
+    "JEE foundation": "Rs 5000/month, includes weekly test"
+  },
+  "faqs": {
+    "timing": "Batch timing: 6-8 AM, 9-11 AM, 4-6 PM aur 6-8 PM. Aapki choice se batch allot hota hai.",
+    "trial": "Pehle 3 din free trial class hai. Koi advance payment nahi.",
+    "location": "Boring Road, Patna - SK Heights, second floor."
+  },
+  "booking_note": "Trial class ke liye aap subah 9-11 AM batch me directly aa sakte hain, ya apna number chhod dijiye - hum confirm karke call karenge."
+}
