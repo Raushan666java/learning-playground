@@ -43,3 +43,6 @@ shortener.db-journal
 # generated per-role filler scripts and notes are rebuilt from profile.json
 placement/apply/out/
 *.bak
+
+# sampark-ai runtime data
+09-projects/sampark-ai/*.db
