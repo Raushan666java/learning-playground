@@ -102,6 +102,23 @@ sells every other institute in Boring Road.
 Plays A + E share the same product and demo. That's the point: one build, three
 buyers (end business, agency, future template buyers).
 
+## Play J — referral fees, the real "finder" play (zero extra work)
+
+Not the website finder.com (US financial comparison site — signup-bonus offers
+are US-only and pay gift cards, not income). The concept: get paid for
+introducing two parties. You are accumulating trust in one city — that is the
+asset this model monetizes ($300–1,500 per introduction, in lumps).
+
+Both directions, from the same WhatsApp list:
+- Out: client needs a full website / ad campaign you don't sell → refer to an
+  agency, take 10–15% finder's fee. One-page written agreement: parties, deal,
+  your %, exact payment trigger. No paper = no fee.
+- In: agencies refer you AI-automation work they can't build (Play E) → 20–30%
+  referral share to them is the standard split.
+
+Every outreach conversation ends one of two ways: "I'll build this" or
+"I know who builds this." Both can pay.
+
 ## Anti-list (researched and rejected)
 
 - AI video generation gigs — most crowded category (+329% YoY), zero moat.
