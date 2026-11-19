@@ -202,7 +202,79 @@ Notice: **no LeetCode hards.** The differentiators are the 90-second intro, the 
 
 ---
 
-## 7. This week — 3 hours total
+## 7. You are probably right: budget 5 months, not 3
+
+Honest base rates for a lateral switch at 3 years in India:
+
+| Stage | Typical duration |
+|---|---|
+| Profile live → first recruiter call | 1–3 weeks |
+| First call → first technical round | 2–3 weeks |
+| Technical rounds → offer | 2–4 weeks |
+| Offer → joining (notice + BGV) | 1–3 months |
+| **Profile live → first salary** | **4–6 months** |
+
+And that's the *median*. The distribution has a long right tail: some people land
+in 6 weeks, some take 8 months, and the difference is almost never skill — it's
+pipeline volume and timing.
+
+### Why your timing is worse than average right now
+
+| Factor | Effect |
+|---|---|
+| **Nov–Dec** | Slowest hiring window of the year: holidays, budgets exhausted, approval freeze |
+| Appraisal cycle | Apr–Jun: backfill and attrition-driven hiring peaks |
+| New FY budgets | Jul–Sep: headcount released |
+| Your current band | ₹6.5L anchors you — recruiters calibrate offers against last drawn |
+
+So the realistic shape is: **applications now, interviews Jan–Mar, offer Feb–Apr,
+joining Apr–Jun.** The April–July peak is your second wave if the first one misses.
+
+### The 6-month calendar with checkpoints
+
+| Month | Dates | Goal | Checkpoint |
+|---|---|---|---|
+| **1** | 19 Nov – 18 Dec | Profile rewritten, 20 referrals, 20 applications, 5 skill weeks | **20 applications sent** |
+| **2** | 19 Dec – 18 Jan | 30 more applications, first technical rounds | **CP-1: at least 3 recruiter conversations** |
+| **3** | 19 Jan – 18 Feb | Loops running, mocks weekly, gap-fixing | **CP-2: at least 2 technical loops** |
+| **4** | 19 Feb – 18 Mar | Convert. Negotiate. Fallback offers | **CP-3: at least 1 offer** |
+| **5** | 19 Mar – 18 Apr | Second wave into the Apr–Jul peak if CP-3 missed | **CP-4: 60+ total applications** |
+| **6** | 19 Apr – 18 May | Peak-season interviews, close | Offer signed |
+
+### What to change at each checkpoint if you're behind
+
+| Checkpoint missed | Diagnosis | Fix |
+|---|---|---|
+| **CP-1** — no recruiter calls after 20 applications | Profile/keyword or band mismatch | Rewrite headline, drop expected CTC by ₹1L, widen to 6 cities, apply to tier-2 firms |
+| **CP-2** — calls but no technical rounds | Screening problem — your story isn't landing | Fix the 90-second intro and the project pitch; get 3 mock recordings reviewed |
+| **CP-3** — technical rounds but no offer | One consistent gap | Ask for feedback, then spend 3 weeks only on that gap. Usually SQL or system design |
+| **CP-4** — 60 applications, still nothing | Market or positioning | Accept a ₹11–12L services offer to break the anchor, then re-enter in 12 months at ₹18–24L |
+
+### The move most people miss: reset the anchor
+
+Your ₹6.5L current CTC is doing more damage than any skill gap. Every offer is
+calibrated against it — which is why a candidate with the same skills but a ₹14L
+current package gets ₹20L offers and you get ₹12L ones.
+
+**A ₹12–14L offer in month 4 is not the destination. It's the anchor reset.**
+Take it if it's the best available, work 12–18 months, then re-enter the market
+at ₹18–24L. Two switches beat waiting 3 years for one perfect one.
+
+That is why "hold out for ₹18L" is bad advice at your current band. Hold out for
+*the anchor fix*, then optimise.
+
+### What this means for the study plan
+
+**Nothing changes.** The 20-week skill plan is unaffected by a 5-month hiring
+horizon — it was already sized for it. What changes is the emotional contract:
+
+- **You will not have an offer in 3 months, probably.** That's normal, not failure.
+- **The only failure mode is stopping the applications** while continuing to study.
+- **Do not quit your job.** At 5 months the forgone salary is ₹3.5–4L, not ₹2L.
+
+---
+
+## 8. This week — 3 hours total
 
 - [ ] **2 hrs:** rewrite Naukri + LinkedIn per §3 Lever 2. Screenshot both after.
 - [ ] **30 min:** list 20 companies in `placement/applications.csv` (columns: company, role, tier, source, referral_asked, applied_date, status, next_action). Name them; don't apply yet.
