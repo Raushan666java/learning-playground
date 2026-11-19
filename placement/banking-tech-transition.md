@@ -1,7 +1,15 @@
 ﻿# Banking-sector tech transition — the full plan
 
-**Written 19 Nov 2026. This file replaces every earlier plan for this goal.**
-If a plan conflicts with this one, this one wins.
+**Written 19 Nov 2026.**
+
+> **Track status (updated same day):** this is now **Track B — the fallback**.
+> The primary track is **BFSI × AI/ML (Python)** in
+> [`bfsi-ai-track.md`](bfsi-ai-track.md) — no language switch, ~70% of your
+> existing evidence already counts, higher ceiling.
+> Switch to this file if Track A produces no interviews by **week 14**.
+> Everything below still applies to both tracks: the banking-domain reading
+> list (§7), the SQL module (§6 week 4), the interview weighting (§4) and the
+> kill criteria (§11).
 
 Owner: Raushan Kumar — backend engineer, 3 yrs (Laravel/PHP, multi-tenant SaaS,
 WhatsApp AI support, FastAPI, RAG).
