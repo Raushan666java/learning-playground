@@ -235,7 +235,120 @@ golden set · faithfulness · guardrail
 | No offer by week 20 | Switch to **Track B (Java bank-tech)** using `banking-tech-transition.md`. The banking domain you learned is 70% shared |
 | You start a different project | Stop. One track, 20 weeks |
 
-## 12. Tonight — 40 minutes
+## 12. When banking-sector tech actually hires
+
+Two separate calendars. Know which one you're on.
+
+### A. Non-exam routes (bank-tech vendors, core banking, payments, private banks, GCCs) — year-round
+
+| Months | Volume | Why |
+|---|---|---|
+| **Apr–Jul** | **Peak** | Appraisal + bonus season; attrition peaks; backfills approved |
+| Aug–Oct | High | New-FY projects funded, headcount released |
+| Jan–Mar | Moderate | Budgets locked for next FY, offers resume |
+| **Nov–Dec** | **Slowest** | Holidays, budget exhaustion, freeze — **walk-in drives still happen** |
+
+Lateral tech hiring never fully closes. There is no window to wait for — which
+means **the calendar is not your constraint; preparation and applications are.**
+
+### B. PSB exam routes — fixed calendar (2026 observed → 2027 expected)
+
+| Exam | Notification | Prelims | Mains | Interview | Joining |
+|---|---|---|---|---|---|
+| **IBPS CRP-SPL (IT Officer)** | Jul 2026 | Oct–Nov | Jan | Feb–Mar | mid-2027 |
+| IBPS CRP-PO | 1 Jul 2026 | Oct | Nov | Jan–Feb | 2027 |
+| IBPS CRP-Clerk/CSA | Jul–Aug 2026 | Aug–Sep | Oct | — | 2027 |
+| SBI PO / SBI JA | Jun–Jul 2026 | Jul–Aug | Sep–Nov | Dec–Feb | 2027 |
+| RBI Grade B | May–Jul | Sep | — | — | 2027 |
+| **SBI SCO (IT/AI specialists)** | **4–6 batches/yr** | — | — | — | rolling |
+
+Each SBI SCO advert is open **14–21 days**. Observed batches in 2026: Apr, Aug,
+Sep, Oct–Nov.
+
+**Consequence: for exam routes, missing June–September costs you a full year.**
+For Track A (BFSI AI), missing nothing — apply whenever you're ready.
+
+### The alignment that matters
+
+Both plans are built to land you in the **Apr–Jul 2027 peak**:
+
+- Part-time (16 hrs/wk) from 19 Nov → ready ~**8 Apr 2027**
+- Full-time (40 hrs/wk) from 1 Dec → ready ~**22 Feb 2027**
+
+Both hit the hiring peak. The part-time route gets there 6 weeks later and keeps
+₹3 lakh of salary. That's the trade in §13.
+
+---
+
+## 13. The 3-month full-time variant — and why you should not quit
+
+### Can it be done in 3 months full-time? Yes, with room to spare.
+
+| | Hours |
+|---|---|
+| The 20-week part-time plan | 16 hrs/wk × 20 = **320 hrs** |
+| 3 months full-time (40 hrs/wk × 12) | **480 hrs** |
+| 3 months aggressive (50 hrs/wk × 12) | **600 hrs** |
+
+So full-time gives you **1.5–1.9× the hours in 60% of the calendar time.** The work
+compresses cleanly:
+
+| Week | Dates | Full-time focus | Deliverable |
+|---|---|---|---|
+| 1 | 1–7 Dec | Banking domain (40 hrs) | 25-term glossary in your own words |
+| 2–4 | 8–28 Dec | Statistics → supervised → evaluation → imbalance → anomaly (120 hrs) | Credit classifier + **cost-based threshold report** |
+| 5–7 | 29 Dec – 18 Jan | BFSI LLM systems: evals, RAG over regulations, guardrails, cost, deploy (100 hrs) | Policy assistant live at a URL |
+| 8–10 | 19 Jan – 8 Feb | Project 2 (credit model) and Project 3 (statement extractor) polished | 3 repos, 2 deployed |
+| 11–12 | 9–22 Feb | Interview prep: question bank, 6 mocks, STAR stories, CV | **Interview-ready 22 Feb 2027** |
+| **in parallel from week 6** | **from 12 Jan** | **5 applications/week** | **~35 applications by week 12** |
+
+Note the dates assume a start on **1 Dec 2026**. If you keep working while studying
+at 20 hrs/week instead, the same material finishes ~**8 Apr 2027** — still inside
+the peak hiring window, described below.
+
+### But the maths on quitting is bad
+
+| Item | Amount |
+|---|---|
+| Salary forgone (3 months at ₹50–60k) | **₹1.5–1.8 lakh** |
+| Living costs while unemployed | ₹45–60k |
+| **Total outlay** | **~₹2–2.4 lakh** |
+| Time saved | **~5 weeks** |
+| Payback once hired (₹14L vs ₹6.5L = +₹62k/mo) | ~3.5 months of the new job |
+
+**You are paying ~₹2 lakh and an unemployment risk to save five weeks.** Even at a
+perfect outcome that's a mediocre trade; if no offer lands by month 4, you're
+job-hunting from unemployment, which is materially harder — recruiters discount
+candidates who are out of work, and you lose negotiating leverage.
+
+### Do this instead
+
+Stay employed. Find **20 hrs/week** — 2 hrs each weekday evening plus 4 hrs
+Saturday and 2 hrs Sunday. That's 4 months instead of 3, and it costs nothing.
+
+### The only three conditions where quitting is correct
+
+1. Your current job is destroying your health or your learning time is zero because of hours, **and** you have 6+ months of runway saved.
+2. You already have **3+ interview loops running** and need daytime availability for them.
+3. You have a signed offer with a start date, and quitting is just notice.
+
+None of those are true today.
+
+### The real bottleneck, stated once
+
+Three months of full-time study produces a **prepared** candidate. It does not
+produce a **hired** one. Hiring needs 60+ applications across 20 weeks, 3 interview
+loops, and a CV that says "backend engineer who builds and measures LLM systems"
+in the top third.
+
+**Preparation is the part you can control and the part you have been planning for
+five days. Applications are the part that actually converts, and the count is
+zero.** Study faster if you like — but the first number that has to change is not
+hours, it's applications submitted.
+
+---
+
+## 14. Start here — tonight, 40 minutes
 
 1. **Write your degree and branch** in this file's §5 blank: `Degree: ______`
 2. **Pick the dataset** for the week-6 credit model and save the link here: `Dataset: ______` (Kaggle "Give Me Some Credit" or the UCI German Credit dataset both work)
