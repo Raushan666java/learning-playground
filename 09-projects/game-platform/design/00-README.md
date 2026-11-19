@@ -18,6 +18,7 @@ earlier vocabulary.
 | 7 | [07-nfr-and-ops.md](07-nfr-and-ops.md) | Performance budgets, security, scaling, failure modes, deploy |
 | 8 | [08-adr.md](08-adr.md) | The 9 decisions, with what we rejected and why |
 | — | [diagrams/](diagrams/) | Mermaid sources: `architecture`, `components`, `deployment`, `erd`, `ludo-turn-sequence`, `fantasy-squad-sequence` |
+| — | [preview.html](preview.html) | Static clickable mockup of the five screens that decide whether this feels real |
 
 ## Diagram rendering — status
 
