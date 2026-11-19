@@ -274,7 +274,77 @@ horizon — it was already sized for it. What changes is the emotional contract:
 
 ---
 
-## 8. This week — 3 hours total
+## 9. "Apply 1000, get 2 calls" — you're right, and that's the point
+
+That number is real. On Naukri, popular 3-year backend/AI postings routinely show
+**1,000+ applicants within 48 hours**. Recruiter response on cold applications in
+India sits in the **1–3%** range for a well-matched profile, and near zero for a
+mismatched one. So:
+
+| Channel | Applications | Expected calls |
+|---|---|---|
+| Cold apply, mismatched title ("Laravel Developer") | 1,000 | **1–5** |
+| Cold apply, matched title ("AI Engineer") | 1,000 | 10–30 |
+| **Referral with a job ID** | **20** | **6–10** |
+| **Recruiter inbound (Naukri search)** | **0** — they call you | 5–15 per month |
+| **Staffing agency registration** | 5 agencies | 5–20 per month |
+
+Per unit of effort, **one referral is worth 50 cold applications.** That's not
+optimism, it's the entire reason the plan says "20 referrals in week 2" instead of
+"apply to everything".
+
+So the answer is not "apply to 1000". It's: **cold applications are the floor, not
+the strategy.** You still send them — about 100 across 5 months — but they are
+never your main channel.
+
+### The channel mix that actually produces calls
+
+| Channel | Share of your effort | Why it works |
+|---|---|---|
+| **Recruiter inbound** — Naukri profile optimised, updated every 3 days | 10% | Recruiters *search* by keyword. This is the only channel where they come to you. Highest ROI per hour, and most people never do it |
+| **Referrals** — 5 asks per company, specific job ID | 30% | Bypasses the filter entirely |
+| **Staffing agencies** — Randstad, TeamLease, ABC Consultants, Antal, Careernet, Xpheno, Michael Page | 15% | They place laterals across dozens of clients. One registration = many reqs. Free. Almost nobody does this |
+| **Cold applications** — apply within 24h of posting | 35% | Volume, but only on fresh reqs. A 2-week-old posting has 800 applicants and a shortlist already |
+| **Hiring-manager outreach** — message the person who owns the req | 10% | 3–5% reply rate, but replies convert hard |
+
+### Five mechanical fixes that multiply cold applications
+
+1. **Apply within 24–48 hours.** Sort by "posted today". A req at 14 days has a
+   shortlist and a queue of 800. Same application, sent on day 1, converts 5–10× better.
+2. **Set alerts, don't browse.** Naukri + LinkedIn job alerts on your exact titles.
+   Your job is to be applicant #5, not applicant #900.
+3. **Never use the platform's auto-apply.** It submits a default profile — often
+   without your headline, skills or the right CV variant. Always go to the source.
+4. **Three CV variants, not one.** `AI Engineer`, `Backend Engineer (Python)`,
+   `Data/ML Engineer`. The same CV sent to all three reads as a mismatch to all three.
+5. **Answer the phone.** Recruiters call from unknown numbers between 10am and 7pm.
+   A missed call is usually a lost req — they move to the next name on the list.
+
+### The 10-calls-in-30-days plan
+
+This is the realistic target for month 1, and it does not require 1,000 applications:
+
+| Week | Action | Expected calls |
+|---|---|---|
+| **1** | Naukri + LinkedIn rewritten with the right keywords, "actively looking", 6 cities | **2–4** (inbound starts within days) |
+| **2** | Register with 5 staffing agencies. Send 20 referral asks | 3–5 |
+| **3** | 15 cold applications on reqs posted in the last 48 hours | 2–3 |
+| **4** | 5 hiring-manager messages + follow-ups on week-2 referrals | 2–4 |
+| **Total** | ~40 actions, not 1,000 | **9–16 calls** |
+
+### The reframe you need
+
+"1,000 applications → 2 calls" is the result of using **one channel, badly, on a
+profile that says Laravel.** It is not evidence the market is closed. It's evidence
+that channel is saturated.
+
+You are not competing on application volume. You're competing on **being findable
+in a search, being referred into a req, and being memorable in a 90-second intro.**
+None of those three requires a thousand anything.
+
+---
+
+## 10. This week — 3 hours total
 
 - [ ] **2 hrs:** rewrite Naukri + LinkedIn per §3 Lever 2. Screenshot both after.
 - [ ] **30 min:** list 20 companies in `placement/applications.csv` (columns: company, role, tier, source, referral_asked, applied_date, status, next_action). Name them; don't apply yet.
