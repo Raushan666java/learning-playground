@@ -3,6 +3,11 @@
 A Dream11-style fantasy cricket app with **no money, no entry fee, no cash
 prizes**. Leaderboard only.
 
+> **Status (Nov 19, 2026):** this is now the **fantasy module** of
+> `../game-platform/`, built in weeks 5–6 of `../game-platform/PLAN.md`. The
+> schema, rules and scoring engine below are unchanged — only the folder it
+> lives in moves (`game-platform/backend/fantasy/`).
+
 This file exists because the legal position decides the whole design, and getting
 it wrong is not a "fix it later" problem.
 
