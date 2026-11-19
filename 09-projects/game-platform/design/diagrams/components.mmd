@@ -1,0 +1,30 @@
+graph TD
+  subgraph api[FastAPI app - one process]
+    A[auth: register, login, JWT deps]
+    R[rooms: create, join, lifecycle]
+    W[ws: connect, dispatch, broadcast]
+    L[leaderboard read model]
+    AD[admin: scores, finalize, room control]
+    subgraph plat[platform]
+      E[GameEngine protocol + MoveError]
+      ST[store: users, results]
+    end
+    subgraph games[games - no I/O]
+      LU[ludo]
+      TA[tambola - later]
+    end
+    subgraph fan[fantasy]
+      SQ[squad validation]
+      SC[scoring - pure]
+      RT[routes]
+    end
+  end
+  W --> R
+  R --> E
+  E --> LU
+  E --> TA
+  RT --> SQ
+  RT --> SC
+  A --> ST
+  L --> ST
+  AD --> SC

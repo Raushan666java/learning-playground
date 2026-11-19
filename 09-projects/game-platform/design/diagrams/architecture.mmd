@@ -1,0 +1,12 @@
+graph LR
+  W[React web] -->|REST /api| A[FastAPI app]
+  M[React Native / Expo] -->|REST /api| A
+  W -->|WSS /ws/rooms| G[WS gateway]
+  M -->|WSS /ws/rooms| G
+  A --> P[platform: auth, users, leaderboard]
+  G --> R[room registry in memory]
+  R --> E[GameEngine: ludo, tambola]
+  P --> F[fantasy module: squads, scoring]
+  P --> D[(Postgres / SQLite)]
+  F --> D
+  A --> X[admin: scores, finalize]

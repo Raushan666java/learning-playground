@@ -1,0 +1,28 @@
+sequenceDiagram
+  participant C as React client
+  participant A as FastAPI
+  participant V as squad validator
+  participant DB as Postgres
+
+  C->>A: GET /api/matches/{id}/players
+  A->>DB: select match_players join players
+  DB-->>A: 22 rows with credits
+  A-->>C: [{id,name,team,role,credits}]
+
+  Note over C: user picks 11, C, VC (client shows meter)
+  C->>A: POST /api/contests/{id}/squads {player_ids, captain_id, vice_captain_id}
+  A->>V: validate(match, picks)
+  V-->>A: SQUAD_SIZE / TEAM_LIMIT / CREDIT_LIMIT / CAPTAIN_INVALID / SQUAD_LOCKED
+  alt valid
+    A->>DB: insert squad + squad_players (unique user,contest)
+    A-->>C: 201 {id, credits_used}
+  else invalid
+    A-->>C: 422 {error:{code, details:{rule}}}
+  end
+
+  Note over A: admin later
+  A->>DB: upsert player_scores
+  A->>A: finalize -> scoring.squad_points (pure)
+  A->>DB: update squads.total_points
+  C->>A: GET /api/contests/{id}/leaderboard
+  A-->>C: ranked entries

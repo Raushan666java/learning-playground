@@ -1,0 +1,12 @@
+erDiagram
+  USERS ||--o{ SQUADS : owns
+  USERS ||--o{ ROOM_MEMBERS : joins
+  MATCHES ||--o{ MATCH_PLAYERS : fields
+  PLAYERS ||--o{ MATCH_PLAYERS : appears
+  MATCHES ||--o{ CONTESTS : hosts
+  CONTESTS ||--o{ SQUADS : contains
+  SQUADS ||--o{ SQUAD_PLAYERS : picks
+  MATCH_PLAYERS ||--o{ SQUAD_PLAYERS : chosen
+  MATCHES ||--o{ PLAYER_SCORES : records
+  PLAYERS ||--o{ PLAYER_SCORES : scores
+  MATCHES ||--o{ GAME_RESULTS : produces

@@ -1,0 +1,37 @@
+sequenceDiagram
+  participant A as Player A (web)
+  participant B as Player B (phone)
+  participant W as WS gateway
+  participant R as Room
+  participant E as Ludo engine
+  participant D as DB
+
+  A->>W: connect ?token=JWT
+  W->>R: attach A to seat a
+  W-->>A: snapshot {seq, view, deadline}
+
+  A->>W: {type:"roll", seq:41}
+  W->>R: apply intent (A)
+  R->>E: roll(state, "a", rng)
+  E-->>R: state {dice:6, phase:awaiting_move}
+  R->>R: seq=42, arm timer
+  W-->>A: state {seq:42}
+  W-->>B: state {seq:42}
+
+  A->>W: {type:"move", token:0, seq:42}
+  W->>R: apply intent (A)
+  R->>E: apply(state, "a", move)
+  E-->>R: state {pos a0=0, turn:"a"}
+  R->>R: seq=43
+  W-->>A: state {seq:43}
+  W-->>B: state {seq:43}
+
+  Note over B: phone locks, socket drops
+  B->>W: reconnect ?token=JWT
+  W-->>B: snapshot {seq:47} full view
+
+  R->>E: is_over(state)
+  E-->>R: "a"
+  R->>D: insert game_result
+  W-->>A: event {name:"finished", winner:"a"}
+  W-->>B: event {name:"finished", winner:"a"}

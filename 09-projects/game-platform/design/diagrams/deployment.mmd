@@ -1,0 +1,10 @@
+graph TD
+  U1[Browser: React SPA] -->|HTTPS| N[nginx :443]
+  U2[Phone: Expo app] -->|HTTPS / WSS| N
+  N -->|/api static SPA| A[uvicorn :8000 FastAPI]
+  N -->|/ws upgrade| A
+  A --> DB[(Postgres 16)]
+  A --> M[in-memory rooms + engines]
+  C[certbot] -.->|renews| N
+  A -->|stdout JSON| L[(logs / journald)]
+  A -->|/health| HC[uptime check]
