@@ -1,0 +1,211 @@
+# 3-month hiring playbook — TCS, Deloitte, EY, Accenture and the rest
+
+**Written 19 Nov 2026.** Companion to `bfsi-ai-track.md` (the 20-week skill plan).
+This file is about **getting hired**, not about learning. It runs in parallel.
+
+---
+
+## 1. The split that decides everything
+
+Two employer types, two completely different clocks:
+
+| | **Services / consulting** (TCS, Deloitte, EY, PwC, Accenture, Capgemini, LTIMindtree, Cognizant, Mphasis) | **BFSI AI at ₹18L+** (GCCs, analytics firms, fintech) |
+|---|---|---|
+| What decides the hire | **Referral + keyword match + one deep project story** | Domain depth + ML rigour + evals |
+| Portfolio weight | Medium — they want someone who can talk | **Decisive** |
+| Time to offer once applying | **2–6 weeks** | 4–8 weeks |
+| Your readiness | **~3 weeks away, not 3 months** | ~14 weeks away |
+
+**The uncomfortable implication: you are already hireable at TCS/Deloitte/EY GDS.** You have 3 years of production backend, live LLM systems, RAG with citations, an evaluated retrieval pipeline, and a cost-reduction story with numbers. That is above the median lateral candidate at those firms.
+
+What you don't have is **a referral, and applications sent.** Those are the only two missing pieces, and neither takes 3 months.
+
+**So: 3 months is the right timeline — but for the ₹18L BFSI roles. For TCS/Deloitte you should be interviewing in 3–4 weeks.**
+
+---
+
+## 2. What each company actually is
+
+### TCS — biggest volume, slowest process, lowest band
+
+| | |
+|---|---|
+| Where | `tcs.com/careers` → Experienced professionals (TCS iBegin portal) |
+| Real AI work | TCS AI.Cloud unit, TCS Research, ignio, BaNCS — **not** the generic ADM projects |
+| Process | Portal application → recruiter screen → 1–2 technical rounds → HR → offer |
+| What they test | Core language, SQL, one project in depth, sometimes a coding test. Light DSA |
+| Band at 3 yrs | **₹9–14L** (₹14–18L only in AI.Cloud / Digital niche) |
+| Time to offer | 4–10 weeks; onboarding can add 1–3 months |
+| Reality | Over-hires, then benches. Offer letters sometimes sit. Fine as a safety net, poor as a first choice at your level |
+
+**Apply anyway** — a TCS offer is a negotiating floor, and their AI.Cloud roles are genuinely decent.
+
+### Deloitte — best brand-per-effort for you
+
+| | |
+|---|---|
+| Where | `deloitte.com` → Careers → India. Two distinct employers: **Deloitte USI** (Hyderabad, Bengaluru, Gurugram, Mumbai, Pune, Kochi) and **Deloitte India** (client consulting) |
+| Real AI work | GenAI for clients: document intelligence, copilots, RAG over enterprise data, AI governance. **Very close to what you already build** |
+| Process | Recruiter screen → technical (1–2) → **case/problem-solving** → managerial → HR |
+| What they test | Python, SQL, one project deep, a client-style case ("how would you build X for a bank"), communication polish |
+| Band at 3 yrs | **USI ₹14–22L** · India consulting ₹12–18L |
+| Time to offer | 3–6 weeks |
+| Reality | **Referral-heavy.** Cold portal applications from unknown colleges convert at ~2–5%. Referred: 25–40%. This is the single biggest lever in this whole file |
+
+### EY GDS — fastest yes, best odds
+
+| | |
+|---|---|
+| Where | `ey.com/en_in/careers` → GDS |
+| Real AI work | Same shape as Deloitte USI, bigger headcount, less brand pressure |
+| Process | Recruiter → technical → managerial → HR. Often 2 weeks start to finish |
+| Band at 3 yrs | **₹12–20L** |
+| Time to offer | **2–4 weeks** |
+| Reality | Sources heavily from **Naukri** and LinkedIn. If your profile keywords match, they call you. Highest conversion per application of any firm here |
+
+### Accenture — bulk hiring, assessment-gated
+
+| | |
+|---|---|
+| Where | `accenture.com/in-en/careers` |
+| Real AI work | Applied Intelligence / AI Centre of Excellence, GenAI delivery |
+| Process | Application → **cognitive + technical assessment** → technical interview → HR |
+| Band at 3 yrs | ₹12–18L |
+| Time to offer | 3–6 weeks |
+| Reality | The assessment is the filter, not the interview. Practise it once and you're through |
+
+### The rest, ranked by conversion for your profile
+
+| Firm | Band @3y | Speed | Note |
+|---|---|---|---|
+| **Fractal Analytics** | ₹14–22L | 3–5 wks | AI-native, portfolio-first, no degree snobbery |
+| **Quantiphi** | ₹14–22L | 3–5 wks | GenAI delivery, Google Cloud partner |
+| **Sigmoid** | ₹14–20L | 3–5 wks | Data engineering + GenAI |
+| **Tredence** | ₹12–18L | 3–5 wks | BFSI + retail analytics |
+| **LatentView** | ₹12–18L | 4–6 wks | Analytics, strong BFSI clients |
+| **LTIMindtree / Mphasis / Capgemini** | ₹10–16L | 3–6 wks | Volume, decent AI units |
+| **Cognizant** | ₹10–16L | 3–6 wks | Volume |
+| **Global bank GCCs** (JPM, Citi, WF, HSBC, StanChart, Barclays, DB, BNY) | **₹18–28L** | 4–8 wks | Best pay-per-effort at 3 yrs. Slower, more rigorous |
+| **Fintech** (Razorpay, Zeta, Perfios, Signzy, Cashfree) | ₹16–26L | 3–6 wks | Engineering-first, portfolio decides |
+
+---
+
+## 3. The four levers, in impact order
+
+### Lever 1 — Referral (10× everything else)
+
+A referral changes the queue you're in. Cold applications go into a pool of thousands reviewed by a keyword filter. Referred applications go to a human with an internal ticket number.
+
+**How to actually get one, in 30 minutes per company:**
+
+1. LinkedIn search: `"Deloitte" AND ("AI Engineer" OR "Senior Consultant" OR "Manager") AND India`
+2. Filter to **2nd degree** connections first (mutual connection = 5× reply rate)
+3. Send the message below — **3 lines maximum**, one specific ask
+
+**Template (paste-ready, edit the brackets):**
+
+> Hi [Name] — I'm a backend engineer (3 yrs, Python/FastAPI) building LLM systems: a RAG assistant with citations and a retrieval pipeline measured at Recall@4 0.93. I'm applying for [JR number / exact job title] at [company]. Would you be open to referring me? Happy to send my CV and a 2-line summary so it's zero work for you.
+
+Rules that make referral work:
+- **Ask about a specific job ID**, never "any opening". A specific req is a 30-second action for them.
+- **Apply first, then ask** — the referral form needs your application ID.
+- **Never send a CV attachment on the first message.** Ask permission first.
+- **Ask 5 people, not 1.** Expect 1–2 replies. That's normal and not personal.
+- **Follow up once after 5 days.** Once. Then move on.
+
+### Lever 2 — Keyword match (Naukri + LinkedIn)
+
+TCS, Accenture, EY GDS and Capgemini recruiters **search Naukri by keyword**. If your profile says "Laravel Developer", you don't exist to them.
+
+Fix it in one sitting:
+
+- **Headline:** `AI Engineer | Python, FastAPI, RAG, LLM, Vector DB | 3 yrs | Built & evaluated production LLM systems`
+- **Skills (all of them, spelled the way they're searched):** Python, FastAPI, LangChain, LlamaIndex, RAG, LLM, OpenAI API, Prompt Engineering, Vector Database, ChromaDB, Pinecone, Embeddings, Semantic Search, NLP, Pandas, NumPy, scikit-learn, SQL, PostgreSQL, Docker, AWS, Git, REST API, Microservices, n8n, Laravel
+- **Naukri:** mark profile "Actively looking", update it **every 3 days** (recruiters sort by recency), set preferred locations to Bengaluru, Hyderabad, Pune, Gurugram, Mumbai, Noida + Remote
+- **LinkedIn:** headline as above, "Open to work" visible to recruiters only, one project per section with numbers
+
+**Laravel appears once, as a skill. It must not be your identity.**
+
+### Lever 3 — One project, told deeply
+
+Every one of these firms asks *"walk me through a project"* and then drills for 15–20 minutes. One project you can defend beats five you can only describe.
+
+Use **the retrieval-lab / RAG assistant**:
+
+| Question | Your answer shape |
+|---|---|
+| What does it do? | Document Q&A over [domain] with clause-level citations; refuses when no source supports the answer |
+| Architecture? | FastAPI → embedding → ChromaDB → retrieval → rerank → LLM with citation enforcement |
+| How do you know it works? | 30-question golden set; Recall@4 0.93, MRR 0.89; regression tests in CI |
+| What broke? | Retrieval missed personalised/return-policy edge cases → added query rewriting + hybrid keyword search |
+| What would you change at scale? | Chunking strategy per doc type, caching, cost per 1000 requests, evals on every deploy |
+| Cost? | ₹X per 1000 requests; cut the LLM call cost 37× on a related system via a state machine instead of a bigger prompt |
+
+Write those six answers **out loud**, once, on camera. That is your technical round.
+
+### Lever 4 — The assessment
+
+Only Accenture and TCS gate on it. Format: cognitive (patterns, numerical) + technical MCQ + sometimes 2 coding problems (easy/medium arrays, strings, SQL).
+
+Prep: **15 easy/medium problems on arrays, strings, hashmaps, and 10 SQL queries (joins + window functions).** That's it. Two evenings. Not LeetCode 300.
+
+---
+
+## 4. The 12-week calendar
+
+Week 1 of the BFSI plan is banking domain. This runs alongside it.
+
+| Week | Dates | Hiring work | Skill work (from bfsi-ai-track) |
+|---|---|---|---|
+| **1** | 19–25 Nov | Rewrite Naukri + LinkedIn (2 hrs). List 20 target companies in `placement/applications.csv` | Banking domain: CASA, GL, double-entry, `ledger.py` |
+| **2** | 26 Nov – 2 Dec | **Send 10 referrals.** Apply to EY GDS, Accenture, Deloitte USI, TCS AI.Cloud | Payment rails, KYC/AML |
+| **3** | 3–9 Dec | First recruiter calls. Do MOCK-01 properly, on camera | Statistics |
+| **4** | 10–16 Dec | **5 applications/week begins.** Add Fractal, Quantiphi, Sigmoid, Tredence | Supervised learning, first classifier |
+| **5** | 17–23 Dec | First technical rounds likely here | Evaluation + **cost-based threshold report** |
+| **6** | 24–30 Dec | Interview. Do not add new companies — deepen existing | Class imbalance, SHAP, model card |
+| **7** | 31 Dec – 6 Jan | Second-round loops. Negotiate anything that lands | Anomaly detection for fraud |
+| **8** | 7–13 Jan | **Expect a first offer in this window** | LLM evals as CI artefacts |
+| **9–10** | 14–27 Jan | Use the offer to accelerate the rest. Offer in hand = leverage | RAG over RBI documents, citations, refusal |
+| **11–12** | 28 Jan – 10 Feb | Convert best offer. GCC interviews if the ₹18L+ band is live | Guardrails in code, cost engineering, deploy |
+
+**Why apply in week 2 and not week 12:** the pipeline is the long pole, not the preparation. A referral sent tonight produces a recruiter call in 5–10 days and a technical round in 3 weeks. Nothing you learn in week 9 changes whether that call happens.
+
+---
+
+## 5. Honest odds
+
+| Outcome | Probability if you do the above |
+|---|---|
+| At least one offer by **end of January** | **60–70%** |
+| At least one offer by **end of February** | **80–85%** |
+| Band ≥ ₹14L | ~55% |
+| Band ≥ ₹18L (GCC / Fractal / fintech) | ~25% in 3 months, ~50% by mid-2027 |
+| Zero offers by March | ~15% — and the cause will be "applied to 12 places", not skill |
+
+The failure mode is not skill. **It is sending 8 applications and calling it a search.** Median successful lateral search at 3 years: **40–60 applications, 6–10 recruiter conversations, 3–5 technical loops, 1–2 offers.**
+
+---
+
+## 6. What actually happens in these interviews
+
+For a 3-year backend dev with LLM work, a Deloitte/EY technical round looks like:
+
+1. **"Tell me about yourself"** — 90 seconds. Yours is unwritten. This costs you the round before it starts.
+2. **"Walk me through your most complex project"** — 15 min, drilled hard.
+3. **Python specifics** — list vs generator, mutability, decorators, `*args/**kwargs`, exception handling, GIL in one sentence.
+4. **SQL** — a join + a group-by + one window function. Live, on a whiteboard or shared editor.
+5. **LLM specifics** — chunking, embeddings, retrieval metrics, hallucination control, prompt injection, cost.
+6. **"Why are you leaving?"** — have a clean, non-blaming answer ready.
+7. **"Why us?"** — do not say "great company". Say what the firm's AI practice does and which of your projects maps to it.
+
+Notice: **no LeetCode hards.** The differentiators are the 90-second intro, the drilled project, and SQL.
+
+---
+
+## 7. This week — 3 hours total
+
+- [ ] **2 hrs:** rewrite Naukri + LinkedIn per §3 Lever 2. Screenshot both after.
+- [ ] **30 min:** list 20 companies in `placement/applications.csv` (columns: company, role, tier, source, referral_asked, applied_date, status, next_action). Name them; don't apply yet.
+- [ ] **30 min:** send **3 referral messages** using the template. Three. Tonight.
+
+Everything else waits for Day 1 of `bfsi-week1.md`.
