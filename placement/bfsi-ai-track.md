@@ -334,7 +334,47 @@ Saturday and 2 hrs Sunday. That's 4 months instead of 3, and it costs nothing.
 
 None of those are true today.
 
-### The real bottleneck, stated once
+### If you quit anyway: the single-target version
+
+You asked: full-time, one target, which sector?
+
+**Answer: BFSI-focused AI engineering.** Not "BFSI" and not "AI" separately — the
+intersection. The employers are the BFSI-heavy analytics firms, the Big-4 BFSI
+practices, and the bank GCCs:
+
+| Tier | Employers | Band |
+|---|---|---|
+| **1** | Fractal, Quantiphi, Tredence, Sigmoid, LatentView | ₹14–22L |
+| **1** | Deloitte USI, EY GDS, PwC AC, KPMG — BFSI practices | ₹14–22L |
+| **2** | Bank GCCs — JPMorgan, Citi, Wells Fargo, HSBC, StanChart, Barclays, Deutsche, BNY | ₹18–28L |
+| **3** | CIBIL, Experian, CRIF, Signzy, Perfios | ₹14–20L |
+| **4** | Fintech — Razorpay, Zeta, Cashfree, Juspay | ₹16–26L |
+
+Why this and not the alternatives:
+
+| Alternative | Why it loses |
+|---|---|
+| **Generic AI engineering** | 10× the competition, no differentiator. You become one of 5,000 "LLM + LangChain" CVs |
+| **Gaming** | 30–60 openings in the whole country, same band, highest layoff volatility |
+| **Pure fintech backend** | Real market, but Java/Go-heavy and you compete with 5-year payment engineers |
+| **Pure BFSI domain roles** (risk, ops, credit) | You'd be a career-changer with no finance credential |
+| **Pure services** (TCS/Accenture generic) | Lowest band, slowest process, worst ceiling |
+
+The intersection wins because it's the only place where **all three of your assets
+count at once**: production backend, evaluated LLM systems, and the domain
+vocabulary you're learning this week. Any single one of them puts you in a crowd.
+All three is a short list.
+
+**The one thing to target:** a deployed **BFSI document-intelligence service** —
+RAG over RBI master directions and a loan policy, clause-level citations, refusal
+when unsupported, a 30-question golden set in CI, and a ₹-per-1000-requests report.
+One URL, one README, one 3-minute demo. That artifact is the entire interview.
+
+**Hard gate, if you quit:** week 8 of full-time = **3 live interview loops or you
+start applying to anything in band**. Week 12 = accept the best offer on the table.
+No extensions. A quit with no gate becomes a year.
+
+
 
 Three months of full-time study produces a **prepared** candidate. It does not
 produce a **hired** one. Hiring needs 60+ applications across 20 weeks, 3 interview
