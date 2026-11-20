@@ -172,14 +172,14 @@ Each question is worth **2 points**:
 | **1** | Partly right — right idea, missing mechanism, or works but you can't justify it |
 | **0** | Wrong, blank, or confidently wrong |
 
-Max = **28**.
+Max = **34** — 17 questions (A4, B3, C3, D3, E2, F1, G1) at two points each.
 
 | Total | Verdict | What it means |
 |---|---|---|
-| **23–28** | **Interview-ready now.** Your feeling is impostor syndrome, not a skill gap | Start applying this week. Do not quit anything |
-| **17–22** | **3–4 weeks of targeted work** | You can build; you can't yet *explain*. Fix the explanations, apply in parallel |
-| **11–16** | **6–8 weeks of structured work** | Real gaps, but narrow ones. Almost always SQL + one of LLM/SQL depth |
-| **≤10** | **Needs 10–12 weeks** | Genuine foundation work, and quitting still isn't the answer — see §9 |
+| **28–34** | **Interview-ready now.** Your feeling is impostor syndrome, not a skill gap | Start applying this week. Do not quit anything |
+| **21–27** | **3–4 weeks of targeted work** | You can build; you can't yet *explain*. Fix the explanations, apply in parallel |
+| **13–20** | **6–8 weeks of structured work** | Real gaps, but narrow ones. Almost always SQL + one of LLM/SQL depth |
+| **≤12** | **Needs 10–12 weeks** | Genuine foundation work, and quitting still isn't the answer — see §9 |
 
 **Section scores matter more than the total.** A 20 made of A=8, D=8, B=2, C=2 is a
 different problem from a 20 made of B=8, C=8, A=2, D=2.
@@ -217,10 +217,10 @@ Take the test. Then:
 
 | Result | Action |
 |---|---|
-| **23+** | Apply this week. Nothing to fix. Your problem was never skill |
-| **17–22** | Apply this week **and** do 3 weeks of explanation practice. Do not quit |
-| **11–16** | Apply **and** run the 8-week curriculum. Still do not quit — you need income and a mentor more than you need hours |
-| **≤10** | Apply to the ₹30–45k Patna roles **first**, then run 10–12 weeks of fundamentals. Quitting is allowed **only** after 31 Dec, if no offer has landed |
+| **28+** | Apply this week. Nothing to fix. Your problem was never skill |
+| **21–27** | Apply this week **and** do 3 weeks of explanation practice. Do not quit |
+| **13–20** | Apply **and** run the 8-week curriculum. Still do not quit — you need income and a mentor more than you need hours |
+| **≤12** | Apply to the ₹30–45k Patna roles **first**, then run 10–12 weeks of fundamentals. Quitting is allowed **only** after 31 Dec, if no offer has landed |
 
 **The rule that doesn't change:** the test tells you *what to study*, never *whether
 to quit*. Quitting is a financial decision, and at ₹13,800 the answer is "take a
