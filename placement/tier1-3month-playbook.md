@@ -270,7 +270,10 @@ horizon — it was already sized for it. What changes is the emotional contract:
 
 - **You will not have an offer in 3 months, probably.** That's normal, not failure.
 - **The only failure mode is stopping the applications** while continuing to study.
-- **Do not quit your job.** At 5 months the forgone salary is ₹3.5–4L, not ₹2L.
+- **Do not quit into unemployment.** At ₹13,800/month the cash cost is small
+  (~₹69k over 5 months), but the real cost is the CV gap and the lost
+  "currently employed" status. Quit *into* a better job instead — a ₹30–45k Patna
+  role or agenticity is a 2–5× jump you can get in 4–6 weeks.
 
 ---
 

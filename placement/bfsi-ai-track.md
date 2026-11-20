@@ -306,15 +306,41 @@ Note the dates assume a start on **1 Dec 2026**. If you keep working while study
 at 20 hrs/week instead, the same material finishes ~**8 Apr 2027** — still inside
 the peak hiring window, described below.
 
-### But the maths on quitting is bad
+### The maths on quitting — with your actual salary
 
-| Item | Amount |
-|---|---|
-| Salary forgone (3 months at ₹50–60k) | **₹1.5–1.8 lakh** |
-| Living costs while unemployed | ₹45–60k |
-| **Total outlay** | **~₹2–2.4 lakh** |
-| Time saved | **~5 weeks** |
-| Payback once hired (₹14L vs ₹6.5L = +₹62k/mo) | ~3.5 months of the new job |
+Earlier versions of this file assumed ₹50–60k/month. At **₹13,800/month**, the
+arithmetic is completely different:
+
+| Item | At ₹13.8k/mo (actual) | At ₹55k/mo (assumed earlier) |
+|---|---|---|
+| Salary forgone, 5 months | **₹69,000** | ₹2.75 lakh |
+| Living costs while unemployed | ₹60–80k | ₹60–80k |
+| **Total outlay** | **~₹1.3–1.5 lakh** | **~₹3.4–3.6 lakh** |
+| Time saved | 6–7 weeks | 6–7 weeks |
+
+At ₹13,800 you are not protecting a good salary by staying — you are protecting
+**₹69,000 over five months**. That is not a reason to delay a ₹14–18L career.
+
+But there is a better move than quitting to study: **quit into a better job.**
+
+### The move that beats both options
+
+Patna has live Laravel/PHP roles at **₹4.5–8.5 LPA** (Srev Evolution, MultiForgeX,
+Bit Byte Fly at ₹25–30k/mo) and agenticity at **₹50k–1L/mo** for AI Engineer. Any of
+them is a **2–5× income jump within 4–6 weeks**.
+
+So the sequence is:
+
+1. **Now – week 4:** apply to the 5 Patna roles + agenticity. Any offer triples income.
+2. **While employed there:** continue the 20 hrs/week BFSI plan, now funded properly.
+3. **Month 12–18:** jump to ₹14–18L with the BFSI portfolio complete.
+
+Quitting to study at ₹13.8k buys you 6 weeks and no income. Quitting **into** a
+₹40k job buys you the same 6 weeks, plus ₹26k/month, plus an anchor reset, plus
+"currently employed" on your CV — which Indian recruiters weight heavily.
+
+**Reserve outright quitting for the case where no job lands by end of December.**
+At that point the outlay is only ~₹1.4 lakh and the argument flips.
 
 **You are paying ~₹2 lakh and an unemployment risk to save five weeks.** Even at a
 perfect outcome that's a mediocre trade; if no offer lands by month 4, you're
