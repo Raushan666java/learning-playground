@@ -31,6 +31,14 @@
 
 ---
 
+## JD-driven track
+
+`associate-mlops-jd/` is a separate, sequenced track built for one real posting
+(Databricks, MLflow, PySpark, Kafka, Flask/SQL). Start there if you are
+preparing for an interview rather than reading.
+
+---
+
 ## How to Use
 
 1. Start with `01-docker-basics.md`
