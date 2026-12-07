@@ -57,7 +57,9 @@ article p:not(.eyebrow), .history span { color: var(--muted); }
 .status[data-state="Confirmed on retest"] { background: #ddf3e8; color: #075843; }
 .review-date { font-size: 0.85rem; }
 label { display: grid; gap: 0.4rem; margin: 1rem 0; line-height: 1.5; }
-input { width: min(100%, 15rem); min-height: 44px; border: 1px solid #a6bab2; border-radius: 0.45rem; padding: 0.55rem; font: inherit; }
+input, select { width: min(100%, 22rem); min-height: 44px; border: 1px solid #a6bab2; border-radius: 0.45rem; padding: 0.55rem; font: inherit; color: inherit; background: white; }
+.preparation-controls { margin: 0 0 1.25rem; align-items: end; }
+.preparation-controls label { margin: 0; min-width: min(13rem, 100%); font-size: 0.85rem; font-weight: 650; }
 .history { list-style: none; padding: 0; margin-bottom: 0; }
 .history li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem 1rem; border-bottom: 1px solid var(--border); padding: 0.85rem 0; }
 .history li:last-child { border-bottom: 0; }

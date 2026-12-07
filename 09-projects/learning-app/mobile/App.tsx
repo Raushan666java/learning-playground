@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { canReview, createStudyClient, displayDate, nextLesson, type Assessment, type Dashboard, type Lesson, type Mode, type Result } from '@learning/study';
+import { canReview, createStudyClient, displayDate, nextLesson, type Assessment, type Dashboard, type Lesson, type Mode, type Preparation, type Result } from '@learning/study';
 
-const developmentOrigin = Platform.OS === 'android' ? 'http://10.0.2.2:8011' : 'http://127.0.0.1:8011';
+const developmentOrigin = Platform.OS === 'android' ? 'http://10.0.2.2:8000' : 'http://127.0.0.1:8000';
 const origin = process.env.EXPO_PUBLIC_LEARNING_API_ORIGIN || (__DEV__ ? developmentOrigin : '');
 const client = createStudyClient(origin);
 const tabs = ['Today', 'Path', 'Progress'] as const;
 type Tab = typeof tabs[number];
+const lessonFields = [
+  ['lessonTitle', 'Lesson title'], ['objective', 'What will you learn?'], ['link', 'Study link (optional)'],
+  ['practiceQuestion', 'Practice question'], ['practiceAnswer', 'Expected practice answer'],
+  ['reviewQuestion', 'Different retest question'], ['reviewAnswer', 'Expected retest answer'],
+] as const;
 
 function Action({ label, onPress, disabled, quiet }: {
   label: string; onPress: () => void; disabled?: boolean; quiet?: boolean;
@@ -20,6 +25,11 @@ function Action({ label, onPress, disabled, quiet }: {
 
 function StudyApp() {
   const [tab, setTab] = useState<Tab>('Today');
+  const [preparations, setPreparations] = useState<Preparation[]>([]);
+  const [selectedId, setSelectedId] = useState('starter');
+  const [picker, setPicker] = useState(false);
+  const [editor, setEditor] = useState<'new' | 'lesson'>();
+  const [draft, setDraft] = useState<Record<string, string>>({});
   const [data, setData] = useState<Dashboard>();
   const [assessment, setAssessment] = useState<Assessment>();
   const [result, setResult] = useState<Result>();
@@ -27,25 +37,75 @@ function StudyApp() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  function refresh() {
+  function refresh(id = selectedId) {
     setError('');
     if (!origin) {
       setError('The app build needs an HTTPS learning API address.');
       return;
     }
-    return client.dashboard().then(setData).catch((err: Error) => setError(err.message));
+    return client.dashboard(id).then(setData).catch((err: Error) => setError(err.message));
   }
 
-  useEffect(() => { void refresh(); }, []);
+  useEffect(() => {
+    void refresh('starter');
+    if (origin) void client.preparations().then(setPreparations).catch((err: Error) => setError(err.message));
+  }, []);
+
+  async function choosePreparation(id: string) {
+    setBusy(true);
+    setError('');
+    try {
+      setData(await client.dashboard(id));
+      setSelectedId(id);
+      setAssessment(undefined);
+      setResult(undefined);
+      setEditor(undefined);
+      setPicker(false);
+      setTab('Today');
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function savePreparation() {
+    if (!editor || busy) return;
+    const field = (name: string) => (draft[name] ?? '').trim();
+    const lesson = {
+      title: field('lessonTitle'), objective: field('objective'), link: field('link') || undefined,
+      practice: { question: field('practiceQuestion'), answer: field('practiceAnswer') },
+      review: { question: field('reviewQuestion'), answer: field('reviewAnswer') },
+    };
+    setBusy(true);
+    setError('');
+    try {
+      let id = selectedId;
+      if (editor === 'new') {
+        const created = await client.createPreparation(field('planTitle'), lesson);
+        id = created.id;
+        setPreparations(current => [...current, created]);
+      } else await client.addLesson(id, lesson);
+      setSelectedId(id);
+      setEditor(undefined);
+      setPicker(false);
+      setTab('Path');
+      await refresh(id);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function start(lesson: Lesson, mode: Mode) {
     setBusy(true);
     setError('');
     try {
-      const { questions } = await client.questions(lesson.id, mode);
-      setAnswers(questions.map(() => ''));
+      const content = await client.questions(lesson.id, mode);
+      setAnswers(content.questions.map(() => ''));
       setResult(undefined);
-      setAssessment({ lesson, mode, questions });
+      setAssessment({ lesson, mode, ...content });
       setTab('Today');
     } catch (err) {
       setError((err as Error).message);
@@ -56,16 +116,18 @@ function StudyApp() {
 
   async function submit() {
     if (!assessment || busy) return;
-    const numbers = answers.map(value => Number(value.trim()));
-    if (answers.some(value => !/^-?\d+$/.test(value.trim())) ||
-        numbers.some(number => !Number.isSafeInteger(number) || Math.abs(number) > 10000)) {
+    const values = answers.map(value => value.trim());
+    const numbers = values.map(Number);
+    if (assessment.answer_kind === 'number' && (values.some(value => !/^-?\d+$/.test(value)) ||
+        numbers.some(number => !Number.isSafeInteger(number) || Math.abs(number) > 10000))) {
       setError('Enter a whole number from −10,000 to 10,000 in each field.');
       return;
     }
+    if (values.some(value => !value)) { setError('Answer every question before submitting.'); return; }
     setBusy(true);
     setError('');
     try {
-      setResult(await client.submit(assessment.lesson.id, assessment.mode, numbers));
+      setResult(await client.submit(assessment.lesson.id, assessment.mode, assessment.answer_kind === 'number' ? numbers : values));
       setAssessment(undefined);
       await refresh();
     } catch (err) {
@@ -76,7 +138,11 @@ function StudyApp() {
   }
 
   function openLesson(lesson: Lesson) {
-    void Linking.openURL(lesson.link).catch(() => setError('Could not open the lesson on this device.'));
+    if (lesson.link) void Linking.openURL(lesson.link).catch(() => setError('Could not open the lesson on this device.'));
+  }
+
+  function openEditor(mode: 'new' | 'lesson') {
+    setDraft({}); setEditor(mode); setAssessment(undefined); setResult(undefined); setError('');
   }
 
   const next = data && nextLesson(data.lessons);
@@ -87,17 +153,33 @@ function StudyApp() {
       keyboardDismissMode="on-drag">
       <Text style={styles.overline}>LEARNING PLAYGROUND</Text>
       <Text accessibilityRole="header" style={styles.title}>{tab === 'Today' ? 'Study dashboard' : tab === 'Path' ? 'Learning path' : 'Progress report'}</Text>
+      <Action quiet label={`Preparation: ${preparations.find(plan => plan.id === selectedId)?.title ?? 'AI backend interview prep'}`} disabled={busy} onPress={() => setPicker(!picker)} />
+      {picker && <View style={styles.card}>
+        {preparations.map(plan => <Action key={plan.id} quiet label={plan.title} disabled={busy} onPress={() => void choosePreparation(plan.id)} />)}
+        <Action label="New preparation" disabled={busy} onPress={() => openEditor('new')} />
+        {selectedId !== 'starter' && <Action label="Add lesson" quiet disabled={busy} onPress={() => openEditor('lesson')} />}
+      </View>}
       {error !== '' && <View style={styles.errorBox}>
         <Text accessibilityRole="alert" style={styles.error}>{error}</Text>
         {!data && <Action label="Retry" onPress={() => void refresh()} quiet />}
       </View>}
       {!data && !error && <ActivityIndicator accessibilityLabel="Loading dashboard" color="#126450" />}
-      {data && tab === 'Today' && !assessment && !result && <View style={styles.hero}>
+      {editor && <View style={styles.card}>
+        <Text accessibilityRole="header" style={styles.subtitle}>{editor === 'new' ? 'New preparation' : 'Add lesson'}</Text>
+        {(editor === 'new' ? [['planTitle', 'Preparation name'], ...lessonFields] : lessonFields).map(([key, label]) => <View key={key}>
+          <Text style={styles.body}>{label}</Text><TextInput accessibilityLabel={label} style={styles.input} value={draft[key] ?? ''}
+            autoCapitalize={key === 'link' ? 'none' : 'sentences'} editable={!busy} maxLength={key === 'link' ? 2083 : 500}
+            onChangeText={value => setDraft(current => ({ ...current, [key]: value }))} />
+        </View>)}
+        <Action label={busy ? 'Saving…' : 'Save'} disabled={busy} onPress={() => void savePreparation()} />
+        <Action label="Cancel" quiet disabled={busy} onPress={() => setEditor(undefined)} />
+      </View>}
+      {data && !editor && tab === 'Today' && !assessment && !result && <View style={styles.hero}>
         <Text style={styles.heroLabel}>{review ? 'REVIEW DUE' : 'NEXT STUDY SESSION'}</Text>
         <Text accessibilityRole="header" style={styles.heroTitle}>{next?.title ?? 'You’re up to date'}</Text>
         <Text style={styles.heroCopy}>{next?.objective ?? 'See upcoming review dates in your learning path.'}</Text>
         {next ? <>
-          <Action label="Study lesson" quiet onPress={() => openLesson(next)} />
+          {next.link && <Action label="Study lesson" quiet onPress={() => openLesson(next)} />}
           <Action label={review ? 'Take due retest' : 'Start practice'} disabled={busy} onPress={() => void start(next, review ? 'review' : 'practice')} />
         </> : <Action label="View learning path" quiet onPress={() => setTab('Path')} />}
       </View>}
@@ -107,7 +189,7 @@ function StudyApp() {
         {assessment.questions.map((question, index) => <View key={question}>
           <Text style={styles.body}>{question}</Text>
           <TextInput accessibilityLabel={question} style={styles.input} value={answers[index] ?? ''}
-            keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'default'} editable={!busy}
+            keyboardType={assessment.answer_kind === 'number' && Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'default'} editable={!busy}
             onChangeText={value => setAnswers(previous => previous.map((answer, position) => position === index ? value : answer))} />
         </View>)}
         <Action label={busy ? 'Saving…' : 'Submit answers'} disabled={busy} onPress={() => void submit()} />
@@ -119,18 +201,18 @@ function StudyApp() {
         <Text style={styles.muted}>Next review {displayDate(result.next_review)}</Text>
         <Action label="Back to today" onPress={() => setResult(undefined)} />
       </View>}
-      {data && tab === 'Path' && data.lessons.map(lesson => <View key={lesson.id} style={styles.card}>
+      {data && !editor && tab === 'Path' && data.lessons.map(lesson => <View key={lesson.id} style={styles.card}>
         <Text style={styles.overline}>{lesson.track} · {lesson.status}</Text>
         <Text accessibilityRole="header" style={styles.subtitle}>{lesson.title}</Text>
         <Text style={styles.body}>{lesson.objective}</Text>
         {lesson.next_review && <Text style={styles.muted}>Review {displayDate(lesson.next_review)}</Text>}
         <View style={styles.actions}>
-          <Action label="Study lesson" quiet onPress={() => openLesson(lesson)} />
+          {lesson.link && <Action label="Study lesson" quiet onPress={() => openLesson(lesson)} />}
           <Action label="Practice" disabled={busy} onPress={() => void start(lesson, 'practice')} />
           {canReview(lesson) && <Action label="Retest" disabled={busy} onPress={() => void start(lesson, 'review')} />}
         </View>
       </View>)}
-      {data && tab === 'Progress' && <>
+      {data && !editor && tab === 'Progress' && <>
         <View style={styles.metrics}>
           {Object.entries({ 'Attempts · 7 days': data.weekly.attempts, 'Passed · 7 days': data.weekly.passed, 'Confirmed skills': data.weekly.confirmed, 'Reviews due': data.weekly.due }).map(([label, value]) =>
             <View key={label} style={[styles.card, styles.metric]}><Text style={styles.muted}>{label}</Text><Text style={styles.number}>{value}</Text></View>

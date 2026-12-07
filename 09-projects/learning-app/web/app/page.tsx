@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { canReview, createStudyClient, displayDate, nextLesson, type Assessment, type Dashboard, type Lesson, type Mode, type Result } from '@learning/study';
+import { canReview, createStudyClient, displayDate, nextLesson, type Assessment, type Dashboard, type Lesson, type LessonInput, type Mode, type Preparation, type Result } from '@learning/study';
 
 const client = createStudyClient();
 
@@ -16,23 +16,79 @@ const navigation: { id: View; label: string; path: string }[] = [
 export default function StudyDashboard() {
   const [data, setData] = useState<Dashboard>();
   const [view, setView] = useState<View>('today');
+  const [preparations, setPreparations] = useState<Preparation[]>([]);
+  const [selectedId, setSelectedId] = useState('starter');
+  const [editor, setEditor] = useState<'new' | 'lesson'>();
   const [assessment, setAssessment] = useState<Assessment>();
   const [result, setResult] = useState<Result>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  function refresh() {
-    return client.dashboard().then(setData).catch((err: Error) => setError(err.message));
+  function refresh(id = selectedId) {
+    return client.dashboard(id).then(setData).catch((err: Error) => setError(err.message));
   }
 
-  useEffect(() => { void refresh(); }, []);
+  useEffect(() => {
+    void refresh('starter');
+    void client.preparations().then(setPreparations).catch((err: Error) => setError(err.message));
+  }, []);
+
+  async function selectPreparation(id: string) {
+    setBusy(true);
+    setError('');
+    try {
+      const dashboard = await client.dashboard(id);
+      setSelectedId(id);
+      setData(dashboard);
+      setAssessment(undefined);
+      setResult(undefined);
+      setEditor(undefined);
+      setView('today');
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function savePreparation(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy || !editor) return;
+    const form = new FormData(event.currentTarget);
+    const field = (name: string) => String(form.get(name) ?? '').trim();
+    const lesson: LessonInput = {
+      title: field('lessonTitle'), objective: field('objective'), link: field('link') || undefined,
+      practice: { question: field('practiceQuestion'), answer: field('practiceAnswer') },
+      review: { question: field('reviewQuestion'), answer: field('reviewAnswer') },
+    };
+    setBusy(true);
+    setError('');
+    try {
+      let id = selectedId;
+      if (editor === 'new') {
+        const created = await client.createPreparation(field('planTitle'), lesson);
+        id = created.id;
+        setPreparations(current => [...current, created]);
+      } else {
+        await client.addLesson(id, lesson);
+      }
+      setEditor(undefined);
+      setSelectedId(id);
+      setView('path');
+      await refresh(id);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function start(lesson: Lesson, mode: Mode) {
     setBusy(true);
     setError('');
     try {
-      const { questions } = await client.questions(lesson.id, mode);
-      setAssessment({ lesson, mode, questions });
+      const content = await client.questions(lesson.id, mode);
+      setAssessment({ lesson, mode, ...content });
       setResult(undefined);
       setView('today');
       requestAnimationFrame(() => document.getElementById('assessment')?.focus());
@@ -50,7 +106,10 @@ export default function StudyDashboard() {
     setBusy(true);
     setError('');
     try {
-      const answers = assessment.questions.map((_, index) => Number(form.get(`answer-${index}`)));
+      const answers = assessment.questions.map((_, index) => {
+        const value = String(form.get(`answer-${index}`) ?? '').trim();
+        return assessment.answer_kind === 'number' ? Number(value) : value;
+      });
       const saved = await client.submit(assessment.lesson.id, assessment.mode, answers);
       setResult(saved);
       setAssessment(undefined);
@@ -81,17 +140,40 @@ export default function StudyDashboard() {
       </button>)}</nav>
     </aside>
     <main>
-    <header className="page-header"><p className="eyebrow">AI backend interview prep</p>
+    <header className="page-header"><p className="eyebrow">Study workspace</p>
       <h1>{view === 'today' ? 'Study dashboard' : view === 'path' ? 'Learning path' : 'Progress report'}</h1>
     </header>
+    <div className="actions preparation-controls">
+      <label>Preparation<select value={selectedId} disabled={busy} onChange={event => void selectPreparation(event.target.value)}>
+        {preparations.length === 0 && <option value="starter">AI backend interview prep</option>}
+        {preparations.map(plan => <option key={plan.id} value={plan.id}>{plan.title}</option>)}
+      </select></label>
+      <button className="secondary" disabled={busy} onClick={() => { setEditor('new'); setAssessment(undefined); setResult(undefined); }}>New preparation</button>
+      {selectedId !== 'starter' && <button className="secondary" disabled={busy} onClick={() => { setEditor('lesson'); setAssessment(undefined); setResult(undefined); }}>Add lesson</button>}
+    </div>
     {error && <div className="error-banner" role="alert">{error}{!data && <button type="button" onClick={() => { setError(''); void refresh(); }}>Retry</button>}</div>}
+    {editor && <section>
+      <h2>{editor === 'new' ? 'New preparation' : 'Add a lesson'}</h2>
+      <form key={editor} onSubmit={savePreparation}>
+        {editor === 'new' && <label>Preparation name<input name="planTitle" maxLength={120} required /></label>}
+        <label>Lesson title<input name="lessonTitle" maxLength={120} required /></label>
+        <label>What will you learn?<input name="objective" maxLength={500} required /></label>
+        <label>Study link (optional)<input name="link" type="url" /></label>
+        <label>Practice question<input name="practiceQuestion" maxLength={500} required /></label>
+        <label>Expected practice answer<input name="practiceAnswer" maxLength={500} required /></label>
+        <label>Different retest question<input name="reviewQuestion" maxLength={500} required /></label>
+        <label>Expected retest answer<input name="reviewAnswer" maxLength={500} required /></label>
+        <div className="actions"><button disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+        <button type="button" className="secondary" disabled={busy} onClick={() => setEditor(undefined)}>Cancel</button></div>
+      </form>
+    </section>}
     {!data && !error && <p role="status">Loading your dashboard…</p>}
-    {data && <>
+    {data && !editor && <>
       {view === 'today' && <>
       {!assessment && !result && <section id="today" className="hero">
         <p className="eyebrow">{reviewNext ? 'Review due' : 'Next study session'}</p>
         {next ? <><h2>{next.title}</h2><p>{next.objective}</p>
-          <div className="actions"><a className="hero-link" href={next.link} target="_blank" rel="noreferrer">Study lesson <span aria-hidden="true">↗</span></a>
+          <div className="actions">{next.link && <a className="hero-link" href={next.link} target="_blank" rel="noreferrer">Study lesson <span aria-hidden="true">↗</span></a>}
           <button disabled={busy} onClick={() => void start(next, reviewNext ? 'review' : 'practice')}>
             {reviewNext ? 'Take due retest' : 'Start practice'}
           </button></div></> : <><h2>You’re up to date</h2><p>See upcoming review dates in your learning path.</p>
@@ -102,7 +184,8 @@ export default function StudyDashboard() {
         <form onSubmit={submit}>
           {assessment.questions.map((question, index) => <label key={question}>
             {question}
-            <input name={`answer-${index}`} type="number" inputMode="numeric" min={-10000} max={10000} required />
+            <input name={`answer-${index}`} type={assessment.answer_kind === 'number' ? 'number' : 'text'}
+              inputMode={assessment.answer_kind === 'number' ? 'numeric' : 'text'} min={-10000} max={10000} maxLength={500} required />
           </label>)}
           <div className="actions"><button disabled={busy}>{busy ? 'Saving…' : 'Submit answers'}</button>
           <button type="button" className="secondary" disabled={busy} onClick={() => setAssessment(undefined)}>Cancel</button></div>
@@ -123,7 +206,7 @@ export default function StudyDashboard() {
           <h3>{lesson.title}</h3><p>{lesson.objective}</p>
           {lesson.next_review && <p className="review-date">Review <time dateTime={lesson.next_review}>{displayDate(lesson.next_review)}</time></p>}
           <div className="actions">
-            <a href={lesson.link} target="_blank" rel="noreferrer">Study lesson <span aria-hidden="true">↗</span></a>
+            {lesson.link && <a href={lesson.link} target="_blank" rel="noreferrer">Study lesson <span aria-hidden="true">↗</span></a>}
             <button className="secondary" disabled={busy} onClick={() => void start(lesson, 'practice')}>Practice</button>
             {canReview(lesson) &&
               <button disabled={busy} onClick={() => void start(lesson, 'review')}>Retest</button>}

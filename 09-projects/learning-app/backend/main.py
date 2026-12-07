@@ -2,11 +2,12 @@ import os
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Annotated
+from uuid import uuid4
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
-from sqlalchemy import Boolean, Date, DateTime, Integer, String, create_engine, select
+from pydantic import BaseModel, Field, HttpUrl, StringConstraints, model_validator
+from sqlalchemy import JSON, Boolean, Date, DateTime, ForeignKey, Integer, String, create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 from catalog import LESSONS
@@ -46,9 +47,51 @@ class StudyAttempt(Base):
     next_review: Mapped[date] = mapped_column(Date)
 
 
+class Preparation(Base):
+    __tablename__ = "preparations"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    title: Mapped[str] = mapped_column(String(120))
+
+
+class PreparationLesson(Base):
+    __tablename__ = "preparation_lessons"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    preparation_id: Mapped[str] = mapped_column(ForeignKey("preparations.id"), index=True)
+    position: Mapped[int] = mapped_column(Integer)
+    content: Mapped[dict] = mapped_column(JSON)
+
+
+ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+StudyText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+
+
+class StudyCard(BaseModel):
+    question: StudyText
+    answer: StudyText
+
+
+class LessonInput(BaseModel):
+    title: ShortText
+    objective: StudyText
+    link: HttpUrl | None = None
+    practice: StudyCard
+    review: StudyCard
+
+    @model_validator(mode="after")
+    def distinct_questions(self):
+        if self.practice.question.casefold() == self.review.question.casefold():
+            raise ValueError("Use a different prompt for the delayed retest.")
+        return self
+
+
+class PreparationInput(BaseModel):
+    title: ShortText
+    lesson: LessonInput
+
+
 class Submission(BaseModel):
     mode: Annotated[str, Field(pattern="^(practice|review)$")]
-    answers: Annotated[list[AnswerInt], Field(min_length=2, max_length=2)]
+    answers: Annotated[list[AnswerInt | StudyText], Field(min_length=1, max_length=2)]
 
 
 class Answers(BaseModel):
@@ -80,6 +123,60 @@ def create_app(database_url: str) -> FastAPI:
     def database():
         with Session(engine) as session:
             yield session
+
+    def custom_lesson(row: PreparationLesson, title: str):
+        content = row.content
+        return {
+            **content,
+            "track": title,
+            "answer_kind": "text",
+            **{
+                mode: [(content[mode]["question"], content[mode]["answer"],
+                        f'Expected answer: {content[mode]["answer"]}')]
+                for mode in ("practice", "review")
+            },
+        }
+
+    def lookup_lesson(lesson_id: str, session: Session):
+        if lesson_id in LESSONS:
+            return LESSONS[lesson_id]
+        row = session.get(PreparationLesson, lesson_id)
+        if row is None:
+            raise HTTPException(404, "Lesson not found")
+        return custom_lesson(row, session.get(Preparation, row.preparation_id).title)
+
+    def append_lesson(session: Session, preparation: Preparation, lesson: LessonInput, position: int):
+        row = PreparationLesson(id=uuid4().hex, preparation_id=preparation.id,
+                                position=position, content=lesson.model_dump(mode="json"))
+        session.add(row)
+        return row.id
+
+    @app.get("/api/preparations")
+    def list_preparations(session: Session = Depends(database)):
+        rows = session.scalars(select(Preparation).order_by(Preparation.title, Preparation.id)).all()
+        return [{"id": "starter", "title": "AI backend interview prep"},
+                *({"id": row.id, "title": row.title} for row in rows)]
+
+    @app.post("/api/preparations", status_code=201)
+    def create_preparation(payload: PreparationInput, session: Session = Depends(database)):
+        plan = Preparation(id=uuid4().hex, title=payload.title)
+        session.add(plan)
+        session.flush()
+        lesson_id = append_lesson(session, plan, payload.lesson, 1)
+        session.commit()
+        return {"id": plan.id, "title": payload.title, "lesson_id": lesson_id}
+
+    @app.post("/api/preparations/{preparation_id}/lessons", status_code=201)
+    def add_preparation_lesson(preparation_id: str, payload: LessonInput, session: Session = Depends(database)):
+        plan = session.scalar(select(Preparation).where(Preparation.id == preparation_id).with_for_update())
+        if plan is None:
+            raise HTTPException(404, "Editable preparation not found")
+        last = session.scalar(select(PreparationLesson.position)
+                              .where(PreparationLesson.preparation_id == preparation_id)
+                              .order_by(PreparationLesson.position.desc()).limit(1))
+        lesson_id = append_lesson(session, plan, payload, (last or 0) + 1)
+        session.commit()
+        return {"lesson_id": lesson_id}
 
     @app.get("/api/dashboard")
     def dashboard(session: Session = Depends(database)):
@@ -140,10 +237,21 @@ def create_app(database_url: str) -> FastAPI:
         }
 
     @app.get("/api/study")
-    def study(session: Session = Depends(database)):
+    def study(preparation_id: str = "starter", session: Session = Depends(database)):
         now = datetime.now(timezone.utc)
-        attempts = session.scalars(select(StudyAttempt).order_by(StudyAttempt.id.desc())).all()
-        legacy = session.scalars(select(Attempt).order_by(Attempt.id.desc())).all()
+        if preparation_id == "starter":
+            lessons = LESSONS
+        else:
+            plan = session.get(Preparation, preparation_id)
+            if plan is None:
+                raise HTTPException(404, "Preparation not found")
+            rows = session.scalars(select(PreparationLesson)
+                                   .where(PreparationLesson.preparation_id == preparation_id)
+                                   .order_by(PreparationLesson.position)).all()
+            lessons = {row.id: custom_lesson(row, plan.title) for row in rows}
+        attempts = session.scalars(select(StudyAttempt).where(StudyAttempt.lesson_id.in_(lessons))
+                                   .order_by(StudyAttempt.id.desc())).all()
+        legacy = session.scalars(select(Attempt).order_by(Attempt.id.desc())).all() if preparation_id == "starter" else []
         history = [study_history(attempt) for attempt in attempts]
         history.extend(
             {
@@ -158,7 +266,7 @@ def create_app(database_url: str) -> FastAPI:
         )
         history.sort(key=lambda attempt: attempt["submitted_at"], reverse=True)
         cards = []
-        for lesson_id, lesson in LESSONS.items():
+        for lesson_id, lesson in lessons.items():
             latest = next((row for row in history if row["lesson_id"] == lesson_id), None)
             due = bool(latest and latest["next_review"] <= now.date())
             status = "Not started"
@@ -191,16 +299,16 @@ def create_app(database_url: str) -> FastAPI:
         }
 
     @app.get("/api/study/{lesson_id}/{mode}")
-    def get_questions(lesson_id: str, mode: str):
-        if lesson_id not in LESSONS or mode not in {"practice", "review"}:
+    def get_questions(lesson_id: str, mode: str, session: Session = Depends(database)):
+        if mode not in {"practice", "review"}:
             raise HTTPException(404, "Assessment not found")
-        return {"questions": [question for question, _, _ in LESSONS[lesson_id][mode]]}
+        lesson = lookup_lesson(lesson_id, session)
+        return {"questions": [question for question, _, _ in lesson[mode]],
+                "answer_kind": lesson.get("answer_kind", "number")}
 
     @app.post("/api/study/{lesson_id}/attempts", status_code=201)
     def save_study_attempt(lesson_id: str, submission: Submission, session: Session = Depends(database)):
-        lesson = LESSONS.get(lesson_id)
-        if not lesson:
-            raise HTTPException(404, "Lesson not found")
+        lesson = lookup_lesson(lesson_id, session)
         now = datetime.now(timezone.utc)
         if submission.mode == "review":
             latest = session.scalar(
@@ -213,8 +321,18 @@ def create_app(database_url: str) -> FastAPI:
             if not latest or latest.score != possible or latest.next_review > now.date():
                 raise HTTPException(409, "Pass the practice and wait until your review date.")
         questions = lesson[submission.mode]
+        if len(submission.answers) != len(questions):
+            raise HTTPException(422, "Answer every question before submitting.")
+        text_answers = lesson.get("answer_kind") == "text"
+        expected_type = str if text_answers else int
+        if any(not isinstance(answer, expected_type) for answer in submission.answers):
+            raise HTTPException(422, "Use the answer format shown in the assessment.")
+
+        def normalize(answer):
+            return " ".join(answer.casefold().split()) if text_answers else answer
+
         feedback = [
-            {"correct": answer == expected, "explanation": explanation}
+            {"correct": normalize(answer) == normalize(expected), "explanation": explanation}
             for answer, (_, expected, explanation) in zip(submission.answers, questions)
         ]
         score = sum(item["correct"] for item in feedback)

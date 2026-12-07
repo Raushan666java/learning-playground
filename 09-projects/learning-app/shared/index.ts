@@ -1,9 +1,13 @@
 export type Mode = 'practice' | 'review';
-export type Lesson = { id: string; title: string; track: string; link: string; objective: string; status: string; next_review: string | null; review_due: boolean };
+export type Lesson = { id: string; title: string; track: string; link: string | null; objective: string; status: string; next_review: string | null; review_due: boolean };
 export type Attempt = { lesson_id: string; mode: Mode; score: number; possible: number; next_review: string; submitted_at: string };
 export type Dashboard = { lessons: Lesson[]; history: Attempt[]; weekly: { attempts: number; passed: number; confirmed: number; due: number } };
-export type Assessment = { lesson: Lesson; mode: Mode; questions: string[] };
+export type AnswerKind = 'number' | 'text';
+export type Assessment = { lesson: Lesson; mode: Mode; questions: string[]; answer_kind: AnswerKind };
 export type Result = Attempt & { feedback: { correct: boolean; explanation: string }[] };
+export type Preparation = { id: string; title: string };
+export type StudyCard = { question: string; answer: string };
+export type LessonInput = { title: string; objective: string; link?: string; practice: StudyCard; review: StudyCard };
 
 export function canReview(lesson: Lesson) {
   return lesson.review_due && lesson.status !== 'Needs practice';
@@ -23,21 +27,27 @@ export function displayDate(date: string) {
 export function createStudyClient(origin = '') {
   const base = origin.replace(/\/+$/, '');
   async function request<T>(path: string, init?: RequestInit): Promise<T> {
-    const response = await fetch(`${base}/api/study${path}`, init);
+    const response = await fetch(`${base}/api${path}`, init);
     if (!response.ok) {
       const error = await response.json().catch(() => null);
-      throw new Error(typeof error?.detail === 'string' ? error.detail : 'Could not reach the learning app. Try again.');
+      const validation = Array.isArray(error?.detail) ? error.detail[0] : null;
+      const field = validation?.loc?.slice(1).join(' → ');
+      throw new Error(typeof error?.detail === 'string' ? error.detail : validation?.msg
+        ? [field, validation.msg].filter(Boolean).join(': ') : 'Could not reach the learning app. Try again.');
     }
     return response.json();
   }
+  function post<T>(path: string, payload: unknown) {
+    return request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  }
   return {
-    dashboard: () => request<Dashboard>(''),
-    questions: (id: string, mode: Mode) => request<{ questions: string[] }>(`/${encodeURIComponent(id)}/${mode}`),
-    submit: (id: string, mode: Mode, answers: number[]) =>
-      request<Result>(`/${encodeURIComponent(id)}/attempts`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode, answers }),
-      }),
+    dashboard: (preparationId = 'starter') => request<Dashboard>(`/study?preparation_id=${encodeURIComponent(preparationId)}`),
+    questions: (id: string, mode: Mode) => request<{ questions: string[]; answer_kind: AnswerKind }>(`/study/${encodeURIComponent(id)}/${mode}`),
+    submit: (id: string, mode: Mode, answers: (number | string)[]) =>
+      post<Result>(`/study/${encodeURIComponent(id)}/attempts`, { mode, answers }),
+    preparations: () => request<Preparation[]>('/preparations'),
+    createPreparation: (title: string, lesson: LessonInput) => post<Preparation>('/preparations', { title, lesson }),
+    addLesson: (preparationId: string, lesson: LessonInput) =>
+      post<{ lesson_id: string }>(`/preparations/${encodeURIComponent(preparationId)}/lessons`, lesson),
   };
 }

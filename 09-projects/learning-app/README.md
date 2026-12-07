@@ -1,6 +1,10 @@
 # Learning Playground app
 
-A Next.js web app and Expo React Native mobile app for Android and iOS, sharing a FastAPI and MySQL backend. The first learning path covers Kadane’s algorithm, SQL LEFT JOIN, and HTTP response codes. Both clients offer scored practice, delayed retests, and progress reports.
+A Next.js web app and Expo React Native mobile app for Android and iOS, sharing a FastAPI and MySQL backend. Create preparations for an exam, a language, an interview, or any other topic. Each preparation has its own lessons, attempts, reviews, and progress report. The AI backend path is included as a starter.
+
+## Create a preparation
+
+Select **New preparation** in the web app, or open the preparation picker in the mobile app. Name your goal, add a lesson and an optional study link, and enter a practice question plus a different delayed retest question. Use **Add lesson** to extend your path. Custom questions use short-answer matching that ignores case and extra whitespace. The current grading does not interpret paraphrases or essays.
 
 A passing practice schedules a different retest three days later. A failed attempt schedules another practice the next day. A passing retest confirms the skill and schedules another review in seven days. Dates use UTC. The dashboard displays original Kadane attempts alongside new assessment records.
 
