@@ -1,0 +1,12 @@
+{
+  "name": "learning-playground",
+  "private": true,
+  "workspaces": ["web", "mobile", "shared"],
+  "scripts": {
+    "web:dev": "npm run dev -w @learning/web",
+    "web:build": "npm run build -w @learning/web",
+    "mobile:dev": "npm run start -w @learning/mobile",
+    "mobile:check": "npm run typecheck -w @learning/mobile",
+    "mobile:export": "npm run export -w @learning/mobile"
+  }
+}

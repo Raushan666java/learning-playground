@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Learning Playground",
+    "slug": "learning-playground",
+    "version": "1.0.0",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait",
+    "icon": "./icon.png",
+    "ios": {"bundleIdentifier":"com.mangokite.learningplayground"},
+    "android": {"package":"com.mangokite.learningplayground"}
+  }
+}

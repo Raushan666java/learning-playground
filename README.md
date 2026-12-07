@@ -4,6 +4,8 @@ Interview practice for a backend developer moving into AI engineering. Use this 
 
 ## Start a session
 
+Use the [Learning Playground app](09-projects/learning-app/README.md) for the Next.js dashboard and React Native study app.
+
 1. Open [the saved checkpoint](CURRENT-STATE.md) and resume your pending drill.
 2. Follow the [interview practice loop](placement/INTERVIEW-PRACTICE-LOOP.md). Study one concept, attempt a timed task, review your first mistake, and schedule a delayed retest.
 3. Run `python tracker/study_tracker.py` for the current counts. Save useful explanations and mistakes in the [revision journal](journals/revision-notes-MASTER-ALL-SESSIONS.md).

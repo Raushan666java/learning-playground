@@ -1,6 +1,6 @@
 # Learning Playground app
 
-A local web app and mobile PWA with three starter lessons on Kadane’s algorithm, SQL LEFT JOIN, and HTTP response codes. Open a lesson, submit a practice test, and see feedback, recent attempts, reviews due, and confirmed skills.
+A Next.js web app and Expo React Native mobile app for Android and iOS, sharing a FastAPI and MySQL backend. The first learning path covers Kadane’s algorithm, SQL LEFT JOIN, and HTTP response codes. Both clients offer scored practice, delayed retests, and progress reports.
 
 A passing practice schedules a different retest three days later. A failed attempt schedules another practice the next day. A passing retest confirms the skill and schedules another review in seven days. Dates use UTC. The dashboard displays original Kadane attempts alongside new assessment records.
 
@@ -24,16 +24,27 @@ python -m uvicorn main:app_factory --factory --host 127.0.0.1 --port 8000
 
 Use the host, port, database name, and user from your MySQL setup. URL-encode any special characters in the password.
 
-## Run the dashboard
+## Run the Next.js web app
 
 Open a second terminal in this project directory:
 
 ```powershell
-cd frontend
 npm ci
-npm run dev -- --host 127.0.0.1
+$env:LEARNING_API_ORIGIN = 'http://127.0.0.1:8000'
+npm run web:dev -- --hostname 127.0.0.1
 ```
 
-Open the local URL Vite prints. Start practice, submit both traces, and refresh the dashboard to see that the saved attempt persists. Run `npm run build` to type-check and build the frontend.
+Open the address Next.js prints. The web server proxies `/api/study` to FastAPI. Run `npm run web:build` to check types and build the app, then `npm run start -w @learning/web` to serve the build.
 
-After building the frontend, restart FastAPI to serve the built dashboard at `http://127.0.0.1:8000/` without Vite. This build includes the PWA manifest and service worker. Phone installation requires a reachable, secured HTTPS deployment. Keep this single-user app local until access control is configured. Practice submissions and progress require a connection.
+## Run the React Native app
+
+From this project directory after `npm ci`:
+
+```powershell
+$env:EXPO_PUBLIC_LEARNING_API_ORIGIN = 'http://10.0.2.2:8000'
+npm run mobile:dev
+```
+
+`10.0.2.2` is the Android emulator’s host alias. Use `http://127.0.0.1:8000` for an iOS simulator on the same host. For a physical device, configure a reachable HTTPS backend with access control. Start the Android or iOS simulator from Expo or connect a matching Expo client. Run `npm run mobile:check` for TypeScript and `npm run mobile:export` for Android and iOS JavaScript bundles. Signed APKs and IPAs require native build and signing tools.
+
+The earlier Vite PWA remains in `frontend/` for the existing local demo. Next.js and React Native are the new entry points. Practice submissions and progress require a connection.

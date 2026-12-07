@@ -4,3 +4,11 @@ node_modules/
 dist/
 __pycache__/
 .pytest_cache/
+
+.next/
+.expo/
+*.tsbuildinfo
+next-env.d.ts
+.env.local
+/mobile/android/
+/mobile/ios/
