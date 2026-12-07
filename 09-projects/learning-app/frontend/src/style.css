@@ -15,3 +15,22 @@ a { color: #125248; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.6rem 0.25rem; border-bottom: 1px solid #c9d8ce; }
 [role="alert"] { color: #872323; }
+
+nav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+nav { position: sticky; top: 0; padding: 1rem 0; background: #eef3ef; z-index: 1; }
+section { scroll-margin-top: 4rem; }
+.eyebrow { font-size: 0.85rem; color: #386358; font-weight: 700; }
+.lesson-list { display: grid; gap: 1rem; }
+article { padding: 1rem; border: 1px solid #c9d8ce; border-radius: 0.65rem; }
+article h3 { margin: 0.4rem 0; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; }
+.metrics div { padding: 0.7rem; background: #eef3ef; border-radius: 0.5rem; }
+.metrics dd { margin: 0.3rem 0 0; font-size: 1.5rem; font-weight: 700; }
+.history { padding-left: 0; list-style: none; }
+.history li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem; padding: 0.65rem 0; border-bottom: 1px solid #c9d8ce; }
+.secondary { color: #165444; background: #eef3ef; }
+@media (max-width: 32rem) {
+  main { padding: 0.75rem 0.75rem 3rem; }
+  section { padding: 1rem; }
+  button { min-height: 44px; }
+}
