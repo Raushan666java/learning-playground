@@ -8,6 +8,18 @@ type History = { lesson_id: string; mode: Mode; score: number; possible: number;
 type Dashboard = { lessons: Lesson[]; history: History[]; weekly: { attempts: number; passed: number; confirmed: number; due: number } };
 type Assessment = { lesson: Lesson; mode: Mode; questions: string[] };
 type Result = History & { feedback: { correct: boolean; explanation: string }[] };
+type View = 'today' | 'path' | 'progress';
+
+const navigation: { id: View; label: string; path: string }[] = [
+  { id: 'today', label: 'Overview', path: 'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z' },
+  { id: 'path', label: 'Learning path', path: 'M4 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4zm16 0h-4a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h4z' },
+  { id: 'progress', label: 'Progress', path: 'M4 20h16M7 15v-4m5 4V7m5 8V4' },
+];
+
+function displayDate(date: string) {
+  return new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(date));
+}
 
 async function api<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init);
@@ -20,6 +32,7 @@ async function api<T>(url: string, init?: RequestInit): Promise<T> {
 
 function App() {
   const [data, setData] = useState<Dashboard>();
+  const [view, setView] = useState<View>('today');
   const [assessment, setAssessment] = useState<Assessment>();
   const [result, setResult] = useState<Result>();
   const [error, setError] = useState('');
@@ -38,6 +51,7 @@ function App() {
       const { questions } = await api<{ questions: string[] }>(`/api/study/${lesson.id}/${mode}`);
       setAssessment({ lesson, mode, questions });
       setResult(undefined);
+      setView('today');
       requestAnimationFrame(() => document.getElementById('assessment')?.focus());
     } catch (err) {
       setError((err as Error).message);
@@ -64,6 +78,7 @@ function App() {
       setResult(saved);
       setAssessment(undefined);
       await refresh();
+      requestAnimationFrame(() => document.getElementById('result')?.focus());
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -74,19 +89,39 @@ function App() {
   const next = data?.lessons.find(lesson => lesson.review_due && lesson.status !== 'Needs practice')
     ?? data?.lessons.find(lesson => lesson.status === 'Not started' || lesson.status === 'Needs practice');
 
-  return <main>
-    <header><p className="eyebrow">AI backend interview prep</p><h1>Learning Playground</h1></header>
-    <nav aria-label="Dashboard sections"><a href="#today">Today</a><a href="#path">Learning path</a><a href="#progress">Progress</a></nav>
-    {error && <p role="alert">{error}</p>}
+  const reviewNext = next?.review_due && next.status !== 'Needs practice';
+  const metricValues = data ? [
+    { label: 'Attempts', value: data.weekly.attempts, description: 'Last 7 days' },
+    { label: 'Passed', value: data.weekly.passed, description: 'Last 7 days' },
+    { label: 'Confirmed skills', value: data.weekly.confirmed, description: 'Passed a delayed retest' },
+    { label: 'Reviews due', value: data.weekly.due, description: 'Ready to review' },
+  ] : [];
+
+  return <div className="workspace">
+    <aside className="sidebar">
+      <div className="brand"><span className="brand-mark" aria-hidden="true">L</span><span>Learning<br />Playground</span></div>
+      <nav aria-label="Study workspace">{navigation.map(item => <button key={item.id} type="button"
+        aria-current={view === item.id ? 'page' : undefined} onClick={() => { setView(item.id); window.scrollTo(0, 0); }}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.path} /></svg>{item.label}
+      </button>)}</nav>
+    </aside>
+    <main>
+    <header className="page-header"><p className="eyebrow">AI backend interview prep</p>
+      <h1>{view === 'today' ? 'Study dashboard' : view === 'path' ? 'Learning path' : 'Progress report'}</h1>
+    </header>
+    {error && <div className="error-banner" role="alert">{error}{!data && <button type="button" onClick={() => { setError(''); void refresh(); }}>Retry</button>}</div>}
     {!data && !error && <p role="status">Loading your dashboard…</p>}
     {data && <>
-      <section id="today">
-        <h2>Today</h2>
-        {next ? <><h3>{next.title}</h3><p>{next.objective}</p>
-          <button disabled={busy} onClick={() => void start(next, next.review_due && next.status !== 'Needs practice' ? 'review' : 'practice')}>
-            {next.review_due && next.status !== 'Needs practice' ? 'Take due retest' : 'Start next practice'}
-          </button></> : <p>You have no reviews due. Check the learning path for your upcoming dates.</p>}
-      </section>
+      {view === 'today' && <>
+      {!assessment && !result && <section id="today" className="hero">
+        <p className="eyebrow">{reviewNext ? 'Review due' : 'Next study session'}</p>
+        {next ? <><h2>{next.title}</h2><p>{next.objective}</p>
+          <div className="actions"><a className="hero-link" href={next.link} target="_blank" rel="noreferrer">Study lesson <span aria-hidden="true">↗</span></a>
+          <button disabled={busy} onClick={() => void start(next, reviewNext ? 'review' : 'practice')}>
+            {reviewNext ? 'Take due retest' : 'Start practice'}
+          </button></div></> : <><h2>You’re up to date</h2><p>See upcoming review dates in your learning path.</p>
+          <button onClick={() => setView('path')}>View learning path</button></>}
+      </section>}
       {assessment && <section id="assessment" tabIndex={-1}>
         <h2>{assessment.lesson.title} · {assessment.mode === 'review' ? 'Retest' : 'Practice'}</h2>
         <form onSubmit={submit}>
@@ -98,44 +133,44 @@ function App() {
           <button type="button" className="secondary" disabled={busy} onClick={() => setAssessment(undefined)}>Cancel</button></div>
         </form>
       </section>}
-      {result && <section role="status">
+      {result && <section id="result" role="status" tabIndex={-1} className="result-panel">
         <h2>Score {result.score} / {result.possible}</h2>
         <ul>{result.feedback.map(item => <li key={item.explanation}>
           <strong>{item.correct ? 'Correct' : 'Review'}</strong> · {item.explanation}
         </li>)}</ul>
-        <p>Next review: <time dateTime={result.next_review}>{result.next_review}</time></p>
+        <p>Next review <time dateTime={result.next_review}>{displayDate(result.next_review)}</time></p>
+        <button onClick={() => setResult(undefined)}>Back to study dashboard</button>
       </section>}
-      <section id="path">
-        <h2>Learning path</h2>
+      </>}
+      {view === 'path' && <section id="path" className="path-panel" aria-label="Course lessons">
         <div className="lesson-list">{data.lessons.map(lesson => <article key={lesson.id}>
-          <p className="eyebrow">{lesson.track} · {lesson.status}</p>
+          <div className="lesson-meta"><p className="eyebrow">{lesson.track}</p><span className="status" data-state={lesson.status}>{lesson.status}</span></div>
           <h3>{lesson.title}</h3><p>{lesson.objective}</p>
-          <p>{lesson.next_review && <>Review date: <time dateTime={lesson.next_review}>{lesson.next_review}</time></>}</p>
+          {lesson.next_review && <p className="review-date">Review <time dateTime={lesson.next_review}>{displayDate(lesson.next_review)}</time></p>}
           <div className="actions">
-            <a href={lesson.link} target="_blank" rel="noreferrer">Study lesson</a>
-            <button disabled={busy} onClick={() => void start(lesson, 'practice')}>Practice</button>
+            <a href={lesson.link} target="_blank" rel="noreferrer">Study lesson <span aria-hidden="true">↗</span></a>
+            <button className="secondary" disabled={busy} onClick={() => void start(lesson, 'practice')}>Practice</button>
             {lesson.review_due && lesson.status !== 'Needs practice' &&
               <button disabled={busy} onClick={() => void start(lesson, 'review')}>Retest</button>}
           </div>
         </article>)}</div>
-      </section>
-      <section id="progress">
-        <h2>Progress report</h2>
-        <p>Attempts in the last 7 days</p>
+      </section>}
+      {view !== 'path' && <section id="progress" className="progress-panel">
+        {view === 'today' && <div className="section-title"><h2>Progress at a glance</h2><button className="text-button" onClick={() => setView('progress')}>View report <span aria-hidden="true">→</span></button></div>}
         <dl className="metrics">
-          {Object.entries({ Attempts: data.weekly.attempts, Passed: data.weekly.passed, 'Skills confirmed': data.weekly.confirmed, 'Reviews due': data.weekly.due }).map(([label, value]) =>
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          {metricValues.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd><dd className="metric-description">{metric.description}</dd></div>)}
         </dl>
-        <h3>Recent attempts</h3>
+        {view === 'progress' && <div className="history-panel"><h2>Recent attempts</h2>
         {data.history.length === 0 ? <p>Your first attempt will appear here.</p> : <ul className="history">
           {data.history.map((attempt, index) => <li key={`${attempt.submitted_at}-${index}`}>
             <strong>{data.lessons.find(item => item.id === attempt.lesson_id)?.title}</strong>
-            <span>{attempt.mode} · {attempt.score}/{attempt.possible} · Review {attempt.next_review}</span>
+            <span>{attempt.mode === 'review' ? 'Retest' : 'Practice'} · {attempt.score}/{attempt.possible} · Review {displayDate(attempt.next_review)}</span>
           </li>)}
-        </ul>}
-      </section>
+        </ul>}</div>}
+      </section>}
     </>}
-  </main>;
+    </main>
+  </div>;
 }
 
 createRoot(document.getElementById('app')!).render(<App />);
