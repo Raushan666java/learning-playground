@@ -57,11 +57,10 @@ AI Labour Report, foundit, Xpheno). Key numbers to quote:
   binary-search - halving = mastered
 - Full session saved as **Part U** in the master revision notes
 
-### What happens AFTER Mini-Test #1
-1. Grade + log baseline → set the Day-1 "real solving experience" number
-2. Begin Tier A problems in order: `placement/150-PROBLEMS-PYTHON-MASTER.md`
-3. Python depth Track 2, Phase 1 (fundamentals) topics in evening blocks
-4. Keep FAST-LANE: applications + recruiter connects run DAILY in parallel
+### Tracker
+
+Run `python tracker/study_tracker.py` for the current lesson, skill, and answer counts.
+The tracker database is the source of truth for those counts. Keep this file focused on the next drill and notes needed to resume.
 
 ---
 

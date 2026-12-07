@@ -465,6 +465,6 @@ Treat the capstone as a production system from day one, document as you go, and 
 ready to defend every decision with evidence.
 
 ## Next
-- [Resume Template](resume-template.md) - Craft a resume that highlights your capstone
-- [PLACEMENT-GUIDE.md](PLACEMENT-GUIDE.md) - Full placement preparation roadmap
-- [MARKET-ANALYSIS.md](MARKET-ANALYSIS.md) - Current AI job market landscape
+- [Resume Template](../../resume-template.md) - Craft a resume that highlights your capstone
+- [PLACEMENT-GUIDE.md](../../PLACEMENT-GUIDE.md) - Full placement preparation roadmap
+- [MARKET-ANALYSIS.md](../../market-analysis.md) - Current AI job market landscape

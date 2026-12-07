@@ -506,6 +506,6 @@ FastAPI interviews cluster around four themes: async/sync endpoint behavior and 
 
 ## Next
 
-- Continue with [06-docker-k8s/interview/qa.md](../06-docker-k8s/interview/qa.md) for Docker and Kubernetes interview prep
-- See [05-fastapi/practice/](../05-fastapi/practice/) for hands-on FastAPI exercises
+- Continue with [06-docker-k8s/interview/qa.md](../../06-docker-k8s/interview/qa.md) for Docker and Kubernetes interview prep
+- See [05-fastapi/practice/](../practice/) for hands-on FastAPI exercises
 - Review the backend system design book for scaling and architecture patterns

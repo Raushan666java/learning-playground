@@ -463,6 +463,6 @@ DSA interviews test pattern recognition: sliding window for contiguous subarrays
 
 ## Next
 
-- Continue with [04-git-linux/interview/qa.md](../04-git-linux/interview/qa.md) for Git and Linux interview prep
-- See [03-dsa/practice/](../03-dsa/practice/) for hands-on coding exercises
+- Continue with [04-git-linux/interview/qa.md](../../04-git-linux/interview/qa.md) for Git and Linux interview prep
+- See [03-dsa/practice/](../practice/) for hands-on coding exercises
 - Review the DSA interview book for deeper pattern explanations and problem walkthroughs

@@ -465,6 +465,6 @@ Show proof, not claims, and let your code and documentation speak for the depth 
 your work.
 
 ## Next
-- [PLACEMENT-GUIDE.md](PLACEMENT-GUIDE.md) - Complete placement preparation roadmap
-- [MARKET-ANALYSIS.md](MARKET-ANALYSIS.md) - AI job market trends and demand
-- [resume-template.md](resume-template.md) - Resume template optimized for AI roles
+- [PLACEMENT-GUIDE.md](../../PLACEMENT-GUIDE.md) - Complete placement preparation roadmap
+- [MARKET-ANALYSIS.md](../../market-analysis.md) - AI job market trends and demand
+- [resume-template.md](../../resume-template.md) - Resume template optimized for AI roles

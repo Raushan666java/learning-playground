@@ -453,8 +453,8 @@ Frame every answer around protecting a specific asset through layered, least-pri
 
 ## Next
 
-- [16-mlops/interview/qa.md](../16-mlops/interview/qa.md) — MLOps and production governance
-- [18-multimodal/interview/qa.md](../18-multimodal/interview/qa.md) — Security in multimodal systems
-- [13-agents/interview/qa.md](../13-agents/interview/qa.md) — Agent safety and guardrails
-- [15-eval/interview/qa.md](../15-eval/interview/qa.md) — Safety evaluation and testing
-- [14-fine-tuning/interview/qa.md](../14-fine-tuning/interview/qa.md) — Data privacy in fine-tuning
+- [16-mlops/interview/qa.md](../../16-mlops/interview/qa.md) — MLOps and production governance
+- [18-multimodal/interview/qa.md](../../18-multimodal/interview/qa.md) — Security in multimodal systems
+- [13-agents/interview/qa.md](../../13-agents/interview/qa.md) — Agent safety and guardrails
+- [15-eval/interview/qa.md](../../15-eval/interview/qa.md) — Safety evaluation and testing
+- [14-fine-tuning/interview/qa.md](../../14-fine-tuning/interview/qa.md) — Data privacy in fine-tuning

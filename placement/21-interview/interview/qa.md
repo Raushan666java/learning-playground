@@ -455,6 +455,6 @@ principles:
 Preparation turns interviews from tests you dread into conversations you control.
 
 ## Next
-- [PLACEMENT-GUIDE.md](PLACEMENT-GUIDE.md) - Complete placement preparation roadmap
-- [resume-template.md](resume-template.md) - Resume template for AI roles
-- [MARKET-ANALYSIS.md](MARKET-ANALYSIS.md) - Current AI job market landscape
+- [PLACEMENT-GUIDE.md](../../PLACEMENT-GUIDE.md) - Complete placement preparation roadmap
+- [resume-template.md](../../resume-template.md) - Resume template for AI roles
+- [MARKET-ANALYSIS.md](../../market-analysis.md) - Current AI job market landscape

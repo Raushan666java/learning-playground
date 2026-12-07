@@ -462,6 +462,6 @@ Docker/K8s interviews test layered understanding: image vs container, layers and
 
 ## Next
 
-- See [06-docker-k8s/practice/](../06-docker-k8s/practice/) for hands-on Docker and Kubernetes exercises
-- Review [04-git-linux/interview/qa.md](../04-git-linux/interview/qa.md) for Git and Linux basics
+- See [06-docker-k8s/practice/](../practice/) for hands-on Docker and Kubernetes exercises
+- Review [04-git-linux/interview/qa.md](../../04-git-linux/interview/qa.md) for Git and Linux basics
 - Review the cloud infrastructure book for advanced networking, security, and deployment patterns

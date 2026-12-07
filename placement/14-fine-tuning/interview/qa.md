@@ -443,8 +443,8 @@ Start with prompting + RAG; fine-tune only when behavior/format/cost demands it;
 
 ## Next
 
-- [15-eval/interview/qa.md](../15-eval/interview/qa.md) — Evaluating fine-tuned models
-- [13-agents/interview/qa.md](../13-agents/interview/qa.md) — Agents that use fine-tuned models
-- [16-mlops/interview/qa.md](../16-mlops/interview/qa.md) — MLOps for fine-tuning pipelines
-- [12-rag/interview/qa.md](../12-rag/interview/qa.md) — RAG as an alternative/complement to fine-tuning
-- [17-security/interview/qa.md](../17-security/interview/qa.md) — Security implications of fine-tuning
+- [15-eval/interview/qa.md](../../15-eval/interview/qa.md) — Evaluating fine-tuned models
+- [13-agents/interview/qa.md](../../13-agents/interview/qa.md) — Agents that use fine-tuned models
+- [16-mlops/interview/qa.md](../../16-mlops/interview/qa.md) — MLOps for fine-tuning pipelines
+- [12-rag/interview/qa.md](../../12-rag/interview/qa.md) — RAG as an alternative/complement to fine-tuning
+- [17-security/interview/qa.md](../../17-security/interview/qa.md) — Security implications of fine-tuning

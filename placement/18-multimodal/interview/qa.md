@@ -451,8 +451,8 @@ Show that you can build, align, deploy, and evaluate across modalities while res
 
 ## Next
 
-- [13-agents/interview/qa.md](../13-agents/interview/qa.md) — Agents with multimodal capabilities
-- [14-fine-tuning/interview/qa.md](../14-fine-tuning/interview/qa.md) — Fine-tuning multimodal models
-- [15-eval/interview/qa.md](../15-eval/interview/qa.md) — Evaluating multimodal outputs
-- [17-security/interview/qa.md](../17-security/interview/qa.md) — Security for multimodal inputs
-- [16-mlops/interview/qa.md](../16-mlops/interview/qa.md) — Deploying multimodal models at scale
+- [13-agents/interview/qa.md](../../13-agents/interview/qa.md) — Agents with multimodal capabilities
+- [14-fine-tuning/interview/qa.md](../../14-fine-tuning/interview/qa.md) — Fine-tuning multimodal models
+- [15-eval/interview/qa.md](../../15-eval/interview/qa.md) — Evaluating multimodal outputs
+- [17-security/interview/qa.md](../../17-security/interview/qa.md) — Security for multimodal inputs
+- [16-mlops/interview/qa.md](../../16-mlops/interview/qa.md) — Deploying multimodal models at scale

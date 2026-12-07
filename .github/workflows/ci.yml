@@ -1,11 +1,28 @@
 name: CI
 on: [push, pull_request]
+
+permissions:
+  contents: read
+
 jobs:
-  lint-test:
+  python-checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm ci 2>/dev/null || echo "No Node deps"
-      - run: npx tsc --noEmit 2>/dev/null || echo "No tsconfig"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 09-projects/rag-service/requirements.txt
+      - name: Install test dependencies
+        run: python -m pip install -r 09-projects/rag-service/requirements.txt
+      - name: Test sorting exercises
+        run: python -m pytest -q 03-dsa/06-sorting-searching/test_sorting.py
+      - name: Test retrieval lab
+        run: python -m pytest -q 09-projects/retrieval-lab/test_retrieval.py
+      - name: Test RAG service
+        working-directory: 09-projects/rag-service
+        run: python -m pytest -q
+      - name: Verify retrieval and citation quality
+        working-directory: 09-projects/rag-service
+        run: python eval/check_quality.py

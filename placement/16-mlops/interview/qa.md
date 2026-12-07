@@ -443,8 +443,8 @@ When answering MLOps questions, tie every tool and concept back to two goals: ke
 
 ## Next
 
-- [15-eval/interview/qa.md](../15-eval/interview/qa.md) — Evaluation and observability
-- [17-security/interview/qa.md](../17-security/interview/qa.md) — Security and governance
-- [14-fine-tuning/interview/qa.md](../14-fine-tuning/interview/qa.md) — Fine-tuning pipelines
-- [13-agents/interview/qa.md](../13-agents/interview/qa.md) — Agent deployment and serving
-- [18-multimodal/interview/qa.md](../18-multimodal/interview/qa.md) — Multimodal model deployment
+- [15-eval/interview/qa.md](../../15-eval/interview/qa.md) — Evaluation and observability
+- [17-security/interview/qa.md](../../17-security/interview/qa.md) — Security and governance
+- [14-fine-tuning/interview/qa.md](../../14-fine-tuning/interview/qa.md) — Fine-tuning pipelines
+- [13-agents/interview/qa.md](../../13-agents/interview/qa.md) — Agent deployment and serving
+- [18-multimodal/interview/qa.md](../../18-multimodal/interview/qa.md) — Multimodal model deployment

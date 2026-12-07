@@ -496,6 +496,6 @@ Cloud interviews for AI engineers focus on three areas: deployment (EC2/ECS/Lamb
 
 ## Next
 
-- See [06-docker-k8s/practice/](../06-docker-k8s/practice/) for hands-on cloud exercises
+- See [06-docker-k8s/practice/](../practice/) for hands-on cloud exercises
 - Review [qa.md](qa.md) and [qa-deep.md](qa-deep.md) for Docker and Kubernetes Q&A
 - Check the cloud infrastructure book for advanced networking, security, and deployment patterns

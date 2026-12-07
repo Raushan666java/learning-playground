@@ -580,6 +580,6 @@ Deep Git/Linux questions test understanding of internals, not just commands. Git
 
 ## Next
 
-- Continue with [05-fastapi/interview/qa.md](../05-fastapi/interview/qa.md) for FastAPI interview prep
-- See [04-git-linux/practice/](../04-git-linux/practice/) for hands-on Git and Linux exercises
+- Continue with [05-fastapi/interview/qa.md](../../05-fastapi/interview/qa.md) for FastAPI interview prep
+- See [04-git-linux/practice/](../practice/) for hands-on Git and Linux exercises
 - Review the Linux shell scripting guide for deeper command-line proficiency

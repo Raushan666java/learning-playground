@@ -469,6 +469,6 @@ Master the fundamentals underneath the trends, and any new tool becomes a re-app
 of ideas you already understand.
 
 ## Next
-- [PLACEMENT-GUIDE.md](PLACEMENT-GUIDE.md) - Complete placement preparation roadmap
-- [resume-template.md](resume-template.md) - Resume template highlighting platform expertise
-- [MARKET-ANALYSIS.md](MARKET-ANALYSIS.md) - AI job market trends and platform demand
+- [PLACEMENT-GUIDE.md](../../PLACEMENT-GUIDE.md) - Complete placement preparation roadmap
+- [resume-template.md](../../resume-template.md) - Resume template highlighting platform expertise
+- [MARKET-ANALYSIS.md](../../market-analysis.md) - AI job market trends and platform demand

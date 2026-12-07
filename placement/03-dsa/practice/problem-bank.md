@@ -1,7 +1,7 @@
 ﻿# DSA Pattern-Wise Problem Bank — Placement Focused
 
 > **Goal**: Master all 18 core DSA patterns with curated LeetCode problems sorted by difficulty.
-> Solve using the [3-pass method](../../../learning-methods/3-pass-dsa.md): **Understand → Pattern Match → Code**.
+> Solve using the [3-pass method](../../../11-tools/learning-methods/3-pass-method.md): **Understand → Pattern Match → Code**.
 
 ---
 
@@ -397,4 +397,4 @@
 | 9 | — | — | Matrix, Bit Manipulation |
 | 10 | — | — | Review & Mock Interviews |
 
-> **Tip**: Pair this bank with `learning-methods/3-pass-dsa.md` and log progress in `tracker/progress-tracker.md`.
+> **Tip**: Use the [interview practice loop](../../INTERVIEW-PRACTICE-LOOP.md) to score attempts and schedule retests.

@@ -478,6 +478,6 @@ SQL placement questions cluster around five themes: join types and query writing
 
 ## Next
 
-- Continue with [03-dsa/interview/qa.md](../03-dsa/interview/qa.md) for data structures and algorithms interview prep
-- See [02-sql/practice/](../02-sql/practice/) for hands-on SQL exercises
+- Continue with [03-dsa/interview/qa.md](../../03-dsa/interview/qa.md) for data structures and algorithms interview prep
+- See [02-sql/practice/](../practice/) for hands-on SQL exercises
 - Review the DBMS theory book for deeper normalization, transactions, and indexing concepts

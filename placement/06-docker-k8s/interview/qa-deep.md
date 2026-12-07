@@ -456,6 +456,6 @@ Deep K8s interviews focus on operational concerns: resource management (requests
 
 ## Next
 
-- See [06-docker-k8s/practice/](../06-docker-k8s/practice/) for hands-on Docker and Kubernetes exercises
+- See [06-docker-k8s/practice/](../practice/) for hands-on Docker and Kubernetes exercises
 - Review [cloud-qa.md](cloud-qa.md) for AWS/Azure/GCP cloud interview Q&A
 - Review the cloud infrastructure book for advanced networking, security, and deployment patterns

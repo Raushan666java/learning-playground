@@ -445,8 +445,8 @@ LLM reasons/decides -> emits tool call (schema-validated) -> tool executes -> ob
 
 ## Next
 
-- [14-fine-tuning/interview/qa.md](../14-fine-tuning/interview/qa.md) — Fine-tuning, LoRA, and PEFT
-- [15-eval/interview/qa.md](../15-eval/interview/qa.md) — Evaluation and observability for AI systems
-- [16-mlops/interview/qa.md](../16-mlops/interview/qa.md) — MLOps and production deployment
-- [12-rag/interview/qa.md](../12-rag/interview/qa.md) — RAG pipelines and retrieval systems
-- [17-security/interview/qa.md](../17-security/interview/qa.md) — AI security and guardrails
+- [14-fine-tuning/interview/qa.md](../../14-fine-tuning/interview/qa.md) — Fine-tuning, LoRA, and PEFT
+- [15-eval/interview/qa.md](../../15-eval/interview/qa.md) — Evaluation and observability for AI systems
+- [16-mlops/interview/qa.md](../../16-mlops/interview/qa.md) — MLOps and production deployment
+- [12-rag/interview/qa.md](../../12-rag/interview/qa.md) — RAG pipelines and retrieval systems
+- [17-security/interview/qa.md](../../17-security/interview/qa.md) — AI security and guardrails

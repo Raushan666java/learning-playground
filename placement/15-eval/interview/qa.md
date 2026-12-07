@@ -445,8 +445,8 @@ Golden set (versioned, representative) + automated metrics + LLM-as-judge (valid
 
 ## Next
 
-- [16-mlops/interview/qa.md](../16-mlops/interview/qa.md) — MLOps and production deployment
-- [14-fine-tuning/interview/qa.md](../14-fine-tuning/interview/qa.md) — Evaluating fine-tuned models
-- [13-agents/interview/qa.md](../13-agents/interview/qa.md) — Evaluating agent systems
-- [12-rag/interview/qa.md](../12-rag/interview/qa.md) — RAG pipeline evaluation
-- [17-security/interview/qa.md](../17-security/interview/qa.md) — Safety evaluation and guardrails
+- [16-mlops/interview/qa.md](../../16-mlops/interview/qa.md) — MLOps and production deployment
+- [14-fine-tuning/interview/qa.md](../../14-fine-tuning/interview/qa.md) — Evaluating fine-tuned models
+- [13-agents/interview/qa.md](../../13-agents/interview/qa.md) — Evaluating agent systems
+- [12-rag/interview/qa.md](../../12-rag/interview/qa.md) — RAG pipeline evaluation
+- [17-security/interview/qa.md](../../17-security/interview/qa.md) — Safety evaluation and guardrails

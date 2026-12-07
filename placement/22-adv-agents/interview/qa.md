@@ -465,6 +465,6 @@ The field is shifting from art (prompts) to engineering (formal systems, testing
 observability), and strong answers reflect that mindset.
 
 ## Next
-- [PLACEMENT-GUIDE.md](PLACEMENT-GUIDE.md) - Complete placement preparation roadmap
-- [resume-template.md](resume-template.md) - Resume template highlighting agent experience
-- [MARKET-ANALYSIS.md](MARKET-ANALYSIS.md) - AI agent job market trends
+- [PLACEMENT-GUIDE.md](../../PLACEMENT-GUIDE.md) - Complete placement preparation roadmap
+- [resume-template.md](../../resume-template.md) - Resume template highlighting agent experience
+- [MARKET-ANALYSIS.md](../../market-analysis.md) - AI agent job market trends
