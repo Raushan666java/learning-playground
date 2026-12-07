@@ -1,5 +1,7 @@
 ﻿# 🎯 START HERE
 
+**Resuming interview prep?** Open [your saved checkpoint](CURRENT-STATE.md), then use the [interview practice loop](placement/INTERVIEW-PRACTICE-LOOP.md) to study, test, and confirm each skill.
+
 ---
 
 ## Your Path: Laravel/PHP → ₹60 LPA AI Engineer
