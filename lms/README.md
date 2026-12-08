@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python build.py ../../ai-engineering-journey
 ```
 
-Pass the actual checkout location as the last argument. The importer writes `web/data/catalog.json` and one file per chapter. It reads all documents under `site/docs/courses` and includes published chapter bundles absent from that directory. Original questions with answer keys support grading. Questions without keys are available for practice. Rerun the import after updating the curriculum. The importer bundles the source image directory. External resources can require internet access.
+Pass the actual checkout location as the last argument. The importer writes `web/data/catalog.json` and one file per chapter. It reads all documents under `site/docs/courses` and includes published chapter bundles absent from that directory. Original questions with answer keys support grading. Questions without keys are available for practice. The catalog also includes the phase introductions and English lessons from docs/ai-engineering-from-scratch/phases. Learning How to Learn and the flagship AI tracks appear first. Rerun the import after updating the curriculum. Chapter identifiers remain stable across content edits. The importer bundles the source image directory. External resources can require internet access.
 
 ## Run the full stack
 

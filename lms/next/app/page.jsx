@@ -10,16 +10,13 @@ export default function Studio() {
   }, []);
   return (
     <>
-      <header>
-        <a href="#home" className="brand">
-          Journey <b>Learning Studio</b>
-        </a>
-        <nav>
-          <a href="#home">Dashboard</a>
-          <a href="#catalog">Library</a>
-          <a href="#reviews">Reviews</a>
-        </nav>
-      </header>
+      <header className="site-header">
+  <a href="#home" className="brand"><span className="brand-icon" aria-hidden="true">J</span>Journey <b>Studio</b></a>
+  <nav aria-label="Main navigation">
+    <a href="#home">Dashboard</a><a href="#catalog">Library</a><a href="#reviews">Reviews</a><a href="#paths">Paths</a>
+  </nav>
+  <a className="header-account" href="#account">Account</a>
+</header>
       <main id="app" aria-live="polite">
         Loading library…
       </main>

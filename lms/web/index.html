@@ -4,18 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <meta name="theme-color" content="#163b39" />
+    <meta name="theme-color" content="#1c1940" />
     <title>Journey Learning Studio</title>
     <link rel="stylesheet" href="studio.css" />
   </head>
   <body>
-    <header>
-      <a href="#home" class="brand">Journey <b>Learning Studio</b></a>
-      <nav>
-        <a href="#home">Dashboard</a><a href="#catalog">Library</a
-        ><a href="#reviews">Reviews</a>
-      </nav>
-    </header>
+    <header class="site-header">
+  <a href="#home" class="brand"><span class="brand-icon" aria-hidden="true">J</span>Journey <b>Studio</b></a>
+  <nav aria-label="Main navigation">
+    <a href="#home">Dashboard</a><a href="#catalog">Library</a><a href="#reviews">Reviews</a><a href="#paths">Paths</a>
+  </nav>
+  <a class="header-account" href="#account">Account</a>
+</header>
     <main id="app" aria-live="polite">Loading library…</main>
     <script type="module" src="studio.js"></script>
   </body>
