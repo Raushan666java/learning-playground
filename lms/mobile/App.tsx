@@ -4,7 +4,7 @@ import * as SecureStore from 'expo-secure-store';
 import AccountPanel from './AccountPanel';
 import Practice from './Practice';
 
-type Lesson = { id: string; title: string; objective: string; filename: string; recallPrompt: string };
+type Lesson = { id: string; title: string; objective: string; recallPrompt: string };
 type Course = { title: string; lessons: Lesson[]; completed: string[]; dueReviews: string[]; resume: string | null };
 
 const origin = (process.env.EXPO_PUBLIC_LMS_URL ?? '').replace(/\/$/, '');
@@ -25,6 +25,7 @@ export default function App() {
   const reviewOffset = useRef(0);
   const [course, setCourse] = useState<Course>();
   const [selected, setSelected] = useState<string>();
+  const [material, setMaterial] = useState<{ id: string; text: string }>();
   const [token, setToken] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -61,6 +62,16 @@ export default function App() {
     const timer = setTimeout(() => void load(), 0);
     return () => clearTimeout(timer);
   }, [load]);
+
+  const lessonId = lesson?.id;
+  useEffect(() => {
+    if (!lessonId || !token) return;
+    let current = true;
+    request<{ source: string }>('/api/lessons/' + lessonId + '/source', 'GET', token)
+      .then(({ source }) => { if (current) setMaterial({ id: lessonId, text: source }); })
+      .catch(() => { if (current) setMaterial({ id: lessonId, text: 'Lesson material unavailable.' }); });
+    return () => { current = false; };
+  }, [lessonId, token]);
 
   async function changeSession(value?: string) {
     if (value) await SecureStore.setItemAsync(storageKey, value);
@@ -99,7 +110,8 @@ export default function App() {
         {busy && <ActivityIndicator accessibilityLabel="Loading" />}
         {!!message && <Text accessibilityLiveRegion="polite" style={styles.copy}>{message}</Text>}
         {!course && !busy && <Button title="Retry" onPress={() => void load()} />}
-        {course && <View style={styles.card}>
+        {course?.lessons.length === 0 && <Text style={styles.copy}>No courses published yet.</Text>}
+        {course && course.lessons.length > 0 && <View style={styles.card}>
           <Text accessibilityRole="header" style={styles.heading}>Continue learning</Text>
           <Text style={styles.copy}>{course.completed.length} of {course.lessons.length} labs completed</Text>
           {resumeLesson && <Button title={'Resume ' + resumeLesson.title} onPress={() => openLesson(resumeLesson.id)} />}
@@ -112,8 +124,7 @@ export default function App() {
           <Text accessibilityRole="header" style={styles.heading}>{lesson.title}</Text>
           <Text style={styles.copy}>{lesson.objective}</Text>
           <Text style={styles.copy}>Recall before running the lab. {lesson.recallPrompt}</Text>
-          <Text style={styles.copy}>Run this lab in a terminal from the LMS project folder.</Text>
-          <Text selectable style={styles.command}>python lessons/{lesson.filename}</Text>
+          <Text selectable style={styles.copy}>{material?.id === lesson.id ? material.text : 'Loading lesson material...'}</Text>
           <Button disabled={busy} title={complete ? 'Undo completion' : 'Mark complete'} onPress={() => void updateProgress()} />
         </View>}
         {course?.lessons.map(({ id, title }) => (

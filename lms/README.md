@@ -31,20 +31,13 @@ For a physical phone on a trusted local network, set `$env:LMS_HOST = '0.0.0.0'`
 
 The starter uses anonymous browser and phone sessions. Progress persists per session. Account-based sync is a later milestone. The server defaults to loopback and should only be exposed to your local development network.
 
-## Run a Python lab
+## Start with an empty LMS
 
-Use a Python virtual environment, install `requirements.txt`, and configure environment variables from `.env.example` as required by the lab. Run lab commands from this LMS directory. See [LMS-PLAN.md](LMS-PLAN.md) for the roadmap.
+The application starts with no published lessons, practice prompts, or quiz questions. The repository's Python lab files are reference material and are not served by the LMS.
 
+Create an account, then have a database administrator grant it the instructor role in MySQL. In the web app, open **Publish course updates** and enter your own course title and content. The editor accepts a JSON object with a lessons array and a questions array. Lesson fields are id, title, objective, recallPrompt, and source. Use a stable lowercase ID for each lesson. Quiz fields are prompt, choices, and a zero-based answer index.
 
-## Learning how to learn
-
-Each lab includes a recall question. Try answering it before opening the source, run the lab, then explain the result in your own words. Enrolled learners can schedule a review after reflecting. Successful recall advances through 1, 3, 7, 14, and 30 days. Selecting Needs more practice schedules another review the next day.
-
-A signed-in learner can enroll, study on web and phone, pass the knowledge check, and submit lab evidence. The certificate requires all seven labs, a perfect knowledge check, and an instructor pass. Anonymous completion stays associated with the original browser or phone session.
-
-## Instructor setup
-
-Create an account first. A database administrator can grant it the instructor role by updating its accounts.role value in MySQL. A learner cannot assign this role through the app. Instructors use the web review queue to assess evidence and publish updated course titles and objectives. The same seven stable labs remain available, and existing enrollments retain their published course version.
+The current workflow supports one published course at a time. Publishing creates a new version for new enrollments. Enrolled learners keep their original course version. The learner flow includes completion tracking, spaced review, a scored quiz, evidence submission, feedback, and a certificate.
 
 ## Integration test
 

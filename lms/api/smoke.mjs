@@ -33,10 +33,21 @@ const email = randomUUID() + '@example.test';
 const instructor = randomUUID() + '@example.test';
 const password = randomUUID();
 try {
+  assert.deepEqual((await request('course', 200)).lessons, []);
+  await request('account/register', 201, { method: 'POST', payload: { email: instructor, password, client: 'mobile' } });
+  await db.execute("UPDATE accounts SET role='instructor' WHERE email=?", [instructor]);
+  const teacher = (await request('account/login', 200, { method: 'POST', payload: { email: instructor, password, client: 'mobile' } })).token;
+  const fixture = {
+    title: 'Integration test course',
+    lessons: [{ id: 'python', title: 'Test lesson', objective: 'Compare two structures.', recallPrompt: 'When do you use a dictionary?', source: 'Read the test material.' }],
+    questions: [{ prompt: 'Select the first option.', choices: ['First', 'Second'], answer: 0 }],
+  };
+  await request('learning/publish', 201, { method: 'POST', token: teacher, payload: fixture });
+  assert.equal((await request('lessons/python/source', 200)).source, fixture.lessons[0].source);
   await request('account/register', 201, { method: 'POST', payload: { email, password }, web: true });
   await request('learning/enroll', 200, { method: 'POST', web: true });
   const initial = await request('course', 200, { web: true });
-  assert.equal(initial.lessons.length, 7);
+  assert.equal(initial.lessons.length, 1);
   assert.equal(initial.resume, initial.lessons[0].id);
   assert.ok(initial.lessons.every(({ recallPrompt }) => recallPrompt));
   await request('learning/certificate', 409, { method: 'POST', web: true });
@@ -45,10 +56,10 @@ try {
   for (const lesson of initial.lessons) {
     await request('lessons/' + lesson.id + '/completion', 200, { method: 'PUT', token });
   }
-  assert.equal((await request('course', 200, { web: true })).completed.length, 7);
+  assert.equal((await request('course', 200, { web: true })).completed.length, 1);
   const { questions } = await request('learning/quiz', 200, { token });
   assert.ok(questions.every((question) => !('answer' in question)));
-  assert.equal((await request('learning/quiz', 200, { method: 'POST', payload: { answers: [0,1,2] }, token })).passed, true);
+  assert.equal((await request('learning/quiz', 200, { method: 'POST', payload: { answers: [0] }, token })).passed, true);
   const reviewPath = 'learning/review-practice/python';
   const payload = { reflection: 'A dictionary maps keys to values, unlike a position-indexed list.', rating: 'recalled' };
   assert.equal((await request(reviewPath, 200, { method: 'POST', payload, token })).days, 1);
@@ -58,18 +69,15 @@ try {
   assert.equal((await request(reviewPath, 200, { method: 'POST', payload, token })).days, 3);
   const { id } = await request('learning/submissions', 201, { method: 'POST', payload: { evidence: 'Tracked the lab inputs and verified the resulting agent output.' }, token });
 
-  await request('account/register', 201, { method: 'POST', payload: { email: instructor, password, client: 'mobile' } });
-  await db.execute("UPDATE accounts SET role='instructor' WHERE email=?", [instructor]);
-  const teacher = (await request('account/login', 200, { method: 'POST', payload: { email: instructor, password, client: 'mobile' } })).token;
   assert.ok((await request('learning/reviews', 200, { token: teacher })).items.some((item) => item.id === id));
   await request('learning/reviews/' + id, 200, { method: 'PUT', payload: { verdict: 'passed', feedback: 'Evidence verified.' }, token: teacher });
   const certificate = await request('learning/certificate', 200, { method: 'POST', token });
   assert.equal((await request('certificate?id=' + certificate.id, 200)).id, certificate.id);
   await request('learning/publish', 201, { method: 'POST', token: teacher, payload: {
-    title: 'AI Agent Engineering revised', objectives: initial.lessons.map(({ objective }) => objective),
+    ...fixture, title: 'Integration test course revised',
   } });
   assert.equal((await request('course', 200, { token })).title, initial.title);
-  assert.equal((await request('course', 200)).title, 'AI Agent Engineering revised');
+  assert.equal((await request('course', 200)).title, 'Integration test course revised');
   await request('account/logout', 200, { method: 'POST', token });
   await request('learning/dashboard', 401, { token });
   console.log('PASS: sign-in, enrollment, web/mobile sync, quiz, spaced practice, authorization, grading, certificates, and course version pinning.');

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { LearningAccount } from './learning-account';
 import Practice from './practice';
 
-type Lesson = { id: string; title: string; objective: string; filename: string; recallPrompt: string };
+type Lesson = { id: string; title: string; objective: string; recallPrompt: string };
 type Course = { title: string; lessons: Lesson[]; completed: string[]; dueReviews: string[]; resume: string | null };
 
 async function api<T>(path: string, method = 'GET', signal?: AbortSignal): Promise<T> {
@@ -72,17 +72,24 @@ export default function CoursePage() {
   }
 
   return <>
-    <header>Learning Playground</header>
+    <header className="site-header">
+      <strong>Learning Playground</strong>
+      <nav aria-label="Learning sections">
+        <a href="#current-lab">Study</a>
+        <a href="#spaced-practice">Review</a>
+        <a href="#learning-record">Assessments &amp; progress</a>
+      </nav>
+    </header>
     <main>
-      <h1>{course?.title ?? 'AI Agent Engineering'}</h1>
-      <p>Build, evaluate, and improve an agent through seven runnable Python labs.</p>
-      {course && <section className="study-dashboard" aria-label="Study dashboard">
+      <h1>{course?.title ?? 'Learning Playground'}</h1>
+      {course?.lessons.length === 0 && <p>No courses published yet. Instructors can publish a course from the learning record.</p>}
+      {course && course.lessons.length > 0 && <section className="study-dashboard" aria-label="Study dashboard">
         <div>
           <h2>Continue learning</h2>
           <label htmlFor="progress">{course.completed.length} of {course.lessons.length} labs complete</label>
           <progress id="progress" value={course.completed.length} max={course.lessons.length} />
           {!resumeLesson && <a href="#learning-record">View assessments and certificate</a>}
-          {resumeLesson && <button onClick={() => openLesson(resumeLesson.id)}>Resume {resumeLesson.title}</button>}
+          {resumeLesson && <button onClick={() => openLesson(resumeLesson.id)}>{course.completed.length ? 'Resume' : 'Start'} {resumeLesson.title}</button>}
         </div>
         <div>
           <h2>Due for review</h2>
@@ -94,8 +101,8 @@ export default function CoursePage() {
       </section>}
       <p role="status">{message || (!course && 'Loading course…')}</p>
       {!course && message && <button onClick={() => { setMessage(''); setAttempt(attempt + 1); }}>Retry</button>}
-      {course && <div className="layout">
-        <nav aria-label="Course lessons"><ol>{course.lessons.map((item) =>
+      {course && course.lessons.length > 0 && <div className="layout">
+        <nav className="course-outline" aria-label="Course lessons"><h2>Course outline</h2><ol>{course.lessons.map((item) =>
           <li key={item.id}><button aria-current={item.id === activeId}
             onClick={() => {
               setSource('');
@@ -108,15 +115,17 @@ export default function CoursePage() {
         {lesson && <article id="current-lab">
           <h2>{lesson.title}</h2>
           <p>{lesson.objective}</p>
-          <p><strong>Recall before opening the source.</strong> {lesson.recallPrompt}</p>
-          <p>Run this command from the LMS folder.</p>
-          <pre><code>python lessons/{lesson.filename}</code></pre>
-          <details key={lesson.id}><summary>View Python source</summary><pre><code>{source || 'Loading source…'}</code></pre></details>
+          <h3>1. Recall</h3>
+          <p>{lesson.recallPrompt}</p>
+          <h3>2. Study and practice</h3>
+          <details key={lesson.id}><summary>Open lesson material</summary><pre><code>{source || 'Loading source…'}</code></pre></details>
+          <h3>3. Explain your result</h3>
+          <p>Describe the output in your own words and explain one choice in the code that produced it.</p>
           <button id="completion" disabled={busy} onClick={() => void updateProgress()}>{done ? 'Undo completion' : 'Mark complete'}</button>
         </article>}
       </div>}
       <div id="spaced-practice">{lesson && course && <Practice key={lesson.id} lesson={lesson} titles={Object.fromEntries(course.lessons.map((item) => [item.id,item.title]))} sessionRevision={attempt} onReviewed={(id) => setCourse((current) => current && ({ ...current, dueReviews: current.dueReviews.filter((item) => item !== id) }))} onSelect={(id) => { setSource(''); setSelected(id); setSourceAttempt((current) => current + 1); }} />}</div>
-      <div id="learning-record"><LearningAccount courseTitle={course?.title} lessonObjectives={course?.lessons ?? []} onSessionChange={() => setAttempt((current) => current + 1)} /></div>
+      <div id="learning-record"><LearningAccount courseTitle={course?.title} hasCourse={!!course?.lessons.length} onSessionChange={() => setAttempt((current) => current + 1)} /></div>
     </main>
   </>;
 }

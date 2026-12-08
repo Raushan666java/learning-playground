@@ -1,17 +1,11 @@
 import { createHash, randomBytes, randomUUID, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
-import { lessons } from './catalog.mjs';
 
 const scrypt = promisify(scryptCallback);
 const digest = (token) => createHash('sha256').update(token).digest('hex');
 const shaToken = /^[a-f0-9]{64}$/;
 const cookieName = 'lms_session';
 const days = 14;
-const questions = [
-  { prompt: 'What should happen after an agent calls a tool?', choices: ['Send the result back to the model', 'Discard the result', 'Restart the server'], answer: 0 },
-  { prompt: 'What makes an evaluation repeatable?', choices: ['Changing the expected result each run', 'Using fixed cases and scoring rules', 'Only checking the demo manually'], answer: 1 },
-  { prompt: 'What does retrieval add to an LLM request?', choices: ['A database password', 'A new model architecture', 'Relevant supporting context'], answer: 2 },
-];
 
 class HttpError extends Error {
   constructor(status, message) {
@@ -24,12 +18,12 @@ function requireCondition(condition, status, message) {
   if (!condition) throw new HttpError(status, message);
 }
 
-async function body(request) {
+async function body(request, maxBytes = 16384) {
   const chunks = [];
   let length = 0;
   for await (const chunk of request) {
     length += chunk.length;
-    requireCondition(length <= 16384, 413, 'Request is too large.');
+    requireCondition(length <= maxBytes, 413, 'Request is too large.');
     chunks.push(chunk);
   }
   try {
@@ -78,9 +72,9 @@ export async function publishedCourse(db, account) {
 }
 
 function parseCourse(content) {
-  if (!content) return { title: 'AI Agent Engineering', lessons };
+  if (!content) return { title: 'Learning Playground', lessons: [], questions: [] };
   const saved = typeof content === 'string' ? JSON.parse(content) : content;
-  return { title: saved.title, lessons: lessons.map((lesson, index) => ({ ...lesson, ...saved.lessons[index] })) };
+  return saved.format === 1 ? saved : { title: 'Learning Playground', lessons: [], questions: [] };
 }
 
 async function pinEnrollment(db, id) {
@@ -145,27 +139,36 @@ export async function learningRoute({ db, request, response, path, json, account
     }
     if (path === '/api/certificate' && method === 'GET') {
       const id = new URL(request.url, 'http://localhost').searchParams.get('id');
-      const [[certificate]] = await db.execute('SELECT id,issued_at FROM certificates WHERE id=?', [id]);
+      const [[certificate]] = await db.execute('SELECT id,issued_at,account_id FROM certificates WHERE id=?', [id]);
       requireCondition(certificate, 404, 'Certificate not found.');
-      json(response, 200, { ...certificate, course: 'AI Agent Engineering' });
+      json(response, 200, { id: certificate.id, issued_at: certificate.issued_at, course: (await publishedCourse(db, { id: certificate.account_id })).title });
       return true;
     }
 
     if (!path.startsWith('/api/learning/')) return false;
     requireCondition(account, 401, 'Sign in to continue.');
     if (path === '/api/learning/enroll' && method === 'POST') {
+      requireCondition((await publishedCourse(db, account)).lessons.length, 409, 'No course has been published yet.');
       await pinEnrollment(db, account.id);
       json(response, 200, { enrolled: true });
       return true;
     }
     if (path === '/api/learning/publish' && method === 'POST') {
       requireCondition(account.role === 'instructor', 403, 'Instructor access required.');
-      const { title, objectives } = await body(request);
-      requireCondition(typeof title === 'string' && title.trim().length > 0 && title.length <= 120 &&
-        Array.isArray(objectives) && objectives.length === lessons.length &&
-        objectives.every((value) => typeof value === 'string' && value.trim().length > 0 && value.length <= 500),
-      400, 'Enter a title and an objective for every lab.');
-      const content = { title: title.trim(), lessons: objectives.map((objective) => ({ objective: objective.trim() })) };
+      const { title, lessons, questions } = await body(request, 1024 * 1024);
+      const validText = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
+      requireCondition(validText(title, 120) && Array.isArray(lessons) && lessons.length > 0 &&
+        lessons.every((item) => item && typeof item.id === 'string' && /^[a-z0-9-]{1,64}$/.test(item.id) &&
+          validText(item.title, 120) && validText(item.objective, 500) &&
+          validText(item.recallPrompt, 500) && validText(item.source, 8000)) &&
+        new Set(lessons.map(({ id }) => id)).size === lessons.length &&
+        Array.isArray(questions) && questions.length > 0 &&
+        questions.every((item) => item && validText(item.prompt, 500) &&
+          Array.isArray(item.choices) && item.choices.length >= 2 &&
+          item.choices.every((choice) => validText(choice, 300)) &&
+          Number.isInteger(item.answer) && item.answer >= 0 && item.answer < item.choices.length),
+      400, 'Provide a title, lessons with unique IDs, and valid quiz questions.');
+      const content = { format: 1, title: title.trim(), lessons, questions };
       const connection = await db.getConnection();
       try {
         await connection.beginTransaction();
@@ -205,14 +208,15 @@ export async function learningRoute({ db, request, response, path, json, account
     }
 
     const [[enrollment]] = await db.execute('SELECT enrolled_at FROM enrollments WHERE account_id=?', [account.id]);
+    const { lessons, questions } = await publishedCourse(db, account);
     if (path === '/api/learning/dashboard' && method === 'GET') {
       const [[score]] = await db.execute('SELECT best_score FROM quiz_results WHERE account_id=?', [account.id]);
       const [[submission]] = await db.execute('SELECT id,verdict,feedback FROM submissions WHERE account_id=? ORDER BY submitted_at DESC,id DESC LIMIT 1', [account.id]);
       const [[certificate]] = await db.execute('SELECT id,issued_at FROM certificates WHERE account_id=?', [account.id]);
-      json(response, 200, { enrolled: !!enrollment, bestScore: score?.best_score ?? null, submission: submission ?? null, certificate: certificate ?? null });
+      json(response, 200, { enrolled: !!enrollment && lessons.length > 0, bestScore: score?.best_score ?? null, submission: submission ?? null, certificate: certificate ?? null });
       return true;
     }
-    requireCondition(enrollment, 409, 'Enroll in the course first.');
+    requireCondition(enrollment && lessons.length, 409, 'Enroll in a published course first.');
     if (path === '/api/learning/review-practice' && method === 'GET') {
       const [items] = await db.execute(
         'SELECT lesson_id,stage,due_at,(due_at<=UTC_TIMESTAMP()) AS due FROM review_practice WHERE account_id=? ORDER BY due_at',
@@ -221,7 +225,7 @@ export async function learningRoute({ db, request, response, path, json, account
       json(response, 200, { items });
       return true;
     }
-    const practice = /^\/api\/learning\/review-practice\/([a-z]+)$/.exec(path);
+    const practice = /^\/api\/learning\/review-practice\/([a-z0-9-]{1,64})$/.exec(path);
     if (practice && method === 'POST') {
       const lesson = lessons.find(({ id }) => id === practice[1]);
       requireCondition(lesson, 404, 'Lab not found.');
@@ -281,7 +285,7 @@ export async function learningRoute({ db, request, response, path, json, account
       const [completed] = await db.execute('SELECT lesson FROM completed WHERE learner=?', [account.id]);
       const [[score]] = await db.execute('SELECT best_score FROM quiz_results WHERE account_id=?', [account.id]);
       const [[submission]] = await db.execute("SELECT id FROM submissions WHERE account_id=? AND verdict='passed' LIMIT 1", [account.id]);
-      requireCondition(lessons.every(({id}) => completed.some(({lesson}) => lesson === id)) &&
+      requireCondition(lessons.length > 0 && questions.length > 0 && lessons.every(({id}) => completed.some(({lesson}) => lesson === id)) &&
         score?.best_score === questions.length && submission, 409, 'Complete all labs, pass the quiz, and earn a passing lab review.');
       await db.execute('INSERT INTO certificates (id,account_id) VALUES (?,?) ON DUPLICATE KEY UPDATE account_id=account_id', [randomUUID(),account.id]);
       const [[certificate]] = await db.execute('SELECT id FROM certificates WHERE account_id=?', [account.id]);

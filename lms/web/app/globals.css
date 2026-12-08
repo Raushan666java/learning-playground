@@ -33,3 +33,10 @@ a { color: #a9eb9d; }
 .study-dashboard progress { margin-bottom: .7rem; }
 .study-dashboard ul { margin-bottom: .6rem; padding-left: 1.4rem; }
 #current-lab, #spaced-practice, #learning-record { scroll-margin-top: 1.5rem; }
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.course-outline { align-self: start; padding: 1rem; border: 1px solid #31443a; border-radius: .8rem; }
+.course-outline h2 { font-size: 1.1rem; }
+#current-lab h3 { margin: 1.4rem 0 .3rem; font-size: 1.05rem; }
+#current-lab h3 + p { margin-top: 0; }
+a:focus-visible { outline: 3px solid #f8cf82; outline-offset: 3px; }

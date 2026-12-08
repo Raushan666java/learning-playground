@@ -22,7 +22,7 @@ async function request<T>(path: string, method = 'GET', data?: object): Promise<
   return payload;
 }
 
-export function LearningAccount({ onSessionChange, courseTitle, lessonObjectives }: { onSessionChange: () => void; courseTitle?: string; lessonObjectives: { id: string; title: string; objective: string }[] }) {
+export function LearningAccount({ onSessionChange, courseTitle, hasCourse }: { onSessionChange: () => void; courseTitle?: string; hasCourse: boolean }) {
   const [account, setAccount] = useState<Account | null>();
   const [dashboard, setDashboard] = useState<Dashboard>();
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -103,7 +103,7 @@ export function LearningAccount({ onSessionChange, courseTitle, lessonObjectives
         onSessionChange();
       })}>Sign out</button>
       {!dashboard && <button disabled={busy} onClick={() => void action(() => refresh(account))}>Load learning record</button>}
-      {dashboard && !dashboard.enrolled && <button disabled={busy} onClick={() => void action(async () => {
+      {dashboard && !dashboard.enrolled && hasCourse && <button disabled={busy} onClick={() => void action(async () => {
         await request('learning/enroll', 'POST'); await refresh(account);
       })}>Enroll in AI Agent Engineering</button>}
       {dashboard?.enrolled && <>
@@ -141,15 +141,17 @@ export function LearningAccount({ onSessionChange, courseTitle, lessonObjectives
           event.preventDefault();
           const data = new FormData(event.currentTarget);
           void action(async () => {
-            await request('learning/publish', 'POST', { title: data.get('title'), objectives: data.getAll('objective') });
+            let content;
+            try { content = JSON.parse(String(data.get('content'))); }
+            catch { throw new Error('Enter valid course JSON.'); }
+            await request('learning/publish', 'POST', { title: data.get('title'), lessons: content.lessons, questions: content.questions });
             onSessionChange(); setMessage('Course version published.');
           });
         }}>
           <label>Course title <input name="title" required maxLength={120} defaultValue={courseTitle} /></label>
-          {lessonObjectives.map(({ id, title, objective }) => <label key={id}>{title}
-            <textarea name="objective" required maxLength={500} rows={2} defaultValue={objective} />
-          </label>)}
-          <button disabled={busy || lessonObjectives.length === 0}>Publish course version</button>
+          <p>Use a JSON object with lessons and questions. Lesson fields are id, title, objective, recallPrompt, and source. Question fields are prompt, choices, and answer (zero-based).</p>
+          <label>Course content <textarea name="content" required rows={10} /></label>
+          <button disabled={busy}>Publish course version</button>
         </form>
       </details>}
 
