@@ -16,7 +16,7 @@ export default function Practice({ lesson, titles, onSelect, onReviewed, session
   const [busy, setBusy] = useState(false);
 
   async function load(signal?: AbortSignal) {
-    const response = await fetch('/api/learning/review-practice', { cache: 'no-store', signal });
+    const response = await fetch((process.env.NEXT_PUBLIC_LMS_BASE_PATH ?? '') + '/api/learning/review-practice', { cache: 'no-store', signal });
     if (!signal?.aborted) setItems(response.ok ? (await response.json()).items : []);
   }
 
@@ -33,7 +33,7 @@ export default function Practice({ lesson, titles, onSelect, onReviewed, session
     setBusy(true);
     setMessage('');
     try {
-      const response = await fetch('/api/learning/review-practice/' + lesson.id, {
+      const response = await fetch((process.env.NEXT_PUBLIC_LMS_BASE_PATH ?? '') + '/api/learning/review-practice/' + lesson.id, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ reflection: data.get('reflection'), rating: data.get('rating') }),

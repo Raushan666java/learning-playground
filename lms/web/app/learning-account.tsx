@@ -13,7 +13,7 @@ type Dashboard = {
 };
 
 async function request<T>(path: string, method = 'GET', data?: object): Promise<T> {
-  const response = await fetch('/api/' + path, {
+  const response = await fetch((process.env.NEXT_PUBLIC_LMS_BASE_PATH ?? '') + '/api/' + path, {
     method, cache: 'no-store',
     ...(data && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }),
   });
@@ -130,7 +130,7 @@ export function LearningAccount({ onSessionChange, courseTitle, lessonObjectives
             <button disabled={busy}>Submit evidence</button>
           </form>
         </details>
-        {dashboard.certificate ? <a href={'/certificate?id=' + dashboard.certificate.id}>View completion certificate</a>
+        {dashboard.certificate ? <a href={(process.env.NEXT_PUBLIC_LMS_BASE_PATH ?? '') + '/certificate?id=' + dashboard.certificate.id}>View completion certificate</a>
           : <button disabled={busy} onClick={() => void action(async () => {
             await request('learning/certificate', 'POST'); await refresh(account);
           })}>Claim completion certificate</button>}

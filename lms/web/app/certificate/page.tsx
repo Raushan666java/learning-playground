@@ -7,11 +7,11 @@ export default function CertificatePage() {
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('id');
     if (!id) { setCertificate(null); return; }
-    fetch('/api/certificate?id=' + encodeURIComponent(id), { cache: 'no-store' })
+    fetch((process.env.NEXT_PUBLIC_LMS_BASE_PATH ?? '') + '/api/certificate?id=' + encodeURIComponent(id), { cache: 'no-store' })
       .then((response) => response.ok ? response.json() : null).then(setCertificate).catch(() => setCertificate(null));
   }, []);
   return <main>
-    <a href="/">Learning Playground</a>
+    <a href={(process.env.NEXT_PUBLIC_LMS_BASE_PATH ?? '') + '/'}>Learning Playground</a>
     <h1>Completion certificate</h1>
     {certificate === undefined && <p>Verifying certificate…</p>}
     {certificate === null && <p>Certificate not found.</p>}

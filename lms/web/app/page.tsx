@@ -8,7 +8,7 @@ type Lesson = { id: string; title: string; objective: string; filename: string; 
 type Course = { title: string; lessons: Lesson[]; completed: string[]; dueReviews: string[]; resume: string | null };
 
 async function api<T>(path: string, method = 'GET', signal?: AbortSignal): Promise<T> {
-  const response = await fetch(path, { method, signal, cache: 'no-store' });
+  const response = await fetch((process.env.NEXT_PUBLIC_LMS_BASE_PATH ?? '') + path, { method, signal, cache: 'no-store' });
   if (!response.ok) throw new Error('Request failed');
   return response.json();
 }
