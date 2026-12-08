@@ -1,0 +1,7 @@
+lms/progress.sqlite*
+.env
+__pycache__/
+.venv/
+node_modules/
+.next/
+web/next-env.d.ts

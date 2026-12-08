@@ -1,0 +1,10 @@
+{
+  "name": "learning-playground-lms",
+  "private": true,
+  "scripts": {
+    "api": "node --env-file-if-exists=.env api/server.mjs"
+  },
+  "dependencies": {
+    "mysql2": "^3.26.1"
+  }
+}
