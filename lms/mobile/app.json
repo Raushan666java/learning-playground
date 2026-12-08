@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Journey Learning Studio",
+    "slug": "journey-learning-studio",
+    "version": "1.0.0",
+    "android": {
+      "package": "com.learningplayground.journeystudio"
+    },
+    "ios": {
+      "bundleIdentifier": "com.learningplayground.journeystudio"
+    }
+  }
+}

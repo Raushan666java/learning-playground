@@ -1,0 +1,724 @@
+const app = document.querySelector("#app");
+const esc = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        char
+      ],
+  );
+const uid = (value) => encodeURIComponent(value);
+const localKey = "journey.studio.guest.v1";
+let progress = JSON.parse(localStorage.getItem(localKey) || "{}");
+let instructor = false;
+let user = null,
+  courses = [],
+  sequence = 0;
+const entries = new Map();
+const href = (course, lesson) =>
+  "#read/" + uid(course.id) + "/" + uid(lesson.id);
+async function api(action, data) {
+  const response = await fetch(
+    "account.php?action=" + action,
+    data
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        }
+      : { cache: "no-store" },
+  );
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Request failed");
+  return result;
+}
+async function save(id, patch) {
+  const current = progress[id] || {};
+  if (user) progress[id] = (await api("save", { id, patch })).record;
+  else {
+    progress[id] = { ...current, ...patch, updated: Date.now() };
+    localStorage.setItem(localKey, JSON.stringify(progress));
+  }
+}
+const count = (c) => c.chapters.filter((l) => progress[l.id]?.done).length;
+const due = () =>
+  [...entries.values()].filter(
+    ({ lesson }) =>
+      progress[lesson.id]?.due && progress[lesson.id].due <= Date.now(),
+  );
+const learningTrack = new Set(["learning-how-to-learn-practical", "learning-how-to-learn", "learning-course", "ai-powered-learning"]);
+const engineeringTrack = new Set(["ai-engineering-from-scratch", "ai-agent-engineer", "modern-ai-engineering", "ai-engineering-placement", "machine-learning", "loop-engineering", "applied-ai", "artificial-intelligence"]);
+function track(course) {
+  if (learningTrack.has(course.id)) return "learning";
+  if (engineeringTrack.has(course.id)) return "engineering";
+  return "all";
+}
+function card(course) {
+  const done = count(course);
+  const category = track(course);
+  const label = category === "learning" ? "Learning skills" : category === "engineering" ? "AI engineering" : "Course";
+  return `<a class="card course-card" href="#course/${uid(course.id)}" data-track="${category}">
+    <div class="course-cover"><span>${label}</span></div>
+    <div class="course-card-body"><strong>${esc(course.title)}</strong>
+    <small>${done ? done + " of " : ""}${course.chapters.length} chapters${done ? " completed" : ""}</small>
+    ${done ? `<progress aria-label="Course progress" max="${course.chapters.length}" value="${done}"></progress>` : ""}</div></a>`;
+}
+
+function outline(course) {
+  const next = course.chapters.find((item) => !progress[item.id]?.done);
+  const modules = [];
+  for (const [index, chapter] of course.chapters.entries()) {
+    const label = chapter.section || "Course content";
+    if (modules.at(-1)?.label !== label) modules.push({ label, chapters: [] });
+    modules.at(-1).chapters.push({ chapter, index });
+  }
+  const outline = modules.map(({ label, chapters }) => {
+    const open = modules.length === 1 || chapters.some(({ chapter }) => chapter === next);
+    const completed = chapters.filter(({ chapter }) => progress[chapter.id]?.done).length;
+    return `<details class="module" ${open ? "open" : ""}><summary><strong>${esc(label)}</strong><small>${completed} / ${chapters.length} complete</small></summary>
+      ${chapters.map(({ chapter, index }) => `<a class="lesson" href="${href(course, chapter)}"><strong>
+      ${progress[chapter.id]?.done ? '<span class="done-marker" aria-label="Completed">✓</span>' : ""}${index + 1}. ${esc(chapter.title)}</strong>
+      <small>${chapter.minutes} min${chapter.questions ? " · Quiz" : ""}</small></a>`).join("")}</details>`;
+  }).join("");
+  app.innerHTML = `<a class="back" href="#catalog">← Course library</a>
+    <section class="course-heading panel"><h1>${esc(course.title)}</h1><p>${count(course)} of ${course.chapters.length} chapters completed</p>
+    <progress aria-label="Course progress" max="${course.chapters.length}" value="${count(course)}"></progress>
+    ${next ? `<a class="action" href="${href(course, next)}">${count(course) ? "Continue course" : "Start course"} →</a>` : '<a class="action" href="#reviews">Practise with spaced reviews →</a>'}
+    </section><div class="section-heading"><h2>Course outline</h2><span class="muted">${modules.length} ${modules.length === 1 ? "module" : "modules"}</span></div><div class="module-list">${outline}</div>`;
+}
+
+function catalog() {
+  app.innerHTML = `<div class="page-heading"><h1>Course library</h1></div>
+    <div class="library-toolbar"><label for="search">Search courses and chapters</label>
+    <input id="search" type="search" placeholder="Try Python, active recall, or agent engineering">
+    <div id="filters" class="filter-row" role="group" aria-label="Filter courses">
+    <button type="button" data-filter="all" aria-pressed="true">All courses</button>
+    <button type="button" data-filter="learning" aria-pressed="false">Learning skills</button>
+    <button type="button" data-filter="engineering" aria-pressed="false">AI engineering</button>
+    <button type="button" data-filter="started" aria-pressed="false">In progress</button></div></div>
+    <p id="matches" class="muted" role="status"></p><section class="grid" id="results"></section>
+    <section id="chapter-results" aria-label="Matching chapters"></section>`;
+  let filter = "all";
+  const search = document.querySelector("#search");
+  const filters = document.querySelector("#filters");
+  const show = () => {
+    const term = search.value.trim().toLowerCase();
+    const available = courses.filter((course) => filter === "all" ||
+      (filter === "started" ? course.chapters.some((item) => progress[item.id]) : track(course) === filter));
+    const list = available.filter((course) => course.title.toLowerCase().includes(term) ||
+      course.chapters.some((item) => item.title.toLowerCase().includes(term)));
+    const chapters = term ? list.flatMap((course) => course.chapters
+      .filter((item) => item.title.toLowerCase().includes(term)).map((lesson) => ({ course, lesson }))) : [];
+    document.querySelector("#matches").textContent = list.length + (list.length === 1 ? " course" : " courses");
+    document.querySelector("#results").innerHTML = list.length ? list.map(card).join("") :
+      '<div class="panel">No courses match. Try another search or filter.</div>';
+    document.querySelector("#chapter-results").innerHTML = chapters.length ? `<h2>Matching chapters</h2>
+      <ul class="chapter-list">${chapters.slice(0, 40).map(({ course, lesson }) =>
+        `<li><a class="lesson" href="${href(course, lesson)}"><strong>${esc(lesson.title)}</strong><small>${esc(course.title)}</small></a></li>`).join("")}</ul>
+      ${chapters.length > 40 ? '<p class="muted">Showing the first 40 chapters. Refine your search to narrow the results.</p>' : ""}` : "";
+  };
+  search.addEventListener("input", show);
+  filters.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+    filter = button.dataset.filter;
+    for (const option of filters.querySelectorAll("button")) option.setAttribute("aria-pressed", String(option === button));
+    show();
+  });
+  show();
+}
+
+function dashboard() {
+  const history = Object.entries(progress)
+    .filter(([id]) => entries.has(id))
+    .sort((a, b) => b[1].updated - a[1].updated);
+  const latest = history.length ? entries.get(history[0][0]) : undefined;
+  const next = latest && (!progress[latest.lesson.id]?.done
+    ? latest.lesson : latest.course.chapters.find((item) => !progress[item.id]?.done));
+  const starter = courses.find(({ id }) => id === "learning-how-to-learn-practical");
+  const taskCourse = next ? latest.course : starter;
+  const task = next ?? starter?.chapters[0];
+  const reviews = due().sort((a, b) => progress[a.lesson.id].due - progress[b.lesson.id].due);
+  const activeCourses = courses.filter((course) => course.chapters.some((item) => progress[item.id]));
+  const recommended = courses.filter((course) => track(course) !== "all").slice(0, 6);
+  app.innerHTML = `
+    <div class="page-heading"><h1>Study dashboard</h1><a class="text-link" href="#account">${user ? "Account" : "Sign in to sync"}</a></div>
+    <div class="study-grid">
+      <section class="study-hero" aria-labelledby="next-study-title">
+        <div class="hero-content">
+          <p class="eyebrow">${next ? "Continue learning" : "Start here"}</p>
+          <h2 id="next-study-title">${esc(task?.title ?? "Find your first course")}</h2>
+          ${taskCourse ? `<p>${esc(taskCourse.title)} <span aria-hidden="true">·</span> ${task.minutes} min</p>` : ""}
+          <a class="action hero-action" href="${task && taskCourse ? href(taskCourse, task) : "#catalog"}">${next ? "Resume lesson" : "Start learning"} <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <section class="panel recall-panel" aria-labelledby="recall-title">
+        <div class="panel-heading"><h2 id="recall-title">Spaced reviews</h2><span class="review-count" aria-label="${reviews.length} due">${reviews.length}</span></div>
+        ${reviews.length ? `<ul class="review-list">${reviews.slice(0, 3).map(({ course, lesson }) =>
+          `<li><a href="#reviews"><strong>${esc(lesson.title)}</strong><small>${esc(course.title)}</small></a></li>`).join("")}</ul>`
+          : "<p>No reviews due. Complete a chapter to schedule your first recall session.</p>"}
+        <a class="text-link" href="#reviews">Open review queue <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+    <div class="study-shortcuts">
+      <a href="#paths"><strong>Learning paths</strong><small>Build a study sequence</small><span aria-hidden="true">→</span></a>
+      <a href="#report"><strong>Progress report</strong><small>${history.filter(([, record]) => record.done).length} chapters completed</small><span aria-hidden="true">→</span></a>
+      <a href="#work"><strong>Practical work</strong><small>Submissions and feedback</small><span aria-hidden="true">→</span></a>
+    </div>
+    <div class="section-heading"><h2>${activeCourses.length ? "Your courses" : "Recommended for you"}</h2><a class="text-link" href="#catalog">Browse all courses <span aria-hidden="true">→</span></a></div>
+    <section class="grid">${(activeCourses.length ? activeCourses : recommended).map(card).join("")}</section>`;
+}
+
+function report() {
+  const records = [...entries.values()].filter(
+    ({ lesson }) => progress[lesson.id],
+  );
+  const passed = records.filter(
+    ({ lesson }) => progress[lesson.id].score != null,
+  );
+  const average = passed.length
+    ? Math.round(
+        passed.reduce((n, { lesson }) => n + progress[lesson.id].score, 0) /
+          passed.length,
+      ) + "%"
+    : "No quizzes taken";
+  app.innerHTML =
+    '<a class="back" href="#home">â† Dashboard</a><h1>Progress report</h1><div class="grid"><div class="card"><strong>' +
+    records.filter(({ lesson }) => progress[lesson.id].done).length +
+    '</strong>Completed chapters</div><div class="card"><strong>' +
+    average +
+    '</strong>Average best quiz score</div><a class="card" href="#reviews"><strong>' +
+    due().length +
+    '</strong>Due for review</a></div><h2>Course progress</h2><section class="grid">' +
+    courses
+      .filter((c) => c.chapters.some((l) => progress[l.id]))
+      .map(card)
+      .join("") +
+    "</section>";
+  if (user)
+    app.insertAdjacentHTML(
+      "beforeend",
+      '<p><a href="#work">' +
+        (instructor ? "Instructor review queue" : "My submitted work") +
+        "</a></p>",
+    );
+  if (!records.length) {
+    app.insertAdjacentHTML(
+      "beforeend",
+      "<p>Your report starts when you save notes, complete a chapter, or submit a quiz.</p>",
+    );
+    return;
+  }
+  const button = document.createElement("button");
+  button.textContent = "Download progress report";
+  button.onclick = () => {
+    const data = records.map(({ course, lesson }) => ({
+      course: course.title,
+      chapter: lesson.title,
+      ...progress[lesson.id],
+    }));
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+    );
+    link.download = "journey-progress.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+  app.append(button);
+}
+async function paths(token) {
+  if (!user) {
+    account();
+    return;
+  }
+  const { paths: saved } = await api("paths", {});
+  if (token !== sequence) return;
+  app.innerHTML =
+    '<a class="back" href="#home">â† Dashboard</a><h1>Learning paths</h1><div id="saved-paths"></div><h2>Create a learning path</h2><form id="path-form"><fieldset><label>Path name <input required maxlength="120" name="title"></label><label>Course <select id="path-course"></select></label><label>Chapter <select id="path-chapter"></select></label><div class="row"><button type="button" id="add-one">Add chapter</button><button type="button" id="add-course">Add whole course</button></div><ol id="chosen"></ol>' +
+    (instructor
+      ? '<label><input name="publish" type="checkbox"> Publish to all learners</label>'
+      : "") +
+    '<button>Save path</button><p role="status"></p></fieldset></form>';
+  const list = document.querySelector("#saved-paths");
+  for (const path of saved) {
+    const items = path.chapters.map((id) => entries.get(id)).filter(Boolean);
+    list.insertAdjacentHTML(
+      "beforeend",
+      '<details class="card"><summary>' +
+        esc(path.title) +
+        " Â· " +
+        items.filter((x) => progress[x.lesson.id]?.done).length +
+        "/" +
+        items.length +
+        " completed</summary>" +
+        items
+          .map(
+            ({ course, lesson }) =>
+              '<a class="lesson" href="' +
+              href(course, lesson) +
+              '">' +
+              esc(lesson.title) +
+              "</a>",
+          )
+          .join("") +
+        "</details>",
+    );
+  }
+  if (!saved.length)
+    list.textContent = "Choose chapters in the order you want to study them.";
+  const form = document.querySelector("#path-form"),
+    selector = document.querySelector("#path-course"),
+    chapters = document.querySelector("#path-chapter");
+  selector.innerHTML = courses
+    .map(
+      (c) => '<option value="' + esc(c.id) + '">' + esc(c.title) + "</option>",
+    )
+    .join("");
+  const course = () => courses.find((c) => c.id === selector.value);
+  const refresh = () => {
+    chapters.innerHTML = course()
+      .chapters.map(
+        (l) => '<option value="' + l.id + '">' + esc(l.title) + "</option>",
+      )
+      .join("");
+  };
+  selector.onchange = refresh;
+  refresh();
+  const selected = new Set();
+  const redraw = () => {
+    document.querySelector("#chosen").innerHTML = [...selected]
+      .map(
+        (id) =>
+          "<li>" +
+          esc(entries.get(id).lesson.title) +
+          ' <button type="button" aria-label="Remove ' +
+          esc(entries.get(id).lesson.title) +
+          '" data-remove="' +
+          id +
+          '">Remove</button></li>',
+      )
+      .join("");
+  };
+  document.querySelector("#chosen").onclick = (e) => {
+    const button = e.target.closest("button");
+    if (button) {
+      selected.delete(button.dataset.remove);
+      redraw();
+    }
+  };
+  document.querySelector("#add-one").onclick = () => {
+    selected.add(chapters.value);
+    redraw();
+  };
+  document.querySelector("#add-course").onclick = () => {
+    for (const l of course().chapters) selected.add(l.id);
+    redraw();
+  };
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const data = new FormData(form),
+      button = e.submitter;
+    button.disabled = true;
+    try {
+      await api("createPath", {
+        title: data.get("title"),
+        chapters: [...selected],
+        published: data.has("publish"),
+      });
+      await render();
+    } catch (error) {
+      form.querySelector("[role=status]").textContent = error.message;
+      button.disabled = false;
+    }
+  };
+}
+async function submissions(token) {
+  if (!user) {
+    account();
+    return;
+  }
+  const { items } = await api("submissions", {});
+  if (token !== sequence) return;
+  app.innerHTML =
+    '<a class="back" href="#report">â† Progress report</a><h1>' +
+    (instructor ? "Instructor review queue" : "Submitted work") +
+    "</h1>";
+  if (!items.length)
+    app.insertAdjacentHTML("beforeend", "<p>No submissions to show.</p>");
+  for (const item of items) {
+    const section = document.createElement("section");
+    section.className = "card";
+    section.innerHTML =
+      "<h2>" +
+      esc(entries.get(item.chapter)?.lesson.title || "Chapter") +
+      "</h2><p>" +
+      esc(item.evidence) +
+      "</p><p>" +
+      esc(item.verdict || "Awaiting review") +
+      "</p>" +
+      (item.feedback ? "<p>" + esc(item.feedback) + "</p>" : "");
+    if (instructor) {
+      const form = document.createElement("form");
+      form.innerHTML =
+        '<label>Feedback<textarea required name="feedback" maxlength="3000"></textarea></label><div class="row"><button value="passed">Pass</button><button value="revise">Request revision</button></div><p role="status"></p>';
+      form.onsubmit = async (event) => {
+        event.preventDefault();
+        try {
+          await api("review", {
+            id: item.id,
+            feedback: new FormData(form).get("feedback"),
+            verdict: event.submitter.value,
+          });
+          await render();
+        } catch (error) {
+          form.querySelector("[role=status]").textContent = error.message;
+        }
+      };
+      section.append(form);
+    }
+    app.append(section);
+  }
+}
+function account() {
+  app.innerHTML =
+    "<h1>Learner account</h1>" +
+    (user
+      ? "<p>Signed in as " +
+        esc(user) +
+        '</p><button id="logout">Sign out</button>'
+      : '<p>Guest progress is saved on this device. Signed-in progress is saved to your account.</p><form id="auth"><fieldset><label>Email <input name="email" required type="email"></label><label>Password <input name="password" required type="password" autocomplete="current-password"></label><div class="row"><button value="login">Sign in</button><button value="register">Create account</button></div></fieldset></form>') +
+    '<p role="status" id="notice"></p>';
+  async function change(action, data) {
+    try {
+      await api(action, data);
+      const state = await api("state");
+      user = state.user;
+      instructor = !!state.instructor;
+      progress = user
+        ? state.progress
+        : JSON.parse(localStorage.getItem(localKey) || "{}");
+      location.hash = "home";
+    } catch (e) {
+      document.querySelector("#notice").textContent = e.message;
+    }
+  }
+  if (user)
+    document.querySelector("#logout").onclick = () => change("logout", {});
+  else
+    document.querySelector("#auth").onsubmit = (e) => {
+      e.preventDefault();
+      void change(
+        e.submitter.value,
+        Object.fromEntries(new FormData(e.target)),
+      );
+    };
+}
+async function reader(course, lesson, token) {
+  const response = await fetch("data/chapters/" + lesson.id + ".json");
+  if (!response.ok) throw Error("Chapter failed to load.");
+  const data = await response.json();
+  if (token !== sequence) return;
+  const index = course.chapters.indexOf(lesson),
+    next = course.chapters[index + 1],
+    p = progress[lesson.id] || {};
+  app.innerHTML =
+    '<a class="back" href="#course/' +
+    uid(course.id) +
+    '">â† ' +
+    esc(course.title) +
+    "</a><h1>" +
+    esc(lesson.title) +
+    "</h1><p>Chapter " +
+    (index + 1) +
+    " of " +
+    course.chapters.length +
+    " Â· " +
+    lesson.minutes +
+    ' min</p><div class="reader-toolbar"><button id="recall-toggle" type="button" aria-controls="chapter-material" aria-pressed="false">Recall without notes</button><a class="text-link" href="#quiz" id="quiz-jump" hidden>Go to quiz</a></div><article class="reader" id="chapter-material"><iframe class="reading" sandbox="" title="Chapter material"></iframe></article><p><a rel="noreferrer" target="_blank" href="' +
+    esc(data.url) +
+    '">Open source chapter</a></p><section class="recall-workspace"><h2>Recall notes</h2><label>What can you explain from memory?<textarea id="notes" rows="4" maxlength="8000">' +
+    esc(p.note || "") +
+    '</textarea></label><div class="row"><button id="save">Save notes</button><button id="done">' +
+    (p.done ? "Undo completion" : "Mark complete") +
+    "</button>" +
+    (next
+      ? '<a href="' + href(course, next) + '">Next chapter â†’</a>'
+      : '<a href="#course/' + uid(course.id) + '">Course overview</a>') +
+    '</div></section><div id="quiz"></div><p id="notice" role="status"></p>';
+  const frame = document.querySelector("iframe");
+  const recall = document.querySelector("#recall-toggle");
+  const material = document.querySelector("#chapter-material");
+  const quizJump = document.querySelector("#quiz-jump");
+  quizJump.hidden = !data.quiz.length;
+  quizJump.addEventListener("click", (event) => {
+    event.preventDefault();
+    document.querySelector("#quiz").scrollIntoView({ block: "start" });
+  });
+  recall.addEventListener("click", () => {
+    const hidden = recall.getAttribute("aria-pressed") !== "true";
+    recall.setAttribute("aria-pressed", String(hidden));
+    material.hidden = hidden;
+    recall.textContent = hidden ? "Show chapter material" : "Recall without notes";
+    if (hidden) document.querySelector("#notes").focus();
+  });
+  const chapterDocument = new DOMParser().parseFromString(
+    data.html,
+    "text/html",
+  );
+  for (const image of chapterDocument.querySelectorAll('img[src^="/img/"]')) {
+    image.setAttribute(
+      "src",
+      new URL("." + image.getAttribute("src"), location.href).href,
+    );
+    image.setAttribute("loading", "lazy");
+  }
+  frame.srcdoc =
+    '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src ' +
+    "'none'; img-src " +
+    location.origin +
+    " https://mangokite.pages.dev data:; style-src 'unsafe-inline'; base-uri https://mangokite.pages.dev" +
+    '"><base href="' +
+    esc(data.url + "/") +
+    '"><style>body{font:17px/1.75 system-ui;color:#24263f;max-width:80ch;margin:1rem auto;padding:0 1rem}img{max-width:100%}pre{overflow:auto;background:#f1effa;border-radius:.75rem;padding:1rem}table{display:block;overflow:auto}td,th{border:1px solid #ccd5ce;padding:.4rem}a{color:#266655}</style>' +
+    chapterDocument.body.innerHTML;
+  const notice = document.querySelector("#notice");
+  async function persist(patch, msg) {
+    try {
+      await save(lesson.id, patch);
+      notice.textContent = msg;
+      return true;
+    } catch (e) {
+      notice.textContent = e.message;
+      return false;
+    }
+  }
+  document.querySelector("#save").onclick = () =>
+    persist({ note: document.querySelector("#notes").value }, "Notes saved.");
+  document.querySelector("#done").onclick = async (e) => {
+    const b = e.currentTarget;
+    b.disabled = true;
+    const done = !progress[lesson.id]?.done;
+    if (
+      await persist(
+        { done, due: done ? Date.now() + 86400000 : 0, stage: 0 },
+        "Progress saved.",
+      )
+    )
+      b.textContent = done ? "Undo completion" : "Mark complete";
+    b.disabled = false;
+  };
+  if (user) {
+    const evidence = document.createElement("form");
+    evidence.innerHTML =
+      '<h2>Submit practical work</h2><label>Describe your result or include a project link<textarea name="evidence" required minlength="10" maxlength="3000" rows="3"></textarea></label><div class="row"><button>Submit for feedback</button><a href="#work">View submissions</a></div>';
+    evidence.onsubmit = async (event) => {
+      event.preventDefault();
+      const button = evidence.querySelector("button");
+      button.disabled = true;
+      try {
+        await api("submit", {
+          chapter: lesson.id,
+          evidence: new FormData(evidence).get("evidence"),
+        });
+        evidence.reset();
+        notice.textContent = "Work submitted for instructor review.";
+      } catch (error) {
+        notice.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    };
+    document.querySelector("#quiz").after(evidence);
+  }
+  if (data.practice?.length) {
+    const practice = document.createElement("section");
+    practice.innerHTML =
+      "<h2>Practice questions</h2>" +
+      data.practice
+        .map(
+          (q) =>
+            "<details><summary>" +
+            esc(q.prompt) +
+            "</summary><ul>" +
+            q.choices.map((choice) => "<li>" + esc(choice) + "</li>").join("") +
+            "</ul></details>",
+        )
+        .join("");
+    document.querySelector("#quiz").before(practice);
+  }
+  if (data.quiz.length) {
+    document.querySelector("#quiz").innerHTML =
+      "<h2>Chapter quiz</h2><form>" +
+      data.quiz
+        .map(
+          (q, i) =>
+            "<fieldset><legend>" +
+            esc(q.prompt) +
+            "</legend>" +
+            q.choices
+              .map(
+                (v, k) =>
+                  '<label><input type="radio" required name="q' +
+                  i +
+                  '" value="' +
+                  k +
+                  '"> ' +
+                  esc(v) +
+                  "</label>",
+              )
+              .join("") +
+            "</fieldset>",
+        )
+        .join("") +
+      '<button>Check answers</button></form><p id="score">' +
+      (p.score != null ? "Best score: " + p.score + "%" : "") +
+      "</p>";
+    document.querySelector("#quiz form").onsubmit = async (e) => {
+      e.preventDefault();
+      const values = new FormData(e.target);
+      const correct = data.quiz.filter(
+        (q, i) => Number(values.get("q" + i)) === q.answer,
+      ).length;
+      const score = Math.round((correct * 100) / data.quiz.length);
+      try {
+        if (user) {
+          const answers = data.quiz.map((_, i) => Number(values.get("q" + i)));
+          progress[lesson.id] = (
+            await api("quiz", { id: lesson.id, answers })
+          ).record;
+        } else
+          await save(lesson.id, {
+            score: Math.max(progress[lesson.id]?.score || 0, score),
+          });
+        document.querySelector("#score").textContent =
+          correct +
+          " / " +
+          data.quiz.length +
+          " correct. Best " +
+          progress[lesson.id].score +
+          "%";
+        data.quiz.forEach((question, i) => {
+          const field =
+            e.target?.querySelectorAll?.("fieldset")?.[i] ||
+            document.querySelectorAll("#quiz fieldset")[i];
+          if (!field) return;
+          let feedback = field.querySelector(".feedback");
+          if (!feedback) {
+            feedback = document.createElement("p");
+            feedback.className = "feedback";
+            field.append(feedback);
+          }
+          feedback.textContent =
+            Number(values.get("q" + i)) === question.answer
+              ? "Correct."
+              : "Review this answer: " + question.choices[question.answer];
+        });
+        notice.textContent = "Quiz saved.";
+      } catch (err) {
+        notice.textContent = err.message;
+      }
+    };
+  }
+  try {
+    await save(lesson.id, { visited: true });
+  } catch {
+    notice.textContent =
+      "Reading is available. Progress sync is temporarily unavailable.";
+  }
+}
+function reviews() {
+  const queue = due();
+  app.innerHTML =
+    "<h1>Spaced reviews</h1>" +
+    (queue.length
+      ? ""
+      : "<p>No reviews due. Completed chapters return for recall practice the next day.</p>") +
+    queue
+      .map(
+        ({ lesson, course }) =>
+          '<section class="card"><a href="' +
+          href(course, lesson) +
+          '">' +
+          esc(lesson.title) +
+          "</a><p>" +
+          esc(
+            progress[lesson.id].note ||
+              "Explain the chapter from memory, then check your answer.",
+          ) +
+          '</p><div class="row"><button data-id="' +
+          lesson.id +
+          '" data-pass="1">Recalled</button><button data-id="' +
+          lesson.id +
+          '" data-pass="0">Practice again</button></div></section>',
+      )
+      .join("");
+  app.onclick = async (e) => {
+    const b = e.target.closest("button[data-id]");
+    if (!b) return;
+    b.disabled = true;
+    try {
+      const id = b.dataset.id,
+        stage =
+          b.dataset.pass === "1"
+            ? Math.min((progress[id].stage || 0) + 1, 4)
+            : 0;
+      await save(id, {
+        stage,
+        due: Date.now() + [1, 3, 7, 14, 30][stage] * 86400000,
+      });
+      reviews();
+    } catch (err) {
+      b.disabled = false;
+      alert(err.message);
+    }
+  };
+}
+async function render() {
+  const token = ++sequence;
+  app.onclick = null;
+  const [page, c, id] = location.hash
+    .slice(1)
+    .split("/")
+    .map(decodeURIComponent);
+  try {
+    const active = ["course", "read"].includes(page) ? "catalog" : page || "home";
+    for (const link of document.querySelectorAll(".site-header a")) {
+      if (link.hash === "#" + active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    const course = courses.find((x) => x.id === c);
+    if (page === "catalog") catalog();
+    else if (page === "paths") await paths(token);
+    else if (page === "work") await submissions(token);
+    else if (page === "report") report();
+    else if (page === "account") account();
+    else if (page === "reviews") reviews();
+    else if (page === "course" && course) outline(course);
+    else if (page === "read" && course && entries.get(id)?.course === course)
+      await reader(course, entries.get(id).lesson, token);
+    else dashboard();
+    window.scrollTo(0, 0);
+  } catch (e) {
+    app.textContent = e.message;
+  }
+}
+try {
+  const res = await fetch("data/catalog.json");
+  courses = await res.json();
+  for (const course of courses)
+    for (const lesson of course.chapters)
+      entries.set(lesson.id, { course, lesson });
+  try {
+    const state = await api("state");
+    user = state.user;
+    instructor = !!state.instructor;
+    if (user) progress = state.progress;
+  } catch {}
+  window.addEventListener("hashchange", render);
+  await render();
+} catch {
+  app.textContent = "The course library could not load. Refresh to retry.";
+}
+if ("serviceWorker" in navigator)
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
