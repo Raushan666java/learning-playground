@@ -35,7 +35,9 @@ The starter uses anonymous browser and phone sessions. Progress persists per ses
 
 The application starts with no published lessons, practice prompts, or quiz questions. The repository's Python lab files are reference material and are not served by the LMS.
 
-Create an account, then have a database administrator grant it the instructor role in MySQL. In the web app, open **Publish course updates** and enter your own course title and content. The editor accepts a JSON object with a lessons array and a questions array. Lesson fields are id, title, objective, recallPrompt, and source. Use a stable lowercase ID for each lesson. Quiz fields are prompt, choices, and a zero-based answer index.
+Create an account, then have a database administrator grant it the instructor role in MySQL. In the web app, open **Course editor** to add lessons and quiz questions. Save a private draft to resume later, or publish a version to make it available to learners.
+
+The Course editor can also add published chapters from the AI Engineering Journey library. Linked lessons open the original chapter and retain its formatting. The checked-in library snapshot is matched to the public sitemap. No chapter is enrolled or published automatically.
 
 The current workflow supports one published course at a time. Publishing creates a new version for new enrollments. Enrolled learners keep their original course version. The learner flow includes completion tracking, spaced review, a scored quiz, evidence submission, feedback, and a certificate.
 

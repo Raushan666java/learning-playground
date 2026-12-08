@@ -40,3 +40,5 @@ a { color: #a9eb9d; }
 #current-lab h3 { margin: 1.4rem 0 .3rem; font-size: 1.05rem; }
 #current-lab h3 + p { margin-top: 0; }
 a:focus-visible { outline: 3px solid #f8cf82; outline-offset: 3px; }
+.course-editor-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.quiz-choice { padding: .5rem; border: 1px solid #4d6859; border-radius: .4rem; }

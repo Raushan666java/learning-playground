@@ -42,6 +42,10 @@ try {
     lessons: [{ id: 'python', title: 'Test lesson', objective: 'Compare two structures.', recallPrompt: 'When do you use a dictionary?', source: 'Read the test material.' }],
     questions: [{ prompt: 'Select the first option.', choices: ['First', 'Second'], answer: 0 }],
   };
+  assert.equal((await request('learning/draft', 200, { token: teacher })).draft, null);
+  await request('learning/draft', 200, { method: 'PUT', token: teacher, payload: fixture });
+  assert.equal((await request('learning/draft', 200, { token: teacher })).draft.title, fixture.title);
+  assert.deepEqual((await request('course', 200)).lessons, []);
   await request('learning/publish', 201, { method: 'POST', token: teacher, payload: fixture });
   assert.equal((await request('lessons/python/source', 200)).source, fixture.lessons[0].source);
   await request('account/register', 201, { method: 'POST', payload: { email, password }, web: true });

@@ -60,3 +60,9 @@ CREATE TABLE IF NOT EXISTS review_practice (
   PRIMARY KEY (account_id,lesson_id),
   FOREIGN KEY (account_id) REFERENCES enrollments(account_id)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS course_drafts (
+  instructor_id CHAR(34) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  content JSON NOT NULL,
+  FOREIGN KEY (instructor_id) REFERENCES accounts(id)
+) ENGINE=InnoDB;

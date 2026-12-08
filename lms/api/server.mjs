@@ -73,7 +73,7 @@ const server = createServer(async (request, response) => {
     ) : [[]];
     const dueReviews = due.map(({ lesson_id }) => lesson_id).filter((id) => course.lessons.some((item) => item.id === id));
     const resume = course.lessons.find(({ id }) => !completed.includes(id))?.id ?? null;
-    return json(response, 200, { title: course.title, lessons: course.lessons.map(({ id, title, objective, recallPrompt }) => ({ id, title, objective, recallPrompt })), completed, dueReviews, resume });
+    return json(response, 200, { title: course.title, lessons: course.lessons.map(({ id, title, objective, recallPrompt, sourceUrl }) => ({ id, title, objective, recallPrompt, sourceUrl })), completed, dueReviews, resume });
   } catch (error) {
     console.error(error.code ?? error.message);
     return json(response, 500, { error: 'The LMS could not complete this request.' });

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { CourseEditor, type CourseDraft } from './course-editor';
 
 type Account = { email: string; role: 'learner' | 'instructor' };
 type Question = { prompt: string; choices: string[] };
@@ -22,7 +23,9 @@ async function request<T>(path: string, method = 'GET', data?: object): Promise<
   return payload;
 }
 
-export function LearningAccount({ onSessionChange, courseTitle, hasCourse }: { onSessionChange: () => void; courseTitle?: string; hasCourse: boolean }) {
+const loadDraft = () => request<{ draft: CourseDraft | null }>('learning/draft');
+
+export function LearningAccount({ onSessionChange, hasCourse }: { onSessionChange: () => void; hasCourse: boolean }) {
   const [account, setAccount] = useState<Account | null>();
   const [dashboard, setDashboard] = useState<Dashboard>();
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -135,24 +138,16 @@ export function LearningAccount({ onSessionChange, courseTitle, hasCourse }: { o
             await request('learning/certificate', 'POST'); await refresh(account);
           })}>Claim completion certificate</button>}
       </>}
-      {account.role === 'instructor' && <details><summary>Publish course updates</summary>
-        <p>Changes apply to new enrollments. Existing learners retain their enrolled version.</p>
-        <form onSubmit={(event) => {
-          event.preventDefault();
-          const data = new FormData(event.currentTarget);
-          void action(async () => {
-            let content;
-            try { content = JSON.parse(String(data.get('content'))); }
-            catch { throw new Error('Enter valid course JSON.'); }
-            await request('learning/publish', 'POST', { title: data.get('title'), lessons: content.lessons, questions: content.questions });
-            onSessionChange(); setMessage('Course version published.');
-          });
-        }}>
-          <label>Course title <input name="title" required maxLength={120} defaultValue={courseTitle} /></label>
-          <p>Use a JSON object with lessons and questions. Lesson fields are id, title, objective, recallPrompt, and source. Question fields are prompt, choices, and answer (zero-based).</p>
-          <label>Course content <textarea name="content" required rows={10} /></label>
-          <button disabled={busy}>Publish course version</button>
-        </form>
+      {account.role === 'instructor' && <details><summary>Course editor</summary>
+        <p>New enrollments use the latest published version. Existing learners keep their enrolled version.</p>
+        <CourseEditor
+          load={loadDraft}
+          save={async (draft) => { await request('learning/draft', 'PUT', draft); }}
+          publish={async (draft) => {
+            await request('learning/publish', 'POST', draft);
+            onSessionChange();
+          }}
+        />
       </details>}
 
       {account.role === 'instructor' && <details><summary>Instructor review queue ({reviews.length})</summary>

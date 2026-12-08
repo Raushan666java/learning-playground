@@ -77,6 +77,25 @@ function parseCourse(content) {
   return saved.format === 1 ? saved : { title: 'Learning Playground', lessons: [], questions: [] };
 }
 
+function courseContent(input, publishing) {
+  const { title, lessons, questions } = input;
+  const validSourceUrl = (value) => typeof value === 'string' && /^https:\/\/mangokite\.pages\.dev\/[a-zA-Z0-9/_%.-]+$/.test(value);
+  const validText = (value, max) => typeof value === 'string' && (!publishing || value.trim().length > 0) && value.length <= max;
+  requireCondition(validText(title, 120) && Array.isArray(lessons) && (!publishing || lessons.length > 0) &&
+    lessons.every((item) => item && typeof item.id === 'string' && /^[a-z0-9-]{1,64}$/.test(item.id) &&
+      validText(item.title, 120) && validText(item.objective, 500) &&
+      validText(item.recallPrompt, 500) && (validText(item.source, 8000) || (item.source === '' && validSourceUrl(item.sourceUrl))) &&
+      (item.sourceUrl === undefined || validSourceUrl(item.sourceUrl))) &&
+    new Set(lessons.map(({ id }) => id)).size === lessons.length &&
+    Array.isArray(questions) && (!publishing || questions.length > 0) &&
+    questions.every((item) => item && validText(item.prompt, 500) &&
+      Array.isArray(item.choices) && item.choices.length >= 2 &&
+      item.choices.every((choice) => validText(choice, 300)) &&
+      Number.isInteger(item.answer) && item.answer >= 0 && item.answer < item.choices.length),
+  400, 'Provide a title, lessons with unique IDs, and valid quiz questions.');
+  return { format: 1, title: publishing ? title.trim() : title, lessons, questions };
+}
+
 async function pinEnrollment(db, id) {
   const connection = await db.getConnection();
   try {
@@ -153,22 +172,30 @@ export async function learningRoute({ db, request, response, path, json, account
       json(response, 200, { enrolled: true });
       return true;
     }
+    if (path === '/api/learning/draft' && (method === 'GET' || method === 'PUT')) {
+      requireCondition(account.role === 'instructor', 403, 'Instructor access required.');
+      if (method === 'GET') {
+        const [[draft]] = await db.execute('SELECT content FROM course_drafts WHERE instructor_id=?', [account.id]);
+        if (draft) {
+          json(response, 200, { draft: parseCourse(draft.content) });
+        } else {
+          const [[latest]] = await db.query('SELECT content FROM course_versions ORDER BY id DESC LIMIT 1');
+          const course = parseCourse(latest?.content);
+          json(response, 200, { draft: course.lessons.length ? course : null });
+        }
+      } else {
+        const content = courseContent(await body(request, 1024 * 1024), false);
+        await db.execute(
+          'INSERT INTO course_drafts (instructor_id,content) VALUES (?,?) ON DUPLICATE KEY UPDATE content=?',
+          [account.id, JSON.stringify(content), JSON.stringify(content)],
+        );
+        json(response, 200, { ok: true });
+      }
+      return true;
+    }
     if (path === '/api/learning/publish' && method === 'POST') {
       requireCondition(account.role === 'instructor', 403, 'Instructor access required.');
-      const { title, lessons, questions } = await body(request, 1024 * 1024);
-      const validText = (value, max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
-      requireCondition(validText(title, 120) && Array.isArray(lessons) && lessons.length > 0 &&
-        lessons.every((item) => item && typeof item.id === 'string' && /^[a-z0-9-]{1,64}$/.test(item.id) &&
-          validText(item.title, 120) && validText(item.objective, 500) &&
-          validText(item.recallPrompt, 500) && validText(item.source, 8000)) &&
-        new Set(lessons.map(({ id }) => id)).size === lessons.length &&
-        Array.isArray(questions) && questions.length > 0 &&
-        questions.every((item) => item && validText(item.prompt, 500) &&
-          Array.isArray(item.choices) && item.choices.length >= 2 &&
-          item.choices.every((choice) => validText(choice, 300)) &&
-          Number.isInteger(item.answer) && item.answer >= 0 && item.answer < item.choices.length),
-      400, 'Provide a title, lessons with unique IDs, and valid quiz questions.');
-      const content = { format: 1, title: title.trim(), lessons, questions };
+      const content = courseContent(await body(request, 1024 * 1024), true);
       const connection = await db.getConnection();
       try {
         await connection.beginTransaction();
@@ -177,7 +204,12 @@ export async function learningRoute({ db, request, response, path, json, account
           'INSERT INTO enrollment_versions (account_id,version_id) SELECT e.account_id,? FROM enrollments e LEFT JOIN enrollment_versions p ON p.account_id=e.account_id WHERE p.account_id IS NULL',
           [previous?.id ?? null],
         );
-        await connection.execute('INSERT INTO course_versions (content,published_by) VALUES (?,?)', [JSON.stringify(content),account.id]);
+        const serialized = JSON.stringify(content);
+        await connection.execute('INSERT INTO course_versions (content,published_by) VALUES (?,?)', [serialized, account.id]);
+        await connection.execute(
+          'INSERT INTO course_drafts (instructor_id,content) VALUES (?,?) ON DUPLICATE KEY UPDATE content=?',
+          [account.id, serialized, serialized],
+        );
         await connection.commit();
       } catch (error) {
         await connection.rollback();

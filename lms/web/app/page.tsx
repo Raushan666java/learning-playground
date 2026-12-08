@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { LearningAccount } from './learning-account';
 import Practice from './practice';
 
-type Lesson = { id: string; title: string; objective: string; recallPrompt: string };
+type Lesson = { id: string; title: string; objective: string; recallPrompt: string; sourceUrl?: string };
 type Course = { title: string; lessons: Lesson[]; completed: string[]; dueReviews: string[]; resume: string | null };
 
 async function api<T>(path: string, method = 'GET', signal?: AbortSignal): Promise<T> {
@@ -118,14 +118,15 @@ export default function CoursePage() {
           <h3>1. Recall</h3>
           <p>{lesson.recallPrompt}</p>
           <h3>2. Study and practice</h3>
-          <details key={lesson.id}><summary>Open lesson material</summary><pre><code>{source || 'Loading source…'}</code></pre></details>
+          {lesson.sourceUrl && <p><a href={lesson.sourceUrl} target="_blank" rel="noreferrer">Read the original chapter</a></p>}
+          {(source || !lesson.sourceUrl) && <details key={lesson.id}><summary>Open lesson material</summary><pre><code>{source || 'Loading source…'}</code></pre></details>}
           <h3>3. Explain your result</h3>
           <p>Describe the output in your own words and explain one choice in the code that produced it.</p>
           <button id="completion" disabled={busy} onClick={() => void updateProgress()}>{done ? 'Undo completion' : 'Mark complete'}</button>
         </article>}
       </div>}
       <div id="spaced-practice">{lesson && course && <Practice key={lesson.id} lesson={lesson} titles={Object.fromEntries(course.lessons.map((item) => [item.id,item.title]))} sessionRevision={attempt} onReviewed={(id) => setCourse((current) => current && ({ ...current, dueReviews: current.dueReviews.filter((item) => item !== id) }))} onSelect={(id) => { setSource(''); setSelected(id); setSourceAttempt((current) => current + 1); }} />}</div>
-      <div id="learning-record"><LearningAccount courseTitle={course?.title} hasCourse={!!course?.lessons.length} onSessionChange={() => setAttempt((current) => current + 1)} /></div>
+      <div id="learning-record"><LearningAccount hasCourse={!!course?.lessons.length} onSessionChange={() => setAttempt((current) => current + 1)} /></div>
     </main>
   </>;
 }

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
-import { ActivityIndicator, Button, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Button, Linking, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import AccountPanel from './AccountPanel';
 import Practice from './Practice';
 
-type Lesson = { id: string; title: string; objective: string; recallPrompt: string };
+type Lesson = { id: string; title: string; objective: string; recallPrompt: string; sourceUrl?: string };
 type Course = { title: string; lessons: Lesson[]; completed: string[]; dueReviews: string[]; resume: string | null };
 
 const origin = (process.env.EXPO_PUBLIC_LMS_URL ?? '').replace(/\/$/, '');
@@ -124,7 +124,11 @@ export default function App() {
           <Text accessibilityRole="header" style={styles.heading}>{lesson.title}</Text>
           <Text style={styles.copy}>{lesson.objective}</Text>
           <Text style={styles.copy}>Recall before running the lab. {lesson.recallPrompt}</Text>
-          <Text selectable style={styles.copy}>{material?.id === lesson.id ? material.text : 'Loading lesson material...'}</Text>
+          {lesson.sourceUrl && <Button title="Read the original chapter" onPress={() => {
+            const url = lesson.sourceUrl;
+            if (url) void Linking.openURL(url).catch(() => setMessage('Could not open this chapter.'));
+          }} />}
+          {(material?.text || !lesson.sourceUrl) && <Text selectable style={styles.copy}>{material?.id === lesson.id ? material.text : 'Loading lesson material...'}</Text>}
           <Button disabled={busy} title={complete ? 'Undo completion' : 'Mark complete'} onPress={() => void updateProgress()} />
         </View>}
         {course?.lessons.map(({ id, title }) => (
