@@ -1,11 +1,11 @@
 export type Mode = 'practice' | 'review';
-export type Lesson = { id: string; title: string; track: string; link: string | null; objective: string; status: string; next_review: string | null; review_due: boolean };
+export type Lesson = { id: string; title: string; track: string; link: string | null; objective: string; status: string; next_review: string | null; review_due: boolean; reading?: string | null; lab?: string | null; studied?: boolean };
 export type Attempt = { lesson_id: string; mode: Mode; score: number; possible: number; next_review: string; submitted_at: string };
-export type Dashboard = { lessons: Lesson[]; history: Attempt[]; weekly: { attempts: number; passed: number; confirmed: number; due: number } };
+export type Dashboard = { lessons: Lesson[]; history: Attempt[]; weekly: { attempts: number; passed: number; confirmed: number; due: number; studied?: number } };
 export type AnswerKind = 'number' | 'text';
 export type Assessment = { lesson: Lesson; mode: Mode; questions: string[]; answer_kind: AnswerKind };
 export type Result = Attempt & { feedback: { correct: boolean; explanation: string }[] };
-export type Preparation = { id: string; title: string };
+export type Preparation = { id: string; title: string; editable?: boolean };
 export type StudyCard = { question: string; answer: string };
 export type LessonInput = { title: string; objective: string; link?: string; practice: StudyCard; review: StudyCard };
 
@@ -14,8 +14,8 @@ export function canReview(lesson: Lesson) {
 }
 
 export function nextLesson(lessons: Lesson[]) {
-  return lessons.find(canReview) ??
-    lessons.find(lesson => lesson.status === 'Not started' || lesson.status === 'Needs practice');
+  return lessons.find(canReview) ?? lessons.find(lesson => lesson.status === 'Needs practice' && lesson.review_due) ??
+    lessons.find(lesson => lesson.status === 'Studied' || lesson.status === 'Not started');
 }
 
 export function displayDate(date: string) {
@@ -49,5 +49,6 @@ export function createStudyClient(origin = '') {
     createPreparation: (title: string, lesson: LessonInput) => post<Preparation>('/preparations', { title, lesson }),
     addLesson: (preparationId: string, lesson: LessonInput) =>
       post<{ lesson_id: string }>(`/preparations/${encodeURIComponent(preparationId)}/lessons`, lesson),
+    markStudied: (id: string) => request<{ studied: boolean }>(`/study/${encodeURIComponent(id)}/studied`, { method: 'PUT' }),
   };
 }

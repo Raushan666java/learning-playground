@@ -4,6 +4,8 @@ A Next.js web app and Expo React Native mobile app for Android and iOS, sharing 
 
 ## Create a preparation
 
+Choose **Tech Operations · 15 days** for the built-in Linux, networking, automation, cloud, and incident response course. Every day has a reading, a practical lab, a short closed-book test, and a different delayed retest. Open a lesson and choose **Mark studied and take test** to save reading progress separately from assessment results. Day 15 uses the Learning Playground app as the service you monitor, troubleshoot, and recover.
+
 Select **New preparation** in the web app, or open the preparation picker in the mobile app. Name your goal, add a lesson and an optional study link, and enter a practice question plus a different delayed retest question. Use **Add lesson** to extend your path. Custom questions use short-answer matching that ignores case and extra whitespace. The current grading does not interpret paraphrases or essays.
 
 A passing practice schedules a different retest three days later. A failed attempt schedules another practice the next day. A passing retest confirms the skill and schedules another review in seven days. Dates use UTC. The dashboard displays original Kadane attempts alongside new assessment records.

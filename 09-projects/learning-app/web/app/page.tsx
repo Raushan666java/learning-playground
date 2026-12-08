@@ -19,6 +19,7 @@ export default function StudyDashboard() {
   const [preparations, setPreparations] = useState<Preparation[]>([]);
   const [selectedId, setSelectedId] = useState('starter');
   const [editor, setEditor] = useState<'new' | 'lesson'>();
+  const [reading, setReading] = useState<Lesson>();
   const [assessment, setAssessment] = useState<Assessment>();
   const [result, setResult] = useState<Result>();
   const [error, setError] = useState('');
@@ -29,7 +30,9 @@ export default function StudyDashboard() {
   }
 
   useEffect(() => {
-    void refresh('starter');
+    const requested = new URLSearchParams(window.location.search).get('preparation') || 'starter';
+    setSelectedId(requested);
+    void refresh(requested);
     void client.preparations().then(setPreparations).catch((err: Error) => setError(err.message));
   }, []);
 
@@ -41,6 +44,7 @@ export default function StudyDashboard() {
       setSelectedId(id);
       setData(dashboard);
       setAssessment(undefined);
+      setReading(undefined);
       setResult(undefined);
       setEditor(undefined);
       setView('today');
@@ -89,9 +93,32 @@ export default function StudyDashboard() {
     try {
       const content = await client.questions(lesson.id, mode);
       setAssessment({ lesson, mode, ...content });
+      setReading(undefined);
       setResult(undefined);
       setView('today');
       requestAnimationFrame(() => document.getElementById('assessment')?.focus());
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function openLesson(lesson: Lesson) {
+    setResult(undefined);
+    setAssessment(undefined);
+    setReading(lesson);
+    setView('today');
+    requestAnimationFrame(() => document.getElementById('reading')?.focus());
+  }
+
+  async function finishReading(lesson: Lesson) {
+    setBusy(true);
+    setError('');
+    try {
+      await client.markStudied(lesson.id);
+      await refresh();
+      await start(lesson, 'practice');
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -129,6 +156,7 @@ export default function StudyDashboard() {
     { label: 'Passed', value: data.weekly.passed, description: 'Last 7 days' },
     { label: 'Confirmed skills', value: data.weekly.confirmed, description: 'Passed a delayed retest' },
     { label: 'Reviews due', value: data.weekly.due, description: 'Ready to review' },
+    { label: 'Lessons studied', value: data.weekly.studied ?? 0, description: `Of ${data.lessons.length} in this preparation` },
   ] : [];
 
   return <div className="workspace">
@@ -149,7 +177,7 @@ export default function StudyDashboard() {
         {preparations.map(plan => <option key={plan.id} value={plan.id}>{plan.title}</option>)}
       </select></label>
       <button className="secondary" disabled={busy} onClick={() => { setEditor('new'); setAssessment(undefined); setResult(undefined); }}>New preparation</button>
-      {selectedId !== 'starter' && <button className="secondary" disabled={busy} onClick={() => { setEditor('lesson'); setAssessment(undefined); setResult(undefined); }}>Add lesson</button>}
+      {preparations.find(plan => plan.id === selectedId)?.editable && <button className="secondary" disabled={busy} onClick={() => { setEditor('lesson'); setAssessment(undefined); setResult(undefined); }}>Add lesson</button>}
     </div>
     {error && <div className="error-banner" role="alert">{error}{!data && <button type="button" onClick={() => { setError(''); void refresh(); }}>Retry</button>}</div>}
     {editor && <section>
@@ -170,14 +198,26 @@ export default function StudyDashboard() {
     {!data && !error && <p role="status">Loading your dashboard…</p>}
     {data && !editor && <>
       {view === 'today' && <>
-      {!assessment && !result && <section id="today" className="hero">
+      {!assessment && !result && !reading && <section id="today" className="hero">
         <p className="eyebrow">{reviewNext ? 'Review due' : 'Next study session'}</p>
         {next ? <><h2>{next.title}</h2><p>{next.objective}</p>
           <div className="actions">{next.link && <a className="hero-link" href={next.link} target="_blank" rel="noreferrer">Study lesson <span aria-hidden="true">↗</span></a>}
-          <button disabled={busy} onClick={() => void start(next, reviewNext ? 'review' : 'practice')}>
-            {reviewNext ? 'Take due retest' : 'Start practice'}
+          <button disabled={busy} onClick={() => {
+            if (!reviewNext && next.reading && !next.studied) openLesson(next);
+            else void start(next, reviewNext ? 'review' : 'practice');
+          }}>
+            {reviewNext ? 'Take due retest' : next.reading && !next.studied ? 'Open lesson' : 'Start practice'}
           </button></div></> : <><h2>You’re up to date</h2><p>See upcoming review dates in your learning path.</p>
           <button onClick={() => setView('path')}>View learning path</button></>}
+      </section>}
+      {reading && <section id="reading" tabIndex={-1}>
+        <p className="eyebrow">{reading.track}</p>
+        <h2>{reading.title}</h2>
+        <p>{reading.objective}</p>
+        <h3>Study</h3><p>{reading.reading}</p>
+        <h3>Hands-on lab</h3><p>{reading.lab}</p>
+        <div className="actions"><button disabled={busy} onClick={() => void finishReading(reading)}>Mark studied and take test</button>
+        <button className="secondary" disabled={busy} onClick={() => setReading(undefined)}>Back</button></div>
       </section>}
       {assessment && <section id="assessment" tabIndex={-1}>
         <h2>{assessment.lesson.title} · {assessment.mode === 'review' ? 'Retest' : 'Practice'}</h2>
@@ -207,6 +247,7 @@ export default function StudyDashboard() {
           {lesson.next_review && <p className="review-date">Review <time dateTime={lesson.next_review}>{displayDate(lesson.next_review)}</time></p>}
           <div className="actions">
             {lesson.link && <a href={lesson.link} target="_blank" rel="noreferrer">Study lesson <span aria-hidden="true">↗</span></a>}
+            {lesson.reading && <button className="secondary" disabled={busy} onClick={() => openLesson(lesson)}>Open lesson</button>}
             <button className="secondary" disabled={busy} onClick={() => void start(lesson, 'practice')}>Practice</button>
             {canReview(lesson) &&
               <button disabled={busy} onClick={() => void start(lesson, 'review')}>Retest</button>}

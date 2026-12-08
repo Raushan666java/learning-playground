@@ -29,6 +29,7 @@ function StudyApp() {
   const [selectedId, setSelectedId] = useState('starter');
   const [picker, setPicker] = useState(false);
   const [editor, setEditor] = useState<'new' | 'lesson'>();
+  const [reading, setReading] = useState<Lesson>();
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [data, setData] = useState<Dashboard>();
   const [assessment, setAssessment] = useState<Assessment>();
@@ -58,6 +59,7 @@ function StudyApp() {
       setData(await client.dashboard(id));
       setSelectedId(id);
       setAssessment(undefined);
+      setReading(undefined);
       setResult(undefined);
       setEditor(undefined);
       setPicker(false);
@@ -106,6 +108,7 @@ function StudyApp() {
       setAnswers(content.questions.map(() => ''));
       setResult(undefined);
       setAssessment({ lesson, mode, ...content });
+      setReading(undefined);
       setTab('Today');
     } catch (err) {
       setError((err as Error).message);
@@ -138,7 +141,25 @@ function StudyApp() {
   }
 
   function openLesson(lesson: Lesson) {
-    if (lesson.link) void Linking.openURL(lesson.link).catch(() => setError('Could not open the lesson on this device.'));
+    if (lesson.reading) {
+      setAssessment(undefined); setResult(undefined); setReading(lesson); setTab('Today');
+    } else if (lesson.link) {
+      void Linking.openURL(lesson.link).catch(() => setError('Could not open the lesson on this device.'));
+    }
+  }
+
+  async function finishReading(lesson: Lesson) {
+    setBusy(true);
+    setError('');
+    try {
+      await client.markStudied(lesson.id);
+      await refresh();
+      await start(lesson, 'practice');
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   function openEditor(mode: 'new' | 'lesson') {
@@ -157,7 +178,7 @@ function StudyApp() {
       {picker && <View style={styles.card}>
         {preparations.map(plan => <Action key={plan.id} quiet label={plan.title} disabled={busy} onPress={() => void choosePreparation(plan.id)} />)}
         <Action label="New preparation" disabled={busy} onPress={() => openEditor('new')} />
-        {selectedId !== 'starter' && <Action label="Add lesson" quiet disabled={busy} onPress={() => openEditor('lesson')} />}
+        {preparations.find(plan => plan.id === selectedId)?.editable && <Action label="Add lesson" quiet disabled={busy} onPress={() => openEditor('lesson')} />}
       </View>}
       {error !== '' && <View style={styles.errorBox}>
         <Text accessibilityRole="alert" style={styles.error}>{error}</Text>
@@ -174,14 +195,26 @@ function StudyApp() {
         <Action label={busy ? 'Saving…' : 'Save'} disabled={busy} onPress={() => void savePreparation()} />
         <Action label="Cancel" quiet disabled={busy} onPress={() => setEditor(undefined)} />
       </View>}
-      {data && !editor && tab === 'Today' && !assessment && !result && <View style={styles.hero}>
+      {data && !editor && tab === 'Today' && !assessment && !result && !reading && <View style={styles.hero}>
         <Text style={styles.heroLabel}>{review ? 'REVIEW DUE' : 'NEXT STUDY SESSION'}</Text>
         <Text accessibilityRole="header" style={styles.heroTitle}>{next?.title ?? 'You’re up to date'}</Text>
         <Text style={styles.heroCopy}>{next?.objective ?? 'See upcoming review dates in your learning path.'}</Text>
         {next ? <>
           {next.link && <Action label="Study lesson" quiet onPress={() => openLesson(next)} />}
-          <Action label={review ? 'Take due retest' : 'Start practice'} disabled={busy} onPress={() => void start(next, review ? 'review' : 'practice')} />
+          <Action label={review ? 'Take due retest' : next.reading && !next.studied ? 'Open lesson' : 'Start practice'} disabled={busy} onPress={() => {
+            if (!review && next.reading && !next.studied) openLesson(next);
+            else void start(next, review ? 'review' : 'practice');
+          }} />
         </> : <Action label="View learning path" quiet onPress={() => setTab('Path')} />}
+      </View>}
+      {!editor && tab === 'Today' && reading && <View style={styles.card}>
+        <Text style={styles.overline}>{reading.track}</Text>
+        <Text accessibilityRole="header" style={styles.subtitle}>{reading.title}</Text>
+        <Text style={styles.body}>{reading.objective}</Text>
+        <Text style={styles.historyTitle}>Study</Text><Text style={styles.body}>{reading.reading}</Text>
+        <Text style={styles.historyTitle}>Hands-on lab</Text><Text style={styles.body}>{reading.lab}</Text>
+        <Action label="Mark studied and take test" disabled={busy} onPress={() => void finishReading(reading)} />
+        <Action label="Back" quiet disabled={busy} onPress={() => setReading(undefined)} />
       </View>}
       {tab === 'Today' && assessment && <View style={styles.card}>
         <Text accessibilityRole="header" style={styles.subtitle}>{assessment.lesson.title}</Text>
@@ -207,14 +240,14 @@ function StudyApp() {
         <Text style={styles.body}>{lesson.objective}</Text>
         {lesson.next_review && <Text style={styles.muted}>Review {displayDate(lesson.next_review)}</Text>}
         <View style={styles.actions}>
-          {lesson.link && <Action label="Study lesson" quiet onPress={() => openLesson(lesson)} />}
+          {(lesson.link || lesson.reading) && <Action label="Open lesson" quiet onPress={() => openLesson(lesson)} />}
           <Action label="Practice" disabled={busy} onPress={() => void start(lesson, 'practice')} />
           {canReview(lesson) && <Action label="Retest" disabled={busy} onPress={() => void start(lesson, 'review')} />}
         </View>
       </View>)}
       {data && !editor && tab === 'Progress' && <>
         <View style={styles.metrics}>
-          {Object.entries({ 'Attempts · 7 days': data.weekly.attempts, 'Passed · 7 days': data.weekly.passed, 'Confirmed skills': data.weekly.confirmed, 'Reviews due': data.weekly.due }).map(([label, value]) =>
+          {Object.entries({ 'Attempts · 7 days': data.weekly.attempts, 'Passed · 7 days': data.weekly.passed, 'Confirmed skills': data.weekly.confirmed, 'Reviews due': data.weekly.due, 'Lessons studied': data.weekly.studied ?? 0 }).map(([label, value]) =>
             <View key={label} style={[styles.card, styles.metric]}><Text style={styles.muted}>{label}</Text><Text style={styles.number}>{value}</Text></View>
           )}
         </View>

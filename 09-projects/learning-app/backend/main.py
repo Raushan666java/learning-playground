@@ -8,9 +8,16 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, HttpUrl, StringConstraints, model_validator
 from sqlalchemy import JSON, Boolean, Date, DateTime, ForeignKey, Integer, String, create_engine, select
+from sqlalchemy.dialects.mysql import insert
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 from catalog import LESSONS
+from tech_ops import TECH_OPS_LESSONS
+
+BUILT_IN_PREPARATIONS = {
+    "starter": ("AI backend interview prep", LESSONS),
+    "tech-ops": ("Tech Operations · 15 days", TECH_OPS_LESSONS),
+}
 
 
 class Base(DeclarativeBase):
@@ -59,6 +66,12 @@ class PreparationLesson(Base):
     preparation_id: Mapped[str] = mapped_column(ForeignKey("preparations.id"), index=True)
     position: Mapped[int] = mapped_column(Integer)
     content: Mapped[dict] = mapped_column(JSON)
+
+
+class LessonStudy(Base):
+    __tablename__ = "lesson_study"
+    lesson_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    studied_at: Mapped[datetime] = mapped_column(DateTime)
 
 
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
@@ -138,8 +151,9 @@ def create_app(database_url: str) -> FastAPI:
         }
 
     def lookup_lesson(lesson_id: str, session: Session):
-        if lesson_id in LESSONS:
-            return LESSONS[lesson_id]
+        for _, lessons in BUILT_IN_PREPARATIONS.values():
+            if lesson_id in lessons:
+                return lessons[lesson_id]
         row = session.get(PreparationLesson, lesson_id)
         if row is None:
             raise HTTPException(404, "Lesson not found")
@@ -154,8 +168,9 @@ def create_app(database_url: str) -> FastAPI:
     @app.get("/api/preparations")
     def list_preparations(session: Session = Depends(database)):
         rows = session.scalars(select(Preparation).order_by(Preparation.title, Preparation.id)).all()
-        return [{"id": "starter", "title": "AI backend interview prep"},
-                *({"id": row.id, "title": row.title} for row in rows)]
+        built_in = [{"id": key, "title": title, "editable": False}
+                    for key, (title, _) in BUILT_IN_PREPARATIONS.items()]
+        return built_in + [{"id": row.id, "title": row.title, "editable": True} for row in rows]
 
     @app.post("/api/preparations", status_code=201)
     def create_preparation(payload: PreparationInput, session: Session = Depends(database)):
@@ -164,7 +179,7 @@ def create_app(database_url: str) -> FastAPI:
         session.flush()
         lesson_id = append_lesson(session, plan, payload.lesson, 1)
         session.commit()
-        return {"id": plan.id, "title": payload.title, "lesson_id": lesson_id}
+        return {"id": plan.id, "title": payload.title, "editable": True, "lesson_id": lesson_id}
 
     @app.post("/api/preparations/{preparation_id}/lessons", status_code=201)
     def add_preparation_lesson(preparation_id: str, payload: LessonInput, session: Session = Depends(database)):
@@ -239,8 +254,8 @@ def create_app(database_url: str) -> FastAPI:
     @app.get("/api/study")
     def study(preparation_id: str = "starter", session: Session = Depends(database)):
         now = datetime.now(timezone.utc)
-        if preparation_id == "starter":
-            lessons = LESSONS
+        if preparation_id in BUILT_IN_PREPARATIONS:
+            _, lessons = BUILT_IN_PREPARATIONS[preparation_id]
         else:
             plan = session.get(Preparation, preparation_id)
             if plan is None:
@@ -265,11 +280,12 @@ def create_app(database_url: str) -> FastAPI:
             for attempt in legacy
         )
         history.sort(key=lambda attempt: attempt["submitted_at"], reverse=True)
+        studied = set(session.scalars(select(LessonStudy.lesson_id).where(LessonStudy.lesson_id.in_(lessons))))
         cards = []
         for lesson_id, lesson in lessons.items():
             latest = next((row for row in history if row["lesson_id"] == lesson_id), None)
             due = bool(latest and latest["next_review"] <= now.date())
-            status = "Not started"
+            status = "Studied" if lesson_id in studied else "Not started"
             if latest:
                 passed = latest["score"] == latest["possible"]
                 status = "Needs practice" if not passed else (
@@ -281,6 +297,9 @@ def create_app(database_url: str) -> FastAPI:
                 "track": lesson["track"],
                 "link": lesson["link"],
                 "objective": lesson["objective"],
+                "reading": lesson.get("reading"),
+                "lab": lesson.get("lab"),
+                "studied": lesson_id in studied,
                 "status": status,
                 "next_review": latest["next_review"] if latest else None,
                 "review_due": due,
@@ -295,8 +314,18 @@ def create_app(database_url: str) -> FastAPI:
                 "passed": sum(row["score"] == row["possible"] for row in weekly),
                 "confirmed": sum(card["status"] == "Confirmed on retest" for card in cards),
                 "due": sum(card["review_due"] for card in cards),
+                "studied": len(studied),
             },
         }
+
+    @app.put("/api/study/{lesson_id}/studied")
+    def mark_studied(lesson_id: str, session: Session = Depends(database)):
+        lookup_lesson(lesson_id, session)
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        statement = insert(LessonStudy).values(lesson_id=lesson_id, studied_at=now)
+        session.execute(statement.on_duplicate_key_update(studied_at=LessonStudy.studied_at))
+        session.commit()
+        return {"studied": True}
 
     @app.get("/api/study/{lesson_id}/{mode}")
     def get_questions(lesson_id: str, mode: str, session: Session = Depends(database)):
