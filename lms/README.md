@@ -1,4 +1,4 @@
-﻿# Learning Playground LMS
+# Learning Playground LMS
 
 ## Stack
 
@@ -54,3 +54,6 @@ Before a hosted release, configure HTTPS and secure cookies and add account reco
 
 
 For MySQL password authentication, configure MYSQL_SSL_CA_FILE with your server's trusted CA for TLS, or MYSQL_SERVER_PUBLIC_KEY_FILE with the trusted MySQL RSA public key for local development.
+## Run the hosted stack
+
+On a Docker host, set LMS_DB_PASSWORD to a strong unique value in the Compose environment and run docker compose up -d --build. The web service listens on host loopback port 3015. Configure the HTTPS reverse proxy to forward /lms and /lms/* with the original path intact. MySQL and the API stay on the internal Compose network. Back up the mysql-data volume before upgrades.

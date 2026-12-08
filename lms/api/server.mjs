@@ -55,7 +55,7 @@ const server = createServer(async (request, response) => {
     const cookie = /(?:^|;\s*)lms_learner=([a-f0-9-]{36})(?:;|$)/.exec(request.headers.cookie ?? '')?.[1];
     const learner = account?.id ?? auth ?? cookie ?? randomUUID();
     if (!account && !auth && !cookie) {
-      response.setHeader('Set-Cookie', 'lms_learner=' + learner + '; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000');
+      response.setHeader('Set-Cookie', 'lms_learner=' + learner + '; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000' + (process.env.LMS_SECURE_COOKIES === '1' ? '; Secure' : ''));
     }
     if (updating && method === 'PUT') {
       await db.execute(
