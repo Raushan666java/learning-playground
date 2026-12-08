@@ -1,54 +1,32 @@
-# Learning Playground LMS
+# Journey Learning Studio
 
-## Stack
+The studio imports AI Engineering Journey's Markdown, MDX and published chapter bundles. Next.js serves the web interface at `/lms/`. A PHP service serves chapter material and stores learner accounts and progress in MySQL. The Expo app has a native course library and opens the shared reader in a WebView.
 
-The primary web app uses Next.js App Router, React, and TypeScript. The Android and iOS app uses Expo, React Native, TypeScript, and Expo SecureStore. Both use a Node.js 24 HTTP API with MySQL via mysql2. The labs use Python. The roadmap adds account-based cross-device sync.
+## Build the catalog
 
-## Run the web app
+Use Python 3.10 or newer. From this directory, run:
 
-Start MySQL and create the `learning_playground_lms` database and a dedicated user.
-Grant that user CREATE, REFERENCES, SELECT, INSERT, UPDATE, and DELETE on that database.
-Copy `.env.mysql.example` to `.env` and fill in the MySQL connection values.
-The API creates its progress table at startup.
-
-In separate PowerShell terminals from this LMS directory:
-
-```powershell
-npm.cmd ci
-npm.cmd run api
+```sh
+python -m pip install -r requirements.txt
+python build.py ../ai-engineering-journey
 ```
 
-```powershell
-npm.cmd --prefix web ci
-npm.cmd --prefix web run dev
-```
+Pass the actual checkout location as the last argument. The importer writes `web/data/catalog.json` and one file per chapter. It reads all documents under `site/docs/courses` and includes published chapter bundles absent from that directory. Original questions with answer keys support grading. Questions without keys are available for practice. Rerun the import after updating the curriculum. The importer bundles the source image directory. External resources can require internet access.
 
-Open http://localhost:3000. Next.js proxies browser API requests to port 4173.
+## Run the full stack
 
-## Run the mobile app
+Set `LMS_DB_PASSWORD` in the shell, build the catalog, and run `docker compose up --build -d`. Open `http://127.0.0.1:3030/lms/`. For a hosted installation, forward HTTPS to the web service and set `LMS_HTTPS=1`. MySQL stores account and progress data in the `studio_db` volume.
 
-For a physical phone on a trusted local network, set `$env:LMS_HOST = '0.0.0.0'` before starting the API. From `mobile`, set `$env:EXPO_PUBLIC_LMS_URL = 'http://YOUR_PC_LAN_IP:4173'` and run `npm.cmd ci` followed by `npx.cmd expo start`. Use an SDK-compatible Expo Go app or development build. Android Emulator can reach the PC loopback with `http://10.0.2.2:4173`.
+For development without Docker, run PHP 8.1+ with PDO MySQL. Set `LMS_DSN`, `LMS_DB_USER` and `LMS_DB_PASSWORD` for a dedicated MySQL database and run `php -S 127.0.0.1:3028 -t web`. From `next/`, run `npm ci`, `npm run build` and `npm start -- --port 3030`. The default service origin is `http://127.0.0.1:3028`. Set `LMS_SERVICE_ORIGIN` before building to change it.
 
-The starter uses anonymous browser and phone sessions. Progress persists per session. Account-based sync is a later milestone. The server defaults to loopback and should only be exposed to your local development network.
+## Learn
 
-## Start with an empty LMS
+Open the library, search by course or chapter title, choose a course and start reading. Write recall notes, submit chapter quizzes and mark completed chapters. Reviews are scheduled at 1, 3, 7, 14 and 30 days. The dashboard shows active courses, upcoming work and a downloadable progress report. Guest progress stays on the device. Signed-in progress persists across sessions. Practice scores are for personal study.
 
-The application starts with no published lessons, practice prompts, or quiz questions. The repository's Python lab files are reference material and are not served by the LMS.
+## Learning paths and instructor feedback
 
-Create an account, then have a database administrator grant it the instructor role in MySQL. In the web app, open **Course editor** to add lessons and quiz questions. Save a private draft to resume later, or publish a version to make it available to learners.
+Signed-in users can create private ordered paths from chapters across the full library. Instructors can publish shared paths and review practical submissions with a pass or revision request. An administrator can grant this role to an existing, verified learner by inserting the learner ID into the private MySQL table `studio_instructors`. The web interface cannot grant this role. Learners can see their feedback in the progress report.
 
-The Course editor can also add published chapters from the AI Engineering Journey library. Linked lessons open the original chapter and retain its formatting. The checked-in library snapshot is matched to the public sitemap. No chapter is enrolled or published automatically.
+## Mobile
 
-The current workflow supports one published course at a time. Publishing creates a new version for new enrollments. Enrolled learners keep their original course version. The learner flow includes completion tracking, spaced review, a scored quiz, evidence submission, feedback, and a certificate.
-
-## Integration test
-
-Use a fresh disposable MySQL database named with the prefix lms_test_. Start the API with that database, set LMS_TEST_ORIGIN to the running API or Next.js URL, and run node api/smoke.mjs using the same MySQL connection environment values. The test writes course, account, progress, review, and grading data to the disposable database.
-
-Before a hosted release, configure HTTPS and secure cookies and add account recovery, abuse controls, and operational monitoring.
-
-
-For MySQL password authentication, configure MYSQL_SSL_CA_FILE with your server's trusted CA for TLS, or MYSQL_SERVER_PUBLIC_KEY_FILE with the trusted MySQL RSA public key for local development.
-## Run the hosted stack
-
-On a Docker host, set LMS_DB_PASSWORD to a strong unique value in the Compose environment and run docker compose up -d --build. The web service listens on host loopback port 3015. Configure the HTTPS reverse proxy to forward /lms and /lms/* with the original path intact. MySQL and the API stay on the internal Compose network. Back up the mysql-data volume before upgrades.
+From `mobile/`, install dependencies and run `npm start`. The Android emulator defaults to `http://10.0.2.2:3028/`. For a phone, set `EXPO_PUBLIC_STUDIO_URL` to a reachable HTTPS deployment ending in `/lms/` before building. The responsive web app also supports installation on compatible browsers and caches previously opened chapters.

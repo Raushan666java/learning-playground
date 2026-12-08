@@ -1,20 +1,15 @@
-FROM node:24-bookworm-slim AS api
-WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
-COPY api ./api
-USER node
-CMD ["node", "api/server.mjs"]
+FROM php:8.3-apache AS service
+RUN docker-php-ext-install pdo_mysql
+COPY web/ /var/www/html/
+RUN test -s /var/www/html/data/catalog.json
 
-FROM node:24-bookworm-slim AS web
+FROM node:24-bookworm-slim AS frontend
 WORKDIR /app
-COPY web/package.json web/package-lock.json ./
+COPY next/package*.json ./
 RUN npm ci
-COPY web ./
-ARG LMS_API_ORIGIN=http://api:4173
-ENV LMS_API_ORIGIN=${LMS_API_ORIGIN}
-ENV NEXT_PUBLIC_LMS_BASE_PATH=/lms
+COPY next/ ./
+ENV LMS_SERVICE_ORIGIN=http://service
 RUN npm run build
 ENV NODE_ENV=production
 USER node
-CMD ["npm", "run", "start", "--", "--hostname", "0.0.0.0"]
+CMD ["npm","start","--","--hostname","0.0.0.0"]
