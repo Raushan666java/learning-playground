@@ -8,7 +8,7 @@ Use Python 3.10 or newer. From this directory, run:
 
 ```sh
 python -m pip install -r requirements.txt
-python build.py ../ai-engineering-journey
+python build.py ../../ai-engineering-journey
 ```
 
 Pass the actual checkout location as the last argument. The importer writes `web/data/catalog.json` and one file per chapter. It reads all documents under `site/docs/courses` and includes published chapter bundles absent from that directory. Original questions with answer keys support grading. Questions without keys are available for practice. Rerun the import after updating the curriculum. The importer bundles the source image directory. External resources can require internet access.
@@ -30,3 +30,9 @@ Signed-in users can create private ordered paths from chapters across the full l
 ## Mobile
 
 From `mobile/`, install dependencies and run `npm start`. The Android emulator defaults to `http://10.0.2.2:3028/`. For a phone, set `EXPO_PUBLIC_STUDIO_URL` to a reachable HTTPS deployment ending in `/lms/` before building. The responsive web app also supports installation on compatible browsers and caches previously opened chapters.
+
+On Windows, run the build-emulator.ps1 script from the mobile directory to produce an x86_64 debug APK with an embedded JavaScript bundle. It connects to the local PHP service through the Android emulator host alias.
+
+## Verification
+
+Set LMS_SMOKE_ORIGIN to a disposable test installation, then run node tests/learner-flow.mjs. The test creates separate learner accounts and checks path privacy, score calculation, submissions, and saved progress after sign-in.
