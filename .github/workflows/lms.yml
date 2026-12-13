@@ -1,0 +1,47 @@
+name: LMS pilot
+on:
+  push:
+    paths: ['backend/**', 'mobile/**', '.github/workflows/lms.yml']
+  pull_request:
+    paths: ['backend/**', 'mobile/**', '.github/workflows/lms.yml']
+permissions:
+  contents: read
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: rustup update stable && cargo +stable build --locked
+      - run: |
+          export APP_KEY=base64:$(openssl rand -base64 32)
+          target/debug/study-api migrate
+          node smoke.mjs
+        env:
+          APP_ENV: local
+          DATABASE_URL: postgres://postgres:ci-test@localhost:5432/postgres
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npx expo export --platform android --platform ios

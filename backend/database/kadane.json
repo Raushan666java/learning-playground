@@ -1,0 +1,7 @@
+{
+  "title": "Maximum subarray",
+  "concept": "Find the largest sum of consecutive numbers. You must take at least one number.",
+  "rule": "Carry the sum ending here. If the previous carry is negative, start fresh with this number. Otherwise add it. Remember the largest carry you have seen.",
+  "example": "For 3, −5, 6 the carry goes 3 → −2 → 6. Dropping −2 lets you keep all 6.",
+  "drills": [[5,-3,5],[-2,-3,-1],[1,-2,3,-1,2]]
+}
