@@ -71,14 +71,18 @@ export default function Studio() {
       <View style={styles.pad}>
         <View style={styles.hero}>
           <Text style={styles.brand}>Journey Studio</Text>
-          <Text accessibilityRole="header" style={styles.title}>Course library</Text>
-          <TouchableOpacity accessibilityRole="button" style={styles.dashboard} onPress={() => setRoute("home")}>
-            <Text style={styles.dashboardLabel}>Study dashboard →</Text>
+          <Text accessibilityRole="header" style={styles.title}>Interview practice</Text>
+          <Text style={styles.brand}>Coding · Core CS · Design · HR</Text>
+          <TouchableOpacity accessibilityRole="button" style={styles.dashboard} onPress={() => setRoute("interviews")}>
+            <Text style={styles.dashboardLabel}>Start a mock round →</Text>
+          </TouchableOpacity>
+          <TouchableOpacity accessibilityRole="button" onPress={() => setRoute("home")}>
+            <Text style={styles.brand}>My study plan →</Text>
           </TouchableOpacity>
         </View>
         <TextInput
           accessibilityLabel="Search courses"
-          placeholder="Search courses"
+          placeholder="Search the course library"
           value={filter}
           onChangeText={setFilter}
           style={styles.search}
@@ -123,10 +127,10 @@ export default function Studio() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: "#f8f7fc" },
   pad: { padding: 16, gap: 12 },
-  hero: { backgroundColor: "#2d2159", borderRadius: 20, padding: 20, gap: 10 },
+  hero: { backgroundColor: "#222153", borderRadius: 20, padding: 20, gap: 10 },
   brand: { fontSize: 15, color: "#e2d5ff", fontWeight: "700" },
   title: { fontSize: 34, fontWeight: "800", color: "#ffffff", letterSpacing: -1.3 },
-  dashboard: { alignSelf: "flex-start", backgroundColor: "#f1e9ff", paddingHorizontal: 14, paddingVertical: 10, borderRadius: 9 },
+  dashboard: { alignSelf: "flex-start", backgroundColor: "#c9fa91", paddingHorizontal: 14, paddingVertical: 10, borderRadius: 9 },
   dashboardLabel: { color: "#29204c", fontWeight: "700" },
   nativeBack: { paddingVertical: 13, paddingHorizontal: 19, backgroundColor: "#ffffff", borderBottomWidth: 1, borderColor: "#e6e2ef" },
   nativeBackLabel: { fontWeight: "700", color: "#3d2c9a" },

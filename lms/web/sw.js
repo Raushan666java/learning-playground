@@ -1,9 +1,10 @@
-const cacheName = "journey-study-20261208-1";
+const cacheName = "journey-study-20261214-2";
 const shell = [
   "./",
   "./index.html",
   "./studio.css",
   "./studio.js",
+  "./interviews.js",
   "./data/catalog.json",
   "./manifest.webmanifest",
   "./icon-192.png",

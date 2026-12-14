@@ -157,3 +157,59 @@ fieldset label { display: block; padding: .35rem; }
 .reader-toolbar button { background: #eeebfb; border-color: #d9cff5; color: var(--accent-dark); }
 .reader-toolbar button:hover { background: #e2dafb; }
 #quiz { scroll-margin-top: 9rem; }
+/* Interview studio */
+[hidden]{display:none!important}
+.prep-banner{position:relative;isolation:isolate;overflow:hidden;border-radius:25px;background:radial-gradient(ellipse at 90% 80%,#5141ac,transparent 57%),#222153;color:white;padding:clamp(24px,3.2vw,48px)}
+.prep-banner:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(#ffffff24 1px, transparent 1px) 0 0 / 18px 18px;mask-image:linear-gradient(90deg,transparent 25%,black)}
+.prep-banner div{width:64%}
+.coding-art{position:absolute;height:96%;width:39%;right:2%;top:2%;z-index:-1}
+.prep-banner h2{font-size:clamp(28px,3.4vw,52px);letter-spacing:-.05em;margin:0 0 10px}
+.prep-banner p:not(.eyebrow){color:#e5e2ff;margin-bottom:24px}
+.prep-banner .eyebrow{color:#cafa9b}
+.prep-banner .action{background:#d1fc97;color:#212149;font-weight:750}
+.prep-banner .action:hover{background:#efffcf}
+.prep-secondary{display:inline-block;padding:10px 16px;font-weight:600;text-underline-offset:4px}
+.prep-stats{display:flex;align-items:center;margin:18px 0 28px;border-radius:16px;padding:16px 0;background:white;border:1px solid var(--line)}
+.prep-stats span{flex:1;text-align:center;color:var(--muted);font-size:15px}
+.prep-stats span+span{border-left:1px solid var(--line)}
+.prep-stats b{font-size:21px;color:var(--ink);margin-right:6px}
+.prep-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.prep-tabs a{padding:10px 16px;border-radius:30px;border:1px solid var(--line);background:white;font-weight:650;text-decoration:none;font-size:14px}
+.prep-tabs a:hover,.prep-tabs a[aria-current]{background:var(--accent);color:white}
+.prep-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:18px}
+.prep-card{border:1px solid var(--line);border-radius:20px;background:white;padding:24px;display:flex;flex-direction:column;text-decoration:none;overflow-wrap:anywhere}
+.prep-card:hover{border-color:#9583eb;box-shadow:0 8px 32px #32287610}
+.prep-card div,.prep-card footer{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:650;color:var(--muted)}
+.prep-symbol{background:#eeeafd;color:#5138ad;border-radius:13px;display:grid;place-items:center;width:44px;height:44px;font-size:19px;font-weight:bold}
+.g1{background:#d9f7ef;color:#146450}.g2{background:#ffe5d1;color:#9d4914}.g3{background:#ddebff;color:#2c4f92}.g4{background:#fff2bd;color:#765203}.g5{background:#ffdff2;color:#902266}
+.prep-card h3{margin:18px 0 10px;font-size:23px;letter-spacing:-.04em}
+.prep-card p{color:var(--muted);font-size:15px}
+.prep-card footer{justify-content:space-between;margin-top:auto;border-top:1px solid var(--line);padding-top:12px;color:var(--accent)}
+.prep-card strong{font-size:22px}
+.prep-session{max-width:840px;margin:auto}
+.prep-session .panel{background:white;padding:clamp(18px,3vw,36px);border-radius:20px;border:1px solid var(--line);margin-bottom:16px;overflow-wrap:anywhere}
+.prep-session h2{line-height:1.32;margin-bottom:16px}
+.prep-session textarea{margin:12px 0 20px;width:100%;padding:14px;resize:vertical;background:#faf9ff}
+.prep-session label{display:block;margin:16px 0}
+.prep-session input{width:18px;height:18px;vertical-align:middle;accent-color:var(--accent)}
+.prep-step{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+#compare,#reflect{scroll-margin-top:145px}
+@media(max-width:980px){
+.site-header{grid-template-columns:1fr auto;gap:.35rem .6rem}
+.site-header nav{grid-row:2;grid-column:1/-1;overflow-x:auto}
+.prep-stats b{display:block;margin:0}
+}
+@media(max-width:650px){
+.site-header nav a{font-size:13px;padding:9px 6px}
+.prep-banner div{width:100%}
+.prep-banner h2{max-width:70%}
+.coding-art{width:34%;top:30px;height:auto;right:0}
+.prep-banner{padding:20px}
+.prep-banner .eyebrow{font-size:10px}
+.prep-banner p:not(.eyebrow){font-size:14px;margin:18px 0}
+.prep-secondary{font-size:14px;padding:10px 6px}
+.prep-stats span{font-size:12px;padding:0 4px}
+.prep-tabs a{padding:8px 11px;font-size:13px}
+.prep-tabs{gap:5px}
+.prep-card{padding:18px}
+}

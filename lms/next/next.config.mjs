@@ -9,6 +9,7 @@ export default {
       "account.php",
       "studio.css",
       "studio.js",
+      "interviews.js",
       "sw.js",
       "manifest.webmanifest",
       "icon-192.png",

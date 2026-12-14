@@ -1,3 +1,4 @@
+import { interviewHub, loadPractice, practiceHero } from "./interviews.js";
 const app = document.querySelector("#app");
 const esc = (value) =>
   String(value ?? "").replace(
@@ -137,12 +138,13 @@ function dashboard() {
     ? latest.lesson : latest.course.chapters.find((item) => !progress[item.id]?.done));
   const starter = courses.find(({ id }) => id === "learning-how-to-learn-practical");
   const taskCourse = next ? latest.course : starter;
-  const task = next ?? starter?.chapters[0];
+  const task = next ?? starter?.chapters.find(l => !/certificate/i.test(l.title));
   const reviews = due().sort((a, b) => progress[a.lesson.id].due - progress[b.lesson.id].due);
   const activeCourses = courses.filter((course) => course.chapters.some((item) => progress[item.id]));
   const recommended = courses.filter((course) => track(course) !== "all").slice(0, 6);
   app.innerHTML = `
-    <div class="page-heading"><h1>Study dashboard</h1><a class="text-link" href="#account">${user ? "Account" : "Sign in to sync"}</a></div>
+    <div class="page-heading"><h1>Your study plan</h1><a class="text-link" href="#account">${user ? "Account" : "Sign in to sync"}</a></div>
+    ${practiceHero()}
     <div class="study-grid">
       <section class="study-hero" aria-labelledby="next-study-title">
         <div class="hero-content">
@@ -395,6 +397,7 @@ function account() {
       const state = await api("state");
       user = state.user;
       instructor = !!state.instructor;
+      loadPractice(user, state.practice);
       progress = user
         ? state.progress
         : JSON.parse(localStorage.getItem(localKey) || "{}");
@@ -688,7 +691,8 @@ async function render() {
       else link.removeAttribute("aria-current");
     }
     const course = courses.find((x) => x.id === c);
-    if (page === "catalog") catalog();
+    if (page === "interviews") interviewHub({app, api, esc, courses, c, id});
+    else if (page === "catalog") catalog();
     else if (page === "paths") await paths(token);
     else if (page === "work") await submissions(token);
     else if (page === "report") report();
@@ -713,6 +717,7 @@ try {
     const state = await api("state");
     user = state.user;
     instructor = !!state.instructor;
+    loadPractice(user, state.practice);
     if (user) progress = state.progress;
   } catch {}
   window.addEventListener("hashchange", render);

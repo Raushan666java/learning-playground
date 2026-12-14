@@ -36,3 +36,9 @@ On Windows, run the build-emulator.ps1 script from the mobile directory to produ
 ## Verification
 
 Set LMS_SMOKE_ORIGIN to a disposable test installation, then run node tests/learner-flow.mjs. The test creates separate learner accounts and checks path privacy, score calculation, submissions, and saved progress after sign-in.
+
+## Interview studio
+
+Open `/lms/#interviews` or choose Interview practice in the mobile app. The shared reader provides 33 topics and two alternating prompts per topic. Each round has an optional ten-minute timer, written recall, an explanation, three self-checks and a reflection. Answers are temporary and are never executed. The notebook retains the latest reflection per topic. Self-checks are learner reports, not hiring predictions.
+
+Guest practice uses browser storage. Signed-in practice uses the studio_practice table in the configured database. A first attempt or a missed check schedules a one-day review. Full self-checks on due reviews advance the interval to 3, 7, 14 and 30 days. Early retries do not advance the stage. The interview queue is separate from chapter reviews. Run the learner smoke test on a disposable server to check persistence and account isolation.

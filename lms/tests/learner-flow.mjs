@@ -50,3 +50,17 @@ await learner('login',account);
 assert.equal((await learner('state')).progress[chapter.id].note,'A saved reflection.');
 assert.ok(!(chapter.id in (await other('state')).progress));
 console.log('Catalog, registration, multi-course paths, progress, scoring, submissions and session isolation passed.');
+
+const round = {topic:'pairs',checks:3,note:'Trace duplicate inputs.'};
+await learner('practice',{...round,checks:4},400);
+await learner('practice',{...round,note:'  '},400);
+const first = (await learner('practice',round)).record;
+assert.equal(first.attempts,1);
+assert.equal(first.stage,0);
+assert.ok(first.due > Date.now());
+const second = (await learner('practice',round)).record;
+assert.equal(second.stage,0);
+assert.equal(second.attempts,2);
+assert.deepEqual((await learner('state')).practice.pairs,second);
+assert.equal((await other('state')).practice.pairs,undefined);
+console.log('Interview reflection, early retry and account isolation passed.');

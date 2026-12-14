@@ -27,6 +27,7 @@ try {
     $db->exec('CREATE TABLE IF NOT EXISTS studio_instructors (learner VARCHAR(32) PRIMARY KEY, FOREIGN KEY(learner) REFERENCES studio_users(id))');
     $db->exec('CREATE TABLE IF NOT EXISTS studio_submissions (id VARCHAR(32) PRIMARY KEY, learner VARCHAR(32) NOT NULL, chapter VARCHAR(20) NOT NULL, evidence TEXT NOT NULL, verdict VARCHAR(12), feedback TEXT, submitted_at BIGINT NOT NULL, FOREIGN KEY(learner) REFERENCES studio_users(id))');
     $db->exec('CREATE TABLE IF NOT EXISTS studio_paths (id VARCHAR(32) PRIMARY KEY, owner_id VARCHAR(32) NOT NULL, title VARCHAR(120) NOT NULL, chapters MEDIUMTEXT NOT NULL, published SMALLINT NOT NULL, created_at BIGINT NOT NULL, FOREIGN KEY(owner_id) REFERENCES studio_users(id))');
+    $db->exec('CREATE TABLE IF NOT EXISTS studio_practice (learner VARCHAR(32) NOT NULL, topic VARCHAR(40) NOT NULL, record TEXT NOT NULL, PRIMARY KEY(learner,topic), FOREIGN KEY(learner) REFERENCES studio_users(id))');
     $input = json_decode(file_get_contents('php://input', false, null, 0, 40000), true) ?? [];
     if ($action === 'register' || $action === 'login') {
         $email = strtolower(trim((string)($input['email'] ?? '')));
@@ -61,7 +62,30 @@ try {
         $q=$db->prepare('SELECT chapter,record FROM studio_progress WHERE learner=?');
         $q->execute([$uid]); $state=[];
         foreach ($q as $row) $state[$row['chapter']]=json_decode($row['record'],true);
-        reply(200,['user'=>$_SESSION['email'],'progress'=>(object)$state,'instructor'=>$instructor]);
+        $q=$db->prepare('SELECT topic,record FROM studio_practice WHERE learner=?');
+        $q->execute([$uid]); $practice=[];
+        foreach ($q as $row) $practice[$row['topic']]=json_decode($row['record'],true);
+        reply(200,['user'=>$_SESSION['email'],'practice'=>(object)$practice,'progress'=>(object)$state,'instructor'=>$instructor]);
+    }
+    if ($action==='practice') {
+        $topic=$input['topic'] ?? null;
+        $note=$input['note'] ?? null;
+        $score=$input['checks'] ?? null;
+        if (!is_string($topic) || !preg_match('/^[a-z][a-z0-9-]{0,39}$/D',$topic)
+            || !is_string($note) || trim($note)==='' || strlen($note)>2400
+            || !is_int($score) || $score<0 || $score>3)
+            reply(400,['error'=>'Check the reflection and self-assessment.']);
+        $db->beginTransaction();
+        $q=$db->prepare('SELECT record FROM studio_practice WHERE learner=? AND topic=?'.($mysql?' FOR UPDATE':''));
+        $q->execute([$uid,$topic]);
+        $old=json_decode($q->fetchColumn() ?: '{}',true);
+        $now=(int)(microtime(true)*1000);
+        $stage=$score<3 ? 0 : min(4,($old['stage'] ?? -1)+((!$old || $old['due']<=$now)?1:0));
+        $record=['attempts'=>($old['attempts'] ?? 0)+1,'stage'=>$stage,'due'=>$now+[1,3,7,14,30][$stage]*86400000,'note'=>$note,'checks'=>$score];
+        $q=$db->prepare($old?'UPDATE studio_practice SET record=? WHERE learner=? AND topic=?':'INSERT INTO studio_practice(record,learner,topic) VALUES(?,?,?)');
+        $q->execute([json_encode($record,JSON_THROW_ON_ERROR),$uid,$topic]);
+        $db->commit();
+        reply(200,['record'=>$record]);
     }
     if ($action==='paths') {
         $q=$db->prepare('SELECT id,title,chapters,published FROM studio_paths WHERE owner_id=? OR published=1 ORDER BY created_at DESC');

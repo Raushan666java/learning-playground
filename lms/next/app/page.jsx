@@ -13,7 +13,7 @@ export default function Studio() {
       <header className="site-header">
   <a href="#home" className="brand"><span className="brand-icon" aria-hidden="true">J</span>Journey <b>Studio</b></a>
   <nav aria-label="Main navigation">
-    <a href="#home">Dashboard</a><a href="#catalog">Library</a><a href="#reviews">Reviews</a><a href="#paths">Paths</a>
+    <a href="#home">Today</a><a href="#interviews">Interviews</a><a href="#catalog">Library</a><a href="#reviews">Reviews</a><a href="#paths">Paths</a>
   </nav>
   <a className="header-account" href="#account">Account</a>
 </header>
