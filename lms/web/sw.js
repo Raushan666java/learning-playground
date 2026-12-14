@@ -1,4 +1,4 @@
-const cacheName = "journey-study-20261214-4";
+const cacheName = "journey-study-20261214-go";
 const shell = [
   "./",
   "./index.html",
@@ -36,7 +36,7 @@ self.addEventListener("fetch", (event) => {
     url.origin !== scope.origin ||
     !url.pathname.startsWith(scope.pathname) ||
     url.search ||
-    url.pathname.endsWith(".php")
+    url.pathname.endsWith("/studio.json")
   )
     return;
   event.respondWith(

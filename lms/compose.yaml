@@ -20,8 +20,10 @@ services:
       target: service
     restart: unless-stopped
     environment:
-      LMS_DSN: mysql:host=mysql;dbname=journey_studio;charset=utf8mb4
-      LMS_DB_USER: studio
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY:?Set APP_KEY}
+      LOG_CHANNEL: stderr
       LMS_DB_PASSWORD: ${LMS_DB_PASSWORD}
       LMS_HTTPS: ${LMS_HTTPS:-0}
     depends_on:

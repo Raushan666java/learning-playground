@@ -1,6 +1,6 @@
 # Journey Learning Studio
 
-The studio imports AI Engineering Journey's Markdown, MDX and published chapter bundles. Next.js serves the web interface at `/lms/`. A PHP service serves chapter material and stores learner accounts and progress in MySQL. The Expo app has a native course library and opens the shared reader in a WebView.
+The studio imports AI Engineering Journey's Markdown, MDX and published chapter bundles. Next.js serves the web interface at `/lms/`. Laravel Go serves course files and stores accounts, learning progress, instructor feedback and interview practice in MySQL. The Expo app has a native course library and opens the shared reader in a WebView.
 
 ## Build the catalog
 
@@ -15,9 +15,18 @@ Pass the actual checkout location as the last argument. The importer writes `web
 
 ## Run the full stack
 
-Set `LMS_DB_PASSWORD` in the shell, build the catalog, and run `docker compose up --build -d`. Open `http://127.0.0.1:3030/lms/`. For a hosted installation, forward HTTPS to the web service and set `LMS_HTTPS=1`. MySQL stores account and progress data in the `studio_db` volume.
+Build the catalog, then choose one of the following setups.
 
-For development without Docker, run PHP 8.1+ with PDO MySQL. Set `LMS_DSN`, `LMS_DB_USER` and `LMS_DB_PASSWORD` for a dedicated MySQL database and run `php -S 127.0.0.1:3028 -t web`. From `next/`, run `npm ci`, `npm run build` and `npm start -- --port 3030`. The default service origin is `http://127.0.0.1:3028`. Set `LMS_SERVICE_ORIGIN` before building to change it.
+### Local development
+
+1. Install Go 1.27, Node 24 and MySQL 8. Use a dedicated database. On an existing installation, back up the database before upgrading. The migration reuses existing studio tables and bcrypt password hashes. Sign in again to start a new session.
+2. In `api/`, copy `.env.example` to `.env` on first setup. Set `DATABASE_URL` with a MySQL connection URL. Run `go run . key:generate` once, then `go run . migrate` and `go run . serve --host 127.0.0.1 --port 8000`. Keep the working directory at `api/` so the server can read the sibling `web/` directory.
+3. In `next/`, run `npm ci`, `npm run build`, then `npm start -- --hostname 127.0.0.1 --port 3031`. Open http://127.0.0.1:3031/lms/. To use a different backend, set `LMS_SERVICE_ORIGIN` before building Next.js.
+4. Check `/up`, `/api/version` and `/api/courses` on port 8000. Both clients use Next.js as the same-origin gateway. It forwards `/lms/studio.json?action=state` and all JSON writes to `/api/studio`. Sessions expire after seven days. The optional Laravel starter page is separate from the learner UI.
+
+### Docker Compose
+
+Set `LMS_DB_PASSWORD` and a unique Laravel `APP_KEY` in the environment, then run `docker compose up --build -d`. The Go service applies migrations on startup. Open http://127.0.0.1:3030/lms/. MySQL data persists in `studio_db`. For a hosted installation serve Next.js through HTTPS and set `LMS_HTTPS=1`. Set the mobile URL explicitly when using port 3030.
 
 ## Learn
 
@@ -29,9 +38,9 @@ Signed-in users can create private ordered paths from chapters across the full l
 
 ## Mobile
 
-From `mobile/`, install dependencies and run `npm start`. The Android emulator defaults to `http://10.0.2.2:3028/`. For a phone, set `EXPO_PUBLIC_STUDIO_URL` to a reachable HTTPS deployment ending in `/lms/` before building. The responsive web app also supports installation on compatible browsers and caches previously opened chapters.
+From `mobile/`, install dependencies and run `npm start`. The Android emulator defaults to `http://10.0.2.2:3031/lms/`. For a phone, set `EXPO_PUBLIC_STUDIO_URL` to a reachable HTTPS deployment ending in `/lms/` before building. The responsive web app also supports installation on compatible browsers and caches previously opened chapters.
 
-On Windows, run the build-emulator.ps1 script from the mobile directory to produce an x86_64 debug APK with an embedded JavaScript bundle. It connects to the local PHP service through the Android emulator host alias.
+On Windows, run the build-emulator.ps1 script from the mobile directory to produce an x86_64 debug APK with an embedded JavaScript bundle. It connects to the Next.js gateway through the Android emulator host alias.
 
 ## Verification
 
@@ -43,10 +52,4 @@ Open `/lms/#interviews` or choose Interview practice in the mobile app. The shar
 
 Guest practice uses browser storage. Signed-in practice uses the studio_practice table in the configured database. A first attempt or a missed check schedules a one-day review. Full self-checks on due reviews advance the interval to 3, 7, 14 and 30 days. Early retries do not advance the stage. The interview queue is separate from chapter reviews. Run the learner smoke test on a disposable server to check persistence and account isolation.
 
-## Laravel Go backend
-
-The new API lives in `api/` and uses Laravel Go with MySQL. It runs alongside the current PHP service. Next.js and Expo still use the original service for sign-in, progress, quizzes and practice. Keep the existing database separate while those contracts are migrated.
-
-Build the catalog above first. From `api/`, install Go 1.27, copy `.env.example` to `.env` on a fresh checkout and set `DATABASE_URL` to a dedicated MySQL database. Run `go run . key:generate`, `go run . migrate` and `go run . serve --host 127.0.0.1 --port 8000`. The optional Laravel starter page requires `npm ci` and `npm run build` in that directory. The student UI remains in Next.js.
-
-Check `GET /up`, `GET /api/version` and `GET /api/courses`. The courses endpoint serves the generated `web/data/catalog.json` from the sibling directory. Keep that relative path when deploying. Run `go test ./...` with a disposable database configuration that allows the test runner to create its own test database.
+Run `go test ./...` from `api/` with a disposable database configuration that allows the test runner to create its own database. Use the Next.js base URL ending in `/lms/` as `LMS_SMOKE_ORIGIN`.

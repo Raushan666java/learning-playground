@@ -20,7 +20,7 @@ const href = (course, lesson) =>
   "#read/" + uid(course.id) + "/" + uid(lesson.id);
 async function api(action, data) {
   const response = await fetch(
-    "account.php?action=" + action,
+    "studio.json?action=" + action,
     data
       ? {
           method: "POST",

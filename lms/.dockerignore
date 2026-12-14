@@ -4,3 +4,8 @@
 **/dist
 **/.env
 mobile
+api/app.exe
+api/app
+api/public/build
+api/storage/logs
+design

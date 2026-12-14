@@ -1,6 +1,7 @@
 package routes
 
 import (
+	"app/handlers/studio"
 	laravel "go.laravel.com"
 	"go.laravel.com/config"
 	"go.laravel.com/routing"
@@ -10,6 +11,9 @@ import (
 func API(route *routing.Router, cfg *config.Config) {
 	route.Get("/version", version)
 	route.Get("/courses", courses)
+	route.Get("/studio", studio.Handle)
+	route.Post("/studio", studio.Handle)
+	route.Get("/assets/{asset...}", studio.Asset)
 }
 
 func version(*web.Request) *web.Response {

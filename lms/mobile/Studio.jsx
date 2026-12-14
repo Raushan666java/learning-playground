@@ -17,8 +17,8 @@ import { WebView } from "react-native-webview";
 const base = (
   process.env.EXPO_PUBLIC_STUDIO_URL ||
   (Platform.OS === "android"
-    ? "http://10.0.2.2:3028/"
-    : "http://127.0.0.1:3028/")
+    ? "http://10.0.2.2:3031/lms/"
+    : "http://127.0.0.1:3031/lms/")
 ).replace(/\/?$/, "/");
 
 export default function Studio() {

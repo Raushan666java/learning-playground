@@ -1,12 +1,12 @@
 const origin = (
-  process.env.LMS_SERVICE_ORIGIN || "http://127.0.0.1:3028"
+  process.env.LMS_SERVICE_ORIGIN || "http://127.0.0.1:8000"
 ).replace(/\/$/, "");
 export default {
   basePath: "/lms",
   trailingSlash: true,
   async rewrites() {
-    return [
-      "account.php",
+    const assets = [
+      "index.html",
       "studio.css",
       "studio.js",
       "interviews.js",
@@ -18,7 +18,8 @@ export default {
       "img/:path*",
     ].map((asset) => ({
       source: "/" + asset,
-      destination: origin + "/" + asset,
+      destination: origin + "/api/assets/" + asset,
     }));
+    return [{source: "/studio.json",destination: origin + "/api/studio"},...assets];
   },
 };

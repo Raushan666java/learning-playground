@@ -7,7 +7,7 @@ const base = origin.replace(/\/?$/, '/');
 function client() {
   let cookie = '';
   return async (action, payload, status = 200) => {
-    const response = await fetch(base + 'account.php?action=' + action, {
+    const response = await fetch(base + 'studio.json?action=' + action, {
       method: payload ? 'POST' : 'GET',
       headers: { ...(payload ? { 'Content-Type': 'application/json' } : {}), ...(cookie ? { Cookie: cookie } : {}) },
       body: payload ? JSON.stringify(payload) : undefined,
