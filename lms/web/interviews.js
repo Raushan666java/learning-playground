@@ -335,19 +335,20 @@ const art = `<svg viewBox="0 0 400 250" class="coding-art" aria-hidden="true">
  <path stroke="#262150" stroke-linejoin="round" stroke-width="6" fill="none" d="M68 92l-13 12 13 12m24 0 13-12-13-12m-7-8-10 40"/></g>
  <circle cx="320" cy="193" r="34" fill="#ffbd99"/><path d="M304 194l11 11 22-25" fill="none" stroke="#252149" stroke-width="7"/>
  <path stroke="white" stroke-width="3" d="M57 189h22m-11-11v22M352 23h20m-10-10v20M164 17h12m-6-6v12"/></svg>`;
-export function practicePlan() {
+export function practicePlan(focus) {
+  const pool = groups.includes(focus) ? rounds.filter(r=>r.group===focus) : rounds;
   const completed = rounds.filter(attempted);
   const reviews = rounds
     .filter(due)
     .sort((a, b) => records[a.key].due - records[b.key].due);
   const next =
-    reviews[0] ||
-    rounds.find((r) => !attempted(r)) ||
-    completed
+    reviews.find(r=>pool.includes(r)) ||
+    pool.find((r) => !attempted(r)) ||
+    pool
       .slice()
       .sort((a, b) => records[a.key].due - records[b.key].due)[0];
   return {
-    title: next.title, group: next.group, href: link(next), art,
+    title: next.title, review: due(next), group: next.group, href: link(next), art,
     tried: completed.length, total: rounds.length, due: reviews.length,
     checks: completed.filter(r => records[r.key].checks === 3).length,
     groups: groups.map(name => {
@@ -356,8 +357,8 @@ export function practicePlan() {
     })
   };
 }
-function practiceHero() {
-  const plan = practicePlan();
+function practiceHero(selected) {
+  const plan = practicePlan(selected);
   return `<section class="prep-banner">${art}<div>
     <p class="eyebrow">CSE &nbsp; / &nbsp; Interview practice</p>
     <h2>${plan.title}</h2>
@@ -426,7 +427,7 @@ export function interviewHub({ app, api, esc, courses, c, id }) {
         (selected === "Notes" && attempted(x)),
     );
     app.innerHTML = `<div class="page-heading"><h1>Interview studio</h1><a class="text-link" href="#course/learning-how-to-learn-practical">How to learn ↗</a></div>
-    ${practiceHero()}
+    ${["Due","Notes"].includes(selected)?`<div class="review-intro"><h2>${selected==="Due"?"Due for review":"Mistake notebook"}</h2><p>${selected==="Due"?"Try each question from memory before checking your notes.":"Your latest reflection for each topic. Open a card to try the next question."}</p></div>`:practiceHero(selected)}
     <nav class="prep-tabs" aria-label="Round type">${filters.map((f) => `<a href="#interviews/filter/${f}" ${f === selected ? 'aria-current="page"' : ""}>${f === "Notes" ? "Mistake notebook" : f}</a>`).join("")}</nav>
     <div class="prep-cards">${
       list
@@ -446,14 +447,15 @@ export function interviewHub({ app, api, esc, courses, c, id }) {
   const prompt = r.prompts[(old?.attempts || 0) % 2];
   app.innerHTML = `<div class="prep-session"><a class="back" href="#interviews">← All interviews</a>
     <div class="page-heading"><h1>${r.title}</h1><button id="timer">Start 10 min timer</button></div>
-    <section class="panel"><p class="prep-step">01 &nbsp; / &nbsp; Recall · ${r.group}</p>
-    <h2>${prompt}</h2><p>Work without notes first. Speak your reasoning, then write your answer or pseudocode. Code is not executed.</p>
+    <ol class="phase-strip" aria-label="Practice steps"><li aria-current="step">Recall</li><li>Compare</li><li>Reflect</li></ol>
+    <section class="panel question-panel"><p class="prep-step">01 &nbsp; / &nbsp; Recall · ${r.group}</p>
+    <h2>${prompt}</h2><p>${r.group==="Coding"?"Think aloud, then write your solution from memory. Code is not executed.":"Answer aloud first. Write the key points from memory before checking the example."}</p>
     <form id="attempt"><textarea aria-label="Your answer" rows="7" required maxlength="8000" placeholder="Assumptions, approach, solution, checks…"></textarea>
     <button>Compare my answer →</button></form></section>
-    <div id="compare" hidden><section class="panel"><p class="prep-step">02 &nbsp; / &nbsp; Compare</p><h2>One way to approach it</h2><p>${r.guide}</p>
+    <div id="compare" hidden><div class="answer-pair"><section class="panel"><p class="prep-step">Your answer</p><pre id="response"></pre></section><section class="panel"><p class="prep-step">02 &nbsp; / &nbsp; Compare</p><h2>One way to approach it</h2><p>${r.guide}</p>
     ${old ? `<p><b>Last reflection</b> · ${esc(old.note)}</p>` : ""}
     ${course ? `<a class="text-link" target="_blank" rel="noopener" href="#course/${course.id}">Study ${esc(course.title)} ↗</a>` : ""}</section>
-    <form id="reflect" class="panel"><p class="prep-step">03 &nbsp; / &nbsp; Reflect</p><h2>What did you cover unaided?</h2>
+    </div><form id="reflect" class="panel"><p class="prep-step">03 &nbsp; / &nbsp; Reflect</p><h2>What did you cover unaided?</h2>
     ${checklist(r.group)
       .map((t) => `<label><input type="checkbox"> ${t}</label>`)
       .join("")}
@@ -497,8 +499,18 @@ export function interviewHub({ app, api, esc, courses, c, id }) {
     field.readOnly = true;
     attempt.querySelector("button").hidden = true;
     const compare = app.querySelector("#compare");
+    app.querySelector("#response").textContent=field.value;
+    attempt.hidden=true;
+    app.querySelector(".question-panel > p:not(.prep-step)").hidden=true;
+    const steps=app.querySelectorAll(".phase-strip li");
+    steps[0].removeAttribute("aria-current");
+    steps[1].setAttribute("aria-current","step");
+    reflect.onfocusin=()=>{
+      steps[1].removeAttribute("aria-current");
+      steps[2].setAttribute("aria-current","step");
+    };
     compare.hidden = false;
-    compare.scrollIntoView({ block: "start" });
+    app.querySelector(".phase-strip").scrollIntoView({ block: "start" });
   };
   reflect.onsubmit = async (e) => {
     e.preventDefault();
@@ -522,6 +534,8 @@ export function interviewHub({ app, api, esc, courses, c, id }) {
         rounds.find((x) => due(x) && x !== r) ||
         rounds.find((x) => !attempted(x) && x.group !== r.group) ||
         rounds.find((x) => !attempted(x));
+      app.querySelector(".phase-strip").classList.add("finished");
+      reflect.classList.add("saved-round");
       reflect.innerHTML = `<h2>Review on ${date(rec.due)}</h2><p>${rec.checks}/3 self-checks · Next time you’ll try a different prompt from memory.</p><div class="row">${next ? `<a class="action" href="${link(next)}">Next · ${next.title} →</a>` : ""}<a href="#interviews/filter/Notes">View notebook</a></div>`;
       reflect.scrollIntoView();
     } catch (err) {

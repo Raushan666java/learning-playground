@@ -54,12 +54,26 @@ function track(course) {
   if (engineeringTrack.has(course.id)) return "engineering";
   return "all";
 }
+function courseArt(course) {
+  const designs = [
+    '<path d="M20 85 56 24 90 85Z" fill="#ffbb73"/><circle cx="78" cy="37" r="19" fill="#ff7757"/><path d="m38 83 17-26 17 26" fill="#fff5d7"/>',
+    '<g transform="rotate(-12 56 54)"><rect x="23" y="25" width="60" height="66" rx="8" fill="#6551d5"/><rect x="33" y="17" width="60" height="66" rx="8" fill="#afa0ff"/><path d="M45 36h35M45 46h25M45 56h30" stroke="white" stroke-width="5"/></g>',
+    '<g fill="none" stroke="#5148b4" stroke-width="3"><ellipse cx="56" cy="54" rx="47" ry="17" transform="rotate(-40 56 54)"/><ellipse cx="56" cy="54" rx="47" ry="17" transform="rotate(40 56 54)"/></g><circle cx="56" cy="54" r="13" fill="#8466eb"/><circle cx="90" cy="29" r="7" fill="#fc9268"/>',
+    '<path d="m12 66 44-23 44 23-44 24Z" fill="#167b78"/><path d="m12 51 44-23 44 23-44 24Z" fill="#36b5a0"/><path d="m12 36 44-23 44 23-44 24Z" fill="#87e4c2"/><circle cx="56" cy="36" r="9" fill="white"/>',
+    '<path d="M26 26 84 48 31 83 26 26M84 48 77 83" stroke="#923961" stroke-width="4" fill="none"/><g fill="#ef7ea7"><circle cx="26" cy="26" r="14"/><circle cx="31" cy="83" r="12"/><circle cx="77" cy="83" r="9"/></g><circle cx="84" cy="48" r="16" fill="#b43d70"/>',
+    '<g transform="rotate(10 55 55)"><rect x="16" y="24" width="80" height="62" rx="12" fill="#374475"/><path d="m42 44-12 11 12 11m26-22 12 11-12 11M60 38 50 72" fill="none" stroke="#d6fc8f" stroke-width="5"/></g>',
+  ];
+  const featured=["learning-how-to-learn-practical","learning-how-to-learn","ai-engineering-from-scratch","ai-agent-engineer","modern-ai-engineering","ai-engineering-placement"];
+  const index=featured.includes(course.id)?featured.indexOf(course.id):Array.from(course.id).reduce((sum,ch)=>sum+ch.charCodeAt(0),0)%designs.length;
+  return `<svg viewBox="0 0 112 108" aria-hidden="true">${designs[index]}</svg>`;
+}
+
 function card(course) {
   const done = count(course);
   const category = track(course);
   const label = category === "learning" ? "Learning skills" : category === "engineering" ? "AI engineering" : "Course";
   return `<a class="card course-card" href="#course/${uid(course.id)}" data-track="${category}">
-    <div class="course-cover"><span>${label}</span></div>
+    <div class="course-cover"><span>${label}</span>${courseArt(course)}</div>
     <div class="course-card-body"><strong>${esc(course.title)}</strong>
     <small>${done ? done + " of " : ""}${course.chapters.length} chapters${done ? " completed" : ""}</small>
     ${done ? `<progress aria-label="Course progress" max="${course.chapters.length}" value="${done}"></progress>` : ""}</div></a>`;
@@ -172,7 +186,8 @@ function dashboard() {
   const reviews = due().sort((a,b)=>progress[a.lesson.id].due-progress[b.lesson.id].due);
   const activeCourses = courses.filter(course=>course.chapters.some(item=>progress[item.id]));
   const recommended = courses.filter(course=>track(course)!=="all").slice(0,6);
-  const practice = practicePlan();
+  const focus = localStorage.getItem("journey.focus") || "All tracks";
+  const practice = practicePlan(focus);
   const today = new Date();
   const hour = today.getHours();
   const greeting=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
@@ -181,14 +196,16 @@ function dashboard() {
     <span class="step-action"><span>${action}</span>${icon("arrow")}</span></a>`;
   app.innerHTML=`
     <div class="day-top"><div><small>${today.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</small><h1>${greeting}</h1></div>
-      <form id="quick-search" role="search"><button aria-label="Search library">${icon("search")}</button><input type="search" placeholder="Search courses and chapters" aria-label="Search courses and chapters"></form>
+      <form id="quick-search" role="search"><button aria-label="Search library">${icon("search")}</button><input type="search" placeholder="Search courses and chapters" aria-label="Search courses and chapters" autocomplete="off"><div id="suggestions" hidden></div></form>
     </div>
     <div class="day-grid">
       <section class="prep-banner day-focus">${practice.art}<div>
-        <p class="eyebrow">${practice.due?"Due for review":"Interview of the day"}</p>
+        <select aria-label="Choose interview focus" id="focus-track">
+          ${["All tracks",...practice.groups.map(g=>g.name)].map(name=>`<option ${name===focus?"selected":""}>${name}</option>`).join("")}
+        </select>
         <h2>${practice.title}</h2>
         <p>${practice.group} &nbsp; · &nbsp; 10 min &nbsp; · &nbsp; Mock interview</p>
-        <a class="action" href="${practice.href}">Start round ${icon("arrow")}</a>
+        <a class="action" href="${practice.href}">${practice.review?"Review now":"Start round"} ${icon("arrow")}</a>
         <a class="prep-secondary" href="#interviews">All rounds</a>
       </div></section>
       <section class="day-panel progress-panel"><div class="panel-heading"><h2>Interview progress</h2>${icon("report")}</div>
@@ -205,12 +222,45 @@ function dashboard() {
         ${step("work","#work","Practical work","Submissions and instructor feedback","Open")}
       </section>
       <section class="day-panel browse"><div class="panel-heading"><h2>Interview tracks</h2><a href="#interviews">View all</a></div>
-      ${practice.groups.map(({name,total,tried},i)=>`<a href="#interviews/filter/${uid(name)}"><span class="track-dot g${i}"></span>${name}<small>${tried} / ${total}</small></a>`).join("")}
+      ${practice.groups.map(({name,total,tried},i)=>`<a href="#interviews/filter/${uid(name)}"><span class="track-dot g${i}"></span>${name}<span class="track-line g${i}"><i style="width:${100*tried/total}%"></i></span><small>${tried} / ${total}</small></a>`).join("")}
       </section>
     </div>
     <div class="section-heading"><h2>${activeCourses.length?"Your courses":"Recommended courses"}</h2><a class="text-link" href="#catalog">Browse library →</a></div>
     <section class="grid">${(activeCourses.length?activeCourses:recommended).map(card).join("")}</section>`;
-  app.querySelector("#quick-search").onsubmit=e=>{
+  app.querySelector("#focus-track").onchange=e=>{
+    localStorage.setItem("journey.focus",e.target.value);
+    dashboard();
+    app.querySelector("#focus-track").focus({preventScroll:true});
+  };
+  const searchForm=app.querySelector("#quick-search");
+  const input=searchForm.querySelector("input");
+  const results=searchForm.querySelector("#suggestions");
+  function suggest(){
+    const term=input.value.trim().toLowerCase();
+    if(!term){results.hidden=true;return}
+    const matches=courses.filter(c=>c.title.toLowerCase().includes(term)).slice(0,3)
+      .map(c=>[c.title,"#course/"+uid(c.id),"Course"]);
+    for(const {course,lesson} of entries.values()){
+      if(matches.length>=5)break;
+      if(lesson.title.toLowerCase().includes(term))matches.push([lesson.title,href(course,lesson),course.title]);
+    }
+    results.innerHTML=matches.map(([name,url,label])=>`<a href="${url}"><strong>${esc(name)}</strong><small>${esc(label)}</small></a>`).join("")+
+      (matches.length?`<a href="#catalog/${uid(term)}">See all results →</a>`:'<p>No matches. Try another topic.</p>');
+    results.hidden=false;
+  }
+  input.oninput=suggest;
+  input.onfocus=suggest;
+  searchForm.onfocusout=e=>{
+    if(!searchForm.contains(e.relatedTarget))results.hidden=true;
+  };
+  searchForm.onkeydown=e=>{
+    if(e.key==="Escape"){input.focus();results.hidden=true;return}
+    if(results.hidden||!["ArrowDown","ArrowUp"].includes(e.key))return;
+    const items=[input,...results.querySelectorAll("a")];
+    e.preventDefault();
+    items[(items.indexOf(e.target)+(e.key==="ArrowDown"?1:-1)+items.length)%items.length].focus();
+  };
+  searchForm.onsubmit=e=>{
     e.preventDefault();
     location.hash="catalog/"+uid(e.currentTarget.querySelector("input").value.trim());
   };
