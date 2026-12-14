@@ -42,3 +42,11 @@ Set LMS_SMOKE_ORIGIN to a disposable test installation, then run node tests/lear
 Open `/lms/#interviews` or choose Interview practice in the mobile app. The shared reader provides 33 topics and two alternating prompts per topic. Each round has an optional ten-minute timer, written recall, an explanation, three self-checks and a reflection. Answers are temporary and are never executed. The notebook retains the latest reflection per topic. Self-checks are learner reports, not hiring predictions.
 
 Guest practice uses browser storage. Signed-in practice uses the studio_practice table in the configured database. A first attempt or a missed check schedules a one-day review. Full self-checks on due reviews advance the interval to 3, 7, 14 and 30 days. Early retries do not advance the stage. The interview queue is separate from chapter reviews. Run the learner smoke test on a disposable server to check persistence and account isolation.
+
+## Laravel Go backend
+
+The new API lives in `api/` and uses Laravel Go with MySQL. It runs alongside the current PHP service. Next.js and Expo still use the original service for sign-in, progress, quizzes and practice. Keep the existing database separate while those contracts are migrated.
+
+Build the catalog above first. From `api/`, install Go 1.27, copy `.env.example` to `.env` on a fresh checkout and set `DATABASE_URL` to a dedicated MySQL database. Run `go run . key:generate`, `go run . migrate` and `go run . serve --host 127.0.0.1 --port 8000`. The optional Laravel starter page requires `npm ci` and `npm run build` in that directory. The student UI remains in Next.js.
+
+Check `GET /up`, `GET /api/version` and `GET /api/courses`. The courses endpoint serves the generated `web/data/catalog.json` from the sibling directory. Keep that relative path when deploying. Run `go test ./...` with a disposable database configuration that allows the test runner to create its own test database.
