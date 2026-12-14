@@ -1,4 +1,4 @@
-import { interviewHub, loadPractice, practiceHero } from "./interviews.js";
+import { interviewHub, loadPractice, practicePlan } from "./interviews.js";
 const app = document.querySelector("#app");
 const esc = (value) =>
   String(value ?? "").replace(
@@ -88,7 +88,7 @@ function outline(course) {
     </section><div class="section-heading"><h2>Course outline</h2><span class="muted">${modules.length} ${modules.length === 1 ? "module" : "modules"}</span></div><div class="module-list">${outline}</div>`;
 }
 
-function catalog() {
+function catalog(query = '') {
   app.innerHTML = `<div class="page-heading"><h1>Course library</h1></div>
     <div class="library-toolbar"><label for="search">Search courses and chapters</label>
     <input id="search" type="search" placeholder="Try Python, active recall, or agent engineering">
@@ -101,6 +101,7 @@ function catalog() {
     <section id="chapter-results" aria-label="Matching chapters"></section>`;
   let filter = "all";
   const search = document.querySelector("#search");
+  search.value = query;
   const filters = document.querySelector("#filters");
   const show = () => {
     const term = search.value.trim().toLowerCase();
@@ -129,48 +130,91 @@ function catalog() {
   show();
 }
 
+const iconPaths = {
+  home:"M3 10 12 3 21 10V21H15V14H9V21H3Z",
+  interviews:"M7 7 2 12 7 17M17 7 22 12 17 17M14 4 10 20",
+  catalog:"M3 4H9L12 6 15 4H21V19H15L12 21 9 19H3ZM12 6V21",
+  reviews:"M4 10A8 8 0 1 1 5 17M4 4V10H10M12 8V13L16 15",
+  report:"M4 20V13M12 20V4M20 20V9",
+  paths:"M4 21V4H20L16 9 20 14H4",
+  work:"M3 7H21V20H3ZM9 7V4H15V7M3 12Q12 16 21 12M12 13V15",
+  notes:"M5 3H19V21H5ZM3 8H7M3 15H7M10 8H15M10 12H14",
+  search:"M17 17 22 22M18 10A8 8 0 1 1 2 10 8 8 0 1 1 18 10",
+  account:"M16 8A4 4 0 1 1 8 8 4 4 0 1 1 16 8M4 21V19Q4 15 12 15T20 19V21",
+  arrow:"M5 12H19M13 6 19 12 13 18",
+};
+function icon(name) {
+  return `<svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[name]}"/></svg>`;
+}
+function navigation(page) {
+  const navItem = (key,label,route=key) => `<a href="#${route}" ${page===key?'aria-current="page"':""}>${icon(key)}${label}</a>`;
+  const header=document.querySelector(".site-header");
+  header.classList.add("rail");
+  header.innerHTML=`
+    <a class="brand" href="#home"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5946cd"/><path d="M6 28L16 10 26 28Z" fill="#daff9f"/><circle cx="28" cy="14" r="5" fill="white"/></svg>Journey <b>Studio</b></a>
+    <nav aria-label="Main navigation">
+      ${navItem("home","Today")}${navItem("interviews","Interviews")}${navItem("catalog","Library")}${navItem("reviews","Reviews")}${navItem("report","Progress")}
+    </nav>
+    <nav class="workspace" aria-label="Workspace">
+      <span>Workspace</span>${navItem("paths","Learning paths")}${navItem("notes","Mistake notebook","interviews/filter/Notes")}${navItem("work","Practical work")}
+    </nav>
+    <a class="profile" href="#account">${icon("account")} ${user?"My account":"Sign in"}</a>`;
+}
+
 function dashboard() {
   const history = Object.entries(progress)
     .filter(([id]) => entries.has(id))
     .sort((a, b) => b[1].updated - a[1].updated);
-  const latest = history.length ? entries.get(history[0][0]) : undefined;
-  const next = latest && (!progress[latest.lesson.id]?.done
-    ? latest.lesson : latest.course.chapters.find((item) => !progress[item.id]?.done));
-  const starter = courses.find(({ id }) => id === "learning-how-to-learn-practical");
-  const taskCourse = next ? latest.course : starter;
-  const task = next ?? starter?.chapters.find(l => !/certificate/i.test(l.title));
-  const reviews = due().sort((a, b) => progress[a.lesson.id].due - progress[b.lesson.id].due);
-  const activeCourses = courses.filter((course) => course.chapters.some((item) => progress[item.id]));
-  const recommended = courses.filter((course) => track(course) !== "all").slice(0, 6);
-  app.innerHTML = `
-    <div class="page-heading"><h1>Your study plan</h1><a class="text-link" href="#account">${user ? "Account" : "Sign in to sync"}</a></div>
-    ${practiceHero()}
-    <div class="study-grid">
-      <section class="study-hero" aria-labelledby="next-study-title">
-        <div class="hero-content">
-          <p class="eyebrow">${next ? "Continue learning" : "Start here"}</p>
-          <h2 id="next-study-title">${esc(task?.title ?? "Find your first course")}</h2>
-          ${taskCourse ? `<p>${esc(taskCourse.title)} <span aria-hidden="true">·</span> ${task.minutes} min</p>` : ""}
-          <a class="action hero-action" href="${task && taskCourse ? href(taskCourse, task) : "#catalog"}">${next ? "Resume lesson" : "Start learning"} <span aria-hidden="true">→</span></a>
+  const lessonFor = course => course?.chapters.find(l => !progress[l.id]?.done && !/certificate/i.test(l.title));
+  const latest = history.map(([id])=>entries.get(id)).find(({course,lesson})=>!progress[lesson.id]?.done || lessonFor(course));
+  const taskCourse=latest?.course || courses.find(c=>c.id==="learning-how-to-learn-practical");
+  const task=latest && !progress[latest.lesson.id]?.done ? latest.lesson : lessonFor(taskCourse);
+  const reviews = due().sort((a,b)=>progress[a.lesson.id].due-progress[b.lesson.id].due);
+  const activeCourses = courses.filter(course=>course.chapters.some(item=>progress[item.id]));
+  const recommended = courses.filter(course=>track(course)!=="all").slice(0,6);
+  const practice = practicePlan();
+  const today = new Date();
+  const hour = today.getHours();
+  const greeting=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
+  const step=(type,route,label,detail,action)=>`<a class="day-step" href="${route}">
+    <span class="tile-icon">${icon(type)}</span><span><strong>${esc(label)}</strong><small>${esc(detail)}</small></span>
+    <span class="step-action"><span>${action}</span>${icon("arrow")}</span></a>`;
+  app.innerHTML=`
+    <div class="day-top"><div><small>${today.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}</small><h1>${greeting}</h1></div>
+      <form id="quick-search" role="search"><button aria-label="Search library">${icon("search")}</button><input type="search" placeholder="Search courses and chapters" aria-label="Search courses and chapters"></form>
+    </div>
+    <div class="day-grid">
+      <section class="prep-banner day-focus">${practice.art}<div>
+        <p class="eyebrow">${practice.due?"Due for review":"Interview of the day"}</p>
+        <h2>${practice.title}</h2>
+        <p>${practice.group} &nbsp; · &nbsp; 10 min &nbsp; · &nbsp; Mock interview</p>
+        <a class="action" href="${practice.href}">Start round ${icon("arrow")}</a>
+        <a class="prep-secondary" href="#interviews">All rounds</a>
+      </div></section>
+      <section class="day-panel progress-panel"><div class="panel-heading"><h2>Interview progress</h2>${icon("report")}</div>
+        <div class="mini-chart">
+          <div class="ring" style="--fill:${practice.total?360*practice.tried/practice.total:0}deg"><div><strong>${practice.tried}</strong>of ${practice.total}</div></div>
+          <div><b>Topics tried</b><small>${practice.total-practice.tried} remaining</small></div>
         </div>
+        <a href="#interviews/filter/Due"><span>Reviews due</span><b>${practice.due}</b></a>
+        <a href="#interviews/filter/Notes"><span>Mistake notebook</span>${icon("arrow")}</a>
       </section>
-      <section class="panel recall-panel" aria-labelledby="recall-title">
-        <div class="panel-heading"><h2 id="recall-title">Spaced reviews</h2><span class="review-count" aria-label="${reviews.length} due">${reviews.length}</span></div>
-        ${reviews.length ? `<ul class="review-list">${reviews.slice(0, 3).map(({ course, lesson }) =>
-          `<li><a href="#reviews"><strong>${esc(lesson.title)}</strong><small>${esc(course.title)}</small></a></li>`).join("")}</ul>`
-          : "<p>No reviews due. Complete a chapter to schedule your first recall session.</p>"}
-        <a class="text-link" href="#reviews">Open review queue <span aria-hidden="true">→</span></a>
+      <section class="day-panel plan"><div class="panel-heading"><h2>Today’s study plan</h2><a href="#paths">My paths</a></div>
+        ${step("catalog",task?href(taskCourse,task):"#catalog",task?.title||"Choose your next course",task?taskCourse.title+" · "+task.minutes+" min":"Explore the library",latest?"Resume":"Learn")}
+        ${step("reviews","#reviews",reviews.length?reviews[0].lesson.title:"Spaced recall",reviews.length?reviews.length+" chapter reviews due":"No chapters due today","Review")}
+        ${step("work","#work","Practical work","Submissions and instructor feedback","Open")}
+      </section>
+      <section class="day-panel browse"><div class="panel-heading"><h2>Interview tracks</h2><a href="#interviews">View all</a></div>
+      ${practice.groups.map(({name,total,tried},i)=>`<a href="#interviews/filter/${uid(name)}"><span class="track-dot g${i}"></span>${name}<small>${tried} / ${total}</small></a>`).join("")}
       </section>
     </div>
-    <div class="study-shortcuts">
-      <a href="#paths"><strong>Learning paths</strong><small>Build a study sequence</small><span aria-hidden="true">→</span></a>
-      <a href="#report"><strong>Progress report</strong><small>${history.filter(([, record]) => record.done).length} chapters completed</small><span aria-hidden="true">→</span></a>
-      <a href="#work"><strong>Practical work</strong><small>Submissions and feedback</small><span aria-hidden="true">→</span></a>
-    </div>
-    <div class="section-heading"><h2>${activeCourses.length ? "Your courses" : "Recommended for you"}</h2><a class="text-link" href="#catalog">Browse all courses <span aria-hidden="true">→</span></a></div>
-    <section class="grid">${(activeCourses.length ? activeCourses : recommended).map(card).join("")}</section>`;
+    <div class="section-heading"><h2>${activeCourses.length?"Your courses":"Recommended courses"}</h2><a class="text-link" href="#catalog">Browse library →</a></div>
+    <section class="grid">${(activeCourses.length?activeCourses:recommended).map(card).join("")}</section>`;
+  app.querySelector("#quick-search").onsubmit=e=>{
+    e.preventDefault();
+    location.hash="catalog/"+uid(e.currentTarget.querySelector("input").value.trim());
+  };
 }
-
 function report() {
   const records = [...entries.values()].filter(
     ({ lesson }) => progress[lesson.id],
@@ -686,13 +730,10 @@ async function render() {
     .map(decodeURIComponent);
   try {
     const active = ["course", "read"].includes(page) ? "catalog" : page || "home";
-    for (const link of document.querySelectorAll(".site-header a")) {
-      if (link.hash === "#" + active) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    }
+    navigation(page==="interviews" && id==="Notes"?"notes":active);
     const course = courses.find((x) => x.id === c);
     if (page === "interviews") interviewHub({app, api, esc, courses, c, id});
-    else if (page === "catalog") catalog();
+    else if (page === "catalog") catalog(c);
     else if (page === "paths") await paths(token);
     else if (page === "work") await submissions(token);
     else if (page === "report") report();

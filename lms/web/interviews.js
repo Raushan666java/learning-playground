@@ -335,7 +335,7 @@ const art = `<svg viewBox="0 0 400 250" class="coding-art" aria-hidden="true">
  <path stroke="#262150" stroke-linejoin="round" stroke-width="6" fill="none" d="M68 92l-13 12 13 12m24 0 13-12-13-12m-7-8-10 40"/></g>
  <circle cx="320" cy="193" r="34" fill="#ffbd99"/><path d="M304 194l11 11 22-25" fill="none" stroke="#252149" stroke-width="7"/>
  <path stroke="white" stroke-width="3" d="M57 189h22m-11-11v22M352 23h20m-10-10v20M164 17h12m-6-6v12"/></svg>`;
-export function practiceHero(full = false) {
+export function practicePlan() {
   const completed = rounds.filter(attempted);
   const reviews = rounds
     .filter(due)
@@ -346,14 +346,26 @@ export function practiceHero(full = false) {
     completed
       .slice()
       .sort((a, b) => records[a.key].due - records[b.key].due)[0];
+  return {
+    title: next.title, group: next.group, href: link(next), art,
+    tried: completed.length, total: rounds.length, due: reviews.length,
+    checks: completed.filter(r => records[r.key].checks === 3).length,
+    groups: groups.map(name => {
+      const topics = rounds.filter(r => r.group === name);
+      return {name,total:topics.length,tried:topics.filter(attempted).length};
+    })
+  };
+}
+function practiceHero() {
+  const plan = practicePlan();
   return `<section class="prep-banner">${art}<div>
     <p class="eyebrow">CSE &nbsp; / &nbsp; Interview practice</p>
-    <h2>${full ? next.title : "Prepare for your next interview"}</h2>
-    <p>${full ? next.group + " · 10 min mock round · Explain your reasoning aloud." : "Practice coding, core CS, system design and people skills."}</p>
-    <a class="action" href="${full ? link(next) : "#interviews"}">${full ? (reviews.length ? "Review now" : "Start mock round") : "Explore all rounds"} &nbsp; →</a>
-    <a class="prep-secondary" href="${full ? "#interviews/filter/Notes" : link(next)}">${full ? "Mistake notebook" : "Practice " + next.title}</a>
+    <h2>${plan.title}</h2>
+    <p>${plan.group} · 10 min mock round · Explain your reasoning aloud.</p>
+    <a class="action" href="${plan.href}">${plan.due ? "Review now" : "Start mock round"} &nbsp; →</a>
+    <a class="prep-secondary" href="#interviews/filter/Notes">Mistake notebook</a>
   </div></section>
-  <div class="prep-stats"><span><b>${completed.length} / ${rounds.length}</b> topics tried</span><span><b>${reviews.length}</b> reviews due</span><span><b>${completed.filter((r) => records[r.key].checks === 3).length}</b> full self-checks</span></div>`;
+  <div class="prep-stats"><span><b>${plan.tried} / ${plan.total}</b> topics tried</span><span><b>${plan.due}</b> reviews due</span><span><b>${plan.checks}</b> full self-checks</span></div>`;
 }
 function checklist(group) {
   if (["People", "Campus"].includes(group))
@@ -414,7 +426,7 @@ export function interviewHub({ app, api, esc, courses, c, id }) {
         (selected === "Notes" && attempted(x)),
     );
     app.innerHTML = `<div class="page-heading"><h1>Interview studio</h1><a class="text-link" href="#course/learning-how-to-learn-practical">How to learn ↗</a></div>
-    ${practiceHero(true)}
+    ${practiceHero()}
     <nav class="prep-tabs" aria-label="Round type">${filters.map((f) => `<a href="#interviews/filter/${f}" ${f === selected ? 'aria-current="page"' : ""}>${f === "Notes" ? "Mistake notebook" : f}</a>`).join("")}</nav>
     <div class="prep-cards">${
       list
