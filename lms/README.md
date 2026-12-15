@@ -59,3 +59,9 @@ Open `/lms/#interviews` or choose Interview practice in the mobile app. The shar
 Guest practice uses browser storage. Signed-in practice uses the studio_practice table in the configured database. A first attempt or a missed check schedules a one-day review. Full self-checks on due reviews advance the interval to 3, 7, 14 and 30 days. Early retries do not advance the stage. The interview queue is separate from chapter reviews. Run the learner smoke test on a disposable server to check persistence and account isolation.
 
 Run `go test ./...` from `api/` with a disposable database configuration that allows the test runner to create its own database. Use the Next.js base URL ending in `/lms/` as `LMS_SMOKE_ORIGIN`.
+
+## Free public study edition
+
+[Open the public site](https://raushan666java.github.io/learning-playground/). GitHub Pages publishes the root of the separate `gh-pages` branch. The site is a static snapshot. It uses browser storage for notes, quizzes, review dates, paths, practice work and interview reflections. Clearing site data removes them. Avoid sensitive information on shared devices. The public build has no account login, instructor review, or server sync. The connected Next.js, Laravel Go and MySQL installation stays separate.
+
+After rebuilding the catalog, run `python export-pages.py <new-empty-output-path>` from `lms/` using a destination that does not exist yet. Check the output via a local HTTP server. To update the site, use a separate checkout of `gh-pages`, replace its site files with the verified export (including `.nojekyll`), and commit and push normally. Never copy environment files, databases, local learner data or backend code to that branch.
