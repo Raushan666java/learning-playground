@@ -1,4 +1,4 @@
-const cacheName = "learning-playground-public-20261214-go";
+const cacheName = "learning-playground-public-apk1-20261214-go";
 const shell = [
   "./",
   "./index.html",
