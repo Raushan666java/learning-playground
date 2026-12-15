@@ -110,8 +110,40 @@ textarea { display: block; }
 .lesson:hover { background: #f1edfc; }
 .lesson small { white-space: nowrap; }
 .done-marker { color: #17704f; margin-right: .4rem; }
-.reading { width: 100%; height: min(70vh, 730px); min-height: 320px; border: 0; background: white; border-radius: 12px; }
-.reader { padding: .55rem; }
+.reader {
+  max-width: 850px; margin: 0 auto; padding: clamp(16px, 4vw, 48px);
+  font: 1.1rem/1.8 "Segoe UI", system-ui, sans-serif; color: #292740;
+  overflow-wrap: anywhere;
+}
+.reader.large { font-size: 1.3rem; }
+.reader > :first-child { margin-top: 0; }
+.reader :is(h1,h2,h3,h4) { scroll-margin-top: 132px; line-height: 1.3; margin: 1.6em 0 .6em; letter-spacing: -.02em; }
+.reader h1 { font-size: 1.65em; }
+.reader h2 { font-size: 1.4em; }
+.reader h3 { font-size: 1.18em; }
+.reader :is(ol,ul) { padding-inline-start: 1.4em; }
+.reader blockquote { margin: 1.5em 0; padding: .3em 1em; border-left: 4px solid var(--accent); background: var(--paper); }
+.reader pre { overflow: auto; background: #201e38; color: #f4f2ff; border-radius: 12px; padding: 1em; line-height: 1.6; }
+.reader code { font-family: Consolas, monospace; font-size: .9em; }
+.reader :not(pre) > code { background: #eeebff; padding: .1em .22em; border-radius: 4px; }
+.reader table { display: block; overflow: auto; border-collapse: collapse; font-size: .92em; }
+.reader :is(td,th) { min-width: 7em; padding: .55em .8em; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+.reader th { background: var(--paper); }
+.reader img { max-width: 100%; height: auto; }
+.reader a { color: var(--accent-dark); text-underline-offset: .2em; }
+.reader-toolbar select { max-width: 100%; width: min(100%, 18rem); min-height: 44px; padding: .55rem; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); }
+.reading-meter { display: block; position: sticky; top: 0; height: 5px; width: 100%; accent-color: var(--accent); margin: .8rem auto; max-width: 850px; z-index: 2; }
+#app:has(.reader) { overflow-wrap: anywhere; }
+#app:has(.reader) > :is(h1,.reader-toolbar,.recall-workspace,p,#quiz,.back) { max-width: 850px; margin-inline: auto; }
+#app:has(.reader) > .back { display: block; }
+#quiz, #notes { scroll-margin-top: 130px; }
+@media (max-width: 520px) {
+  .reader-toolbar { gap: .5rem; }
+  .reader-toolbar button { font-size: .9rem; padding: .55rem .7rem; }
+  .reader { font-size: 1rem; }
+  .reader.large { font-size: 1.18rem; }
+}
+
 .recall-workspace { margin: 1rem 0; }
 fieldset { margin: 1rem 0; }
 fieldset label { display: block; padding: .35rem; }

@@ -18,6 +18,69 @@ let user = null,
 const entries = new Map();
 const href = (course, lesson) =>
   "#read/" + uid(course.id) + "/" + uid(lesson.id);
+let stopReading;
+const readingKey = () => "journey.read." + (user?.id ?? user?.email ?? "guest");
+const chapterPaths = new Map();
+const pathKey = path => path.replace(/^\/+|\/+$/g, "").replace(/\.mdx?$/i, "").replace(/\/(index|README)$/i, "").toLowerCase();
+
+// Chapter HTML comes from Markdown. Rebuild only reading elements and known attributes.
+function readingContent(html, course, lesson) {
+  const source = new DOMParser().parseFromString(html, "text/html");
+  const allowed = new Set("p h1 h2 h3 h4 h5 h6 strong em i b u s del mark blockquote pre code kbd samp sub sup br hr ol ul li dl dt dd table thead tbody tfoot tr th td caption details summary a img figure figcaption span div".split(" "));
+  const base = new URL(course.id + "/" + (lesson.path || ""), "https://library.invalid/");
+  function copy(node) {
+    if (node.nodeType === 3) return document.createTextNode(node.data);
+    const tag = node.localName;
+    if (!tag || /^(script|style|iframe|object|embed|template)$/.test(tag)) return "";
+    const el = allowed.has(tag) ? document.createElement(tag) : document.createDocumentFragment();
+    if (tag === "img") {
+      const src = node.getAttribute("src") || "";
+      el.alt = node.alt || "Lesson illustration";
+      el.loading = "lazy";
+      if (src.startsWith("/img/")) el.src = new URL("." + src, location.href).href;
+      else if (/^https:\/\/(raw\.githubusercontent\.com|mangokite\.pages\.dev)\//i.test(src)) el.src = src;
+      else return document.createTextNode(el.alt);
+    }
+    if (tag === "a") {
+      const raw = node.getAttribute("href") || "";
+      try {
+        const url = new URL(raw, base);
+        const path = decodeURIComponent(url.pathname);
+        const target = chapterPaths.get(pathKey(path));
+        if (url.origin === base.origin && target) {
+          const route = href(target.course, target.lesson);
+          el.href = route;
+          if (target.lesson === lesson && url.hash) el.onclick = event => {
+            event.preventDefault();
+            document.getElementById("topic-" + decodeURIComponent(url.hash.slice(1)))?.scrollIntoView();
+          };
+        } else if (url.origin === base.origin && courses.some(c => c.id === pathKey(path))) {
+          el.href = "#course/" + uid(pathKey(path));
+        } else if (url.origin !== base.origin && /^https?:$/.test(url.protocol)) {
+          el.href = url.href;
+          el.target = "_blank";
+          el.rel = "noopener noreferrer";
+        } else if (url.origin === base.origin) {
+          el.href = "#course/" + uid(course.id);
+          el.title = "Find this topic in the course outline";
+        }
+      } catch { /* Keep the label for malformed links. */ }
+    }
+    if (tag === "ol" && node.hasAttribute("start")) el.start = node.start;
+    if (tag === "td" || tag === "th") {
+      el.colSpan = node.colSpan;
+      el.rowSpan = node.rowSpan;
+    }
+    for (const child of node.childNodes) el.append(copy(child));
+    return el;
+  }
+  const content = document.createDocumentFragment();
+  for (const node of source.body.childNodes) content.append(copy(node));
+  const first = content.firstElementChild;
+  if (first?.localName === "h1" && first.textContent.trim() === lesson.title.trim()) first.remove();
+  return content;
+}
+
 
 async function api(action, data) {
   if (action === "state") return {user:null};
@@ -85,7 +148,9 @@ function card(course) {
 }
 
 function outline(course) {
-  const next = course.chapters.find((item) => !progress[item.id]?.done);
+  const opened = entries.get(localStorage.getItem(readingKey()));
+  const resume = opened?.course === course && !progress[opened.lesson.id]?.done;
+  const next = resume ? opened.lesson : course.chapters.find(item => !progress[item.id]?.done);
   const modules = [];
   for (const [index, chapter] of course.chapters.entries()) {
     const label = chapter.section || "Course content";
@@ -103,7 +168,7 @@ function outline(course) {
   app.innerHTML = `<a class="back" href="#catalog">← Course library</a>
     <section class="course-heading panel"><h1>${esc(course.title)}</h1><p>${count(course)} of ${course.chapters.length} chapters completed</p>
     <progress aria-label="Course progress" max="${course.chapters.length}" value="${count(course)}"></progress>
-    ${next ? `<a class="action" href="${href(course, next)}">${count(course) ? "Continue course" : "Start course"} →</a>` : '<a class="action" href="#reviews">Practise with spaced reviews →</a>'}
+    ${next ? `<a class="action" href="${href(course, next)}">${resume || count(course) ? "Continue course" : "Start course"} →</a>` : '<a class="action" href="#reviews">Practise with spaced reviews →</a>'}
     </section><div class="section-heading"><h2>Course outline</h2><span class="muted">${modules.length} ${modules.length === 1 ? "module" : "modules"}</span></div><div class="module-list">${outline}</div>`;
 }
 
@@ -185,7 +250,8 @@ function dashboard() {
     .filter(([id]) => entries.has(id))
     .sort((a, b) => b[1].updated - a[1].updated);
   const lessonFor = course => course?.chapters.find(l => !progress[l.id]?.done && !/certificate/i.test(l.title));
-  const latest = history.map(([id])=>entries.get(id)).find(({course,lesson})=>!progress[lesson.id]?.done || lessonFor(course));
+  const opened = entries.get(localStorage.getItem(readingKey()));
+  const latest = opened && !progress[opened.lesson.id]?.done ? opened : history.map(([id])=>entries.get(id)).find(({course,lesson})=>!progress[lesson.id]?.done || lessonFor(course));
   const taskCourse=latest?.course || courses.find(c=>c.id==="learning-how-to-learn-practical");
   const task=latest && !progress[latest.lesson.id]?.done ? latest.lesson : lessonFor(taskCourse);
   const reviews = due().sort((a,b)=>progress[a.lesson.id].due-progress[b.lesson.id].due);
@@ -206,9 +272,9 @@ function dashboard() {
     
     <aside class="apk-card" aria-label="Android download">
       <div><strong>Study offline on Android</strong>
-        <small>Preview build &middot; Android 7+ &middot; ARM64 &middot; 48.2 MB</small>
+        <small>Preview build &middot; Android 7+ &middot; ARM64 &middot; 66.7 MB</small>
       </div>
-      <a href="https://github.com/Raushan666java/learning-playground/releases/download/android-v1.0.0-offline-preview/Journey-Studio-ARM64.apk">
+      <a href="https://github.com/Raushan666java/learning-playground/releases/download/android-v1.1.0-offline-preview/Journey-Studio-ARM64.apk">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
         Download APK
       </a>
@@ -495,6 +561,7 @@ async function reader(course, lesson, token) {
   const data = await response.json();
   if (token !== sequence) return;
   const index = course.chapters.indexOf(lesson),
+    previous = course.chapters[index - 1],
     next = course.chapters[index + 1],
     p = progress[lesson.id] || {};
   app.innerHTML =
@@ -510,7 +577,7 @@ async function reader(course, lesson, token) {
     course.chapters.length +
     " · " +
     lesson.minutes +
-    ' min</p><div class="reader-toolbar"><button id="recall-toggle" type="button" aria-controls="chapter-material" aria-pressed="false">Recall without notes</button><a class="text-link" href="#quiz" id="quiz-jump" hidden>Go to quiz</a></div><article class="reader" id="chapter-material"><iframe class="reading" sandbox="" title="Chapter material"></iframe></article><p><a rel="noreferrer" target="_blank" href="' +
+    ' min</p><div class="reader-toolbar"><button id="recall-toggle" type="button" aria-controls="chapter-material" aria-pressed="false">Recall without notes</button><a class="text-link" href="#quiz" id="quiz-jump" hidden>Go to quiz</a></div><article class="reader" id="chapter-material"></article><p><a rel="noreferrer" target="_blank" href="' +
     esc(data.url) +
     '">Open source chapter</a></p><section class="recall-workspace"><h2>Recall notes</h2><label>What can you explain from memory?<textarea id="notes" rows="4" maxlength="8000">' +
     esc(p.note || "") +
@@ -521,7 +588,11 @@ async function reader(course, lesson, token) {
       ? '<a href="' + href(course, next) + '">Next chapter →</a>'
       : '<a href="#course/' + uid(course.id) + '">Course overview</a>') +
     '</div></section><div id="quiz"></div><p id="notice" role="status"></p>';
-  const frame = document.querySelector("iframe");
+  const toolbar = document.querySelector(".reader-toolbar");
+  toolbar.insertAdjacentHTML("afterbegin", '<select aria-label="Jump to section"><option value="">In this chapter</option></select>');
+  toolbar.insertAdjacentHTML("beforeend", '<button type="button" id="type-size" aria-pressed="false">Larger text</button>');
+  const row = document.querySelector(".recall-workspace .row");
+  if (previous) row.insertAdjacentHTML("afterbegin", '<a href="' + href(course, previous) + '">← Previous chapter</a>');
   const recall = document.querySelector("#recall-toggle");
   const material = document.querySelector("#chapter-material");
   const quizJump = document.querySelector("#quiz-jump");
@@ -537,27 +608,77 @@ async function reader(course, lesson, token) {
     recall.textContent = hidden ? "Show chapter material" : "Recall without notes";
     if (hidden) document.querySelector("#notes").focus();
   });
-  const chapterDocument = new DOMParser().parseFromString(
-    data.html,
-    "text/html",
-  );
-  for (const image of chapterDocument.querySelectorAll('img[src^="/img/"]')) {
-    image.setAttribute(
-      "src",
-      new URL("." + image.getAttribute("src"), location.href).href,
-    );
-    image.setAttribute("loading", "lazy");
+  material.append(readingContent(data.html, course, lesson));
+  const headings = [...material.querySelectorAll("h1,h2,h3")];
+  const jump = toolbar.querySelector("select");
+  const ids = new Set();
+  for (const [i, heading] of headings.entries()) {
+    const slug = heading.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s+/g, "-");
+    heading.id = "topic-" + slug + (ids.has(slug) ? "-" + i : "");
+    ids.add(slug);
+    jump.add(new Option(heading.textContent, String(i)));
   }
-  frame.srcdoc =
-    '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src ' +
-    "'none'; img-src " +
-    location.origin +
-    " https://mangokite.pages.dev data:; style-src 'unsafe-inline'; base-uri https://mangokite.pages.dev" +
-    '"><base href="' +
-    esc(data.url + "/") +
-    '"><style>body{font:17px/1.75 system-ui;color:#24263f;max-width:80ch;margin:1rem auto;padding:0 1rem}img{max-width:100%}pre{overflow:auto;background:#f1effa;border-radius:.75rem;padding:1rem}table{display:block;overflow:auto}td,th{border:1px solid #ccd5ce;padding:.4rem}a{color:#266655}</style>' +
-    chapterDocument.body.innerHTML;
+  jump.hidden = !headings.length;
+  jump.onchange = () => {
+    if (jump.value === "") return;
+    if (material.hidden) recall.click();
+    headings[Number(jump.value)].scrollIntoView();
+    jump.value = "";
+  };
+  const size = toolbar.querySelector("#type-size");
+  function setSize(large) {
+    material.classList.toggle("large", large);
+    size.setAttribute("aria-pressed", String(large));
+    size.textContent = large ? "Standard text" : "Larger text";
+  }
+  setSize(localStorage.getItem("journey.large") === "yes");
+  size.onclick = () => {
+    setSize(!material.classList.contains("large"));
+    localStorage.setItem("journey.large", material.classList.contains("large") ? "yes" : "no");
+  };
+  const key = readingKey();
+  const position = key + "." + lesson.id;
+  const saved = Number(localStorage.getItem(position));
+  localStorage.setItem(key, lesson.id);
+  if (saved > 0 && headings[saved - 1]) {
+    const resume = document.createElement("button");
+    resume.textContent = "Resume section";
+    resume.title = headings[saved - 1].textContent;
+    resume.onclick = () => {
+      if (material.hidden) recall.click();
+      headings[saved - 1].scrollIntoView();
+    };
+    toolbar.prepend(resume);
+  }
+  const meter = document.createElement("progress");
+  meter.className = "reading-meter";
+  meter.setAttribute("aria-label", "Chapter reading progress");
+  meter.max = 1;
+  material.before(meter);
+  let pending = 0;
+  let last = saved;
+  function measure() {
+    pending = 0;
+    if (material.hidden || !material.isConnected) return;
+    const rect = material.getBoundingClientRect();
+    meter.value = Math.max(0, Math.min(1, (innerHeight - rect.top) / rect.height));
+    const current = headings.reduce((n,h,i) => h.getClientRects().length && h.getBoundingClientRect().top <= 165 ? i+1 : n, 0);
+    if (current && current !== last) {
+      last = current;
+      localStorage.setItem(position, String(current));
+    }
+  }
+  const schedule = () => { if (!pending) pending = requestAnimationFrame(measure); };
+  window.addEventListener("scroll", schedule, {passive:true});
+  window.addEventListener("resize", schedule);
+  schedule();
+  stopReading = () => {
+    window.removeEventListener("scroll", schedule);
+    window.removeEventListener("resize", schedule);
+    cancelAnimationFrame(pending);
+  };
   const notice = document.querySelector("#notice");
+  document.querySelector(".recall-workspace").append(notice);
   async function persist(patch, msg) {
     try {
       await save(lesson.id, patch);
@@ -750,6 +871,8 @@ function reviews() {
   };
 }
 async function render() {
+  stopReading?.();
+  stopReading = null;
   const token = ++sequence;
   app.onclick = null;
   const [page, c, id] = location.hash
@@ -781,7 +904,10 @@ try {
   courses = await res.json();
   for (const course of courses)
     for (const lesson of course.chapters)
-      entries.set(lesson.id, { course, lesson });
+      {
+        entries.set(lesson.id, { course, lesson });
+        if (lesson.path) chapterPaths.set(pathKey(course.id + "/" + lesson.path), {course, lesson});
+      }
   try {
     const state = await api("state");
     user = state.user;
