@@ -42,6 +42,12 @@ From `mobile/`, install dependencies and run `npm start`. The Android emulator d
 
 On Windows, run the build-emulator.ps1 script from the mobile directory to produce an x86_64 debug APK with an embedded JavaScript bundle. It connects to the Next.js gateway through the Android emulator host alias.
 
+### Offline Android phone APK
+
+After importing the catalog, install the mobile dependencies with `npm ci`. With Python, JDK 17 and the Android SDK installed, run `.\build-emulator.ps1 -Phone` in PowerShell from `mobile/`. This builds a debug-signed ARM64 APK at `mobile/dist/Journey-Studio-ARM64.apk` with the catalog, chapters and interview practice included. The build generates the native project if missing. Keep native customizations in tracked Expo configuration.
+
+This edition opens directly into offline study. Progress stays on the device and is lost on uninstall or when app storage is cleared. External links require connectivity. Use the connected edition for account sync and instructor features. The two editions share an application ID. Use the same signing key for upgrades.
+
 ## Verification
 
 Set LMS_SMOKE_ORIGIN to a disposable test installation, then run node tests/learner-flow.mjs. The test creates separate learner accounts and checks path privacy, score calculation, submissions, and saved progress after sign-in.

@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  BackHandler,
+  StatusBar,
   Button,
   FlatList,
   Linking,
@@ -22,6 +24,59 @@ const base = (
 ).replace(/\/?$/, "/");
 
 export default function Studio() {
+  if (Platform.OS === "android" && process.env.EXPO_PUBLIC_OFFLINE_STUDIO === "1") {
+    return <OfflineStudio />;
+  }
+  return <ConnectedStudio />;
+}
+
+function OfflineStudio() {
+  const reader = useRef(null);
+  const canGoBack = useRef(false);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (!canGoBack.current) return false;
+      reader.current?.goBack();
+      return true;
+    });
+    return () => subscription.remove();
+  }, []);
+  const home = "file:///android_asset/journey/index.html";
+  return (
+    <View style={[styles.screen, { paddingTop: StatusBar.currentHeight || 0, paddingBottom: 32 }]}>
+      <StatusBar barStyle="dark-content" />
+      <WebView
+        ref={reader}
+        key={attempt}
+        source={{ uri: home }}
+        originWhitelist={["*"]}
+        javaScriptEnabled
+        domStorageEnabled
+        allowFileAccess={false}
+        allowFileAccessFromFileURLs={false}
+        allowUniversalAccessFromFileURLs={false}
+        onNavigationStateChange={state => { canGoBack.current = state.canGoBack; }}
+        onShouldStartLoadWithRequest={({ url }) => {
+          if (url === home || url.startsWith(home + "#") || url === "about:blank" || url === "about:srcdoc") return true;
+          if (url.startsWith("https://")) void Linking.openURL(url);
+          return false;
+        }}
+        onOpenWindow={({ nativeEvent }) => {
+          if (nativeEvent.targetUrl?.startsWith("https://")) void Linking.openURL(nativeEvent.targetUrl);
+        }}
+        renderError={() => (
+          <View style={styles.pad}>
+            <Text>Could not open the offline library.</Text>
+            <Button title="Reopen" onPress={() => retry(attempt + 1)} />
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+
+function ConnectedStudio() {
   const [courses, setCourses] = useState([]);
   const [filter, setFilter] = useState("");
   const [route, setRoute] = useState("");

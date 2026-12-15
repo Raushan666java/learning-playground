@@ -279,7 +279,7 @@ function report() {
       ) + "%"
     : "No quizzes taken";
   app.innerHTML =
-    '<a class="back" href="#home">â† Dashboard</a><h1>Progress report</h1><div class="grid"><div class="card"><strong>' +
+    '<a class="back" href="#home">← Dashboard</a><h1>Progress report</h1><div class="grid"><div class="card"><strong>' +
     records.filter(({ lesson }) => progress[lesson.id].done).length +
     '</strong>Completed chapters</div><div class="card"><strong>' +
     average +
@@ -331,7 +331,7 @@ async function paths(token) {
   const { paths: saved } = await api("paths", {});
   if (token !== sequence) return;
   app.innerHTML =
-    '<a class="back" href="#home">â† Dashboard</a><h1>Learning paths</h1><div id="saved-paths"></div><h2>Create a learning path</h2><form id="path-form"><fieldset><label>Path name <input required maxlength="120" name="title"></label><label>Course <select id="path-course"></select></label><label>Chapter <select id="path-chapter"></select></label><div class="row"><button type="button" id="add-one">Add chapter</button><button type="button" id="add-course">Add whole course</button></div><ol id="chosen"></ol>' +
+    '<a class="back" href="#home">← Dashboard</a><h1>Learning paths</h1><div id="saved-paths"></div><h2>Create a learning path</h2><form id="path-form"><fieldset><label>Path name <input required maxlength="120" name="title"></label><label>Course <select id="path-course"></select></label><label>Chapter <select id="path-chapter"></select></label><div class="row"><button type="button" id="add-one">Add chapter</button><button type="button" id="add-course">Add whole course</button></div><ol id="chosen"></ol>' +
     (instructor
       ? '<label><input name="publish" type="checkbox"> Publish to all learners</label>'
       : "") +
@@ -343,7 +343,7 @@ async function paths(token) {
       "beforeend",
       '<details class="card"><summary>' +
         esc(path.title) +
-        " Â· " +
+        " · " +
         items.filter((x) => progress[x.lesson.id]?.done).length +
         "/" +
         items.length +
@@ -437,7 +437,7 @@ async function submissions(token) {
   const { items } = await api("submissions", {});
   if (token !== sequence) return;
   app.innerHTML =
-    '<a class="back" href="#report">â† Progress report</a><h1>' +
+    '<a class="back" href="#report">← Progress report</a><h1>' +
     (instructor ? "Instructor review queue" : "Submitted work") +
     "</h1>";
   if (!items.length)
@@ -522,7 +522,7 @@ async function reader(course, lesson, token) {
   app.innerHTML =
     '<a class="back" href="#course/' +
     uid(course.id) +
-    '">â† ' +
+    '">← ' +
     esc(course.title) +
     "</a><h1>" +
     esc(lesson.title) +
@@ -530,7 +530,7 @@ async function reader(course, lesson, token) {
     (index + 1) +
     " of " +
     course.chapters.length +
-    " Â· " +
+    " · " +
     lesson.minutes +
     ' min</p><div class="reader-toolbar"><button id="recall-toggle" type="button" aria-controls="chapter-material" aria-pressed="false">Recall without notes</button><a class="text-link" href="#quiz" id="quiz-jump" hidden>Go to quiz</a></div><article class="reader" id="chapter-material"><iframe class="reading" sandbox="" title="Chapter material"></iframe></article><p><a rel="noreferrer" target="_blank" href="' +
     esc(data.url) +
@@ -540,7 +540,7 @@ async function reader(course, lesson, token) {
     (p.done ? "Undo completion" : "Mark complete") +
     "</button>" +
     (next
-      ? '<a href="' + href(course, next) + '">Next chapter â†’</a>'
+      ? '<a href="' + href(course, next) + '">Next chapter →</a>'
       : '<a href="#course/' + uid(course.id) + '">Course overview</a>') +
     '</div></section><div id="quiz"></div><p id="notice" role="status"></p>';
   const frame = document.querySelector("iframe");
