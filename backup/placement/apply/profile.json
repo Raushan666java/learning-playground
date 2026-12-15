@@ -1,0 +1,49 @@
+{
+  "_comment": "Single source of truth for every application. apply.py inlines this into the browser filler, so you only ever edit it here. Fields set to null are NOT guessed - the filler leaves them blank and marks them for you.",
+
+  "first_name": "Raushan",
+  "last_name": "Kumar",
+  "full_name": "Raushan Kumar",
+  "email": "raushan919962@gmail.com",
+  "phone": "+91 87892 83403",
+  "phone_e164": "+918789283403",
+  "location": "Patna, Bihar, India",
+  "city": "Patna",
+  "country": "India",
+  "linkedin": "https://www.linkedin.com/in/raushan-kumar-477465250",
+  "github": "https://github.com/Raushan666java",
+  "portfolio": null,
+  "resume_path": "C:\\xampp\\htdocs\\learning-playground\\placement\\resume\\Raushan_Kumar_AI_Engineer.pdf",
+  "resume_url": null,
+
+  "years_experience": 3,
+  "current_title": "Full-Stack Developer",
+  "current_company": "Givni Private Limited",
+  "current_role_start_year": 2024,
+
+  "notice_period": null,
+  "current_ctc": null,
+  "expected_ctc": null,
+  "earliest_start": null,
+
+  "work_authorization": "Indian citizen - authorised to work in India without sponsorship",
+  "needs_sponsorship": false,
+  "willing_to_relocate": true,
+  "preferred_locations": ["Bengaluru", "Hyderabad", "Mumbai", "Pune", "Gurugram", "Remote"],
+  "remote_ok": true,
+
+  "how_did_you_hear": "Company careers page",
+
+  "_unfilled": [
+    "notice_period",
+    "current_ctc",
+    "expected_ctc",
+    "earliest_start",
+    "portfolio",
+    "resume_url"
+  ],
+
+  "_unfilled_note": "notice_period, current_ctc and expected_ctc are asked by almost every ATS and are required fields. Decide them once, here, and every future application fills itself. portfolio stays null until rag-service is a public repo - do not put a private GitHub link in an application.",
+
+  "_eeo_policy": "Ethnicity, gender, veteran and disability questions are never auto-answered. The filler highlights them and stops. They are your call, and they have no bearing on your engineering."
+}

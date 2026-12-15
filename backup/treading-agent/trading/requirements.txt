@@ -1,0 +1,7 @@
+# Trading agent — dependencies
+# Offline mode (FakeAnalyst) needs only dotenv + pytest.
+python-dotenv>=1.0.0
+pytest>=8.0.0
+
+# Live analyst mode only (--live). Optional otherwise.
+openai>=1.40.0

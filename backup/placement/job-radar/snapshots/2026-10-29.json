@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-29",
+  "total": 4617,
+  "india": 324,
+  "remote": 119,
+  "enterable": 33,
+  "families": {
+    "ai/ml": 415,
+    "backend": 727,
+    "data": 22,
+    "other": 3453
+  },
+  "companies_with_india": 16
+}

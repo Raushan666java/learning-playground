@@ -1,0 +1,15 @@
+date,source,minutes,A,B,C,D,E,F,G,total,max,notes
+# One row per attempt. Score the test from placement/skill-diagnostic.md:
+# 2 = correct and you explained why; 1 = partly right; 0 = wrong or blank.
+#
+# Sections: A Python (4 Q), B SQL (3), C API/backend (3), D LLM systems (3),
+#           E DSA (2), F system design (1), G debugging (1). Max 34.
+#
+# Bands (placement/skill-diagnostic.md section 8):
+#   28-34  interview-ready, apply now
+#   21-27  3-4 weeks of explanation practice
+#   13-20  6-8 weeks of structured work
+#   <=12   10-12 weeks of fundamentals, and get a paying job first
+#
+# source = which paper: skill-diagnostic, mock-01, mock-02, gate-mock, ...
+# Keep the first row even if the score is bad. The point of the file is the curve.

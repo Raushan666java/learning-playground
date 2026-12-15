@@ -1,0 +1,252 @@
+An interviewer asked: 'FastAPI builds APIs quickly with Python.' - Relate it to a real-world analogy.
+A learners asked: 'A generator yields values lazily.' - Explain it simply, please.
+An interviewer asked: 'How do we fix overfitting? Use a validation split and stop early.' - Give a one-line answer.
+Interviewer asked the candidate: 'A dataset has features and possibly labels.' - Explain it simply, please.
+An interviewer asked: 'What is a token? A token is a small unit of text like a word or a sub-word.' - Explain it simply, please.
+A learners asked: 'What is top-k sampling? We only sample from the k most likely tokens.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'Features are the inputs a model looks at.' - Explain it simply, please.
+A learners asked: 'Accuracy is not enough; watch precision and recall too.' - Explain it simply, please.
+An interviewer asked: 'What is temperature? Temperature changes how creative the sampling is.' - Give a one-line answer.
+An interviewer asked: 'What is LoRA? LoRA freezes the big model and trains small low-rank matrices.' - Explain it simply, please.
+A learners asked: 'A binary search needs a sorted array.' - Relate it to a real-world analogy.
+An interviewer asked: 'A dictionary maps keys to values.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'A stack is last in, first out.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is a vector database? It stores embeddings so we can search by meaning.' - Explain it simply, please.
+Interviewer asked the candidate: 'Features are the inputs a model looks at.' - Explain it simply, please.
+An interviewer asked: 'What is a loss function? The loss measures how wrong the prediction is.' - Explain it simply, please.
+An interviewer asked: 'What is fine-tuning? We take a pre-trained model and train it more on new data.' - Relate it to a real-world analogy.
+A learners asked: 'Kubernetes schedules containers across servers.' - Relate it to a real-world analogy.
+A learners asked: 'What is next-token prediction? The model sees words and predicts the next word.' - Explain it simply, please.
+An interviewer asked: 'How do we fix overfitting? Use a validation split and stop early.' - Give a one-line answer.
+A learners asked: 'Kubernetes schedules containers across servers.' - Relate it to a real-world analogy.
+A learners asked: 'What is a transformer? A transformer is a network built from attention layers and feed-forward layers.' - Explain it simply, please.
+A learners asked: 'What is top-k sampling? We only sample from the k most likely tokens.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'Models learn patterns from data.' - Highlight the key idea.
+An interviewer asked: 'What is a loss function? The loss measures how wrong the prediction is.' - Explain it simply, please.
+Interviewer asked the candidate: 'How does training work? We minimise cross-entropy loss with an optimizer like AdamW.' - Give a one-line answer.
+Interviewer asked the candidate: 'An array is a fixed-size list of items.' - Give a one-line answer.
+Interviewer asked the candidate: 'Recursion is a function calling itself.' - Give a one-line answer.
+An interviewer asked: 'How do we fix overfitting? Use a validation split and stop early.' - Give a one-line answer.
+Interviewer asked the candidate: 'A container is lighter than a virtual machine.' - Relate it to a real-world analogy.
+A learners asked: 'An API endpoint accepts a request and returns data.' - Explain it simply, please.
+Interviewer asked the candidate: 'Recursion is a function calling itself.' - Give a one-line answer.
+A learners asked: 'What is attention and why does it matter? Attention weighs how much each earlier word matters for the next word.' - Give a one-line answer.
+An interviewer asked: 'A dictionary maps keys to values.' - Relate it to a real-world analogy.
+A learners asked: 'What is attention and why does it matter? Attention weighs how much each earlier word matters for the next word.' - Give a one-line answer.
+A learners asked: 'A queue is first in, first out.' - Highlight the key idea.
+Interviewer asked the candidate: 'How does training work? We minimise cross-entropy loss with an optimizer like AdamW.' - Give a one-line answer.
+Interviewer asked the candidate: 'Scope decides which names a function can see.' - Explain it simply, please.
+A learners asked: 'An API endpoint accepts a request and returns data.' - Explain it simply, please.
+An interviewer asked: 'What is a token? A token is a small unit of text like a word or a sub-word.' - Explain it simply, please.
+An interviewer asked: 'What is an embedding? An embedding is a vector that represents a token.' - Explain it simply, please.
+In the text of the old book it was written: A stitch in time saves nine, so mend the cloth today.
+Interviewer asked the candidate: 'A container is lighter than a virtual machine.' - Relate it to a real-world analogy.
+An interviewer asked: 'Docker packages code with its environment.' - Highlight the key idea.
+In the text of the old book it was written: The early bird catches the worm on a quiet morning.
+Interviewer asked the candidate: 'The training loop is forward, loss, backward, step.' - Give a one-line answer.
+Interviewer asked the candidate: 'A stack is last in, first out.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'A stack is last in, first out.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is a token? A token is a small unit of text like a word or a sub-word.' - Explain it simply, please.
+Interviewer asked the candidate: 'A stack is last in, first out.' - Relate it to a real-world analogy.
+An interviewer asked: 'FastAPI builds APIs quickly with Python.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'Models learn patterns from data.' - Highlight the key idea.
+A learners asked: 'Big O describes how work grows with input size.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is a token? A token is a small unit of text like a word or a sub-word.' - Explain it simply, please.
+Interviewer asked the candidate: 'What is softmax? Softmax turns numbers into probabilities that add to one.' - Relate it to a real-world analogy.
+A learners asked: 'An API endpoint accepts a request and returns data.' - Explain it simply, please.
+A learners asked: 'Accuracy is not enough; watch precision and recall too.' - Explain it simply, please.
+An interviewer asked: 'What is fine-tuning? We take a pre-trained model and train it more on new data.' - Relate it to a real-world analogy.
+A learners asked: 'What is overfitting? The model memorises training data but fails new data.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'Scope decides which names a function can see.' - Explain it simply, please.
+In the text of the old book it was written: The early bird catches the worm on a quiet morning.
+Interviewer asked the candidate: 'The training loop is forward, loss, backward, step.' - Give a one-line answer.
+An interviewer asked: 'FastAPI builds APIs quickly with Python.' - Relate it to a real-world analogy.
+In the text of the old book it was written: All that glitters is not gold, yet men still chase it.
+An interviewer asked: 'What is a loss function? The loss measures how wrong the prediction is.' - Explain it simply, please.
+A learners asked: 'A binary search needs a sorted array.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'Models learn patterns from data.' - Highlight the key idea.
+An interviewer asked: 'What is LoRA? LoRA freezes the big model and trains small low-rank matrices.' - Explain it simply, please.
+In the text of the old book it was written: All that glitters is not gold, yet men still chase it.
+An interviewer asked: 'What is a vector database? It stores embeddings so we can search by meaning.' - Explain it simply, please.
+Interviewer asked the candidate: 'Recursion is a function calling itself.' - Give a one-line answer.
+Interviewer asked the candidate: 'A container is lighter than a virtual machine.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'A container is lighter than a virtual machine.' - Relate it to a real-world analogy.
+A learners asked: 'A queue is first in, first out.' - Highlight the key idea.
+An interviewer asked: 'Why do we use a GPU? GPUs do many small matrix multiplications in parallel.' - Give a one-line answer.
+In the text of the old book it was written: A rolling stone gathers no moss, and gathers dust apace.
+An interviewer asked: 'What is LoRA? LoRA freezes the big model and trains small low-rank matrices.' - Explain it simply, please.
+An interviewer asked: 'What is a vector database? It stores embeddings so we can search by meaning.' - Explain it simply, please.
+A learners asked: 'Kubernetes schedules containers across servers.' - Relate it to a real-world analogy.
+In the text of the old book it was written: A stitch in time saves nine, so mend the cloth today.
+An interviewer asked: 'Why do we use a GPU? GPUs do many small matrix multiplications in parallel.' - Give a one-line answer.
+A learners asked: 'An API endpoint accepts a request and returns data.' - Explain it simply, please.
+An interviewer asked: 'FastAPI builds APIs quickly with Python.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'Features are the inputs a model looks at.' - Explain it simply, please.
+An interviewer asked: 'Python lists can hold mixed types.' - Highlight the key idea.
+An interviewer asked: 'A hash table gives lookups in average O(1).' - Give a one-line answer.
+A learners asked: 'What is next-token prediction? The model sees words and predicts the next word.' - Explain it simply, please.
+An interviewer asked: 'Docker packages code with its environment.' - Highlight the key idea.
+An interviewer asked: 'What is a token? A token is a small unit of text like a word or a sub-word.' - Explain it simply, please.
+An interviewer asked: 'Docker packages code with its environment.' - Highlight the key idea.
+In the text of the old book it was written: A rolling stone gathers no moss, and gathers dust apace.
+Interviewer asked the candidate: 'A container is lighter than a virtual machine.' - Relate it to a real-world analogy.
+A learners asked: 'Kubernetes schedules containers across servers.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is an embedding? An embedding is a vector that represents a token.' - Explain it simply, please.
+Interviewer asked the candidate: 'A dataset has features and possibly labels.' - Explain it simply, please.
+An interviewer asked: 'Validation data is data the model never trained on.' - Give a one-line answer.
+An interviewer asked: 'Python lists can hold mixed types.' - Highlight the key idea.
+An interviewer asked: 'What is LoRA? LoRA freezes the big model and trains small low-rank matrices.' - Explain it simply, please.
+An interviewer asked: 'Why do we use a GPU? GPUs do many small matrix multiplications in parallel.' - Give a one-line answer.
+Interviewer asked the candidate: 'Features are the inputs a model looks at.' - Explain it simply, please.
+Interviewer asked the candidate: 'Models learn patterns from data.' - Highlight the key idea.
+In the text of the old book it was written: A rolling stone gathers no moss, and gathers dust apace.
+Interviewer asked the candidate: 'How does training work? We minimise cross-entropy loss with an optimizer like AdamW.' - Give a one-line answer.
+A learners asked: 'An API endpoint accepts a request and returns data.' - Explain it simply, please.
+A learners asked: 'What is top-k sampling? We only sample from the k most likely tokens.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is an embedding? An embedding is a vector that represents a token.' - Explain it simply, please.
+A learners asked: 'A binary search needs a sorted array.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is temperature? Temperature changes how creative the sampling is.' - Give a one-line answer.
+An interviewer asked: 'A dictionary maps keys to values.' - Relate it to a real-world analogy.
+A learners asked: 'What is next-token prediction? The model sees words and predicts the next word.' - Explain it simply, please.
+A learners asked: 'What is a transformer? A transformer is a network built from attention layers and feed-forward layers.' - Explain it simply, please.
+Interviewer asked the candidate: 'An array is a fixed-size list of items.' - Give a one-line answer.
+A learners asked: 'A generator yields values lazily.' - Explain it simply, please.
+Interviewer asked the candidate: 'An array is a fixed-size list of items.' - Give a one-line answer.
+In the text of the old book it was written: All that glitters is not gold, yet men still chase it.
+An interviewer asked: 'Docker packages code with its environment.' - Highlight the key idea.
+Interviewer asked the candidate: 'The training loop is forward, loss, backward, step.' - Give a one-line answer.
+An interviewer asked: 'What is fine-tuning? We take a pre-trained model and train it more on new data.' - Relate it to a real-world analogy.
+In the text of the old book it was written: A stitch in time saves nine, so mend the cloth today.
+A learners asked: 'What is attention and why does it matter? Attention weighs how much each earlier word matters for the next word.' - Give a one-line answer.
+An interviewer asked: 'Python lists can hold mixed types.' - Highlight the key idea.
+An interviewer asked: 'What is an embedding? An embedding is a vector that represents a token.' - Explain it simply, please.
+A learners asked: 'A generator yields values lazily.' - Explain it simply, please.
+An interviewer asked: 'What is an embedding? An embedding is a vector that represents a token.' - Explain it simply, please.
+In the text of the old book it was written: A stitch in time saves nine, so mend the cloth today.
+An interviewer asked: 'A hash table gives lookups in average O(1).' - Give a one-line answer.
+A learners asked: 'A queue is first in, first out.' - Highlight the key idea.
+A learners asked: 'What is top-k sampling? We only sample from the k most likely tokens.' - Relate it to a real-world analogy.
+An interviewer asked: 'FastAPI builds APIs quickly with Python.' - Relate it to a real-world analogy.
+An interviewer asked: 'A dictionary maps keys to values.' - Relate it to a real-world analogy.
+A learners asked: 'What is attention and why does it matter? Attention weighs how much each earlier word matters for the next word.' - Give a one-line answer.
+Interviewer asked the candidate: 'An array is a fixed-size list of items.' - Give a one-line answer.
+An interviewer asked: 'A hash table gives lookups in average O(1).' - Give a one-line answer.
+Interviewer asked the candidate: 'Scope decides which names a function can see.' - Explain it simply, please.
+A learners asked: 'Accuracy is not enough; watch precision and recall too.' - Explain it simply, please.
+An interviewer asked: 'What is temperature? Temperature changes how creative the sampling is.' - Give a one-line answer.
+Interviewer asked the candidate: 'Recursion is a function calling itself.' - Give a one-line answer.
+A learners asked: 'What is attention and why does it matter? Attention weighs how much each earlier word matters for the next word.' - Give a one-line answer.
+A learners asked: 'What is attention and why does it matter? Attention weighs how much each earlier word matters for the next word.' - Give a one-line answer.
+An interviewer asked: 'What is LoRA? LoRA freezes the big model and trains small low-rank matrices.' - Explain it simply, please.
+Interviewer asked the candidate: 'Scope decides which names a function can see.' - Explain it simply, please.
+Interviewer asked the candidate: 'Scope decides which names a function can see.' - Explain it simply, please.
+An interviewer asked: 'FastAPI builds APIs quickly with Python.' - Relate it to a real-world analogy.
+In the text of the old book it was written: The early bird catches the worm on a quiet morning.
+A learners asked: 'A generator yields values lazily.' - Explain it simply, please.
+An interviewer asked: 'What is temperature? Temperature changes how creative the sampling is.' - Give a one-line answer.
+A learners asked: 'What is next-token prediction? The model sees words and predicts the next word.' - Explain it simply, please.
+In the text of the old book it was written: All that glitters is not gold, yet men still chase it.
+An interviewer asked: 'Validation data is data the model never trained on.' - Give a one-line answer.
+A learners asked: 'Big O describes how work grows with input size.' - Relate it to a real-world analogy.
+An interviewer asked: 'Docker packages code with its environment.' - Highlight the key idea.
+Interviewer asked the candidate: 'How does training work? We minimise cross-entropy loss with an optimizer like AdamW.' - Give a one-line answer.
+In the text of the old book it was written: A rolling stone gathers no moss, and gathers dust apace.
+A learners asked: 'What is next-token prediction? The model sees words and predicts the next word.' - Explain it simply, please.
+A learners asked: 'What is top-k sampling? We only sample from the k most likely tokens.' - Relate it to a real-world analogy.
+A learners asked: 'What is a transformer? A transformer is a network built from attention layers and feed-forward layers.' - Explain it simply, please.
+A learners asked: 'What is a transformer? A transformer is a network built from attention layers and feed-forward layers.' - Explain it simply, please.
+In the text of the old book it was written: A rolling stone gathers no moss, and gathers dust apace.
+A learners asked: 'What is overfitting? The model memorises training data but fails new data.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'What is softmax? Softmax turns numbers into probabilities that add to one.' - Relate it to a real-world analogy.
+A learners asked: 'A generator yields values lazily.' - Explain it simply, please.
+A learners asked: 'Kubernetes schedules containers across servers.' - Relate it to a real-world analogy.
+A learners asked: 'Accuracy is not enough; watch precision and recall too.' - Explain it simply, please.
+Interviewer asked the candidate: 'The training loop is forward, loss, backward, step.' - Give a one-line answer.
+An interviewer asked: 'What is a loss function? The loss measures how wrong the prediction is.' - Explain it simply, please.
+A learners asked: 'Big O describes how work grows with input size.' - Relate it to a real-world analogy.
+In the text of the old book it was written: The early bird catches the worm on a quiet morning.
+Interviewer asked the candidate: 'Scope decides which names a function can see.' - Explain it simply, please.
+A learners asked: 'What is overfitting? The model memorises training data but fails new data.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'A dataset has features and possibly labels.' - Explain it simply, please.
+A learners asked: 'Accuracy is not enough; watch precision and recall too.' - Explain it simply, please.
+Interviewer asked the candidate: 'An array is a fixed-size list of items.' - Give a one-line answer.
+Interviewer asked the candidate: 'A dataset has features and possibly labels.' - Explain it simply, please.
+A learners asked: 'What is overfitting? The model memorises training data but fails new data.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is a vector database? It stores embeddings so we can search by meaning.' - Explain it simply, please.
+Interviewer asked the candidate: 'What is softmax? Softmax turns numbers into probabilities that add to one.' - Relate it to a real-world analogy.
+A learners asked: 'Accuracy is not enough; watch precision and recall too.' - Explain it simply, please.
+A learners asked: 'A queue is first in, first out.' - Highlight the key idea.
+Interviewer asked the candidate: 'Recursion is a function calling itself.' - Give a one-line answer.
+Interviewer asked the candidate: 'What is softmax? Softmax turns numbers into probabilities that add to one.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is temperature? Temperature changes how creative the sampling is.' - Give a one-line answer.
+A learners asked: 'A binary search needs a sorted array.' - Relate it to a real-world analogy.
+An interviewer asked: 'Validation data is data the model never trained on.' - Give a one-line answer.
+In the text of the old book it was written: The early bird catches the worm on a quiet morning.
+An interviewer asked: 'What is temperature? Temperature changes how creative the sampling is.' - Give a one-line answer.
+A learners asked: 'A binary search needs a sorted array.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'The training loop is forward, loss, backward, step.' - Give a one-line answer.
+A learners asked: 'A generator yields values lazily.' - Explain it simply, please.
+Interviewer asked the candidate: 'A dataset has features and possibly labels.' - Explain it simply, please.
+An interviewer asked: 'Python lists can hold mixed types.' - Highlight the key idea.
+A learners asked: 'What is top-k sampling? We only sample from the k most likely tokens.' - Relate it to a real-world analogy.
+An interviewer asked: 'Why do we use a GPU? GPUs do many small matrix multiplications in parallel.' - Give a one-line answer.
+An interviewer asked: 'A hash table gives lookups in average O(1).' - Give a one-line answer.
+Interviewer asked the candidate: 'How does training work? We minimise cross-entropy loss with an optimizer like AdamW.' - Give a one-line answer.
+An interviewer asked: 'What is LoRA? LoRA freezes the big model and trains small low-rank matrices.' - Explain it simply, please.
+An interviewer asked: 'What is a vector database? It stores embeddings so we can search by meaning.' - Explain it simply, please.
+Interviewer asked the candidate: 'A stack is last in, first out.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'How does training work? We minimise cross-entropy loss with an optimizer like AdamW.' - Give a one-line answer.
+A learners asked: 'Kubernetes schedules containers across servers.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is a vector database? It stores embeddings so we can search by meaning.' - Explain it simply, please.
+Interviewer asked the candidate: 'Models learn patterns from data.' - Highlight the key idea.
+A learners asked: 'Big O describes how work grows with input size.' - Relate it to a real-world analogy.
+An interviewer asked: 'A dictionary maps keys to values.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'Recursion is a function calling itself.' - Give a one-line answer.
+In the text of the old book it was written: A stitch in time saves nine, so mend the cloth today.
+An interviewer asked: 'How do we fix overfitting? Use a validation split and stop early.' - Give a one-line answer.
+A learners asked: 'A binary search needs a sorted array.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is a loss function? The loss measures how wrong the prediction is.' - Explain it simply, please.
+Interviewer asked the candidate: 'What is softmax? Softmax turns numbers into probabilities that add to one.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'Features are the inputs a model looks at.' - Explain it simply, please.
+A learners asked: 'A queue is first in, first out.' - Highlight the key idea.
+Interviewer asked the candidate: 'A dataset has features and possibly labels.' - Explain it simply, please.
+An interviewer asked: 'Python lists can hold mixed types.' - Highlight the key idea.
+An interviewer asked: 'What is a token? A token is a small unit of text like a word or a sub-word.' - Explain it simply, please.
+In the text of the old book it was written: A rolling stone gathers no moss, and gathers dust apace.
+An interviewer asked: 'How do we fix overfitting? Use a validation split and stop early.' - Give a one-line answer.
+An interviewer asked: 'A dictionary maps keys to values.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is fine-tuning? We take a pre-trained model and train it more on new data.' - Relate it to a real-world analogy.
+A learners asked: 'What is overfitting? The model memorises training data but fails new data.' - Relate it to a real-world analogy.
+An interviewer asked: 'Validation data is data the model never trained on.' - Give a one-line answer.
+In the text of the old book it was written: All that glitters is not gold, yet men still chase it.
+Interviewer asked the candidate: 'An array is a fixed-size list of items.' - Give a one-line answer.
+An interviewer asked: 'A hash table gives lookups in average O(1).' - Give a one-line answer.
+An interviewer asked: 'A hash table gives lookups in average O(1).' - Give a one-line answer.
+A learners asked: 'A queue is first in, first out.' - Highlight the key idea.
+A learners asked: 'An API endpoint accepts a request and returns data.' - Explain it simply, please.
+An interviewer asked: 'Validation data is data the model never trained on.' - Give a one-line answer.
+An interviewer asked: 'Python lists can hold mixed types.' - Highlight the key idea.
+An interviewer asked: 'Validation data is data the model never trained on.' - Give a one-line answer.
+An interviewer asked: 'What is an embedding? An embedding is a vector that represents a token.' - Explain it simply, please.
+A learners asked: 'What is next-token prediction? The model sees words and predicts the next word.' - Explain it simply, please.
+A learners asked: 'What is overfitting? The model memorises training data but fails new data.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'A container is lighter than a virtual machine.' - Relate it to a real-world analogy.
+A learners asked: 'What is a transformer? A transformer is a network built from attention layers and feed-forward layers.' - Explain it simply, please.
+A learners asked: 'What is a transformer? A transformer is a network built from attention layers and feed-forward layers.' - Explain it simply, please.
+An interviewer asked: 'What is fine-tuning? We take a pre-trained model and train it more on new data.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'A stack is last in, first out.' - Relate it to a real-world analogy.
+An interviewer asked: 'What is fine-tuning? We take a pre-trained model and train it more on new data.' - Relate it to a real-world analogy.
+A learners asked: 'Big O describes how work grows with input size.' - Relate it to a real-world analogy.
+An interviewer asked: 'Why do we use a GPU? GPUs do many small matrix multiplications in parallel.' - Give a one-line answer.
+Interviewer asked the candidate: 'The training loop is forward, loss, backward, step.' - Give a one-line answer.
+A learners asked: 'Big O describes how work grows with input size.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'What is softmax? Softmax turns numbers into probabilities that add to one.' - Relate it to a real-world analogy.
+Interviewer asked the candidate: 'Features are the inputs a model looks at.' - Explain it simply, please.
+Interviewer asked the candidate: 'Models learn patterns from data.' - Highlight the key idea.
+In the text of the old book it was written: A stitch in time saves nine, so mend the cloth today.
+In the text of the old book it was written: The early bird catches the worm on a quiet morning.
+An interviewer asked: 'What is a loss function? The loss measures how wrong the prediction is.' - Explain it simply, please.
+An interviewer asked: 'Docker packages code with its environment.' - Highlight the key idea.
+In the text of the old book it was written: All that glitters is not gold, yet men still chase it.
+An interviewer asked: 'How do we fix overfitting? Use a validation split and stop early.' - Give a one-line answer.
+An interviewer asked: 'Why do we use a GPU? GPUs do many small matrix multiplications in parallel.' - Give a one-line answer.
