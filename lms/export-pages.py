@@ -11,7 +11,7 @@ out = parser.parse_args().destination.resolve()
 web = Path(__file__).resolve().parent / "web"
 out.mkdir(parents=True, exist_ok=False)
 (out / ".nojekyll").touch()
-for name in ("studio.css", "icon-192.png", "icon-512.png", "manifest.webmanifest", "interviews.js"):
+for name in ("icon-192.png", "icon-512.png", "manifest.webmanifest", "interviews.js"):
     shutil.copyfile(web / name, out / name)
 for source in (web / "img").rglob("*"):
     if not source.is_file() or source.suffix not in {".png", ".jpg", ".ico", ".svg"} and source.name != "LICENSE":
@@ -28,8 +28,28 @@ def emit(name, text):
 
 html = read("index.html").replace(">Account</a>", ">On this device</a>")
 emit("index.html", html)
-emit("sw.js", read("sw.js").replace("journey-study-", "learning-playground-public-"))
+emit("sw.js", read("sw.js").replace("journey-study-", "learning-playground-public-").replace("const cacheName = \"learning-playground-public-", "const cacheName = \"learning-playground-public-apk1-"))
+emit("studio.css", read("studio.css") + """
+.apk-card {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin-bottom:18px;background:#f0edff;border:1px solid #ded8fb;border-radius:16px}
+.apk-card small {display:block;color:var(--muted);font-size:13px}
+.apk-card a {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;background:var(--accent);color:white;font-size:14px;font-weight:650;text-decoration:none;border-radius:12px;white-space:nowrap}
+.apk-card a:hover,.apk-card a:focus-visible {background:var(--accent-dark)}
+@media(max-width:650px){.apk-card {flex-direction:column;align-items:stretch;padding:14px}}
+""")
 js = read("studio.js")
+grid = '<div class="day-grid">'
+assert js.count(grid) == 1
+js = js.replace(grid, """
+    <aside class="apk-card" aria-label="Android download">
+      <div><strong>Study offline on Android</strong>
+        <small>Preview build &middot; Android 7+ &middot; ARM64 &middot; 48.2 MB</small>
+      </div>
+      <a href="https://github.com/Raushan666java/learning-playground/releases/download/android-v1.0.0-offline-preview/Journey-Studio-ARM64.apk">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+        Download APK
+      </a>
+    </aside>
+    """ + grid)
 js = js[:js.index("async function api(")] + """
 async function api(action, data) {
   if (action === "state") return {user:null};
