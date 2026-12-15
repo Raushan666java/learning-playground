@@ -55,7 +55,7 @@ def chapter_order(item):
     if group == scratch_id:
         parts = key.split("/")
         return group, parts[1], int(parts[-1] != "README.md"), key
-    return group, "", 0, key
+    return group, "", int("certificate" in key.lower()), key
 
 
 matched = {}
@@ -123,9 +123,19 @@ for (group, key), path in sorted(sources.items(), key=chapter_order):
     if group == scratch_id:
         url = "https://github.com/Raushan666java/ai-engineering-journey/blob/main/docs/" + scratch_id + "/" + key
     html = markdown.markdown(raw, extensions=["fenced_code","tables","sane_lists"])
+    def bundle_image(match):
+        folder = (args.journey / "docs/assets/images").resolve()
+        image = (folder / match[1]).resolve()
+        if not image.is_relative_to(folder) or not image.is_file() or image.suffix.lower() not in {".png", ".jpg", ".svg"}:
+            return match[0]
+        dest = root / "web/img/lessons" / image.relative_to(folder)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(image, dest)
+        return 'src="/img/lessons/' + image.relative_to(folder).as_posix() + '"'
+    html = re.sub(r'src="https://raw\.githubusercontent\.com/Raushan666java/ai-engineering-journey/main/docs/assets/images/([^"]+)"', bundle_image, html)
     write(out / "chapters" / (cid+".json"), {"html": html, "url": url, "quiz": quiz, "practice": practice})
     course = courses.setdefault(group, {"id": group, "title": titles.get(group, group.replace("-"," ").title()), "chapters":[]})
-    course["chapters"].append({"id": cid, "title": title, "section": section, "minutes": source.get("minutes") or max(1, len(raw.split())//200), "questions": len(quiz)})
+    course["chapters"].append({"id": cid, "path": key, "title": title, "section": section, "minutes": source.get("minutes") or max(1, len(raw.split())//200), "questions": len(quiz)})
 featured = {name: index for index, name in enumerate([
     "learning-how-to-learn-practical", "learning-how-to-learn", scratch_id,
     "ai-agent-engineer", "modern-ai-engineering", "ai-engineering-placement",

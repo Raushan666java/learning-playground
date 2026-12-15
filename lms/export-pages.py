@@ -42,9 +42,9 @@ assert js.count(grid) == 1
 js = js.replace(grid, """
     <aside class="apk-card" aria-label="Android download">
       <div><strong>Study offline on Android</strong>
-        <small>Preview build &middot; Android 7+ &middot; ARM64 &middot; 48.2 MB</small>
+        <small>Preview build &middot; Android 7+ &middot; ARM64 &middot; 66.7 MB</small>
       </div>
-      <a href="https://github.com/Raushan666java/learning-playground/releases/download/android-v1.0.0-offline-preview/Journey-Studio-ARM64.apk">
+      <a href="https://github.com/Raushan666java/learning-playground/releases/download/android-v1.1.0-offline-preview/Journey-Studio-ARM64.apk">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
         Download APK
       </a>

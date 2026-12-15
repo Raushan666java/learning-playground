@@ -32,10 +32,11 @@ catalog = json.loads(read("data/catalog.json"))
 write("catalog.js", "document.currentScript.payload=" + json.dumps(catalog, ensure_ascii=False))
 (output / "chapters").mkdir(exist_ok=True)
 ids = {ch["id"] for course in catalog for ch in course["chapters"]}
+pattern = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[0-9A-Za-z]{35,}|AKIA[0-9A-Z]{16}|sk-(?:proj-)?[\w-]{39,}|AIza[\w-]{35}")
 for chapter in ids:
     if not re.fullmatch("[a-f0-9]{20}", chapter):
         raise ValueError(chapter)
-    data = json.loads(read(f"data/chapters/{chapter}.json"))
+    data = json.loads(pattern.sub("[REDACTED EXAMPLE]", read(f"data/chapters/{chapter}.json")))
     write(f"chapters/{chapter}.js", "document.currentScript.payload=" + json.dumps(data, ensure_ascii=False))
 
 interviews = read("interviews.js").replace("export function ", "function ")
@@ -73,7 +74,7 @@ function account() {
   app.innerHTML = '<h1>Offline library</h1><section class="panel"><p>Lessons, quizzes, interviews and reviews work on this phone. Notes and progress stay on this device. Uninstalling or clearing app storage removes them.</p><p>Account sync, custom paths and instructor feedback require the connected edition. External resources need internet access.</p><a class="action" href="#catalog">Browse courses</a></section>';
 }
 """ + entry[entry.index("async function reader("):]
-entry = replace(entry, "location.origin +", '"file:" +')
+
 entry = entry[:entry.index('if ("serviceWorker" in navigator)')]
 write("studio.js", "(async () => {\n" + entry + "\n})();")
 print(f"Packaged {len(catalog)} courses and {len(ids)} chapters")

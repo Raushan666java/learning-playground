@@ -23,6 +23,9 @@ try {
     if (!$originalGradle.Contains('react {') -or !$originalHost.Contains('context = applicationContext,')) { throw 'Unexpected Android project template' }
     try {
         $build = $originalGradle.Replace('react {',"react {`n    debuggableVariants = []")
+        $config = (Get-Content -Raw app.json | ConvertFrom-Json).expo
+        $build = $build -replace 'versionCode [0-9]+', "versionCode $($config.android.versionCode)"
+        $build = $build -replace 'versionName "[^"]+"', ('versionName "' + $config.version + '"')
         if ($Phone) { $build += "`nandroid.sourceSets.main.assets.srcDir('../phoneAssets')`n" }
         [IO.File]::WriteAllText($gradle,$build)
         [IO.File]::WriteAllText($hostFile,$originalHost.Replace('context = applicationContext,',"context = applicationContext,`n      useDevSupport = false,"))

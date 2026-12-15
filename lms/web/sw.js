@@ -1,4 +1,4 @@
-const cacheName = "journey-study-20261214-go";
+const cacheName = "journey-study-20261215-reader";
 const shell = [
   "./",
   "./index.html",
