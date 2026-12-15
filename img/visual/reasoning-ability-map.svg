@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="reasoning-ability-map-title reasoning-ability-map-desc">
+      <title id="reasoning-ability-map-title">Six ways the paper hides a rule</title>
+      <desc id="reasoning-ability-map-desc">Six topics: puzzles, seating arrangements, syllogism and coding, inequalities and data sufficiency, blood relations and direction, and input-output.</desc>
+      <defs>
+        <marker id="reasoning-ability-map-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="reasoning-ability-map-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="reasoning-ability-map-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <rect x="108" y="128" width="240" height="128" rx="6" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1.2"/>
+      <text x="124" y="152" fill="#2e8555" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">TOPIC 1</text>
+      <text x="124" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Puzzles</text>
+      <text x="124" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">the largest block of marks</text>
+      <rect x="380" y="128" width="240" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="396" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">TOPIC 2</text>
+      <text x="396" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Seating</text>
+      <text x="396" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">linear, circular, floor</text>
+      <rect x="652" y="128" width="240" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="668" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">TOPIC 3</text>
+      <text x="668" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Syllogism + coding</text>
+      <text x="668" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">rules first, letter shifts after</text>
+      <rect x="108" y="284" width="240" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="124" y="308" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">TOPIC 4</text>
+      <text x="124" y="332" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Inequalities</text>
+      <text x="124" y="352" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">compare, then decide</text>
+      <rect x="380" y="284" width="240" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="396" y="308" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">TOPIC 5</text>
+      <text x="396" y="332" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Blood relations</text>
+      <text x="396" y="352" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">draw it, never hold it</text>
+      <rect x="652" y="284" width="240" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="668" y="308" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">TOPIC 6</text>
+      <text x="668" y="332" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Input-output</text>
+      <text x="668" y="352" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">step rules and deduction</text>
+      <text x="108" y="448" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">Every topic here is one rule applied consistently. The paper tests the consistency.</text>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">THE SECTION THAT DECIDES CUTOFFS</text>
+      <rect x="372" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="396" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">TOPIC</text>
+    </svg>

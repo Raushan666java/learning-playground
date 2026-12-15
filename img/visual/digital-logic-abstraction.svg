@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="digital-logic-abstraction-title digital-logic-abstraction-desc">
+      <title id="digital-logic-abstraction-title">From a truth table to a state machine</title>
+      <desc id="digital-logic-abstraction-desc">Five stages: gates, Boolean algebra, Karnaugh maps, combinational circuits, and sequential circuits, with sequential logic marked as focal.</desc>
+      <defs>
+        <marker id="digital-logic-abstraction-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="digital-logic-abstraction-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="digital-logic-abstraction-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <line x1="176" y1="188" x2="210" y2="188" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-logic-abstraction-arrow)"/>
+      <line x1="384" y1="188" x2="418" y2="188" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-logic-abstraction-arrow)"/>
+      <line x1="576" y1="188" x2="610" y2="188" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-logic-abstraction-arrow)"/>
+      <line x1="780" y1="188" x2="814" y2="188" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-logic-abstraction-arrow)"/>
+      <rect x="24" y="140" width="152" height="96" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+      <text x="40" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEVEL 1</text>
+      <text x="40" y="192" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Gates</text>
+      <text x="40" y="210" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">AND, OR, NOT, XOR</text>
+      <rect x="216" y="140" width="168" height="96" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="232" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEVEL 2</text>
+      <text x="232" y="192" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Boolean algebra</text>
+      <text x="232" y="210" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">simplify by identity</text>
+      <rect x="424" y="140" width="152" height="96" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="440" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEVEL 3</text>
+      <text x="440" y="192" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">K-maps</text>
+      <text x="440" y="210" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">simplify by grouping</text>
+      <rect x="616" y="140" width="164" height="96" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="632" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEVEL 4</text>
+      <text x="632" y="192" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Combinational</text>
+      <text x="632" y="210" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">no memory, output only</text>
+      <rect x="820" y="140" width="156" height="96" rx="6" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1.2"/>
+      <text x="836" y="160" fill="#2e8555" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">LEVEL 5</text>
+      <text x="836" y="192" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Sequential</text>
+      <text x="836" y="210" fill="#2e8555" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">flip-flops hold state</text>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">WHERE STATE APPEARS</text>
+      <rect x="308" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="332" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">BUILDING BLOCK</text>
+      <rect x="432" y="546" width="16" height="12" rx="2" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+      <text x="456" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">PRIMITIVE</text>
+    </svg>

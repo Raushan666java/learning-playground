@@ -1,0 +1,53 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="general-awareness-map-title general-awareness-map-desc">
+      <title id="general-awareness-map-title">Eight sources, one section</title>
+      <desc id="general-awareness-map-desc">Eight areas: polity, geography, history, economy, science, current affairs, sports and awards, and static general knowledge.</desc>
+      <defs>
+        <marker id="general-awareness-map-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="general-awareness-map-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="general-awareness-map-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <rect x="52" y="128" width="200" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="68" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STATIC 1</text>
+      <text x="68" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Indian polity</text>
+      <text x="68" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">constitution, articles,</text>
+      <text x="68" y="208" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">amendments</text>
+      <rect x="284" y="128" width="200" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="300" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STATIC 2</text>
+      <text x="300" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Indian geography</text>
+      <text x="300" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">rivers, climate, resources</text>
+      <rect x="516" y="128" width="200" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="532" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STATIC 3</text>
+      <text x="532" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Indian history</text>
+      <text x="532" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">ancient, medieval, freedom</text>
+      <rect x="748" y="128" width="200" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="764" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STATIC 4</text>
+      <text x="764" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Indian economy</text>
+      <text x="764" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">budget, banking, schemes</text>
+      <rect x="52" y="284" width="200" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="68" y="308" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STATIC 5</text>
+      <text x="68" y="332" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">General science</text>
+      <text x="68" y="352" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">physics, chemistry, biology</text>
+      <rect x="284" y="284" width="200" height="128" rx="6" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1.2"/>
+      <text x="300" y="308" fill="#2e8555" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">MOVING</text>
+      <text x="300" y="332" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Current affairs</text>
+      <text x="300" y="352" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">2024 recap plus the 2025-26 cycle</text>
+      <rect x="516" y="284" width="200" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="532" y="308" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STATIC 6</text>
+      <text x="532" y="332" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Sports + awards</text>
+      <text x="532" y="352" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">tournaments, honours, winners</text>
+      <rect x="748" y="284" width="200" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="764" y="308" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STATIC 7</text>
+      <text x="764" y="332" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Static GK</text>
+      <text x="764" y="352" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">firsts, books, days, capitals</text>
+      <text x="52" y="448" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">Static GK is a fixed list. Current affairs is the only part that expires, so it is the part to review weekly.</text>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">THE PART THAT EXPIRES</text>
+      <rect x="316" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="340" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">SOURCE</text>
+    </svg>

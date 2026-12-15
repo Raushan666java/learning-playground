@@ -1,0 +1,50 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="database-management-systems-query-path-title database-management-systems-query-path-desc">
+      <title id="database-management-systems-query-path-title">What happens to one SQL query</title>
+      <desc id="database-management-systems-query-path-desc">Six stages: SQL text, parser, optimizer, executor, buffer pool, and disk, with the optimizer marked as the stage that decides cost.</desc>
+      <defs>
+        <marker id="database-management-systems-query-path-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="database-management-systems-query-path-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="database-management-systems-query-path-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <line x1="358" y1="186" x2="408" y2="186" stroke="#4f5d75" stroke-width="1" marker-end="url(#database-management-systems-query-path-arrow)"/>
+      <line x1="566" y1="186" x2="616" y2="186" stroke="#4f5d75" stroke-width="1" marker-end="url(#database-management-systems-query-path-arrow)"/>
+      <path d="M 706 232 L 706 248 Q 706 248 706 248 L 292 248 Q 292 248 292 248 L 292 254" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#database-management-systems-query-path-arrow)"/>
+      <line x1="368" y1="306" x2="418" y2="306" stroke="#4f5d75" stroke-width="1" marker-end="url(#database-management-systems-query-path-arrow)"/>
+      <line x1="574" y1="306" x2="624" y2="306" stroke="#4f5d75" stroke-width="1" marker-end="url(#database-management-systems-query-path-arrow)"/>
+      <rect x="208" y="140" width="150" height="92" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+      <text x="224" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">INPUT</text>
+      <text x="224" y="190" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">SQL text</text>
+      <text x="224" y="208" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">what you typed</text>
+      <rect x="414" y="140" width="152" height="92" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="430" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STAGE 1</text>
+      <text x="430" y="190" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Parser</text>
+      <text x="430" y="208" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">syntax and semantics</text>
+      <rect x="622" y="140" width="168" height="92" rx="6" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1.2"/>
+      <text x="638" y="160" fill="#2e8555" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STAGE 2</text>
+      <text x="638" y="190" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Optimizer</text>
+      <text x="638" y="208" fill="#2e8555" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">plan choice, cost model</text>
+      <rect x="216" y="260" width="152" height="92" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="232" y="280" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STAGE 3</text>
+      <text x="232" y="310" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Executor</text>
+      <text x="232" y="328" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">runs the chosen plan</text>
+      <rect x="424" y="260" width="150" height="92" rx="6" fill="rgba(26,27,35,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="440" y="280" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STAGE 4</text>
+      <text x="440" y="310" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Buffer pool</text>
+      <text x="440" y="328" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">pages in RAM</text>
+      <rect x="630" y="260" width="156" height="92" rx="6" fill="rgba(26,27,35,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="646" y="280" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STAGE 5</text>
+      <text x="646" y="310" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Disk</text>
+      <text x="646" y="328" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">the only durable copy</text>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">WHERE PERFORMANCE IS WON</text>
+      <rect x="332" y="546" width="16" height="12" rx="2" fill="rgba(26,27,35,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="356" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">DATA</text>
+      <rect x="408" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="432" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">ENGINE</text>
+    </svg>

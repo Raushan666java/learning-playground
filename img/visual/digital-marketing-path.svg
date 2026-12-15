@@ -1,0 +1,80 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="digital-marketing-path-title digital-marketing-path-desc">
+      <title id="digital-marketing-path-title">Twelve steps to a launch</title>
+      <desc id="digital-marketing-path-desc">Twelve steps: foundations, research, offer, message, channels, content and SEO, paid ads, email and CRM, funnel and CRO, sales, launch, and the capstone.</desc>
+      <defs>
+        <marker id="digital-marketing-path-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="digital-marketing-path-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="digital-marketing-path-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <line x1="292" y1="184" x2="326" y2="184" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <line x1="500" y1="184" x2="534" y2="184" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <line x1="690" y1="184" x2="724" y2="184" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <path d="M 805 228 L 805 244 Q 805 244 805 244 L 207 244 Q 207 244 207 244 L 207 254" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <line x1="282" y1="304" x2="316" y2="304" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <line x1="486" y1="304" x2="520" y2="304" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <line x1="676" y1="304" x2="710" y2="304" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <path d="M 792 348 L 792 364 Q 792 364 792 364 L 215 364 Q 215 364 215 364 L 215 374" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <line x1="290" y1="424" x2="324" y2="424" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <line x1="480" y1="424" x2="514" y2="424" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <line x1="670" y1="424" x2="704" y2="424" stroke="#4f5d75" stroke-width="1" marker-end="url(#digital-marketing-path-arrow)"/>
+      <rect x="124" y="140" width="168" height="88" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+      <text x="140" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 1</text>
+      <text x="140" y="188" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Foundations</text>
+      <text x="140" y="206" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">market, offer, audience</text>
+      <rect x="332" y="140" width="168" height="88" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="348" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 2</text>
+      <text x="348" y="188" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Research</text>
+      <text x="348" y="206" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">interviews, positioning</text>
+      <rect x="540" y="140" width="150" height="88" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="556" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 3</text>
+      <text x="556" y="188" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Offer</text>
+      <text x="556" y="206" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">pricing and promise</text>
+      <rect x="730" y="140" width="150" height="88" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="746" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 4</text>
+      <text x="746" y="188" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Message</text>
+      <text x="746" y="206" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">brand voice, proof</text>
+      <rect x="132" y="260" width="150" height="88" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="148" y="280" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 5</text>
+      <text x="148" y="308" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Channels</text>
+      <text x="148" y="326" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">where the buyer is</text>
+      <rect x="322" y="260" width="164" height="88" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="338" y="280" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 6</text>
+      <text x="338" y="308" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Content + SEO</text>
+      <text x="338" y="326" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">the compounding engine</text>
+      <rect x="526" y="260" width="150" height="88" rx="6" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1.2"/>
+      <text x="542" y="280" fill="#2e8555" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 7</text>
+      <text x="542" y="308" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Paid ads</text>
+      <text x="542" y="326" fill="#2e8555" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">unit economics</text>
+      <rect x="716" y="260" width="152" height="88" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="732" y="280" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 8</text>
+      <text x="732" y="308" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Email + CRM</text>
+      <text x="732" y="326" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">lifecycle, retention</text>
+      <rect x="140" y="380" width="150" height="88" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="156" y="400" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 9</text>
+      <text x="156" y="428" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Funnel + CRO</text>
+      <text x="156" y="446" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">measure, then fix</text>
+      <rect x="330" y="380" width="150" height="88" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="346" y="400" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 10</text>
+      <text x="346" y="428" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Sales</text>
+      <text x="346" y="446" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">the conversation</text>
+      <rect x="520" y="380" width="150" height="88" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="536" y="400" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 11</text>
+      <text x="536" y="428" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Launch</text>
+      <text x="536" y="446" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">go to market</text>
+      <rect x="710" y="380" width="150" height="88" rx="6" fill="rgba(26,27,35,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="726" y="400" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 12</text>
+      <text x="726" y="428" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Capstone</text>
+      <text x="726" y="446" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">one real business</text>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">WHERE MARKETING BECOMES A NUMBER</text>
+      <rect x="372" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="396" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">STEP</text>
+      <rect x="448" y="546" width="16" height="12" rx="2" fill="rgba(26,27,35,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="472" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">OUTPUT</text>
+    </svg>

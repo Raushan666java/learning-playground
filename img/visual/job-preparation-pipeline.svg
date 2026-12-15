@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="job-preparation-pipeline-title job-preparation-pipeline-desc">
+      <title id="job-preparation-pipeline-title">From resume to offer</title>
+      <desc id="job-preparation-pipeline-desc">Six steps: resume and cover letter, search strategy, aptitude tests, group discussion and case study, offer negotiation, and a government notification tracker.</desc>
+      <defs>
+        <marker id="job-preparation-pipeline-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="job-preparation-pipeline-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="job-preparation-pipeline-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <rect x="108" y="128" width="240" height="128" rx="6" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1.2"/>
+      <text x="124" y="152" fill="#2e8555" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 01</text>
+      <text x="124" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Resume + cover</text>
+      <text x="124" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">one page, one claim per bullet, no</text>
+      <text x="124" y="208" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">adjectives</text>
+      <rect x="380" y="128" width="240" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="396" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 02</text>
+      <text x="396" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Search strategy</text>
+      <text x="396" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">portals, referrals, and a weekly quota</text>
+      <rect x="652" y="128" width="240" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="668" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 03</text>
+      <text x="668" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Aptitude tests</text>
+      <text x="668" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">quant, logical, verbal under a timer</text>
+      <rect x="108" y="284" width="240" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="124" y="308" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 04</text>
+      <text x="124" y="332" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">GD + case study</text>
+      <text x="124" y="352" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">speak twice, add one fact, never repeat</text>
+      <rect x="380" y="284" width="240" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="396" y="308" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 05</text>
+      <text x="396" y="332" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Offer negotiation</text>
+      <text x="396" y="352" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">know the band before you name a number</text>
+      <rect x="652" y="284" width="240" height="128" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="668" y="308" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STEP 06</text>
+      <text x="668" y="332" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Notification tracker</text>
+      <text x="668" y="352" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">every government window in one sheet</text>
+      <text x="108" y="448" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">The resume is focal: every later step is judged against what it claims.</text>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">START HERE</text>
+      <rect x="260" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="284" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">STEP</text>
+    </svg>

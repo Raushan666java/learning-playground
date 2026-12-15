@@ -1,0 +1,49 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="engineering-mathematics-toolkit-title engineering-mathematics-toolkit-desc">
+      <title id="engineering-mathematics-toolkit-title">Seven branches, one language</title>
+      <desc id="engineering-mathematics-toolkit-desc">Seven branches: linear algebra, single and multivariable calculus, differential equations, complex analysis, probability, and numerical methods.</desc>
+      <defs>
+        <marker id="engineering-mathematics-toolkit-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="engineering-mathematics-toolkit-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="engineering-mathematics-toolkit-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <rect x="52" y="128" width="200" height="124" rx="6" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1.2"/>
+      <text x="68" y="152" fill="#2e8555" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">BRANCH 1</text>
+      <text x="68" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Linear algebra</text>
+      <text x="68" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">vectors, matrices, eigenvalues</text>
+      <rect x="284" y="128" width="200" height="124" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="300" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">BRANCH 2</text>
+      <text x="300" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Calculus I</text>
+      <text x="300" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">limits, derivatives, integrals</text>
+      <rect x="516" y="128" width="200" height="124" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="532" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">BRANCH 3</text>
+      <text x="532" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Calculus II</text>
+      <text x="532" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">partials, gradients, multiple</text>
+      <text x="532" y="208" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">integrals</text>
+      <rect x="748" y="128" width="200" height="124" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="764" y="152" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">BRANCH 4</text>
+      <text x="764" y="176" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Differential eq.</text>
+      <text x="764" y="196" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">rates that depend on the state</text>
+      <rect x="52" y="280" width="200" height="124" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="68" y="304" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">BRANCH 5</text>
+      <text x="68" y="328" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Complex analysis</text>
+      <text x="68" y="348" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">contours, residues, transforms</text>
+      <rect x="284" y="280" width="200" height="124" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="300" y="304" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">BRANCH 6</text>
+      <text x="300" y="328" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Probability</text>
+      <text x="300" y="348" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">distributions, expectation, tests</text>
+      <rect x="516" y="280" width="200" height="124" rx="6" fill="#ffffff" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="532" y="304" fill="#7a8399" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">BRANCH 7</text>
+      <text x="532" y="328" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Numerical methods</text>
+      <text x="532" y="348" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">solving what has no closed form</text>
+      <text x="52" y="440" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">Linear algebra is focal: it is the branch machine learning actually runs on.</text>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">THE ONE THAT COMPOUNDS</text>
+      <rect x="320" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="344" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">SUPPORTING BRANCH</text>
+    </svg>

@@ -1,0 +1,71 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="professional-knowledge-syllabus-title professional-knowledge-syllabus-desc">
+      <title id="professional-knowledge-syllabus-title">Ten subjects, one paper</title>
+      <desc id="professional-knowledge-syllabus-desc">Ten subjects: DBMS, networks, operating systems, data structures, OOPS, software engineering, web technologies, cloud, information security, and computer architecture.</desc>
+      <defs>
+        <marker id="professional-knowledge-syllabus-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="professional-knowledge-syllabus-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="professional-knowledge-syllabus-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <rect x="120" y="72" width="840" height="40" fill="#f5f6f8"/>
+      <line x1="120" y1="72" x2="960" y2="72" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="96" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S10</text>
+      <text x="204" y="97" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Architecture</text>
+      <text x="940" y="96" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">pipelines, memory, IO</text>
+      <rect x="120" y="112" width="840" height="40" fill="#ffffff"/>
+      <line x1="120" y1="112" x2="960" y2="112" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="136" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S9</text>
+      <text x="204" y="137" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Information security</text>
+      <text x="940" y="136" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">CIA, ciphers, attacks</text>
+      <rect x="120" y="152" width="840" height="40" fill="#f5f6f8"/>
+      <line x1="120" y1="152" x2="960" y2="152" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="176" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S8</text>
+      <text x="204" y="177" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Cloud</text>
+      <text x="940" y="176" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">IaaS, PaaS, deployment</text>
+      <rect x="120" y="192" width="840" height="40" fill="#ffffff"/>
+      <line x1="120" y1="192" x2="960" y2="192" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="216" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S7</text>
+      <text x="204" y="217" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Web technologies</text>
+      <text x="940" y="216" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">HTML, HTTP, sessions</text>
+      <rect x="120" y="232" width="840" height="40" fill="#f5f6f8"/>
+      <line x1="120" y1="232" x2="960" y2="232" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="256" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S6</text>
+      <text x="204" y="257" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Software engineering</text>
+      <text x="940" y="256" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">SDLC, testing, models</text>
+      <rect x="120" y="272" width="840" height="40" fill="#ffffff"/>
+      <line x1="120" y1="272" x2="960" y2="272" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="296" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S5</text>
+      <text x="204" y="297" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">OOPS</text>
+      <text x="940" y="296" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">classes, inheritance, polymorphism</text>
+      <rect x="120" y="312" width="840" height="40" fill="#f5f6f8"/>
+      <line x1="120" y1="312" x2="960" y2="312" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="336" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S4</text>
+      <text x="204" y="337" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Data structures</text>
+      <text x="940" y="336" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">arrays, trees, graphs</text>
+      <rect x="120" y="352" width="840" height="40" fill="#ffffff"/>
+      <line x1="120" y1="352" x2="960" y2="352" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="376" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S3</text>
+      <text x="204" y="377" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Operating systems</text>
+      <text x="940" y="376" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">processes, memory, scheduling</text>
+      <rect x="120" y="392" width="840" height="40" fill="#f5f6f8"/>
+      <line x1="120" y1="392" x2="960" y2="392" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="416" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S2</text>
+      <text x="204" y="417" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Networks</text>
+      <text x="940" y="416" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">TCP/IP, subnetting, DNS</text>
+      <rect x="120" y="432" width="840" height="40" fill="rgba(46,133,85,0.08)"/>
+      <rect x="120" y="432" width="840" height="40" fill="none" stroke="#2e8555" stroke-width="1"/>
+      <line x1="120" y1="432" x2="960" y2="432" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="456" fill="#2e8555" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S1</text>
+      <text x="204" y="457" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">DBMS</text>
+      <text x="940" y="456" fill="#2e8555" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">normalisation, SQL, transactions</text>
+      <line x1="120" y1="472" x2="960" y2="472" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">THE MOST RELIABLE MARKS</text>
+      <rect x="328" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="352" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">SUBJECT</text>
+    </svg>

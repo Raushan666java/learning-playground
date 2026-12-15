@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vigyan-bhairav-doors-title vigyan-bhairav-doors-desc">
+      <title id="vigyan-bhairav-doors-title">One hundred and twelve methods, five doors</title>
+      <desc id="vigyan-bhairav-doors-desc">The 112 methods grouped into five doors: breath, sound, gaze, witness, and body.</desc>
+      <defs>
+        <marker id="vigyan-bhairav-doors-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="vigyan-bhairav-doors-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="vigyan-bhairav-doors-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <line x1="300" y1="260" x2="348" y2="260" stroke="#4f5d75" stroke-width="1"/>
+      <line x1="348" y1="128" x2="348" y2="448" stroke="#4f5d75" stroke-width="1"/>
+      <line x1="348" y1="128" x2="514" y2="128" stroke="#2e8555" stroke-width="1" marker-end="url(#vigyan-bhairav-doors-arrow-accent)"/>
+      <line x1="348" y1="208" x2="514" y2="208" stroke="#4f5d75" stroke-width="1" marker-end="url(#vigyan-bhairav-doors-arrow)"/>
+      <line x1="348" y1="288" x2="514" y2="288" stroke="#4f5d75" stroke-width="1" marker-end="url(#vigyan-bhairav-doors-arrow)"/>
+      <line x1="348" y1="368" x2="514" y2="368" stroke="#4f5d75" stroke-width="1" marker-end="url(#vigyan-bhairav-doors-arrow)"/>
+      <line x1="348" y1="448" x2="514" y2="448" stroke="#4f5d75" stroke-width="1" marker-end="url(#vigyan-bhairav-doors-arrow)"/>
+      <rect x="80" y="224" width="220" height="72" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="96" y="262" fill="#1a1b23" font-size="15" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Vigyan Bhairav</text>
+      <text x="96" y="280" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">112 methods, one question</text>
+      <rect x="520" y="96" width="360" height="64" rx="6" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1.2"/>
+      <text x="536" y="130" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Breath</text>
+      <text x="536" y="148" fill="#2e8555" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">shwas, the gap between two breaths</text>
+      <rect x="520" y="176" width="360" height="64" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="536" y="210" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Sound</text>
+      <text x="536" y="228" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">nad, inner and outer</text>
+      <rect x="520" y="256" width="360" height="64" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="536" y="290" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Gaze</text>
+      <text x="536" y="308" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">drishya, let the object dissolve</text>
+      <rect x="520" y="336" width="360" height="64" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="536" y="370" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Witness</text>
+      <text x="536" y="388" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">sakshi, watch the states</text>
+      <rect x="520" y="416" width="360" height="64" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="536" y="450" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Body</text>
+      <text x="536" y="468" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">sharir, sensation as a door</text>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">WHERE THE COURSE STARTS</text>
+      <rect x="328" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="352" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">FAMILY OF METHODS</text>
+    </svg>

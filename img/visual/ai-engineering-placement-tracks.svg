@@ -1,0 +1,46 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ai-engineering-placement-tracks-title ai-engineering-placement-tracks-desc">
+      <title id="ai-engineering-placement-tracks-title">Thirty-four modules, five tracks</title>
+      <desc id="ai-engineering-placement-tracks-desc">Five tracks across thirty-four modules: foundations, machine learning, the LLM stack, production, and career.</desc>
+      <defs>
+        <marker id="ai-engineering-placement-tracks-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="ai-engineering-placement-tracks-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="ai-engineering-placement-tracks-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <rect x="120" y="72" width="840" height="64" fill="rgba(46,133,85,0.08)"/>
+      <rect x="120" y="72" width="840" height="64" fill="none" stroke="#2e8555" stroke-width="1"/>
+      <line x1="120" y1="72" x2="960" y2="72" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="108" fill="#2e8555" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">T5</text>
+      <text x="204" y="109" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Career and capstone</text>
+      <text x="940" y="108" fill="#2e8555" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">modules 19-23, 28-33 - portfolio, interviews, platforms</text>
+      <rect x="120" y="136" width="840" height="64" fill="#ffffff"/>
+      <line x1="120" y1="136" x2="960" y2="136" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="172" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">T4</text>
+      <text x="204" y="173" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Production and safety</text>
+      <text x="940" y="172" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">modules 15-18, 27 - eval, MLOps, security, infra</text>
+      <rect x="120" y="200" width="840" height="64" fill="#f5f6f8"/>
+      <line x1="120" y1="200" x2="960" y2="200" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="236" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">T3</text>
+      <text x="204" y="237" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">LLM stack</text>
+      <text x="940" y="236" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">modules 11-14 - prompting, RAG, agents, fine-tuning</text>
+      <rect x="120" y="264" width="840" height="64" fill="#ffffff"/>
+      <line x1="120" y1="264" x2="960" y2="264" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="300" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">T2</text>
+      <text x="204" y="301" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Machine learning</text>
+      <text x="940" y="300" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">modules 08-10 - ML, deep learning, transformers</text>
+      <rect x="120" y="328" width="840" height="64" fill="#f5f6f8"/>
+      <line x1="120" y1="328" x2="960" y2="328" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="364" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">T1</text>
+      <text x="204" y="365" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Foundations</text>
+      <text x="940" y="364" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">modules 00-07 - CS, Python, SQL, DSA, Git, backend</text>
+      <line x1="120" y1="392" x2="960" y2="392" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">WHAT YOU ARE HIRED FOR</text>
+      <rect x="320" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="344" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">SUPPORTING TRACK</text>
+    </svg>

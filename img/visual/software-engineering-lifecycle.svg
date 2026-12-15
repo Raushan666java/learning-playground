@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="software-engineering-lifecycle-title software-engineering-lifecycle-desc">
+      <title id="software-engineering-lifecycle-title">Five stages of a software lifetime</title>
+      <desc id="software-engineering-lifecycle-desc">Five stages: requirements, architectural design, implementation, testing, and maintenance, with design marked focal.</desc>
+      <defs>
+        <marker id="software-engineering-lifecycle-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="software-engineering-lifecycle-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="software-engineering-lifecycle-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <line x1="184" y1="188" x2="218" y2="188" stroke="#4f5d75" stroke-width="1" marker-end="url(#software-engineering-lifecycle-arrow)"/>
+      <line x1="380" y1="188" x2="414" y2="188" stroke="#4f5d75" stroke-width="1" marker-end="url(#software-engineering-lifecycle-arrow)"/>
+      <line x1="576" y1="188" x2="610" y2="188" stroke="#4f5d75" stroke-width="1" marker-end="url(#software-engineering-lifecycle-arrow)"/>
+      <line x1="780" y1="188" x2="814" y2="188" stroke="#4f5d75" stroke-width="1" marker-end="url(#software-engineering-lifecycle-arrow)"/>
+      <rect x="32" y="140" width="152" height="96" rx="6" fill="rgba(79,93,117,0.10)" stroke="#7a8399" stroke-width="1"/>
+      <text x="48" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STAGE 1</text>
+      <text x="48" y="192" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Requirements</text>
+      <text x="48" y="210" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">what and for whom</text>
+      <rect x="224" y="140" width="156" height="96" rx="6" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1.2"/>
+      <text x="240" y="160" fill="#2e8555" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STAGE 2</text>
+      <text x="240" y="192" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Design</text>
+      <text x="240" y="210" fill="#2e8555" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">structure before code</text>
+      <rect x="420" y="140" width="156" height="96" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="436" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STAGE 3</text>
+      <text x="436" y="192" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Implementation</text>
+      <text x="436" y="210" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">code and review</text>
+      <rect x="616" y="140" width="164" height="96" rx="6" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="632" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STAGE 4</text>
+      <text x="632" y="192" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Testing</text>
+      <text x="632" y="210" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">does it meet the spec?</text>
+      <rect x="820" y="140" width="152" height="96" rx="6" fill="rgba(26,27,35,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="836" y="160" fill="#4f5d75" font-size="7" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.16em">STAGE 5</text>
+      <text x="836" y="192" fill="#1a1b23" font-size="14" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Maintenance</text>
+      <text x="836" y="210" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">the longest stage</text>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">WHERE COST IS DECIDED</text>
+      <rect x="316" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="340" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">STAGE</text>
+      <rect x="396" y="546" width="16" height="12" rx="2" fill="rgba(26,27,35,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="420" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">LONG TAIL</text>
+    </svg>

@@ -1,0 +1,56 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gate-cs-paper-map-title gate-cs-paper-map-desc">
+      <title id="gate-cs-paper-map-title">The paper, section by section</title>
+      <desc id="gate-cs-paper-map-desc">Seven sections: general aptitude, engineering mathematics, digital logic and architecture, programming and data structures, algorithms, theory and compilers, and the systems trio.</desc>
+      <defs>
+        <marker id="gate-cs-paper-map-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="gate-cs-paper-map-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e8555"/></marker>
+        <marker id="gate-cs-paper-map-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+
+      <rect width="1000" height="600" fill="#ffffff"/>
+
+      <rect x="120" y="72" width="840" height="57" fill="#f5f6f8"/>
+      <line x1="120" y1="72" x2="960" y2="72" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="104.5" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S1</text>
+      <text x="204" y="105.5" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Aptitude</text>
+      <text x="940" y="104.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">numerical, verbal, reasoning</text>
+      <rect x="120" y="129" width="840" height="57" fill="#ffffff"/>
+      <line x1="120" y1="129" x2="960" y2="129" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="161.5" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S2</text>
+      <text x="204" y="162.5" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Engineering maths</text>
+      <text x="940" y="161.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">calculus, algebra, probability</text>
+      <rect x="120" y="186" width="840" height="57" fill="#f5f6f8"/>
+      <line x1="120" y1="186" x2="960" y2="186" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="218.5" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S3</text>
+      <text x="204" y="219.5" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Digital logic + COA</text>
+      <text x="940" y="218.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">gates, pipelining, memory</text>
+      <rect x="120" y="243" width="840" height="57" fill="#ffffff"/>
+      <line x1="120" y1="243" x2="960" y2="243" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="275.5" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S4</text>
+      <text x="204" y="276.5" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Programming + DS</text>
+      <text x="940" y="275.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">C, arrays, trees, graphs</text>
+      <rect x="120" y="300" width="840" height="57" fill="rgba(46,133,85,0.08)"/>
+      <rect x="120" y="300" width="840" height="57" fill="none" stroke="#2e8555" stroke-width="1"/>
+      <line x1="120" y1="300" x2="960" y2="300" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="332.5" fill="#2e8555" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S5</text>
+      <text x="204" y="333.5" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Algorithms</text>
+      <text x="940" y="332.5" fill="#2e8555" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">complexity, DP, greedy</text>
+      <rect x="120" y="357" width="840" height="57" fill="#ffffff"/>
+      <line x1="120" y1="357" x2="960" y2="357" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="389.5" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S6</text>
+      <text x="204" y="390.5" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Theory + compilers</text>
+      <text x="940" y="389.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">automata, parsing, codegen</text>
+      <rect x="120" y="414" width="840" height="57" fill="#f5f6f8"/>
+      <line x1="120" y1="414" x2="960" y2="414" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+      <text x="140" y="446.5" fill="#7a8399" font-size="8" font-weight="600" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">S7</text>
+      <text x="204" y="447.5" fill="#1a1b23" font-size="16" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">OS, DBMS, networks</text>
+      <text x="940" y="446.5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end" letter-spacing="0.08em">processes, SQL, TCP/IP</text>
+      <line x1="120" y1="471" x2="960" y2="471" stroke="rgba(26,27,35,0.12)" stroke-width="1"/>
+
+      <line x1="80" y1="528" x2="920" y2="528" stroke="rgba(26,27,35,0.08)" stroke-width="1"/>
+      <text x="80" y="556" fill="#7a8399" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+      <rect x="156" y="546" width="16" height="12" rx="2" fill="rgba(46,133,85,0.08)" stroke="#2e8555" stroke-width="1"/>
+      <text x="180" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">THE HIGHEST-RETURN SECTION</text>
+      <rect x="340" y="546" width="16" height="12" rx="2" fill="#ffffff" stroke="#1a1b23" stroke-width="1"/>
+      <text x="364" y="555" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">PAPER SECTION</text>
+    </svg>
